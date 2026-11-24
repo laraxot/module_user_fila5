@@ -55,7 +55,11 @@ confermato che sono tutti corretti, incluso il caso non ovvio di
 <<<<<<< HEAD
 `config('xot.tenant_class')` → in questo progetto `Modules\Quaeris\Models\Customer`
 =======
+<<<<<<< HEAD
+`config('xot.tenant_class')` → in questo progetto `Modules\Quaeris\Models\Customer`
+=======
 `config('xot.tenant_class')` → in questo progetto `Modules\<nome progetto>\Models\Customer`
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 (non `Modules\User\Models\Tenant`, che pure esiste con una propria migration
 "tenants" mai attivata da config).
@@ -72,8 +76,13 @@ confermato che sono tutti corretti, incluso il caso non ovvio di
    dichiarano `protected $connection = 'user'`, DB fisico `quaeris_user`
    diverso dal default `quaeris_data`).
 =======
+<<<<<<< HEAD
+   dichiarano `protected $connection = 'user'`, DB fisico `quaeris_user`
+   diverso dal default `quaeris_data`).
+=======
    dichiarano `protected $connection = 'user'`, DB fisico `<nome progetto>_user`
    diverso dal default `<nome progetto>_data`).
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 3. Colonne non verificabili (chiavi con relazione, es. `x.y`) saltate.
 4. Colonne sospette segnalate con file:riga, NON rimosse salvo typo certo al
@@ -118,7 +127,11 @@ confermato che sono tutti corretti, incluso il caso non ovvio di
 <<<<<<< HEAD
 | UsersTable.php | `Modules\Quaeris\Models\User` | `UserResource::getModel()` → `XotData::getUserClass()` → `config('auth.providers.users.model')` = `Modules\Quaeris\Models\User` |
 =======
+<<<<<<< HEAD
+| UsersTable.php | `Modules\Quaeris\Models\User` | `UserResource::getModel()` → `XotData::getUserClass()` → `config('auth.providers.users.model')` = `Modules\Quaeris\Models\User` |
+=======
 | UsersTable.php | `Modules\<nome progetto>\Models\User` | `UserResource::getModel()` → `XotData::getUserClass()` → `config('auth.providers.users.model')` = `Modules\<nome progetto>\Models\User` |
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ### Colonne verificate — esito per file
@@ -137,6 +150,9 @@ TeamPermissionsTable, CustomersTable, UsersTable.
    (vedi `database/migrations/2026_09_01_150110_create_tenants_table.php`),
    NON sul model realmente attivo per questa Resource
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
    (`Modules\Quaeris\Models\Customer` / tabella `customers`, migration
    `Modules/Quaeris/database/migrations/2023_01_01_000012_create_customers_table.php`:
    id, email, mobile_phone, timestamps, created_by/updated_by, name, team_id,
@@ -144,6 +160,8 @@ TeamPermissionsTable, CustomersTable, UsersTable.
    stato scritto quando `tenant_class` puntava ancora al model `Tenant`
    nativo del modulo, poi il config è cambiato verso `Customer` (Quaeris) senza
    aggiornare le colonne. Verificato via `Schema::connection('quaeris_data')`
+<<<<<<< HEAD
+=======
 =======
    (`Modules\<nome progetto>\Models\Customer` / tabella `customers`, migration
    `Modules/<nome progetto>/database/migrations/2023_01_01_000012_create_customers_table.php`:
@@ -152,6 +170,7 @@ TeamPermissionsTable, CustomersTable, UsersTable.
    stato scritto quando `tenant_class` puntava ancora al model `Tenant`
    nativo del modulo, poi il config è cambiato verso `Customer` (<nome progetto>) senza
    aggiornare le colonne. Verificato via `Schema::connection('<nome progetto>_data')`
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
    diretto sulla tabella `customers` (esiste live, colonne confermate assenti).
 2. `TenantUsersTable.php:27` (`role`) e `:29` (`uuid`) — nessuna migration di
@@ -163,7 +182,11 @@ TeamPermissionsTable, CustomersTable, UsersTable.
 <<<<<<< HEAD
    `quaeris_user`, che è la connection dichiarata dal model `TenantUser`):
 =======
+<<<<<<< HEAD
+   `quaeris_user`, che è la connection dichiarata dal model `TenantUser`):
+=======
    `<nome progetto>_user`, che è la connection dichiarata dal model `TenantUser`):
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
    `id,tenant_id,user_id,created_at,updated_at,updated_by,created_by,deleted_at,deleted_by`
    — né `role` né `uuid` presenti.
@@ -192,7 +215,11 @@ TeamPermissionsTable, CustomersTable, UsersTable.
 <<<<<<< HEAD
 `quaeris_data` + connection `user` = `quaeris_user`, entrambe su
 =======
+<<<<<<< HEAD
+`quaeris_data` + connection `user` = `quaeris_user`, entrambe su
+=======
 `<nome progetto>_data` + connection `user` = `<nome progetto>_user`, entrambe su
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 `127.0.0.1`) risulta significativamente indietro rispetto alle migration più
 recenti su più tabelle (`teams`, `team_invitations`, `roles`, `profiles`

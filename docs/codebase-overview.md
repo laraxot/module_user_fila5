@@ -19,6 +19,9 @@ tags: [codebase, architecture, user, documentation]
 qmd: "user codebase architecture actions models tests documentation boundaries"
 issues:
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   - https://github.com/laraxot/base_quaeris_fila5/issues/123
 discussions:
   - https://github.com/laraxot/base_quaeris_fila5/discussions/124
@@ -28,6 +31,8 @@ github:
     - https://github.com/laraxot/base_quaeris_fila5/issues/123
   discussions:
     - https://github.com/laraxot/base_quaeris_fila5/discussions/124
+<<<<<<< HEAD
+=======
 =======
   - https://github.com/laraxot/base_<nome progetto>_fila5/issues/123
 discussions:
@@ -38,6 +43,7 @@ github:
     - https://github.com/laraxot/base_<nome progetto>_fila5/issues/123
   discussions:
     - https://github.com/laraxot/base_<nome progetto>_fila5/discussions/124
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 created_at: '2026-07-20'
 updated_at: '2026-07-20'
@@ -75,7 +81,11 @@ I conteggi sono una fotografia del repository, non obiettivi architetturali. Pri
 <<<<<<< HEAD
 - [index](./index.md)
 =======
+<<<<<<< HEAD
+- [index](./index.md)
+=======
 - [index](./README.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - [module](./module.md)
 - [philosophy](./philosophy.md)

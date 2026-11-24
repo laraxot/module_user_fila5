@@ -62,7 +62,11 @@ widget Filament esistenti in `Modules/<Mod>/app/Filament/Widgets` (auto-discover
 <<<<<<< HEAD
 Constitution: [Xot livewire-widget-project-context](../../Xot/docs/bmad/livewire-widget-project-context.md).
 =======
+<<<<<<< HEAD
+Constitution: [Xot livewire-widget-project-context](../../Xot/docs/bmad/livewire-widget-project-context.md).
+=======
 Constitution: [Xot livewire-widget-project-context](livewire-widget-project-context.md).
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 1. Filament 5 è il panel. Un widget Filament **è** Livewire (`XotBaseWidget`). Si elimina il guscio

@@ -7,7 +7,11 @@
 <<<<<<< HEAD
 - PHPStan: 309 `class.notFound` (mancanti `User`/`Profile` nei test, Riferimenti `Quaeris`)
 =======
+<<<<<<< HEAD
+- PHPStan: 309 `class.notFound` (mancanti `User`/`Profile` nei test, Riferimenti `Quaeris`)
+=======
 - PHPStan: 309 `class.notFound` (mancanti `User`/`Profile` nei test, Riferimenti `<nome progetto>`)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ## Fix applicati (SSoT)

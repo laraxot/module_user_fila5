@@ -32,11 +32,18 @@ use Spatie\Sluggable\SlugOptions;
  */
 abstract class BaseTenant extends BaseModel implements HasAvatar, HasMedia, TenantContract
 {
+<<<<<<< HEAD
+    use BaseTenantRelationsTrait;
+=======
+>>>>>>> laraxot/dev
     use HasSlug;
     use HasUuids {
         HasUuids::resolveRouteBindingQuery as resolveRouteBindingQueryFromUuids;
     }
+<<<<<<< HEAD
+=======
     use BaseTenantRelationsTrait;
+>>>>>>> laraxot/dev
     use InteractsWithMedia;
 
     public $incrementing = false;
@@ -74,9 +81,15 @@ abstract class BaseTenant extends BaseModel implements HasAvatar, HasMedia, Tena
     }
 
     /**
+<<<<<<< HEAD
+     * @param  Builder<Model>|Model  $query
+     * @param  string|int  $value
+     * @param  string|null  $field
+=======
      * @param Builder<Model>|Model $query
      * @param string|int $value
      * @param string|null $field
+>>>>>>> laraxot/dev
      * @return Builder<Model>
      */
     public function resolveRouteBindingQuery($query, $value, $field = null): Builder

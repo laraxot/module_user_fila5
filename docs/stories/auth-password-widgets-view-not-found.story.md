@@ -47,7 +47,11 @@ Fase BMAD: implementazione chiusa, in attesa di revisione. Story scritta prima d
 <<<<<<< HEAD
 L'utente ha rilanciato PHPStan dopo il fix dei fatal in Quaeris e ha chiesto di risolvere i 2 errori rimasti seguendo prima linee guida, documentazione, story, issue e discussion. Davanti a due strade ha risposto: seguire sempre cio' che dice la convenzione.
 =======
+<<<<<<< HEAD
+L'utente ha rilanciato PHPStan dopo il fix dei fatal in Quaeris e ha chiesto di risolvere i 2 errori rimasti seguendo prima linee guida, documentazione, story, issue e discussion. Davanti a due strade ha risposto: seguire sempre cio' che dice la convenzione.
+=======
 L'utente ha rilanciato PHPStan dopo il fix dei fatal in <nome progetto> e ha chiesto di risolvere i 2 errori rimasti seguendo prima linee guida, documentazione, story, issue e discussion. Davanti a due strade ha risposto: seguire sempre cio' che dice la convenzione.
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ```text
@@ -196,7 +200,11 @@ PHPStan su tutto `Modules`, lo stesso comando dell'utente, finito alle 12:34 CES
 <<<<<<< HEAD
 PHPMD: il modulo User non ha un ruleset. Con quello di Quaeris escono due note, entrambe in metodi non toccati e gia' presenti in `HEAD`:
 =======
+<<<<<<< HEAD
+PHPMD: il modulo User non ha un ruleset. Con quello di Quaeris escono due note, entrambe in metodi non toccati e gia' presenti in `HEAD`:
+=======
 PHPMD: il modulo User non ha un ruleset. Con quello di <nome progetto> escono due note, entrambe in metodi non toccati e gia' presenti in `HEAD`:
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ```text

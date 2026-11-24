@@ -22,7 +22,11 @@ related:
 <<<<<<< HEAD
 # Database Analysis Commands and Tools for quaeris_survey
 =======
+<<<<<<< HEAD
+# Database Analysis Commands and Tools for quaeris_survey
+=======
 # Database Analysis Commands and Tools for <nome progetto>_survey
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ## Essential Database Queries
@@ -34,8 +38,13 @@ related:
 SELECT sid, surveyls_title, startdate, expires 
 FROM lime_surveys 
 =======
+<<<<<<< HEAD
+SELECT sid, surveyls_title, startdate, expires 
+FROM lime_surveys 
+=======
 SELECT sid, surveyls_title, startdate, expires
 FROM lime_surveys
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 WHERE active = 'Y';
 
@@ -242,30 +251,42 @@ SELECT
 FROM lime_surveys s
 LEFT JOIN (
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     SELECT 
         SUBSTRING(table_name, 13) as sid,  -- Extract survey ID from lime_survey_XXXX
         COUNT(*) as responses
     FROM information_schema.tables 
+<<<<<<< HEAD
+=======
 =======
     SELECT
         SUBSTRING(table_name, 13) as sid,  -- Extract survey ID from lime_survey_XXXX
         COUNT(*) as responses
     FROM information_schema.tables
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     WHERE table_name LIKE 'lime_survey_%'
     AND table_schema = 'txaesfry_app_survey'
 ) r ON s.sid = r.sid
 LEFT JOIN (
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     SELECT 
         SUBSTRING(table_name, 12) as sid,  -- Extract survey ID from lime_tokens_XXXX
         COUNT(*) as total_tokens
     FROM information_schema.tables 
+<<<<<<< HEAD
+=======
 =======
     SELECT
         SUBSTRING(table_name, 12) as sid,  -- Extract survey ID from lime_tokens_XXXX
         COUNT(*) as total_tokens
     FROM information_schema.tables
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     WHERE table_name LIKE 'lime_tokens_%'
     AND table_schema = 'txaesfry_app_survey'

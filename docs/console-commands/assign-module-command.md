@@ -12,9 +12,13 @@ related:
   - "./console-commands-philosophy.md"
   - "./console-commands.md"
 <<<<<<< HEAD
+  - "./README.md"
+=======
+<<<<<<< HEAD
   - "./readme.md"
 =======
   - "./README.md"
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 ---
 
@@ -178,9 +182,13 @@ Result: No changes made to user modules.
 - [User Models](models/README.md)
 - [Role Management](models/role-management.md)
 <<<<<<< HEAD
+- [README.md](../README.md)
+=======
+<<<<<<< HEAD
 - [README.md](../readme.md)
 =======
 - [README.md](../README.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ## Aggiornamenti

@@ -24,8 +24,13 @@ related:
   - ../../laravel/Modules/Quaeris/app/Console/Commands/AssociatePassportClientToUser.php
   - ../../laravel/Modules/Quaeris/docs/stories/quaeris-bulk-invite-job-resilience.md
 =======
+<<<<<<< HEAD
+  - ../../laravel/Modules/Quaeris/app/Console/Commands/AssociatePassportClientToUser.php
+  - ../../laravel/Modules/Quaeris/docs/stories/quaeris-bulk-invite-job-resilience.md
+=======
   - ../../laravel/Modules/<nome progetto>/app/Console/Commands/AssociatePassportClientToUser.php
   - ../../laravel/Modules/<nome progetto>/docs/stories/<nome progetto>-bulk-invite-job-resilience.md
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 github:
   repository: https://github.com/laraxot/module_user_fila5
@@ -42,7 +47,11 @@ server (vedi
 <<<<<<< HEAD
 [quaeris-bulk-invite-job-resilience.md](../../laravel/Modules/Quaeris/docs/stories/quaeris-bulk-invite-job-resilience.md)):
 =======
+<<<<<<< HEAD
+[quaeris-bulk-invite-job-resilience.md](../../laravel/Modules/Quaeris/docs/stories/quaeris-bulk-invite-job-resilience.md)):
+=======
 [<nome progetto>-bulk-invite-job-resilience.md](../../laravel/Modules/<nome progetto>/docs/stories/<nome progetto>-bulk-invite-job-resilience.md)):
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 l'amministratore di questo server **non ha accesso SSH**. Onboardare un
 nuovo cliente (es. un quinto cliente oltre ad ATS/Clara/Smat/Vivaservizi)
@@ -165,15 +174,21 @@ subito.
 
 - **Blocco test preesistente, scoperto durante Task 4**: la tabella
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   `profiles` nel DB di test (`geek_quaeris_backup_server_23_10_2025_test`,
   uno snapshot di ottobre 2025) non ha la colonna `uuid`, aggiunta da
   migration successive (2026-04-28 modulo User, 2026-08-06 modulo
   Quaeris) mai applicate a quel DB. Il mount di una pagina Filament crea
+<<<<<<< HEAD
+=======
 =======
   `profiles` nel DB di test (`geek_<nome progetto>_backup_server_23_10_2025_test`,
   uno snapshot di ottobre 2025) non ha la colonna `uuid`, aggiunta da
   migration successive (2026-04-28 modulo User, 2026-08-06 modulo
   <nome progetto>) mai applicate a quel DB. Il mount di una pagina Filament crea
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   un `Profile` per l'utente autenticato e fallisce con `Unknown column
   'uuid' in field list`. Verificato che le migration dichiarano
@@ -209,7 +224,11 @@ subito.
 <<<<<<< HEAD
 - [Source: laravel/Modules/Quaeris/app/Console/Commands/AssociatePassportClientToUser.php]
 =======
+<<<<<<< HEAD
+- [Source: laravel/Modules/Quaeris/app/Console/Commands/AssociatePassportClientToUser.php]
+=======
 - [Source: laravel/Modules/<nome progetto>/app/Console/Commands/AssociatePassportClientToUser.php]
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   passo 3 (associazione utente), già possibile via UI oggi
 
@@ -281,7 +300,11 @@ Repository del modulo, letto con `cd laravel/Modules/User && git remote -v`:
 <<<<<<< HEAD
 | Issue (root, mirror) | aperta | https://github.com/laraxot/base_quaeris_fila5/issues/181 |
 =======
+<<<<<<< HEAD
+| Issue (root, mirror) | aperta | https://github.com/laraxot/base_quaeris_fila5/issues/181 |
+=======
 | Issue (root, mirror) | aperta | https://github.com/laraxot/base_<nome progetto>_fila5/issues/181 |
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 | Issue correlata (gestione manuale associazione client↔utente, 2026-09-15) | aperta | https://github.com/laraxot/module_user_fila5/issues/97 |
 | Issue correlata (bottone "Nuove credenziali" scomparso, cancellato da commit 9d2362d94, 2026-09-15) | aperta | https://github.com/laraxot/module_user_fila5/issues/98 |

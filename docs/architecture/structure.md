@@ -13,9 +13,13 @@ related:
   - "./auth-blade-structure.md"
   - "./component-registration.md"
 <<<<<<< HEAD
+  - "./README.md"
+=======
+<<<<<<< HEAD
   - "./readme.md"
 =======
   - "./README.md"
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   - "./testing-structure.md"
   - "./user-gdpr-decoupling.md"

@@ -26,6 +26,9 @@ status: draft
 
    FAIL  Modules\User\tests\Feature\AuthComponentsTest
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ⨯ Auth Components Tests → auth components exist and work correctly     0.41s  
   ⨯ Auth Components Tests → auth layout components exist and work corre… 0.23s  
   ⨯ Auth Components Tests → login page loads correctly                   1.14s  
@@ -136,6 +139,8 @@ status: draft
   ⨯ user resource created_at field shows diff for humans                 0.37s  
   ✓ user resource can be instantiated                                    0.38s  
   ✓ user resource has correct model                                      0.37s  
+<<<<<<< HEAD
+=======
 =======
   ⨯ Auth Components Tests → auth components exist and work correctly     0.41s
   ⨯ Auth Components Tests → auth layout components exist and work corre… 0.23s
@@ -248,6 +253,7 @@ status: draft
   ✓ user resource can be instantiated                                    0.38s
   ✓ user resource has correct model                                      0.37s
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 
    FAIL  Modules\User\tests\Feature\Filament\UserResourceTest
   ⨯ UserResource Configuration → it has correct model class
@@ -287,6 +293,9 @@ status: draft
 
    FAIL  Modules\User\tests\Feature\Filament\Widgets\LoginWidgetTest
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ⨯ it can render widget                                                 0.25s  
   ✓ it has correct form schema                                           0.24s  
   - it can authenticate user → Database not available for testing        0.28s  
@@ -378,6 +387,8 @@ status: draft
   ⨯ TenantScope Console Context Behavior → Manual Tenant Assignment in…  0.25s  
   ✓ InteractsWithTenant Trait Behavior → it does not crash when booting… 0.37s  
   ✓ InteractsWithTenant Trait Behavior → it skips tenant assignment in…  0.37s  
+<<<<<<< HEAD
+=======
 =======
   ⨯ it can render widget                                                 0.25s
   ✓ it has correct form schema                                           0.24s
@@ -470,6 +481,7 @@ status: draft
   ⨯ TenantScope Console Context Behavior → Manual Tenant Assignment in…  0.25s
   ✓ InteractsWithTenant Trait Behavior → it does not crash when booting… 0.37s
   ✓ InteractsWithTenant Trait Behavior → it skips tenant assignment in…  0.37s
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
    FAIL  Modules\User\tests\Feature\TwoFactorServiceTest
@@ -583,6 +595,9 @@ status: draft
 
    FAIL  Modules\User\tests\Feature\UserModelBasicTest
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ✓ user model can be created                                            0.25s  
   ✓ user model can access connection                                     0.24s  
   ✓ user model can create basic record                                   0.38s  
@@ -594,6 +609,8 @@ status: draft
   ✓ user model can be instantiated                                       0.24s  
   ✓ user model can access connection                                     0.23s  
   ✓ user model can create basic record                                   0.40s  
+<<<<<<< HEAD
+=======
 =======
   ✓ user model can be created                                            0.25s
   ✓ user model can access connection                                     0.24s
@@ -606,6 +623,7 @@ status: draft
   ✓ user model can be instantiated                                       0.24s
   ✓ user model can access connection                                     0.23s
   ✓ user model can create basic record                                   0.40s
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
    FAIL  Modules\User\tests\Feature\UserModelTest
@@ -633,6 +651,9 @@ status: draft
 
    PASS  Modules\User\tests\Unit\Actions\GetCurrentDeviceActionTest
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ✓ it creates device with valid agent data                              0.25s  
   ✓ it creates device with mobile id                                     0.25s  
   ✓ it handles empty mobile id                                           0.24s  
@@ -675,6 +696,8 @@ status: draft
 
    PASS  Modules\User\tests\Unit\ChangeTypeCommandTest
   ✓ ChangeTypeCommand → it can be instantiated                           0.01s  
+<<<<<<< HEAD
+=======
 =======
   ✓ it creates device with valid agent data                              0.25s
   ✓ it creates device with mobile id                                     0.25s
@@ -719,6 +742,7 @@ status: draft
    PASS  Modules\User\tests\Unit\ChangeTypeCommandTest
   ✓ ChangeTypeCommand → it can be instantiated                           0.01s
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
   ✓ ChangeTypeCommand → it has correct command name
   ✓ ChangeTypeCommand → it has correct command description
   ✓ ChangeTypeCommand → it has correct command signature properties
@@ -738,6 +762,9 @@ status: draft
 
    FAIL  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ⨯ currentTeam getter does not crash when user has no teams             0.24s  
   ✓ currentTeam getter is side-effect-free                               0.26s  
   ✓ currentTeam getter does not trigger save operations                  0.24s  
@@ -1000,6 +1027,8 @@ status: draft
   ✓ user can be found by active status                                   0.38s  
   ✓ user can be found by otp status                                      0.37s  
   ✓ user can handle null values                                          0.39s  
+<<<<<<< HEAD
+=======
 =======
   ⨯ currentTeam getter does not crash when user has no teams             0.24s
   ✓ currentTeam getter is side-effect-free                               0.26s
@@ -1264,6 +1293,7 @@ status: draft
   ✓ user can be found by otp status                                      0.37s
   ✓ user can handle null values                                          0.39s
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 
    FAIL  Modules\User\tests\Unit\PermissionTest
   ⨯ permission can be created
@@ -1310,6 +1340,9 @@ status: draft
 
    FAIL  Modules\User\tests\Unit\TenantTest
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ✓ tenant can be created                                                0.26s  
   ✓ tenant extends correct base class                                    0.23s  
   ✓ tenant has correct fillable attributes                               0.24s  
@@ -1399,6 +1432,8 @@ status: draft
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:16
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ✓ tenant can be created                                                0.26s
   ✓ tenant extends correct base class                                    0.23s
@@ -1490,6 +1525,7 @@ status: draft
   at Modules/User/tests/Feature/AuthComponentsTest.php:16
      12▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      13▕ describe('Auth Components Tests', function (): void {
      14▕     test('auth components exist and work correctly', function (): void {
      15▕         // Test existing auth components
@@ -1505,8 +1541,13 @@ status: draft
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that false is true.
 
@@ -1527,8 +1568,13 @@ status: draft
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Expected response status code [200] but received 500.
 Failed asserting that 500 is identical to 200.
@@ -1536,6 +1582,9 @@ Failed asserting that 500 is identical to 200.
 The following exception occurred during the last request:
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 Illuminate\Foundation\ViteManifestNotFoundException: Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json in /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Foundation/Vite.php:946
 Stack trace:
 #0 /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Foundation/Vite.php(384): Illuminate\Foundation\Vite->manifest()
@@ -1892,6 +1941,8 @@ Stack trace:
 #104 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(184): Pest\Kernel->handle()
 #105 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #106 /var/www/_bases/base_app_fila5_mono/laravel/vendor/bin/pest(119): include('...')
+<<<<<<< HEAD
+=======
 =======
 Illuminate\Foundation\ViteManifestNotFoundException: Vite manifest not found at: /var/www/_bases/base_app_fila5/public_html/build/manifest.json in /var/www/_bases/base_app_fila5/laravel/vendor/laravel/framework/src/Illuminate/Foundation/Vite.php:946
 Stack trace:
@@ -2250,6 +2301,7 @@ Stack trace:
 #105 /var/www/_bases/base_app_fila5/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #106 /var/www/_bases/base_app_fila5/laravel/vendor/bin/pest(119): include('...')
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 #107 {main}
 
 ----------------------------------------------------------------------------------
@@ -2257,7 +2309,11 @@ Stack trace:
 <<<<<<< HEAD
 Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
 =======
+<<<<<<< HEAD
+Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
+=======
 Vite manifest not found at: /var/www/_bases/base_app_fila5/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:31
@@ -2268,12 +2324,17 @@ Vite manifest not found at: /var/www/_bases/base_app_fila5/public_html/build/man
   ➜  31▕         $response->assertStatus(200);
      32▕     });
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      33▕ 
      34▕     test('register page loads correctly', function (): void {
      35▕         // Test that register page loads correctly
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
+<<<<<<< HEAD
+=======
 =======
      33▕
      34▕     test('register page loads correctly', function (): void {
@@ -2282,12 +2343,16 @@ Vite manifest not found at: /var/www/_bases/base_app_fila5/public_html/build/man
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
   Expected response status code [200] but received 500.
 Failed asserting that 500 is identical to 200.
 
 The following exception occurred during the last request:
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 Illuminate\Contracts\Container\BindingResolutionException: Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class Modules\User\Filament\Widgets\RegistrationWidget in /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:198
 Stack trace:
 #0 /var/www/_bases/base_app_fila5_mono/laravel/vendor/livewire/livewire/src/ImplicitlyBoundMethod.php(21): Illuminate\Container\BoundMethod::addDependencyForCallParameter()
@@ -2529,6 +2594,8 @@ Stack trace:
 #106 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(184): Pest\Kernel->handle()
 #107 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #108 /var/www/_bases/base_app_fila5_mono/laravel/vendor/bin/pest(119): include('...')
+<<<<<<< HEAD
+=======
 =======
 Illuminate\Contracts\Container\BindingResolutionException: Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class Modules\User\Filament\Widgets\RegistrationWidget in /var/www/_bases/base_app_fila5/laravel/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:198
 Stack trace:
@@ -2772,6 +2839,7 @@ Stack trace:
 #107 /var/www/_bases/base_app_fila5/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #108 /var/www/_bases/base_app_fila5/laravel/vendor/bin/pest(119): include('...')
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 #109 {main}
 
 ----------------------------------------------------------------------------------
@@ -2779,7 +2847,11 @@ Stack trace:
 <<<<<<< HEAD
 Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class Modules\User\Filament\Widgets\RegistrationWidget (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/pages/auth/register.blade.php)
 =======
+<<<<<<< HEAD
+Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class Modules\User\Filament\Widgets\RegistrationWidget (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/pages/auth/register.blade.php)
+=======
 Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class Modules\User\Filament\Widgets\RegistrationWidget (View: /var/www/_bases/base_app_fila5/laravel/Modules/User/resources/views/pages/auth/register.blade.php)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:38
@@ -2790,12 +2862,17 @@ Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class
   ➜  38▕         $response->assertStatus(200);
      39▕     });
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      40▕ 
      41▕     test('auth-session-status component renders correctly', function (): void {
      42▕         // Test the existing auth-session-status component rendering
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponen…  InvalidArgumentException   
+<<<<<<< HEAD
+=======
 =======
      40▕
      41▕     test('auth-session-status component renders correctly', function (): void {
@@ -2804,6 +2881,7 @@ Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\AuthComponen…  InvalidArgumentException
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
   View [components.auth-session-status] not found.
 
   at vendor/laravel/framework/src/Illuminate/View/FileViewFinder.php:138
@@ -2811,15 +2889,21 @@ Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class
     135▕             }
     136▕         }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     137▕ 
   ➜ 138▕         throw new InvalidArgumentException("View [{$name}] not found.");
     139▕     }
     140▕ 
+<<<<<<< HEAD
+=======
 =======
     137▕
   ➜ 138▕         throw new InvalidArgumentException("View [{$name}] not found.");
     139▕     }
     140▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     141▕     /**
     142▕      * Get an array of possible view files.
@@ -2831,25 +2915,36 @@ Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that false is true.
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:51
      47▕     });
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      48▕ 
      49▕     test('auth header component exists and renders', function (): void {
      50▕         // Test the auth header component that exists
   ➜  51▕         expect(View::exists('components.auth-header'))->toBeTrue();
      52▕ 
+<<<<<<< HEAD
+=======
 =======
      48▕
      49▕     test('auth header component exists and renders', function (): void {
      50▕         // Test the auth header component that exists
   ➜  51▕         expect(View::exists('components.auth-header'))->toBeTrue();
      52▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      53▕         $html = view('components.auth-header', [
      54▕             'title' => 'Login Test',
@@ -2861,8 +2956,13 @@ Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Expected response status code [200] but received 500.
 Failed asserting that 500 is identical to 200.
@@ -2870,6 +2970,9 @@ Failed asserting that 500 is identical to 200.
 The following exception occurred during the last request:
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 Illuminate\Foundation\ViteManifestNotFoundException: Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json in /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Foundation/Vite.php:946
 Stack trace:
 #0 /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Foundation/Vite.php(384): Illuminate\Foundation\Vite->manifest()
@@ -3226,6 +3329,8 @@ Stack trace:
 #104 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(184): Pest\Kernel->handle()
 #105 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #106 /var/www/_bases/base_app_fila5_mono/laravel/vendor/bin/pest(119): include('...')
+<<<<<<< HEAD
+=======
 =======
 Illuminate\Foundation\ViteManifestNotFoundException: Vite manifest not found at: /var/www/_bases/base_app_fila5/public_html/build/manifest.json in /var/www/_bases/base_app_fila5/laravel/vendor/laravel/framework/src/Illuminate/Foundation/Vite.php:946
 Stack trace:
@@ -3584,6 +3689,7 @@ Stack trace:
 #105 /var/www/_bases/base_app_fila5/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #106 /var/www/_bases/base_app_fila5/laravel/vendor/bin/pest(119): include('...')
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 #107 {main}
 
 ----------------------------------------------------------------------------------
@@ -3591,7 +3697,11 @@ Stack trace:
 <<<<<<< HEAD
 Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
 =======
+<<<<<<< HEAD
+Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
+=======
 Vite manifest not found at: /var/www/_bases/base_app_fila5/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:69
@@ -3609,8 +3719,13 @@ Vite manifest not found at: /var/www/_bases/base_app_fila5/public_html/build/man
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Expected response status code [200] but received 500.
 Failed asserting that 500 is identical to 200.
@@ -3618,6 +3733,9 @@ Failed asserting that 500 is identical to 200.
 The following exception occurred during the last request:
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 InvalidArgumentException: Database connection [<nome progetto>] not configured. in /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:221
 Stack trace:
 #0 /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php(187): Illuminate\Database\DatabaseManager->configuration()
@@ -3722,6 +3840,8 @@ Stack trace:
 #99 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(184): Pest\Kernel->handle()
 #100 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #101 /var/www/_bases/base_app_fila5_mono/laravel/vendor/bin/pest(119): include('...')
+<<<<<<< HEAD
+=======
 =======
 InvalidArgumentException: Database connection [<nome progetto>] not configured. in /var/www/_bases/base_app_fila5/laravel/vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:221
 Stack trace:
@@ -3828,6 +3948,7 @@ Stack trace:
 #100 /var/www/_bases/base_app_fila5/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #101 /var/www/_bases/base_app_fila5/laravel/vendor/bin/pest(119): include('...')
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 #102 {main}
 
 ----------------------------------------------------------------------------------
@@ -3843,11 +3964,16 @@ Database connection [ptvx] not configured.
      81▕     });
      82▕ });
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      83▕ 
      84▕ describe('User Profile Components Tests', function (): void {
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `User Profile Com…   
+<<<<<<< HEAD
+=======
 =======
      83▕
      84▕ describe('User Profile Components Tests', function (): void {
@@ -3855,12 +3981,16 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `User Profile Com…
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
   Expected response status code [200] but received 500.
 Failed asserting that 500 is identical to 200.
 
 The following exception occurred during the last request:
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 InvalidArgumentException: Database connection [<nome progetto>] not configured. in /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:221
 Stack trace:
 #0 /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php(187): Illuminate\Database\DatabaseManager->configuration()
@@ -3967,6 +4097,8 @@ Stack trace:
 #101 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(184): Pest\Kernel->handle()
 #102 /var/www/_bases/base_app_fila5_mono/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #103 /var/www/_bases/base_app_fila5_mono/laravel/vendor/bin/pest(119): include('...')
+<<<<<<< HEAD
+=======
 =======
 InvalidArgumentException: Database connection [<nome progetto>] not configured. in /var/www/_bases/base_app_fila5/laravel/vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:221
 Stack trace:
@@ -4075,6 +4207,7 @@ Stack trace:
 #102 /var/www/_bases/base_app_fila5/laravel/vendor/pestphp/pest/bin/pest(192): {closure}()
 #103 /var/www/_bases/base_app_fila5/laravel/vendor/bin/pest(119): include('...')
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 #104 {main}
 
 ----------------------------------------------------------------------------------
@@ -4087,9 +4220,15 @@ Database connection [ptvx] not configured.
      89▕         $response = actingAs($user)->get('/it/profile/edit');
      90▕ 
 =======
+<<<<<<< HEAD
+     88▕ 
+     89▕         $response = actingAs($user)->get('/it/profile/edit');
+     90▕ 
+=======
      88▕
      89▕         $response = actingAs($user)->get('/it/profile/edit');
      90▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      91▕         /* @phpstan-ignore-next-line method.nonObject */
   ➜  92▕         $response->assertStatus(200);
@@ -4101,14 +4240,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'edit posts-web' for key 'permissions.permissions_name_guard_name_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `permissions` (`name`, `guard_name`, `updated_at`, `created_at`) values (edit posts, web, [DATE] 17:58:02, [DATE] 17:58:02))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -4116,6 +4263,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -4124,6 +4273,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -4134,14 +4284,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'edit posts-web' for key 'permissions.permissions_name_guard_name_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `permissions` (`name`, `guard_name`, `updated_at`, `created_at`) values (edit posts, web, [DATE] 17:58:03, [DATE] 17:58:03))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -4149,6 +4307,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -4157,6 +4317,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -4167,14 +4328,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'edit posts-web' for key 'permissions.permissions_name_guard_name_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `permissions` (`name`, `guard_name`, `updated_at`, `created_at`) values (edit posts, web, [DATE] 17:58:03, [DATE] 17:58:03))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -4182,6 +4351,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -4190,6 +4361,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -4200,14 +4372,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'edit posts-web' for key 'permissions.permissions_name_guard_name_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `permissions` (`name`, `guard_name`, `updated_at`, `created_at`) values (edit posts, web, [DATE] 17:58:03, [DATE] 17:58:03))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -4215,6 +4395,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -4224,12 +4406,16 @@ Database connection [ptvx] not configured.
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      57▕             return $result;
 
       [2m+15 vendor frames [22m
   16  Modules/User/tests/Feature/Authentication/UserAuthenticationTest.php:245
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\ChangeProfil…  InvalidArgumentException   
   Database connection [ptvx] not configured.
@@ -4242,6 +4428,8 @@ Database connection [ptvx] not configured.
   ➜ 221▕             throw new InvalidArgumentException("Database connection [{$name}] not configured.");
     222▕         }
     223▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\ChangeProfil…  InvalidArgumentException
@@ -4256,6 +4444,7 @@ Database connection [ptvx] not configured.
     222▕         }
     223▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     224▕         return (new ConfigurationUrlParser)
     225▕             ->parseConfiguration($config);
 
@@ -4264,6 +4453,9 @@ Database connection [ptvx] not configured.
   12  Modules/Xot/app/Datas/XotData.php:301
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\ChangeProfil…  InvalidArgumentException   
   Database connection [ptvx] not configured.
@@ -4276,6 +4468,8 @@ Database connection [ptvx] not configured.
   ➜ 221▕             throw new InvalidArgumentException("Database connection [{$name}] not configured.");
     222▕         }
     223▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\ChangeProfil…  InvalidArgumentException
@@ -4289,6 +4483,7 @@ Database connection [ptvx] not configured.
   ➜ 221▕             throw new InvalidArgumentException("Database connection [{$name}] not configured.");
     222▕         }
     223▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     224▕         return (new ConfigurationUrlParser)
     225▕             ->parseConfiguration($config);
@@ -4301,8 +4496,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4324,8 +4524,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4347,8 +4552,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4370,8 +4580,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4393,8 +4608,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4416,8 +4636,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4439,8 +4664,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4462,8 +4692,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4485,8 +4720,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
@@ -4508,14 +4748,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Fi…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Fi…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Fi…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test4300@mail.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `type`, `id`, `updated_at`, `created_at`) values (1, Antonio, Russo, Giuseppe Bianchi, test4300@mail.com, [DATE] 17:58:18, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, UHHUcJpAfX, de, 0, [DATE] 17:58:18, master_admin, 019bcce4-b04c-7166-a8a4-a96175a7258d, [DATE] 17:58:18, [DATE] 17:58:18))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -4523,6 +4771,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -4531,6 +4781,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -4541,25 +4792,36 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Resources\Use…  ErrorException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Resources\Use…  ErrorException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Resources\Use…  ErrorException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Undefined variable $createUserPage
 
   at Modules/User/tests/Feature/Filament/Resources/UserResourceTest.php:129
     125▕     $section01Schema = $section01->getDefaultChildComponents();
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     126▕ 
     127▕     $passwordField = collect($section01Schema)->first(fn ($c) => 'password' === $c->getName());
     128▕ 
   ➜ 129▕     expect($passwordField->isRequired($createUserPage))->toBeTrue();
     130▕ 
+<<<<<<< HEAD
+=======
 =======
     126▕
     127▕     $passwordField = collect($section01Schema)->first(fn ($c) => 'password' === $c->getName());
     128▕
   ➜ 129▕     expect($passwordField->isRequired($createUserPage))->toBeTrue();
     130▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     131▕     // Test with EditUser page
     132▕     $editUserPage = new EditUser();
@@ -4569,8 +4831,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Typed property Filament\Schemas\Components\Component::$container must not be accessed before initialization
 
@@ -4592,8 +4859,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Typed property Filament\Schemas\Components\Component::$container must not be accessed before initialization
 
@@ -4615,8 +4887,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4625,15 +4902,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4645,8 +4928,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4655,15 +4943,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4675,8 +4969,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4685,15 +4984,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4705,8 +5010,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4715,15 +5025,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4735,8 +5051,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4745,15 +5066,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4765,8 +5092,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4775,15 +5107,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4795,8 +5133,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4805,15 +5148,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4825,8 +5174,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4835,15 +5189,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4855,8 +5215,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4865,15 +5230,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4885,8 +5256,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4895,15 +5271,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4915,8 +5297,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4925,15 +5312,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4945,8 +5338,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4955,15 +5353,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -4975,8 +5379,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -4985,15 +5394,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5005,8 +5420,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5015,15 +5435,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5035,8 +5461,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5045,15 +5476,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5065,8 +5502,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5075,15 +5517,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5095,8 +5543,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5105,15 +5558,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5125,8 +5584,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5135,15 +5599,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5155,8 +5625,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5165,15 +5640,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5185,8 +5666,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5195,15 +5681,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5215,8 +5707,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5225,15 +5722,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5245,8 +5748,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5255,15 +5763,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5275,8 +5789,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5285,15 +5804,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5305,8 +5830,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5315,15 +5845,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5335,8 +5871,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5345,15 +5886,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5365,8 +5912,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5375,15 +5927,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5395,8 +5953,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5405,15 +5968,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5425,8 +5994,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5435,15 +6009,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5455,8 +6035,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5465,15 +6050,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5485,8 +6076,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5495,15 +6091,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5515,8 +6117,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5525,15 +6132,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5545,8 +6158,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5555,15 +6173,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5575,8 +6199,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5585,15 +6214,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5605,8 +6240,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -5615,15 +6255,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -5635,8 +6281,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Widgets\LoginWidgetTest > it…    
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Widgets\LoginWidgetTest > it…    
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\Filament\Widgets\LoginWidgetTest > it…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Expected: user::filament.widgets.login
 
@@ -5647,15 +6298,21 @@ Database connection [ptvx] not configured.
      25▕     $property->setAccessible(true);
      26▕     $view = $property->getValue($widget);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      27▕ 
   ➜  28▕     expect($view)->toContain('pub_theme::filament.widgets.auth.login');
      29▕ });
      30▕ 
+<<<<<<< HEAD
+=======
 =======
      27▕
   ➜  28▕     expect($view)->toContain('pub_theme::filament.widgets.auth.login');
      29▕ });
      30▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      31▕ test('it has correct form schema', function (): void {
      32▕     $form = $this->widget->getFormSchema();
@@ -5663,6 +6320,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/Filament/Widgets/LoginWidgetTest.php:28
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\MigrateDbTes…  InvalidArgumentException   
   Database connection [xot] not configured.
@@ -5675,6 +6335,8 @@ Database connection [ptvx] not configured.
   ➜ 221▕             throw new InvalidArgumentException("Database connection [{$name}] not configured.");
     222▕         }
     223▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\MigrateDbTes…  InvalidArgumentException
@@ -5689,6 +6351,7 @@ Database connection [ptvx] not configured.
     222▕         }
     223▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     224▕         return (new ConfigurationUrlParser)
     225▕             ->parseConfiguration($config);
 
@@ -5700,9 +6363,15 @@ Database connection [ptvx] not configured.
    FAILED  Modules\User\tests\Feature\PasswordDataLabelsTest…   ViewException   
   Route [social.redirect] not defined. (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/livewire/auth/login.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/livewire/auth/login.blade.php)
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\PasswordDataLabelsTest…   ViewException   
+  Route [social.redirect] not defined. (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/livewire/auth/login.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/livewire/auth/login.blade.php)
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\PasswordDataLabelsTest…   ViewException
   Route [social.redirect] not defined. (View: /var/www/_bases/base_app_fila5/laravel/Modules/User/resources/views/livewire/auth/login.blade.php) (View: /var/www/_bases/base_app_fila5/laravel/Modules/User/resources/views/livewire/auth/login.blade.php)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
   at vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php:526
@@ -5710,15 +6379,21 @@ Database connection [ptvx] not configured.
     523▕             return $url;
     524▕         }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     525▕ 
   ➜ 526▕         throw new RouteNotFoundException("Route [{$name}] not defined.");
     527▕     }
     528▕ 
+<<<<<<< HEAD
+=======
 =======
     525▕
   ➜ 526▕         throw new RouteNotFoundException("Route [{$name}] not defined.");
     527▕     }
     528▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     529▕     /**
     530▕      * Get the URL for a given route instance.
@@ -5732,8 +6407,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that '{"read":true,"write":true,"delete":true}' is of type array.
 
@@ -5754,8 +6434,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that false is true.
 
@@ -5776,8 +6461,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 1410 matches expected size 3.
 
@@ -5798,8 +6488,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 940 matches expected size 2.
 
@@ -5820,8 +6515,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 940 matches expected size 2.
 
@@ -5842,8 +6542,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that false is true.
 
@@ -5864,8 +6569,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that 1410 is identical to 3.
 
@@ -5886,8 +6596,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusiness…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusiness…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementBusiness…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.teams' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `teams` where (`id` = 1583)) as `exists`)
 
@@ -5909,20 +6624,30 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `Team Membership`…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `Team Membership`…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `Team Membership`…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 1413 matches expected size 3.
 
   at Modules/User/tests/Feature/TeamManagementTest.php:96
      92▕         $member3 = User::factory()->create();
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      93▕ 
      94▕         $this->team->users()->attach([$member1->id, $member2->id, $member3->id]);
      95▕ 
   ➜  96▕         expect($this->team->users)->toHaveCount(3);
      97▕     });
      98▕ 
+<<<<<<< HEAD
+=======
 =======
      93▕
      94▕         $this->team->users()->attach([$member1->id, $member2->id, $member3->id]);
@@ -5930,6 +6655,7 @@ Database connection [ptvx] not configured.
   ➜  96▕         expect($this->team->users)->toHaveCount(3);
      97▕     });
      98▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      99▕     it('can check if user is team member', function () {
     100▕         $this->team->users()->attach($this->member);
@@ -5940,8 +6666,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Attempt to read property "role" on null
 
@@ -5960,20 +6691,30 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `User Team Relati…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `User Team Relati…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `User Team Relati…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 11 matches expected size 2.
 
   at Modules/User/tests/Feature/TeamManagementTest.php:131
     127▕         $team2 = Team::factory()->create(['user_id' => $this->owner->id]);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     128▕ 
     129▕         $this->member->teams()->attach([$team1->id, $team2->id]);
     130▕ 
   ➜ 131▕         expect($this->member->teams)->toHaveCount(2);
     132▕     });
     133▕ 
+<<<<<<< HEAD
+=======
 =======
     128▕
     129▕         $this->member->teams()->attach([$team1->id, $team2->id]);
@@ -5981,6 +6722,7 @@ Database connection [ptvx] not configured.
   ➜ 131▕         expect($this->member->teams)->toHaveCount(2);
     132▕     });
     133▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     134▕     it('user can switch current team', function () {
     135▕         $this->member->teams()->attach($this->team);
@@ -5991,8 +6733,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Attempt to read property "team_id" on null
 
@@ -6000,15 +6747,21 @@ Database connection [ptvx] not configured.
     307▕         // parents without having a possibly slow inner loop for every model.
     308▕         $dictionary = [];
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     309▕ 
     310▕         foreach ($results as $result) {
   ➜ 311▕             $value = $this->getDictionaryKey($result->{$this->accessor}->{$this->foreignPivotKey});
     312▕ 
+<<<<<<< HEAD
+=======
 =======
     309▕
     310▕         foreach ($results as $result) {
   ➜ 311▕             $value = $this->getDictionaryKey($result->{$this->accessor}->{$this->foreignPivotKey});
     312▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     313▕             $dictionary[$value][] = $result;
     314▕         }
@@ -6022,8 +6775,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Attempt to read property "role" on null
 
@@ -6032,6 +6790,9 @@ Database connection [ptvx] not configured.
     272▕             ->first()
     273▕             ->membership;
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     274▕ 
   ➜ 275▕         expect($membership->role)->toBe('admin');
     276▕     });
@@ -6041,6 +6802,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `Team Scopes and…    
+<<<<<<< HEAD
+=======
 =======
     274▕
   ➜ 275▕         expect($membership->role)->toBe('admin');
@@ -6052,11 +6815,15 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `Team Scopes and…
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
   Failed asserting that 940 is identical to 2.
 
   at Modules/User/tests/Feature/TeamManagementTest.php:305
     301▕         $this->team->users()->attach([$member1->id, $member2->id]);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     302▕ 
     303▕         $teamWithCount = Team::withCount('users')->find($this->team->id);
     304▕ 
@@ -6064,6 +6831,8 @@ Database connection [ptvx] not configured.
     306▕     });
     307▕ });
     308▕ 
+<<<<<<< HEAD
+=======
 =======
     302▕
     303▕         $teamWithCount = Team::withCount('users')->find($this->team->id);
@@ -6073,6 +6842,7 @@ Database connection [ptvx] not configured.
     307▕ });
     308▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     309▕ describe('Team Features', function () {
 
   1   Modules/User/tests/Feature/TeamManagementTest.php:305
@@ -6081,8 +6851,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tenant_id' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `tenant_id`, `id`, `updated_at`, `created_at`) values (1, Giuseppe, Bianchi, Tenant 1 User, test3265@mail.com, [DATE] 17:58:49, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, 1PnJXVEEXb, it, 0, [DATE] 17:58:49, f155f975-d42e-380a-9585-db9a377cdf64, 019bcce5-2cb9-724b-aea3-38e8064d0b55, [DATE] 17:58:49, [DATE] 17:58:49))
 
@@ -6091,17 +6866,23 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
@@ -6112,8 +6893,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tenant_id' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `tenant_id`, `id`, `updated_at`, `created_at`) values (1, Antonio, Verdi, Tenant 1 User Only, tenant1-only@example.com, [DATE] 17:58:50, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, Lf1zQzoOS9, it, 0, [DATE] 17:58:50, 1c1b4150-dbf4-3c1d-9501-94d513d1661e, 019bcce5-2f22-736d-92cd-e4bca2c7ae52, [DATE] 17:58:50, [DATE] 17:58:50))
 
@@ -6122,17 +6908,23 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
@@ -6143,8 +6935,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest > `TenantScope…    
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest > `TenantScope…    
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest > `TenantScope…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that null is identical to 'ca71060e-f141-3646-a638-e6d563c483c8'.
 
@@ -6157,9 +6954,15 @@ Database connection [ptvx] not configured.
   ➜ 174▕             expect($user->tenant_id)->toBe($this->tenant1->id);
     175▕ 
 =======
+<<<<<<< HEAD
+    173▕ 
+  ➜ 174▕             expect($user->tenant_id)->toBe($this->tenant1->id);
+    175▕ 
+=======
     173▕
   ➜ 174▕             expect($user->tenant_id)->toBe($this->tenant1->id);
     175▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     176▕             // Verifica che l'utente sia effettivamente associato al tenant
     177▕             $user->refresh();
@@ -6171,8 +6974,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tenant_id' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `tenant_id`, `id`, `updated_at`, `created_at`) values (1, Marco, Ferrari, Antonio Russo, test9838@mail.com, [DATE] 17:58:51, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, SLhugy5yyz, de, 0, ?, a8354996-2df0-3272-9403-7ccec040e6c9, 019bcce5-341e-731a-8e7b-bffbb6d51790, [DATE] 17:58:51, [DATE] 17:58:51))
 
@@ -6181,11 +6989,16 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
@@ -6193,12 +7006,16 @@ Database connection [ptvx] not configured.
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
       [2m+13 vendor frames [22m
   14  Modules/User/tests/Feature/TenantScopeConsoleTest.php:183
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable g…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6207,6 +7024,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable g…  Error
@@ -6216,6 +7035,7 @@ Database connection [ptvx] not configured.
      10▕
      11▕ uses(TestCase::class);
      12▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6227,6 +7047,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable s…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6235,6 +7058,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable s…  Error
@@ -6245,6 +7070,7 @@ Database connection [ptvx] not configured.
      11▕ uses(TestCase::class);
      12▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
      15▕     $this->user = User::factory()->create();
@@ -6255,6 +7081,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable g…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6263,6 +7092,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable g…  Error
@@ -6273,33 +7104,6 @@ Database connection [ptvx] not configured.
      11▕ uses(TestCase::class);
      12▕
 >>>>>>> laraxot/dev
-     13▕ beforeEach(function (): void {
-  ➜  14▕     $this->service = new TwoFactorService();
-     15▕     $this->user = User::factory()->create();
-     16▕     $this->google2fa = new Google2FA();
-     17▕ });
-     18▕
-
-  1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-
-<<<<<<< HEAD
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > confirm…   Error   
-  Class "Modules\User\Services\TwoFactorService" not found
-
-  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-     10▕ 
-     11▕ uses(TestCase::class);
-     12▕ 
-=======
-  ────────────────────────────────────────────────────────────────────────────
-   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > confirm…   Error
-  Class "Modules\User\Services\TwoFactorService" not found
-
-  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-     10▕
-     11▕ uses(TestCase::class);
-     12▕
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6311,6 +7115,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > confirm…   Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6319,6 +7126,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > confirm…   Error
@@ -6328,6 +7137,7 @@ Database connection [ptvx] not configured.
      10▕
      11▕ uses(TestCase::class);
      12▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6339,6 +7149,43 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > confirm…   Error   
+  Class "Modules\User\Services\TwoFactorService" not found
+
+  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+     10▕ 
+     11▕ uses(TestCase::class);
+     12▕ 
+<<<<<<< HEAD
+=======
+=======
+  ────────────────────────────────────────────────────────────────────────────
+   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > confirm…   Error
+  Class "Modules\User\Services\TwoFactorService" not found
+
+  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+     10▕
+     11▕ uses(TestCase::class);
+     12▕
+>>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
+     13▕ beforeEach(function (): void {
+  ➜  14▕     $this->service = new TwoFactorService();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->google2fa = new Google2FA();
+     17▕ });
+     18▕
+
+  1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > disable…   Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6347,6 +7194,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > disable…   Error
@@ -6357,6 +7206,7 @@ Database connection [ptvx] not configured.
      11▕ uses(TestCase::class);
      12▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
      15▕     $this->user = User::factory()->create();
@@ -6367,6 +7217,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify v…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6375,6 +7228,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify v…  Error
@@ -6385,33 +7240,6 @@ Database connection [ptvx] not configured.
      11▕ uses(TestCase::class);
      12▕
 >>>>>>> laraxot/dev
-     13▕ beforeEach(function (): void {
-  ➜  14▕     $this->service = new TwoFactorService();
-     15▕     $this->user = User::factory()->create();
-     16▕     $this->google2fa = new Google2FA();
-     17▕ });
-     18▕
-
-  1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-
-<<<<<<< HEAD
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error   
-  Class "Modules\User\Services\TwoFactorService" not found
-
-  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-     10▕ 
-     11▕ uses(TestCase::class);
-     12▕ 
-=======
-  ────────────────────────────────────────────────────────────────────────────
-   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error
-  Class "Modules\User\Services\TwoFactorService" not found
-
-  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-     10▕
-     11▕ uses(TestCase::class);
-     12▕
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6423,6 +7251,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6431,6 +7262,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error
@@ -6440,6 +7273,7 @@ Database connection [ptvx] not configured.
      10▕
      11▕ uses(TestCase::class);
      12▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6451,6 +7285,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6459,6 +7296,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error
@@ -6468,6 +7307,7 @@ Database connection [ptvx] not configured.
      10▕
      11▕ uses(TestCase::class);
      12▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6479,6 +7319,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6487,6 +7330,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error
@@ -6496,6 +7341,7 @@ Database connection [ptvx] not configured.
      10▕
      11▕ uses(TestCase::class);
      12▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6507,6 +7353,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6515,6 +7364,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error
@@ -6524,6 +7375,7 @@ Database connection [ptvx] not configured.
      10▕
      11▕ uses(TestCase::class);
      12▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6535,6 +7387,43 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error   
+  Class "Modules\User\Services\TwoFactorService" not found
+
+  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+     10▕ 
+     11▕ uses(TestCase::class);
+     12▕ 
+<<<<<<< HEAD
+=======
+=======
+  ────────────────────────────────────────────────────────────────────────────
+   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > verify r…  Error
+  Class "Modules\User\Services\TwoFactorService" not found
+
+  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+     10▕
+     11▕ uses(TestCase::class);
+     12▕
+>>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
+     13▕ beforeEach(function (): void {
+  ➜  14▕     $this->service = new TwoFactorService();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->google2fa = new Google2FA();
+     17▕ });
+     18▕
+
+  1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > regenera…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6543,6 +7432,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > regenera…  Error
@@ -6553,6 +7444,7 @@ Database connection [ptvx] not configured.
      11▕ uses(TestCase::class);
      12▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
      15▕     $this->user = User::factory()->create();
@@ -6563,6 +7455,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > regenera…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6571,6 +7466,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > regenera…  Error
@@ -6581,33 +7478,6 @@ Database connection [ptvx] not configured.
      11▕ uses(TestCase::class);
      12▕
 >>>>>>> laraxot/dev
-     13▕ beforeEach(function (): void {
-  ➜  14▕     $this->service = new TwoFactorService();
-     15▕     $this->user = User::factory()->create();
-     16▕     $this->google2fa = new Google2FA();
-     17▕ });
-     18▕
-
-  1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-
-<<<<<<< HEAD
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > qr code…   Error   
-  Class "Modules\User\Services\TwoFactorService" not found
-
-  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-     10▕ 
-     11▕ uses(TestCase::class);
-     12▕ 
-=======
-  ────────────────────────────────────────────────────────────────────────────
-   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > qr code…   Error
-  Class "Modules\User\Services\TwoFactorService" not found
-
-  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-     10▕
-     11▕ uses(TestCase::class);
-     12▕
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6619,6 +7489,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > qr code…   Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6627,6 +7500,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > qr code…   Error
@@ -6636,6 +7511,7 @@ Database connection [ptvx] not configured.
      10▕
      11▕ uses(TestCase::class);
      12▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6647,6 +7523,43 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > qr code…   Error   
+  Class "Modules\User\Services\TwoFactorService" not found
+
+  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+     10▕ 
+     11▕ uses(TestCase::class);
+     12▕ 
+<<<<<<< HEAD
+=======
+=======
+  ────────────────────────────────────────────────────────────────────────────
+   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > qr code…   Error
+  Class "Modules\User\Services\TwoFactorService" not found
+
+  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+     10▕
+     11▕ uses(TestCase::class);
+     12▕
+>>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
+     13▕ beforeEach(function (): void {
+  ➜  14▕     $this->service = new TwoFactorService();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->google2fa = new Google2FA();
+     17▕ });
+     18▕
+
+  1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > secret i…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6655,6 +7568,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > secret i…  Error
@@ -6665,6 +7580,7 @@ Database connection [ptvx] not configured.
      11▕ uses(TestCase::class);
      12▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
      15▕     $this->user = User::factory()->create();
@@ -6675,6 +7591,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > recovery…  Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6683,6 +7602,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > recovery…  Error
@@ -6693,33 +7614,6 @@ Database connection [ptvx] not configured.
      11▕ uses(TestCase::class);
      12▕
 >>>>>>> laraxot/dev
-     13▕ beforeEach(function (): void {
-  ➜  14▕     $this->service = new TwoFactorService();
-     15▕     $this->user = User::factory()->create();
-     16▕     $this->google2fa = new Google2FA();
-     17▕ });
-     18▕
-
-  1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-
-<<<<<<< HEAD
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable c…  Error   
-  Class "Modules\User\Services\TwoFactorService" not found
-
-  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-     10▕ 
-     11▕ uses(TestCase::class);
-     12▕ 
-=======
-  ────────────────────────────────────────────────────────────────────────────
-   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable c…  Error
-  Class "Modules\User\Services\TwoFactorService" not found
-
-  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
-     10▕
-     11▕ uses(TestCase::class);
-     12▕
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6731,6 +7625,43 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable c…  Error   
+  Class "Modules\User\Services\TwoFactorService" not found
+
+  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+     10▕ 
+     11▕ uses(TestCase::class);
+     12▕ 
+<<<<<<< HEAD
+=======
+=======
+  ────────────────────────────────────────────────────────────────────────────
+   FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > enable c…  Error
+  Class "Modules\User\Services\TwoFactorService" not found
+
+  at Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+     10▕
+     11▕ uses(TestCase::class);
+     12▕
+>>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
+     13▕ beforeEach(function (): void {
+  ➜  14▕     $this->service = new TwoFactorService();
+     15▕     $this->user = User::factory()->create();
+     16▕     $this->google2fa = new Google2FA();
+     17▕ });
+     18▕
+
+  1   Modules/User/tests/Feature/TwoFactorServiceTest.php:14
+
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > confirm…   Error   
   Class "Modules\User\Services\TwoFactorService" not found
@@ -6739,6 +7670,8 @@ Database connection [ptvx] not configured.
      10▕ 
      11▕ uses(TestCase::class);
      12▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\TwoFactorServiceTest > confirm…   Error
@@ -6748,6 +7681,7 @@ Database connection [ptvx] not configured.
      10▕
      11▕ uses(TestCase::class);
      12▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      13▕ beforeEach(function (): void {
   ➜  14▕     $this->service = new TwoFactorService();
@@ -6762,8 +7696,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Call to undefined function createUser()
 
@@ -6784,8 +7723,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Call to undefined function createUser()
 
@@ -6806,8 +7750,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Call to undefined function createUser()
 
@@ -6828,8 +7777,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Call to undefined function createUser()
 
@@ -6850,8 +7804,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Call to undefined function createUser()
 
@@ -6859,15 +7818,21 @@ Database connection [ptvx] not configured.
      63▕         expect($user->password_expires_at->isPast())->toBeTrue();
      64▕     });
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      65▕ 
      66▕     it('supports OTP authentication', function () {
   ➜  67▕         $user = createUser(['is_otp' => true]);
      68▕ 
+<<<<<<< HEAD
+=======
 =======
      65▕
      66▕     it('supports OTP authentication', function () {
   ➜  67▕         $user = createUser(['is_otp' => true]);
      68▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      69▕         expect($user->is_otp)->toBeTrue();
      70▕     });
@@ -6879,8 +7844,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -6889,15 +7859,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -6909,8 +7885,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -6919,15 +7900,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -6939,8 +7926,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -6949,15 +7941,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -6969,8 +7967,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -6979,15 +7982,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -6999,8 +8008,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7009,15 +8023,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7029,8 +8049,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7039,15 +8064,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7059,8 +8090,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7069,15 +8105,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7089,8 +8131,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7099,15 +8146,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7119,8 +8172,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7129,15 +8187,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7149,8 +8213,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7159,15 +8228,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7179,8 +8254,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7189,15 +8269,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7209,8 +8295,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7219,15 +8310,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7239,8 +8336,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7249,15 +8351,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7269,8 +8377,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7279,15 +8392,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7299,8 +8418,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7309,15 +8433,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7329,8 +8459,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7339,15 +8474,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7359,8 +8500,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7369,15 +8515,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7389,8 +8541,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7399,15 +8556,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7419,8 +8582,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -7442,8 +8610,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7452,15 +8625,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7472,8 +8651,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7482,15 +8666,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7502,8 +8692,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7512,15 +8707,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7532,8 +8733,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7542,15 +8748,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7562,8 +8774,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7572,15 +8789,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7592,8 +8815,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7602,15 +8830,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7622,8 +8856,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7632,15 +8871,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7652,8 +8897,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7662,15 +8912,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7682,8 +8938,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7692,15 +8953,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7712,8 +8979,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7722,15 +8994,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7742,8 +9020,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7752,15 +9035,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7772,8 +9061,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7782,15 +9076,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7802,8 +9102,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7812,15 +9117,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7832,8 +9143,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7842,15 +9158,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7862,8 +9184,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7872,15 +9199,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7892,8 +9225,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7902,15 +9240,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7922,8 +9266,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7932,15 +9281,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7952,8 +9307,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7962,15 +9322,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -7982,8 +9348,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -7992,15 +9363,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8012,8 +9389,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8022,15 +9404,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8042,8 +9430,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8052,15 +9445,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8072,8 +9471,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8082,15 +9486,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8102,8 +9512,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8112,15 +9527,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8132,8 +9553,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [config] does not exist.
 
@@ -8155,8 +9581,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [config] does not exist.
 
@@ -8178,8 +9609,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8188,15 +9624,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8208,8 +9650,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8218,15 +9665,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8238,8 +9691,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8248,15 +9706,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8268,8 +9732,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8278,15 +9747,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8298,8 +9773,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8308,15 +9788,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8328,8 +9814,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8338,15 +9829,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8358,20 +9855,30 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can qu…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can qu…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can qu…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 468 matches expected size 2.
 
   at Modules/User/tests/Feature/UserModelBasicTest.php:61
      57▕     ]);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      58▕ 
      59▕     $users = User::all();
      60▕     
   ➜  61▕     expect($users)->toHaveCount(2);
      62▕ });
      63▕ 
+<<<<<<< HEAD
+=======
 =======
      58▕
      59▕     $users = User::all();
@@ -8379,6 +9886,7 @@ Database connection [ptvx] not configured.
   ➜  61▕     expect($users)->toHaveCount(2);
      62▕ });
      63▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      64▕ test('user model can filter records', function () {
      65▕     // Create test data
@@ -8389,14 +9897,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can fi…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can fi…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can fi…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 465 matches expected size 1.
 
   at Modules/User/tests/Feature/UserModelBasicTest.php:71
      67▕     User::create(['name' => 'Inactive User', 'is_active' => false, 'email' => 'inactive-' . uniqid() . '@example.com', 'password' => bcrypt('password')]);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      68▕ 
      69▕     $activeUsers = User::where('is_active', true)->get();
      70▕     
@@ -8404,6 +9920,8 @@ Database connection [ptvx] not configured.
      72▕     expect($activeUsers->first()->name)->toBe('Active User');
      73▕ });
      74▕ 
+<<<<<<< HEAD
+=======
 =======
      68▕
      69▕     $activeUsers = User::where('is_active', true)->get();
@@ -8413,6 +9931,7 @@ Database connection [ptvx] not configured.
      73▕ });
      74▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      75▕ test('user model can update records', function () {
 
   1   Modules/User/tests/Feature/UserModelBasicTest.php:71
@@ -8421,8 +9940,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8444,8 +9968,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8467,8 +9996,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
@@ -8477,15 +10011,21 @@ Database connection [ptvx] not configured.
     1426▕     {
     1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     1428▕ 
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕ 
+<<<<<<< HEAD
+=======
 =======
     1428▕
   ➜ 1429▕         throw new BindingResolutionException($message);
     1430▕     }
     1431▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     1432▕     /**
     1433▕      * Register a new before resolving callback for all types.
@@ -8497,8 +10037,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8520,8 +10065,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8543,8 +10093,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8566,8 +10121,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8589,8 +10149,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8612,8 +10177,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8635,8 +10205,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8658,8 +10233,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8681,8 +10261,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8704,8 +10289,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8727,8 +10317,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8750,8 +10345,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8773,8 +10373,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8796,8 +10401,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8819,8 +10429,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8842,8 +10457,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Target class [hash] does not exist.
 
@@ -8865,8 +10485,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that null is an instance of class Illuminate\Database\Eloquent\Relations\BelongsTo.
 
@@ -8887,8 +10512,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that 11 is identical to 1626.
 
@@ -8909,8 +10539,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that 11 is null.
 
@@ -8931,8 +10566,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that an instance of class Modules\User\Models\Team is an instance of class Illuminate\Database\Eloquent\Relations\BelongsTo.
 
@@ -8953,8 +10593,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > user cre…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > user cre…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > user cre…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that null is an instance of class Illuminate\Database\Eloquent\Relations\BelongsTo.
 
@@ -8975,8 +10620,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > multiple…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > multiple…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > multiple…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that null is an instance of class Illuminate\Database\Eloquent\Relations\BelongsTo.
 
@@ -8996,14 +10646,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Mario, Esposito, Test User, test@example.com, [DATE] 17:59:19, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, tHO8AKhFZ2, en, 0, [DATE] 17:59:19, 019bcce5-a145-7045-8605-8842a49f8843, [DATE] 17:59:19, [DATE] 17:59:19))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -9011,6 +10669,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -9019,6 +10679,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -9029,14 +10690,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `current_team_id`, `id`, `updated_at`, `created_at`) values (1, Francesco, Verdi, Test User, test@example.com, [DATE] 17:59:20, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, sDIEheCJak, en, 0, [DATE] 17:59:20, ?, 019bcce5-a2eb-71b0-9f98-263293ad011a, [DATE] 17:59:20, [DATE] 17:59:20))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -9044,6 +10713,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -9052,6 +10723,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -9062,14 +10734,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Marco, Esposito, Test User, test@example.com, [DATE] 17:59:20, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, lK9eSR9rRi, en, 0, [DATE] 17:59:20, 019bcce5-a3e9-70f8-a476-6b489a1d3b70, [DATE] 17:59:20, [DATE] 17:59:20))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -9077,6 +10757,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -9085,6 +10767,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -9095,14 +10778,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Giuseppe, Esposito, Test User, test@example.com, [DATE] 17:59:20, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, 197iwHzcQ0, en, 0, ?, 019bcce5-a4d7-7282-a045-a3166c5d5b84, [DATE] 17:59:20, [DATE] 17:59:20))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -9110,6 +10801,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -9118,6 +10811,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -9128,14 +10822,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Luigi, Verdi, Test User, test@example.com, [DATE] 17:59:20, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, eG0coFuldH, de, 0, [DATE] 17:59:20, 019bcce5-a5c1-71fd-bbff-b034a72026bf, [DATE] 17:59:20, [DATE] 17:59:20))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -9143,6 +10845,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -9151,6 +10855,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -9161,14 +10866,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Mario, Verdi, Test User, test@example.com, [DATE] 17:59:21, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, EjRr2WlkUu, it, 0, ?, 019bcce5-a6be-717d-98f3-63faa77b28d9, [DATE] 17:59:21, [DATE] 17:59:21))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -9176,6 +10889,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -9185,18 +10900,24 @@ Database connection [ptvx] not configured.
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      57▕             return $result;
 
       [2m+13 vendor frames [22m
   14  Modules/User/tests/Unit/HasTeamsTraitCurrentTeamTest.php:137
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly chec…   
   Failed asserting that true is false.
 
   at Modules/User/tests/Unit/HasTeamsTraitPestTest.php:27
      23▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly chec…
@@ -9204,6 +10925,7 @@ Database connection [ptvx] not configured.
 
   at Modules/User/tests/Unit/HasTeamsTraitPestTest.php:27
      23▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      24▕ test('it correctly checks if user belongs to teams', function () {
      25▕     // Test: User without teams
@@ -9220,8 +10942,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly mana…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly mana…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly mana…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that 1638 is identical to '1638'.
 
@@ -9234,9 +10961,15 @@ Database connection [ptvx] not configured.
   ➜  82▕     expect($result)->toBeTrue()->and($this->user->current_team_id)->toBe((string) $this->team->id);
      83▕ 
 =======
+<<<<<<< HEAD
+     81▕ 
+  ➜  82▕     expect($result)->toBeTrue()->and($this->user->current_team_id)->toBe((string) $this->team->id);
+     83▕ 
+=======
      81▕
   ➜  82▕     expect($result)->toBeTrue()->and($this->user->current_team_id)->toBe((string) $this->team->id);
      83▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      84▕     // Test: Switch to null
      85▕     $result = $this->user->switchTeam(null);
@@ -9248,25 +10981,36 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it returns all te…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it returns all te…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it returns all te…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 10 matches expected size 2.
 
   at Modules/User/tests/Unit/HasTeamsTraitPestTest.php:112
     108▕     $allTeams = $this->user->allTeams();
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     109▕ 
     110▕     expect($allTeams)
     111▕         ->toBeInstanceOf(Collection::class)
   ➜ 112▕         ->toHaveCount(2);
     113▕ 
+<<<<<<< HEAD
+=======
 =======
     109▕
     110▕     expect($allTeams)
     111▕         ->toBeInstanceOf(Collection::class)
   ➜ 112▕         ->toHaveCount(2);
     113▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     114▕     expect($allTeams->pluck('id')->toArray())
     115▕         ->toContain($this->personalTeam->id)
@@ -9278,8 +11022,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly dete…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly dete…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly dete…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that Modules\User\Models\Role Object #27299 (
     'connection' => 'user',
@@ -9355,14 +11104,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'user5628@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Giuseppe, Ferrari, Giuseppe Bianchi, user5628@example.com, [DATE] 17:59:25, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, 27dKGLooLd, de, 0, [DATE] 17:59:25, 019bcce5-b5e2-73cd-aacb-430670e5d517, [DATE] 17:59:25, [DATE] 17:59:25))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -9370,6 +11127,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -9379,18 +11138,24 @@ Database connection [ptvx] not configured.
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      57▕             return $result;
 
       [2m+22 vendor frames [22m
   23  Modules/User/tests/Unit/HasTeamsTraitPestTest.php:17
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correctly checks i…   
   Failed asserting that true is false.
 
   at Modules/User/tests/Unit/HasTeamsTraitTest.php:39
      35▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correctly checks i…
@@ -9398,6 +11163,7 @@ Database connection [ptvx] not configured.
 
   at Modules/User/tests/Unit/HasTeamsTraitTest.php:39
      35▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      36▕ test('it correctly checks if user belongs to teams', function (): void {
      37▕     // Test: User senza team
@@ -9411,12 +11177,17 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Unit/HasTeamsTraitTest.php:39
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correct…  TypeError   
   Modules\User\Models\BaseUser::switchTeam(): Argument #1 ($team) must be of type Modules\User\Contracts\TeamContract, null given, called in /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/tests/Unit/HasTeamsTraitTest.php on line 95
 
   at Modules/User/app/Models/Traits/HasTeams.php:420
     416▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correct…  TypeError
@@ -9424,6 +11195,7 @@ Database connection [ptvx] not configured.
 
   at Modules/User/app/Models/Traits/HasTeams.php:420
     416▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     417▕     /**
     418▕      * Switch the user's context to the given team.
@@ -9438,6 +11210,9 @@ Database connection [ptvx] not configured.
   2   Modules/User/tests/Unit/HasTeamsTraitTest.php:95
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it returns all teams…    
   Failed asserting that actual size 10 matches expected size 2.
@@ -9446,6 +11221,8 @@ Database connection [ptvx] not configured.
     115▕ 
     116▕     $allTeams = $this->user->allTeams();
     117▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it returns all teams…
@@ -9455,6 +11232,7 @@ Database connection [ptvx] not configured.
     115▕
     116▕     $allTeams = $this->user->allTeams();
     117▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     118▕     expect($allTeams)->toBeInstanceOf(Collection::class);
   ➜ 119▕     expect($allTeams)->toHaveCount(2); // personal team + member team
@@ -9466,12 +11244,17 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Unit/HasTeamsTraitTest.php:119
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it provides team role…   
   Failed asserting that 'Unknown' is null.
 
   at Modules/User/tests/Unit/HasTeamsTraitTest.php:172
     168▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it provides team role…
@@ -9479,6 +11262,7 @@ Database connection [ptvx] not configured.
 
   at Modules/User/tests/Unit/HasTeamsTraitTest.php:172
     168▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     169▕     // Test: No role (not member)
     170▕     $otherTeam = Team::factory()->create();
@@ -9495,14 +11279,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test6586@mail.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Antonio, Bianchi, Luigi Verdi, test6586@mail.com, [DATE] 17:59:28, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, LZdItmpkhS, en, 0, [DATE] 17:59:28, 019bcce5-c2ed-7191-9238-df255da041e4, [DATE] 17:59:28, [DATE] 17:59:28))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      50▕ 
      51▕             $this->recordsHaveBeenModified();
      52▕ 
@@ -9510,6 +11302,8 @@ Database connection [ptvx] not configured.
      54▕ 
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕ 
+<<<<<<< HEAD
+=======
 =======
      50▕
      51▕             $this->recordsHaveBeenModified();
@@ -9518,6 +11312,7 @@ Database connection [ptvx] not configured.
      54▕
      55▕             $this->lastInsertId = $this->getPdo()->lastInsertId($sequence);
      56▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      57▕             return $result;
 
@@ -9528,8 +11323,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correctly manages…    
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correctly manages…    
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correctly manages…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that two arrays are identical.
   -Array &0 [
@@ -9555,8 +11355,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it provides utility m…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it provides utility m…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it provides utility m…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that false is true.
 
@@ -9564,15 +11369,21 @@ Database connection [ptvx] not configured.
     209▕     // Test: isOwnerOrMember()
     210▕     expect($this->user->isOwnerOrMember($this->personalTeam))->toBeTrue();
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     211▕ 
     212▕     $this->user->teams()->attach($this->team->id, ['role' => 'member']);
   ➜ 213▕     expect($this->user->isOwnerOrMember($this->team))->toBeTrue();
     214▕ 
+<<<<<<< HEAD
+=======
 =======
     211▕
     212▕     $this->user->teams()->attach($this->team->id, ['role' => 'member']);
   ➜ 213▕     expect($this->user->isOwnerOrMember($this->team))->toBeTrue();
     214▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     215▕     $otherTeam = Team::factory()->create();
     216▕     expect($this->user->isOwnerOrMember($otherTeam))->toBeFalse();
@@ -9584,8 +11395,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it validates assertio…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it validates assertio…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it validates assertio…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Exception "InvalidArgumentException" not thrown.
 
@@ -9601,6 +11417,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Unit/HasTeamsTraitTest.php:230
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\BaseUserTest > base user has authe…   
   Failed asserting that an array contains 'Illuminate\Foundation\Auth\User'.
@@ -9610,6 +11429,8 @@ Database connection [ptvx] not configured.
      38▕ test('base user has authentication traits', function () {
      39▕     $traits = class_uses($this->baseUser);
      40▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\BaseUserTest > base user has authe…
@@ -9620,6 +11441,7 @@ Database connection [ptvx] not configured.
      38▕ test('base user has authentication traits', function () {
      39▕     $traits = class_uses($this->baseUser);
      40▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   ➜  41▕     expect($traits)->toContain(User::class);
      42▕     expect($traits)->toContain(Notifiable::class);
@@ -9632,8 +11454,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 481 and `device` = iPhone and `platform` = iOS)) as `exists`)
 
@@ -9655,8 +11482,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 482 and `uuid` = 550e8400-e29b-41d4-a716-446655440000 and `mobile_id` = mobile123 and `device` = iPhone 13 and `platform` = iOS and `browser` = Safari and `version` = 15.0 and `is_robot` = 0 and `is_desktop` = 0 and `is_mobile` = 1 and `is_tablet` = 0 and `is_phone` = 1)) as `exists`)
 
@@ -9678,8 +11510,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > devic…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > devic…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > devic…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 483) and `deleted_at` is not null) as `exists`)
 
@@ -9701,14 +11538,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can find desktop devi…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can find desktop devi…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can find desktop devi…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 3 matches expected size 2.
 
   at Modules/User/tests/Unit/Models/DeviceTest.php:158
     154▕     Device::factory()->create(['is_desktop' => true]);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     155▕ 
     156▕     $desktopDevices = Device::where('is_desktop', true)->get();
     157▕ 
@@ -9716,6 +11561,8 @@ Database connection [ptvx] not configured.
     159▕     expect($desktopDevices->every(fn ($device) => $device->is_desktop))->toBeTrue();
     160▕ });
     161▕ 
+<<<<<<< HEAD
+=======
 =======
     155▕
     156▕     $desktopDevices = Device::where('is_desktop', true)->get();
@@ -9725,6 +11572,7 @@ Database connection [ptvx] not configured.
     160▕ });
     161▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     162▕ test('can find mobile devices', function (): void {
 
   1   Modules/User/tests/Unit/Models/DeviceTest.php:158
@@ -9733,8 +11581,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can u…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can u…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can u…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 515 and `device` = New Device)) as `exists`)
 
@@ -9756,8 +11609,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can h…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can h…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can h…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 516 and `mobile_id` is null and `browser` is null and `version` is null and `robot` is null)) as `exists`)
 
@@ -9776,12 +11634,17 @@ Database connection [ptvx] not configured.
   6   Modules/User/tests/Unit/Models/DeviceTest.php:249
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -9789,6 +11652,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -9799,9 +11663,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -9809,12 +11679,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:11
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -9822,6 +11697,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -9832,9 +11708,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -9842,6 +11724,9 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:29
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has co…   
   Failed asserting that null is identical to 'user'.
@@ -9854,6 +11739,8 @@ Database connection [ptvx] not configured.
   ➜  41▕     expect($permission->connection)->toBe('user');
      42▕ });
      43▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has co…
@@ -9868,12 +11755,16 @@ Database connection [ptvx] not configured.
      42▕ });
      43▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      44▕ test('permission has key type attribute', function (): void {
      45▕     $permission = new Permission();
 
   1   Modules/User/tests/Unit/Models/PermissionTest.php:41
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has ke…   
   Failed asserting that null is identical to 'string'.
@@ -9886,6 +11777,8 @@ Database connection [ptvx] not configured.
   ➜  47▕     expect($permission->keyType)->toBe('string');
      48▕ });
      49▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has ke…
@@ -9900,6 +11793,7 @@ Database connection [ptvx] not configured.
      48▕ });
      49▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      50▕ test('permission has fillable attributes', function (): void {
      51▕     $permission = new Permission();
 
@@ -9909,8 +11803,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has fi…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has fi…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has fi…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that an array contains 'id'.
 
@@ -9921,9 +11820,15 @@ Database connection [ptvx] not configured.
      53▕     $fillable = $permission->getFillable();
      54▕ 
 =======
+<<<<<<< HEAD
+     52▕ 
+     53▕     $fillable = $permission->getFillable();
+     54▕ 
+=======
      52▕
      53▕     $fillable = $permission->getFillable();
      54▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   ➜  55▕     expect($fillable)->toContain('id');
      56▕     expect($fillable)->toContain('name');
@@ -9934,6 +11839,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Unit/Models/PermissionTest.php:55
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has ca…   
   Failed asserting that an array has the key 'name'
@@ -9942,6 +11850,8 @@ Database connection [ptvx] not configured.
      62▕ 
      63▕     $casts = $permission->getCasts();
      64▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has ca…
@@ -9951,6 +11861,7 @@ Database connection [ptvx] not configured.
      62▕
      63▕     $casts = $permission->getCasts();
      64▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      65▕     expect($casts)->toHaveKey('id');
   ➜  66▕     expect($casts)->toHaveKey('name');
@@ -9962,12 +11873,17 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Unit/Models/PermissionTest.php:66
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -9975,6 +11891,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -9985,9 +11902,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -9995,12 +11918,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:73
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -10008,6 +11936,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10018,9 +11947,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10028,12 +11963,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:82
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -10041,6 +11981,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10051,9 +11992,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10061,12 +12008,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:93
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -10074,6 +12026,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10084,9 +12037,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10094,12 +12053,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:102
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -10107,6 +12071,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10117,9 +12082,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10127,12 +12098,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:111
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -10140,6 +12116,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10150,9 +12127,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10160,12 +12143,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:123
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -10173,6 +12161,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10183,9 +12172,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10193,12 +12188,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:131
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > c…  QueryException
@@ -10207,6 +12207,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -10216,9 +12217,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10226,12 +12233,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/PermissionTest.php:143
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException
@@ -10239,6 +12251,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10249,9 +12262,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10259,12 +12278,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/PermissionTest.php:164
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException
@@ -10272,6 +12296,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10282,9 +12307,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10292,12 +12323,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/PermissionTest.php:170
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException
@@ -10305,6 +12341,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10315,9 +12352,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10325,12 +12368,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/PermissionTest.php:176
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException
@@ -10338,6 +12386,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10348,9 +12397,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10358,12 +12413,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/PermissionTest.php:182
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > p…  QueryException
@@ -10371,6 +12431,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10381,9 +12442,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10394,8 +12461,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.profiles' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `profiles` where (`id` = 019bcce6-083e-7111-8d71-69c9baaab179 and `first_name` = John and `last_name` = Doe and `user_name` = johndoe and `email` = john@example.com)) as `exists`)
 
@@ -10417,8 +12489,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.profiles' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `profiles` where (`id` = 019bcce6-092e-717b-954e-153a94327246 and `first_name` = Jane and `last_name` = Smith and `user_name` = janesmith and `email` = jane@example.com and `phone` = +1234567890 and `bio` = Software Developer and `avatar` = avatar.jpg and `timezone` = UTC and `locale` = en and `status` = active)) as `exists`)
 
@@ -10440,8 +12517,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.profiles' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `profiles` where (`id` = 019bcce6-15be-738e-9399-ca158d96a12b and `first_name` = New Name)) as `exists`)
 
@@ -10463,8 +12545,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.profiles' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `profiles` where (`id` = 019bcce6-16cb-72c8-a28e-9f3dbc351c67 and `phone` is null and `bio` is null and `avatar` is null and `timezone` is null and `locale` is null)) as `exists`)
 
@@ -10483,12 +12570,17 @@ Database connection [ptvx] not configured.
   6   Modules/User/tests/Unit/Models/ProfileTest.php:186
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can cre…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can cre…  QueryException
@@ -10496,6 +12588,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10506,9 +12599,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10519,8 +12618,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can cre…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\RoleTest > can cre…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can cre…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'uuid' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `roles` (`name`, `guard_name`, `team_id`, `uuid`, `updated_at`, `created_at`) values (Full Role, web, 1692, 550e8400-e29b-41d4-a716-446655440000, [DATE] 17:59:52, [DATE] 17:59:52))
 
@@ -10529,11 +12633,16 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
@@ -10541,12 +12650,16 @@ Database connection [ptvx] not configured.
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
       [2m+15 vendor frames [22m
   16  Modules/User/tests/Unit/Models/RoleTest.php:32
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role has connection att…   
   Failed asserting that null is identical to 'user'.
@@ -10559,6 +12672,8 @@ Database connection [ptvx] not configured.
   ➜  44▕     expect($role->connection)->toBe('user');
      45▕ });
      46▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role has connection att…
@@ -10573,12 +12688,16 @@ Database connection [ptvx] not configured.
      45▕ });
      46▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      47▕ test('role has key type attribute', function (): void {
      48▕     $role = new Role();
 
   1   Modules/User/tests/Unit/Models/RoleTest.php:44
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role has key type attri…   
   Failed asserting that null is identical to 'string'.
@@ -10591,6 +12710,8 @@ Database connection [ptvx] not configured.
   ➜  50▕     expect($role->keyType)->toBe('string');
      51▕ });
      52▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role has key type attri…
@@ -10605,18 +12726,24 @@ Database connection [ptvx] not configured.
      51▕ });
      52▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      53▕ test('role constants are defined', function (): void {
      54▕     expect(Role::ROLE_ADMINISTRATOR)->toBe(1);
 
   1   Modules/User/tests/Unit/Models/RoleTest.php:50
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException
@@ -10624,6 +12751,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10634,9 +12762,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10644,12 +12778,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/RoleTest.php:60
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException
@@ -10657,6 +12796,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10667,9 +12807,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10677,12 +12823,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/RoleTest.php:69
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException
@@ -10690,6 +12841,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10700,9 +12852,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10713,8 +12871,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'uuid' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `roles` (`name`, `guard_name`, `uuid`, `updated_at`, `created_at`) values (contributor, web, 550e8400-e29b-41d4-a716-446655440000, [DATE] 17:59:54, [DATE] 17:59:54))
 
@@ -10723,11 +12886,16 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
@@ -10735,18 +12903,24 @@ Database connection [ptvx] not configured.
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
       [2m+15 vendor frames [22m
   16  Modules/User/tests/Unit/Models/RoleTest.php:91
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException
@@ -10755,6 +12929,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -10764,9 +12939,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10774,12 +12955,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/RoleTest.php:100
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can upd…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can upd…  QueryException
@@ -10788,6 +12974,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -10797,9 +12984,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10810,8 +13003,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can han…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\RoleTest > can han…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can han…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'uuid' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `roles` (`name`, `guard_name`, `team_id`, `uuid`, `updated_at`, `created_at`) values (Test Role, web, ?, ?, [DATE] 17:59:55, [DATE] 17:59:55))
 
@@ -10820,11 +13018,16 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
@@ -10832,18 +13035,24 @@ Database connection [ptvx] not configured.
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
       [2m+15 vendor frames [22m
   16  Modules/User/tests/Unit/Models/RoleTest.php:119
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException
@@ -10852,6 +13061,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -10861,9 +13071,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10871,12 +13087,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/Models/RoleTest.php:132
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ha…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ha…  QueryException
@@ -10884,6 +13105,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10894,9 +13116,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10904,12 +13132,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/RoleTest.php:152
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ha…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ha…  QueryException
@@ -10917,6 +13150,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10927,9 +13161,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10937,12 +13177,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/RoleTest.php:158
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ha…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ha…  QueryException
@@ -10951,6 +13196,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -10960,9 +13206,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -10970,12 +13222,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/RoleTest.php:164
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ca…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ca…  QueryException
@@ -10983,6 +13240,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -10993,9 +13251,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -11003,12 +13267,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/RoleTest.php:170
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ca…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\RoleTest > role ca…  QueryException
@@ -11016,6 +13285,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -11026,9 +13296,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -11036,12 +13312,17 @@ Database connection [ptvx] not configured.
   22  Modules/User/tests/Unit/Models/RoleTest.php:177
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TeamTest > can create team with al…   
   Failed asserting that false is identical to 0.
 
   at Modules/User/tests/Unit/Models/TeamTest.php:41
      37▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TeamTest > can create team with al…
@@ -11049,6 +13330,7 @@ Database connection [ptvx] not configured.
 
   at Modules/User/tests/Unit/Models/TeamTest.php:41
      37▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      38▕     expect($team->id)->not->toBeNull();
      39▕     expect($team->user_id)->toBe($user->id);
@@ -11062,6 +13344,9 @@ Database connection [ptvx] not configured.
   1   Modules/User/tests/Unit/Models/TeamTest.php:41
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TeamTest > can find personal teams    
   Failed asserting that true is identical to 1.
@@ -11074,6 +13359,8 @@ Database connection [ptvx] not configured.
   ➜ 114▕     expect($personalTeams->first()->personal_team)->toBe(1);
     115▕ });
     116▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TeamTest > can find personal teams
@@ -11088,6 +13375,7 @@ Database connection [ptvx] not configured.
     115▕ });
     116▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     117▕ test('can find teams by user id', function (): void {
     118▕     $user1 = User::factory()->create();
 
@@ -11097,8 +13385,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TeamTest > can find teams by multi…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TeamTest > can find teams by multi…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TeamTest > can find teams by multi…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that false is identical to 0.
 
@@ -11117,8 +13410,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.tenants' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `tenants` where (`id` = 077820da-868e-3a65-92ce-2a372f370d46 and `name` = Test Tenant)) as `exists`)
 
@@ -11140,8 +13438,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'settings' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `tenants` (`id`, `name`, `domain`, `database`, `is_active`, `slug`, `settings`, `trial_ends_at`, `updated_at`, `created_at`) values (e636089a-9a19-38b2-b3e9-6d316cb60920, Full Tenant, fulltenant.com, fulltenant_db, 1, full-tenant, ?, [DATE] 18:00:00, [DATE] 18:00:00, [DATE] 18:00:00))
 
@@ -11150,17 +13453,23 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
@@ -11171,8 +13480,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it te…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it te…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it te…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_user_test.media' doesn't exist (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: select * from `media` where `media`.`model_type` = Modules\User\Models\Tenant and `media`.`model_id` = 644ffd11-3103-39a5-ad70-59b9f890c869 and `media`.`model_id` is not null)
 
@@ -11191,6 +13505,9 @@ Database connection [ptvx] not configured.
   19  Modules/User/tests/Unit/Models/TenantTest.php:54
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenant by…   
   Failed asserting that two strings are identical.
@@ -11206,6 +13523,8 @@ Database connection [ptvx] not configured.
   ➜  86▕         ->and($foundTenant->id)->toBe($tenant->id);
      87▕ });
      88▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenant by…
@@ -11223,12 +13542,16 @@ Database connection [ptvx] not configured.
      87▕ });
      88▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      89▕ it('can find tenant by slug', function () {
      90▕     $tenant = Tenant::factory()->create(['slug' => 'unique-tenant']);
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:86
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenant by…   
   Failed asserting that two strings are identical.
@@ -11244,6 +13567,8 @@ Database connection [ptvx] not configured.
   ➜  95▕         ->and($foundTenant->id)->toBe($tenant->id);
      96▕ });
      97▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenant by…
@@ -11261,12 +13586,16 @@ Database connection [ptvx] not configured.
      96▕ });
      97▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
      98▕ it('can find tenant by domain', function () {
      99▕     $tenant = Tenant::factory()->create(['domain' => 'uniquetenant.com']);
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:95
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenant by…   
   Failed asserting that two strings are identical.
@@ -11282,6 +13611,8 @@ Database connection [ptvx] not configured.
   ➜ 104▕         ->and($foundTenant->id)->toBe($tenant->id);
     105▕ });
     106▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenant by…
@@ -11299,12 +13630,16 @@ Database connection [ptvx] not configured.
     105▕ });
     106▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     107▕ it('can find tenant by database', function () {
     108▕     $tenant = Tenant::factory()->create(['database' => 'unique_db']);
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:104
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenant by…   
   Failed asserting that two strings are identical.
@@ -11320,6 +13655,8 @@ Database connection [ptvx] not configured.
   ➜ 113▕         ->and($foundTenant->id)->toBe($tenant->id);
     114▕ });
     115▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenant by…
@@ -11337,6 +13674,7 @@ Database connection [ptvx] not configured.
     114▕ });
     115▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     116▕ it('can find active tenants', function () {
     117▕     Tenant::factory()->create(['is_active' => true]);
 
@@ -11346,14 +13684,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find active te…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find active te…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find active te…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 201 matches expected size 2.
 
   at Modules/User/tests/Unit/Models/TenantTest.php:123
     119▕     Tenant::factory()->create(['is_active' => true]);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     120▕ 
     121▕     $activeTenants = Tenant::where('is_active', true)->get();
     122▕ 
@@ -11361,6 +13707,8 @@ Database connection [ptvx] not configured.
     124▕         ->and($activeTenants->every(fn ($tenant) => $tenant->is_active))->toBeTrue();
     125▕ });
     126▕ 
+<<<<<<< HEAD
+=======
 =======
     120▕
     121▕     $activeTenants = Tenant::where('is_active', true)->get();
@@ -11370,6 +13718,7 @@ Database connection [ptvx] not configured.
     125▕ });
     126▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     127▕ it('can find tenants by name pattern', function () {
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:123
@@ -11378,14 +13727,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 49 matches expected size 1.
 
   at Modules/User/tests/Unit/Models/TenantTest.php:134
     130▕     Tenant::factory()->create(['name' => 'Sales Corporation']);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     131▕ 
     132▕     $companyTenants = Tenant::where('name', 'like', '%Company%')->get();
     133▕ 
@@ -11393,6 +13750,8 @@ Database connection [ptvx] not configured.
     135▕         ->and($companyTenants->every(fn ($tenant) => str_contains($tenant->name, 'Company')))->toBeTrue();
     136▕ });
     137▕ 
+<<<<<<< HEAD
+=======
 =======
     131▕
     132▕     $companyTenants = Tenant::where('name', 'like', '%Company%')->get();
@@ -11402,6 +13761,7 @@ Database connection [ptvx] not configured.
     136▕ });
     137▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     138▕ it('can find tenants by domain pattern', function () {
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:134
@@ -11410,14 +13770,22 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 51 matches expected size 3.
 
   at Modules/User/tests/Unit/Models/TenantTest.php:145
     141▕     Tenant::factory()->create(['domain' => 'prod.example.com']);
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
     142▕ 
     143▕     $exampleTenants = Tenant::where('domain', 'like', '%.example.com')->get();
     144▕ 
@@ -11425,6 +13793,8 @@ Database connection [ptvx] not configured.
     146▕         ->and($exampleTenants->every(fn ($tenant) => str_ends_with($tenant->domain, '.example.com')))->toBeTrue();
     147▕ });
     148▕ 
+<<<<<<< HEAD
+=======
 =======
     142▕
     143▕     $exampleTenants = Tenant::where('domain', 'like', '%.example.com')->get();
@@ -11434,6 +13804,7 @@ Database connection [ptvx] not configured.
     147▕ });
     148▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     149▕ it('can update tenant', function () {
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:145
@@ -11442,8 +13813,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.tenants' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `tenants` where (`id` = f26f2687-0d18-3e07-bdeb-67be1941b6fd and `name` = New Name)) as `exists`)
 
@@ -11465,8 +13841,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.tenants' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `tenants` where (`id` = 1405478d-d29f-3e98-8a34-9c24629bcc94 and `slug` is null and `domain` is null and `database` is null)) as `exists`)
 
@@ -11488,8 +13869,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Failed asserting that actual size 112 matches expected size 1.
 
@@ -11500,9 +13886,15 @@ Database connection [ptvx] not configured.
     189▕     $tenants = Tenant::where('is_active', true)->where('domain', 'like', '%.com')->get();
     190▕ 
 =======
+<<<<<<< HEAD
+    188▕ 
+    189▕     $tenants = Tenant::where('is_active', true)->where('domain', 'like', '%.com')->get();
+    190▕ 
+=======
     188▕
     189▕     $tenants = Tenant::where('is_active', true)->where('domain', 'like', '%.com')->get();
     190▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   ➜ 191▕     expect($tenants)->toHaveCount(1)
     192▕         ->and($tenants->first()->name)->toBe('Active Company')
@@ -11516,8 +13908,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'trial_ends_at' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `tenants` (`id`, `name`, `domain`, `database`, `is_active`, `trial_ends_at`, `slug`, `updated_at`, `created_at`) values (a1c99ef4-046d-3122-b725-fed77e663d53, Vitali SPA, longo.it, in, 1, [DATE] 18:00:04, vitali-spa, [DATE] 18:00:04, [DATE] 18:00:04))
 
@@ -11526,17 +13923,23 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
@@ -11547,8 +13950,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'settings' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `tenants` (`id`, `name`, `domain`, `database`, `is_active`, `settings`, `slug`, `updated_at`, `created_at`) values (ff4d2720-9c20-3347-bb1e-ec2d28f97bb1, Fabbri, Amato e Romano Group, neri.net, atque, 0, ?, fabbri-amato-e-romano-group, [DATE] 18:00:04, [DATE] 18:00:04))
 
@@ -11557,17 +13965,23 @@ Database connection [ptvx] not configured.
      44▕                 return true;
      45▕             }
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
      46▕ 
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕ 
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕ 
+<<<<<<< HEAD
+=======
 =======
      46▕
   ➜  47▕             $statement = $this->getPdo()->prepare($query);
      48▕
      49▕             $this->bindValues($statement, $this->prepareBindings($bindings));
      50▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
      51▕             $this->recordsHaveBeenModified();
 
@@ -11578,8 +13992,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11602,8 +14021,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11626,8 +14050,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11650,8 +14079,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11674,8 +14108,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11698,8 +14137,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11722,8 +14166,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11746,8 +14195,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11770,8 +14224,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11794,8 +14253,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11818,8 +14282,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
@@ -11839,12 +14308,17 @@ Database connection [ptvx] not configured.
   6   Modules/User/tests/Unit/Models/Traits/HasTeamsTest.php:396
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -11852,6 +14326,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -11862,9 +14337,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -11872,12 +14353,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -11885,6 +14371,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -11895,9 +14382,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -11905,12 +14398,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -11918,6 +14416,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -11928,9 +14427,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -11938,12 +14443,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -11951,6 +14461,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -11961,9 +14472,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -11971,12 +14488,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -11984,6 +14506,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -11994,9 +14517,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12004,12 +14533,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12017,6 +14551,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12027,9 +14562,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12037,12 +14578,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12050,6 +14596,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12060,9 +14607,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12070,12 +14623,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12083,6 +14641,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12093,9 +14652,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12103,12 +14668,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12116,6 +14686,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12126,9 +14697,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12136,12 +14713,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12149,6 +14731,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12159,9 +14742,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12169,12 +14758,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12182,6 +14776,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12192,9 +14787,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12202,12 +14803,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12215,6 +14821,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12225,9 +14832,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12235,12 +14848,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12248,6 +14866,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12258,9 +14877,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12268,12 +14893,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12281,6 +14911,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12291,9 +14922,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12301,12 +14938,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12314,6 +14956,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12324,9 +14967,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12334,12 +14983,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12347,6 +15001,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12357,9 +15012,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12367,12 +15028,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12380,6 +15046,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12390,9 +15057,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12400,12 +15073,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12413,6 +15091,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12423,9 +15102,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12433,12 +15118,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12446,6 +15136,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12456,9 +15147,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12466,12 +15163,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12479,6 +15181,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12489,9 +15192,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12499,12 +15208,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException
@@ -12512,6 +15226,7 @@ Database connection [ptvx] not configured.
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
@@ -12522,9 +15237,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12532,12 +15253,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/PermissionTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can be cr…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can be cr…  QueryException
@@ -12546,6 +15272,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12555,9 +15282,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12565,12 +15298,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role has corre…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role has corre…  QueryException
@@ -12579,6 +15317,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12588,9 +15327,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12598,12 +15343,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role has corre…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role has corre…  QueryException
@@ -12612,6 +15362,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12621,9 +15372,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12631,12 +15388,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role has corre…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role has corre…  QueryException
@@ -12645,6 +15407,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12654,9 +15417,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12664,12 +15433,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can be up…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can be up…  QueryException
@@ -12678,6 +15452,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12687,9 +15462,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12697,12 +15478,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can be de…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can be de…  QueryException
@@ -12711,6 +15497,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12720,9 +15507,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12730,12 +15523,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can have…   QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can have…   QueryException
@@ -12744,6 +15542,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12753,9 +15552,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12763,12 +15568,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can have…   QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can have…   QueryException
@@ -12777,6 +15587,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12786,9 +15597,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12796,12 +15613,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can revok…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can revok…  QueryException
@@ -12810,6 +15632,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12819,9 +15642,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12829,12 +15658,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can be fo…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can be fo…  QueryException
@@ -12843,6 +15677,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12852,9 +15687,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12862,12 +15703,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can be fo…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can be fo…  QueryException
@@ -12876,6 +15722,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12885,9 +15732,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12895,12 +15748,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role has times…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role has times…  QueryException
@@ -12909,6 +15767,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12918,9 +15777,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12928,12 +15793,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can be cr…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can be cr…  QueryException
@@ -12942,6 +15812,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12951,9 +15822,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12961,12 +15838,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can be cr…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can be cr…  QueryException
@@ -12975,6 +15857,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -12984,9 +15867,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -12994,12 +15883,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can check…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can check…  QueryException
@@ -13008,6 +15902,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -13017,9 +15912,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -13027,12 +15928,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can check…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can check…  QueryException
@@ -13041,6 +15947,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -13050,9 +15957,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -13060,12 +15973,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role can be fi…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role can be fi…  QueryException
@@ -13074,6 +15992,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -13083,9 +16002,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -13093,12 +16018,17 @@ Database connection [ptvx] not configured.
   23  Modules/User/tests/Unit/RoleTest.php:12
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\RoleTest > role handles n…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕ 
+<<<<<<< HEAD
+=======
 =======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\RoleTest > role handles n…  QueryException
@@ -13107,6 +16037,7 @@ Database connection [ptvx] not configured.
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
     601▕
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
     602▕             // For update or delete statements, we want to get the number of rows affected
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
@@ -13116,9 +16047,15 @@ Database connection [ptvx] not configured.
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
 =======
+<<<<<<< HEAD
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+=======
     606▕
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
     609▕             $statement->execute();
 
@@ -13129,8 +16066,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\TenantTest > tenant has f…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\TenantTest > tenant has f…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\TenantTest > tenant has f…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_user_test.media' doesn't exist (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: select * from `media` where `media`.`model_id` in (ce551e05-712f-4234-a3c1-45acae098386) and `media`.`model_type` = Modules\User\Models\Tenant)
 
@@ -13153,8 +16095,13 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\TenantTest > tenant can b…  QueryException   
 =======
+<<<<<<< HEAD
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\TenantTest > tenant can b…  QueryException   
+=======
   ────────────────────────────────────────────────────────────────────────────
    FAILED  Modules\User\tests\Unit\TenantTest > tenant can b…  QueryException
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_user_test.media' doesn't exist (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: select * from `media` where `media`.`model_type` = Modules\User\Models\Tenant and `media`.`model_id` = 5f58b2a4-e769-4b49-a43d-22170079b6de and `media`.`model_id` is not null)
 

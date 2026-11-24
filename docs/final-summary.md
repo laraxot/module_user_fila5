@@ -301,9 +301,13 @@ public function getHeaderActions(): array
 - [Service Provider Architecture](./service-provider-architecture.md)
 - [Filosofia Modulo User](./filosofia-modulo-user.md)
 <<<<<<< HEAD
+- [README](./README.md)
+=======
+<<<<<<< HEAD
 - [README](./readme.md)
 =======
 - [README](./README.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ### External Documentation

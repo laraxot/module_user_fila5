@@ -22,6 +22,10 @@ related:
 
 ## Collegamenti correlati
 <<<<<<< HEAD
+- [README modulo User](./README.md)
+- [Implementazione Header con Selettore Lingua](/laravel/Modules/User/docs/header-language-selector-with-flags.md)
+=======
+<<<<<<< HEAD
 - [README modulo User](./readme.md)
 - [Implementazione Header con Selettore Lingua](/laravel/modules/user/docs/header-language-selector-with-flags.md)
 - [README modulo User](./README.md)
@@ -33,6 +37,7 @@ related:
 =======
 - [Implementazione Header con Selettore Lingua](/laravel/Modules/User/docs/header-language-selector-with-flags.md)
 >>>>>>> .merge_file_tt035s
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - [Collegamenti Documentazione](/docs/collegamenti-documentazione.md)
 
@@ -153,6 +158,10 @@ Il sistema di avatar può essere esteso in futuro per includere:
 
 ## Collegamenti correlati
 <<<<<<< HEAD
+- [README modulo User](./README.md)
+- [Implementazione Header con Selettore Lingua](/laravel/Modules/User/docs/header-language-selector-with-flags.md)
+=======
+<<<<<<< HEAD
 - [README modulo User](./readme.md)
 - [Implementazione Header con Selettore Lingua](/laravel/modules/user/docs/header-language-selector-with-flags.md)
 - [README modulo User](./README.md)
@@ -164,6 +173,7 @@ Il sistema di avatar può essere esteso in futuro per includere:
 =======
 - [Implementazione Header con Selettore Lingua](/laravel/Modules/User/docs/header-language-selector-with-flags.md)
 >>>>>>> .merge_file_tt035s
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - [Collegamenti Documentazione](/docs/collegamenti-documentazione.md)
 

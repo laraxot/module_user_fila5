@@ -73,6 +73,11 @@ This document outlines the best practices for managing user profiles within a La
 - Update this document if new profile management functionalities are introduced.
 
 ## Links to Related Documentation
+<<<<<<< HEAD
+- [User Module Index](./index.md)
+
+- [User Module Index](./index.md)
+=======
 - [User Module Index](./README.md)
 
 <<<<<<< .merge_file_fPm6wF
@@ -80,6 +85,7 @@ This document outlines the best practices for managing user profiles within a La
 =======
 - [User Module Index](./index.md)
 >>>>>>> .merge_file_npXxiw
+>>>>>>> laraxot/dev
 - [BaseUser Model](./baseuser.md)
 - [Authentication Pages Implementation](./auth_pages_implementation.md)
 - [Routing Best Practices](./routing_best_practices.md)

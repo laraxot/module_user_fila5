@@ -11,9 +11,13 @@ related:
   - "./base-classes-hierarchy.md"
   - "./baseuser.md"
 <<<<<<< HEAD
+  - "./README.md"
+=======
+<<<<<<< HEAD
   - "./readme.md"
 =======
   - "./README.md"
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   - "./team.md"
   - "./xotbaivot-migration.md"

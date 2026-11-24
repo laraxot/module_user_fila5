@@ -10,9 +10,13 @@ issues:
 discussions:
 related:
 <<<<<<< HEAD
+  - "./AGENTS.md"
+=======
+<<<<<<< HEAD
   - "./agents.md"
 =======
   - "./AGENTS.md"
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   - "./architecture.md"
   - "./auth-patterns.md"
@@ -137,9 +141,13 @@ related:
 - Layer raw: tutti i file in `docs/` (eccetto `wiki/`).
 - Layer wiki: `docs/wiki/` — LLM-maintained, sintesi ad alto riuso.
 <<<<<<< HEAD
+- Schema: `docs/.schema/wiki_schema.md`
+=======
+<<<<<<< HEAD
 - Schema: `docs/.schema/WIKI_SCHEMA.md`
 =======
 - Schema: `docs/.schema/wiki_schema.md`
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - Adozione moduli: `docs/project/llm-wiki-module-adoption.md`
 

@@ -2434,7 +2434,11 @@ protected static string $view = 'user::widgets.edit-user';
 <<<<<<< HEAD
 - [Filament Widget Conventions](../modules/xot/docs/filament-widgets.md)
 =======
+<<<<<<< HEAD
+- [Filament Widget Conventions](../modules/xot/docs/filament-widgets.md)
+=======
 - [Filament Widget Conventions](../../best-practices/filament-widgets.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 ## Memory Integration
 This document serves as a reference for:
@@ -3306,7 +3310,11 @@ Documentazione per widgets_structure nel modulo User.
 <<<<<<< HEAD
 - [Modulo Principale](../README.md)
 =======
+<<<<<<< HEAD
+- [Modulo Principale](../README.md)
+=======
 - [Modulo Principale](../readme.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 

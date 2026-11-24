@@ -10,9 +10,13 @@ issues:
 discussions:
 related:
 <<<<<<< HEAD
+  - "./AGENTS.md"
+=======
+<<<<<<< HEAD
   - "./agents.md"
 =======
   - "./AGENTS.md"
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   - "./architecture.md"
   - "./auth-patterns.md"

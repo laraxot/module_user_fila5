@@ -285,7 +285,11 @@ Il trait `HasTeams` ora è:
 <<<<<<< HEAD
 - [index.md](index.md) - Indice generale modulo User
 =======
+<<<<<<< HEAD
+- [index.md](index.md) - Indice generale modulo User
+=======
 - [index.md](./README.md) - Indice generale modulo User
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ### **⚙️ File .mdc (Cursor/Windsurf)**

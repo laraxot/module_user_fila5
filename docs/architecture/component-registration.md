@@ -12,9 +12,13 @@ related:
   - "./architecture.md"
   - "./auth-blade-structure.md"
 <<<<<<< HEAD
+  - "./README.md"
+=======
+<<<<<<< HEAD
   - "./readme.md"
 =======
   - "./README.md"
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   - "./structure.md"
   - "./testing-structure.md"
@@ -52,5 +56,9 @@ I componenti possono essere utilizzati nei template Blade con il prefisso del na
 <<<<<<< HEAD
 - [Documentazione principale sulla registrazione dei componenti](modules/ui/project_docs/architecture/component-registration.md)
 =======
+<<<<<<< HEAD
+- [Documentazione principale sulla registrazione dei componenti](modules/ui/project_docs/architecture/component-registration.md)
+=======
 - [Documentazione principale sulla registrazione dei componenti](component-registration.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev

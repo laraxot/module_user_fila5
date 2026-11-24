@@ -253,17 +253,23 @@ catalogo `auth`.
 **Sintomo:** `SuperAdminWidget` renderizzava `<div>` vuota per utenti super-admin: le icone `@svg('user-super-admin')`/`user-negate-super-admin` non apparivano mai nel chrome `USER_MENU_BEFORE`.
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 **Root cause (verificata, non ipotizzata):** `IsProfileTrait::isSuperAdmin()` chiama `$this->user->hasRole('super-admin')`, dove `Profile::user` risolve `Modules\Quaeris\Models\User` (la user class canonica, `XotData::getUserClass()`). La morph map registrata da `TenantServiceProvider::buildMorphMap()` leggeva `config('morph_map')` con `'user' => Modules\User\Models\User` (classe padre): Quaeris\ServiceProvider la mappava correttamente a `Quaeris\Models\User` in `boot()`, ma il provider Tenant sovrascriveva dopo. Risultato: `Quaeris\User::getMorphClass()` = FQCN, mentre `model_has_role.model_type` contiene `'user'` → query `roles()` filtrava il morph sbagliato → ruoli invisibili → widget vuoto.
 
 **Decision:** in `buildMorphMap()` forzare `$typedMap['user'] = XotData::make()->getUserClass()` dopo il loop config: la chiave 'user' è sempre la classe canonica dell'install, mai la voce stantia. Allineato `config/localhost/morph_map.php`.
 
 **Data debt:** `model_has_role` contiene ancora 40 righe con `model_type='Modules\Quaeris\Models\User'` (scritte prima del fix): richiedono `UPDATE model_has_role SET model_type='user' WHERE model_type='Modules\Quaeris\Models\User'`. Non eseguita: scrittura DB da approvare.
+<<<<<<< HEAD
+=======
 =======
 **Root cause (verificata, non ipotizzata):** `IsProfileTrait::isSuperAdmin()` chiama `$this->user->hasRole('super-admin')`, dove `Profile::user` risolve `Modules\<nome progetto>\Models\User` (la user class canonica, `XotData::getUserClass()`). La morph map registrata da `TenantServiceProvider::buildMorphMap()` leggeva `config('morph_map')` con `'user' => Modules\User\Models\User` (classe padre): <nome progetto>\ServiceProvider la mappava correttamente a `<nome progetto>\Models\User` in `boot()`, ma il provider Tenant sovrascriveva dopo. Risultato: `<nome progetto>\User::getMorphClass()` = FQCN, mentre `model_has_role.model_type` contiene `'user'` → query `roles()` filtrava il morph sbagliato → ruoli invisibili → widget vuoto.
 
 **Decision:** in `buildMorphMap()` forzare `$typedMap['user'] = XotData::make()->getUserClass()` dopo il loop config: la chiave 'user' è sempre la classe canonica dell'install, mai la voce stantia. Allineato `config/localhost/morph_map.php`.
 
 **Data debt:** `model_has_role` contiene ancora 40 righe con `model_type='Modules\<nome progetto>\Models\User'` (scritte prima del fix): richiedono `UPDATE model_has_role SET model_type='user' WHERE model_type='Modules\<nome progetto>\Models\User'`. Non eseguita: scrittura DB da approvare.
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 **Verifica:** tinker: `getMorphClass()='user'`, `isSuperAdmin()=true`, widget renderizza `data-super-admin-state` (LEN 2293).
@@ -441,7 +447,11 @@ contro il gia'-superseded `11.1.team-change-widget.story.md`: entrambe
 <<<<<<< HEAD
 - **Track:** [phpstan-fixes.md](../phpstan-fixes.md), [00-INDEX.md](../00-index.md) (misura modulo), hub [phpstan-modules-zero-gate](../../../Xot/docs/stories/phpstan-modules-zero-gate.story.md).
 =======
+<<<<<<< HEAD
+- **Track:** [phpstan-fixes.md](../phpstan-fixes.md), [00-INDEX.md](../00-index.md) (misura modulo), hub [phpstan-modules-zero-gate](../../../Xot/docs/stories/phpstan-modules-zero-gate.story.md).
+=======
 - **Track:** [phpstan-fixes.md](../phpstan-fixes.md), [00-INDEX.md](../README.md) (misura modulo), hub [phpstan-modules-zero-gate](../../../Xot/docs/stories/phpstan-modules-zero-gate.story.md).
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ## [2026-10-26] DCP-285 policy utenti, mail di reset, verify, revoca consensi

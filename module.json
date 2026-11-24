@@ -2,6 +2,10 @@
     "name": "User",
     "alias": "user",
     "description": "Gestione utenti, autenticazione, autorizzazioni e ruoli del sistema",
+<<<<<<< HEAD
+    "keywords": ["auth", "users", "roles", "permissions", "authentication"],
+    "priority": 0,
+=======
     "keywords": [
         "auth",
         "users",
@@ -12,6 +16,7 @@
     "priority": 0,
     "active": 1,
     "order": 3,
+>>>>>>> laraxot/dev
     "providers": [
         "Modules\\User\\Providers\\UserServiceProvider",
         "Modules\\User\\Providers\\Filament\\AdminPanelProvider",
@@ -23,6 +28,9 @@
             "Modules\\User\\Database\\Seeders\\RoleSeeder"
         ]
     },
+<<<<<<< HEAD
+    "files": []
+=======
     "files": [],
     "aliases": {},
     "requires": [
@@ -31,4 +39,5 @@
     ],
     "minimumCoreVersion": "10.0",
     "phpVersion": "^8.3"
+>>>>>>> laraxot/dev
 }

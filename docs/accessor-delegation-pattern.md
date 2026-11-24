@@ -62,6 +62,9 @@ protected function getSomeValue(): float
 **Riferimenti**:
 - [Documento Canonico AI Agents](../../../../.agents/docs/accessor-auto-persistence.md)
 <<<<<<< HEAD
+- [index.md](index.md)
+=======
+<<<<<<< HEAD
 - [INDEX.md](INDEX.md)
 =======
 <<<<<<< .merge_file_COAS1O
@@ -69,4 +72,5 @@ protected function getSomeValue(): float
 =======
 - [index.md](index.md)
 >>>>>>> .merge_file_gGGA0W
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev

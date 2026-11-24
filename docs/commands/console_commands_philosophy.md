@@ -442,7 +442,11 @@ private function getPasswordLegacy(): string
 <<<<<<< HEAD
 - [README Comandi Console](README.md)
 =======
+<<<<<<< HEAD
+- [README Comandi Console](README.md)
+=======
 - [README Comandi Console](./readme.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - [ChangePasswordCommand](change-password-command.md)
 - [AssignModuleCommand](assign-module-command.md)

@@ -40,9 +40,13 @@ Esempio `testing.md` (contenuti diversi, nome ambiguo):
 
 - `docs/bugs/testing.md` — bug `make:filament-user`, **non** guida test
 <<<<<<< HEAD
+- `docs/bugs/legacy/testing.md`, `docs/bugs/archive/testing.md`, `docs/bugs/testing.md`
+=======
+<<<<<<< HEAD
 - `docs/bugs/legacy/testing.md`, `docs/bugs/archive/testing.md`, `docs/bugs/TESTING.md`
 =======
 - `docs/bugs/legacy/testing.md`, `docs/bugs/archive/testing.md`, `docs/bugs/testing.md`
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 Rinominare il bug in `bugs/make-filament-user-testing.md` ed eliminare stub `testing.md` in `bugs/*`.

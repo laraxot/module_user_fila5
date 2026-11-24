@@ -258,9 +258,13 @@ $user->hasRole('admin', 'api'); // ✅ Ora funziona correttamente
 - [BaseUser Model](./models/baseuser.md)
 - [Roles & Permissions](./roles-permissions.md)
 <<<<<<< HEAD
+- [User Module README](./README.md)
+=======
+<<<<<<< HEAD
 - [User Module README](./readme.md)
 =======
 - [User Module README](./README.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ### Root Progetto

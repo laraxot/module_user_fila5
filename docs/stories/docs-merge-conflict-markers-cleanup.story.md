@@ -1,5 +1,11 @@
 ---
+<<<<<<< HEAD
+title: "User: marker di conflitto git residui in docs/ (866 file) — pulizia + aggiornamento indice"
+
+title: "User: marker di conflitto git residui in docs/ (866 file): pulizia + aggiornamento indice"
+=======
 title: "User: marker di conflitto git residui in docs/ — pulizia + aggiornamento indice"
+>>>>>>> laraxot/dev
 type: story
 module: User
 epic: null
@@ -8,7 +14,11 @@ slug: docs-merge-conflict-markers-cleanup
 status: done
 cold_gate: null
 created: '2026-09-22'
+<<<<<<< HEAD
+updated: '2026-09-22'
+=======
 updated: '2026-11-23'
+>>>>>>> laraxot/dev
 repository: "git@github.com:provtv/module_user_fila5.git"
 github_issue: "https://github.com/provtv/module_user_fila5/issues/36"
 github_discussion: "https://github.com/provtv/module_user_fila5/discussions/37"
@@ -22,6 +32,9 @@ owned_scope:
 
 # User: marker di conflitto git residui in docs/ — pulizia + aggiornamento indice
 
+<<<<<<< HEAD
+# User: marker di conflitto git residui in docs/: pulizia + aggiornamento indice
+=======
 <<<<<<< HEAD
 ## Coordinamento
 
@@ -39,6 +52,7 @@ owned_scope:
   `models/readme.md`/`models/README.md`), codice `app/`, lock intero modulo.
 =======
 # User: marker di conflitto git residui in docs/: pulizia + aggiornamento indice
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ## Contesto
@@ -189,6 +203,9 @@ Lock `laravel/Modules/User:docs` acquisito e rilasciato correttamente
 modifiche non correlate di altre sessioni in corso).
 
 <<<<<<< HEAD
+(`git add` con lista esplicita di path, mai `-A`: repo con ~5000
+=======
+<<<<<<< HEAD
 ## Follow-up 2026-11-23
 
 Ondata marker annidati ripulita in-place su 154 file `docs/` (vedi
@@ -197,4 +214,5 @@ indice monolitico `INDEX.md` non consolidati (scope separato).
 =======
 (`git add` con lista esplicita di path, mai `-A`: repo con ~5000
 modifiche non correlate di altre sessioni in corso).
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev

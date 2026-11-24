@@ -1,4 +1,17 @@
 ---
+<<<<<<< HEAD
+title: "Architecture Decision Records"
+type: index
+tags: [adr, decisioni]
+created: 2026-11-18
+updated: 2026-11-18
+---
+
+# Architecture Decision Records
+
+Il **perche'** delle scelte di questo pacchetto: una decisione per file, con le alternative scartate.
+Il nome del file e' l'argomento, senza date ne' numeri (la data sta nella frontmatter).
+=======
 title: "ADR — modulo User"
 type: index
 tags: [adr, decisioni, user, autenticazione]
@@ -21,6 +34,7 @@ Le decisioni vanno verificate contro codice e test correnti. Una modifica sostan
 Il nome del file e' l'argomento in kebab-case, senza date ne' numeri (la data sta nella frontmatter). Questo README e' l'unico indice della cartella: ogni ADR compare qui come `[titolo](file.md)`.
 
 Regola canonica del formato: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md); standard condivisi: [Xot ADR](../../../Xot/docs/adr/README.md).
+>>>>>>> laraxot/dev
 
 ## Formato
 
@@ -28,7 +42,11 @@ Regola canonica del formato: [action-behavioral-contract](../../../Xot/docs/rule
 ---
 title: "ADR — <decisione in una riga>"
 type: decision
+<<<<<<< HEAD
+status: accepted | superseded | deprecated
+=======
 status: proposed | accepted | superseded | deprecated
+>>>>>>> laraxot/dev
 created: AAAA-MM-GG
 updated: AAAA-MM-GG
 issues: []
@@ -39,9 +57,12 @@ issues: []
 ## Contesto
 Fatti e vincoli che hanno reso necessaria la scelta (misure, norme, policy, incidenti).
 
+<<<<<<< HEAD
+=======
 ## Driver
 Facoltativa: vincoli, rischi e obiettivi che pesano sulla scelta.
 
+>>>>>>> laraxot/dev
 ## Decisione
 Cosa si fa, in concreto, e dove sta nel codice.
 
@@ -50,6 +71,21 @@ Ogni alternativa seria, con il motivo per cui non e' stata scelta.
 
 ## Conseguenze
 Pro, contro, debito che resta, cosa misurare. Chi cambia la decisione scrive un nuovo ADR e segna questo `superseded`.
+<<<<<<< HEAD
+```
+
+## Decisioni
+
+
+## Decisioni precedenti (formato libero, non ancora ADR)
+
+- [contracts-and-lang-backup-archival-.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-.deprecated.md)
+- [contracts-and-lang-backup-archival-](../wiki/decisions/contracts-and-lang-backup-archival-.md)
+- [contracts-and-lang-backup-archival-30.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-30.deprecated.md)
+- [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
+- [contracts-and-lang-backup-archival.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
+- [contracts-and-lang-backup-archival](../wiki/decisions/contracts-and-lang-backup-archival.md)
+=======
 
 ## Conferma
 Facoltativa: controllo ripetibile (test, guard source-level, review). La presenza dell'ADR non prova l'implementazione.
@@ -78,3 +114,4 @@ Almeno un ADR per pacchetto e' "sostanziale": ha anche `## Driver` e `## Conferm
 - [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-30.md)
 - [contracts-and-lang-backup-archival-30.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-30.deprecated.md)
 - [archiviazione orfani (ponytail audit)](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
+>>>>>>> laraxot/dev

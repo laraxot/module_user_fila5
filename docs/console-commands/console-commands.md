@@ -12,9 +12,13 @@ related:
   - "./change-password-command.md"
   - "./console-commands-philosophy.md"
 <<<<<<< HEAD
+  - "./README.md"
+=======
+<<<<<<< HEAD
   - "./readme.md"
 =======
   - "./README.md"
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 ---
 
@@ -460,9 +464,13 @@ private function getPasswordLegacy(): string
 
 ## Collegamenti
 <<<<<<< HEAD
+- [README Comandi Console](README.md)
+=======
+<<<<<<< HEAD
 - [README Comandi Console](readme.md)
 =======
 - [README Comandi Console](README.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - [ChangePasswordCommand](change-password-command.md)
 - [AssignModuleCommand](assign-module-command.md)
@@ -481,3 +489,7 @@ private function getPasswordLegacy(): string
 
 *Ultimo aggiornamento: 2025-01-27*
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> laraxot/dev

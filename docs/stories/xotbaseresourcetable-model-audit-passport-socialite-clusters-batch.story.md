@@ -127,8 +127,13 @@ diverse da quella di default (`protected $connection = 'user'` → DB fisico
 `quaeris_user`; `'quaeris'` per il model `Profile` concreto → DB
 `quaeris_data` ma schema separato). Un primo giro di verifica fatto con
 =======
+<<<<<<< HEAD
+`quaeris_user`; `'quaeris'` per il model `Profile` concreto → DB
+`quaeris_data` ma schema separato). Un primo giro di verifica fatto con
+=======
 `<nome progetto>_user`; `'<nome progetto>'` per il model `Profile` concreto → DB
 `<nome progetto>_data` ma schema separato). Un primo giro di verifica fatto con
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 `Schema::getColumnListing()` (connection di default, senza specificarla) ha
 prodotto **8 falsi positivi** (`grant_types`, `redirect_uris`, `owner_id`,
@@ -165,7 +170,11 @@ BaseUsersTable, ClientsTable.
 <<<<<<< HEAD
   `Schema::connection('quaeris')->getColumnListing('profiles')`. `is_active`
 =======
+<<<<<<< HEAD
+  `Schema::connection('quaeris')->getColumnListing('profiles')`. `is_active`
+=======
   `Schema::connection('<nome progetto>')->getColumnListing('profiles')`. `is_active`
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   **non presente** sul DB dev corrente via la connection corretta, ma
   verificato come intenzionale: `$fillable`

@@ -20,5 +20,9 @@ related:
 <<<<<<< HEAD
 > Questo file è stato rinominato in [copilot-redundancy-audit-.deprecated.md](copilot-redundancy-audit-.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 =======
+<<<<<<< HEAD
+> Questo file è stato rinominato in [copilot-redundancy-audit-.deprecated.md](copilot-redundancy-audit-.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+=======
 > Questo file è stato rinominato in [copilot-redundancy-audit-.deprecated.md](./copilot-redundancy-audit.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev

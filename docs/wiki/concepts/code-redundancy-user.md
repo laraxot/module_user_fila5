@@ -64,5 +64,9 @@ Risorse presenti sia in `Filament/Resources/` sia in `Filament/Clusters/Passport
 <<<<<<< HEAD
 - [Audit 2026-05-26](../../../../Xot/docs/wiki/redundancy-audit-2026-05-26.md)
 =======
+<<<<<<< HEAD
+- [Audit 2026-05-26](../../../../Xot/docs/wiki/redundancy-audit-2026-05-26.md)
+=======
 - [Audit 2026-05-26](../../../../Xot/docs/wiki/redundancy-audit.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev

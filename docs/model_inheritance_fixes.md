@@ -168,7 +168,11 @@ Per verificare che non ci siano più modelli che estendono direttamente `Model`:
 <<<<<<< HEAD
 cd /var/www/_bases/base_quaeris_fila4_mono/laravel/Modules/User
 =======
+<<<<<<< HEAD
+cd /var/www/_bases/base_quaeris_fila4_mono/laravel/Modules/User
+=======
 cd /var/www/_bases/base_<nome progetto>_fila4_mono/laravel/Modules/User
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 grep -r "extends Model" app/Models/ --include="*.php" | grep -v "BaseModel\|BasePivot\|BaseMorphPivot"
 ```
@@ -181,7 +185,11 @@ Dopo le modifiche, eseguire:
 <<<<<<< HEAD
 cd /var/www/_bases/base_quaeris_fila4_mono/laravel/Modules/User
 =======
+<<<<<<< HEAD
+cd /var/www/_bases/base_quaeris_fila4_mono/laravel/Modules/User
+=======
 cd /var/www/_bases/base_<nome progetto>_fila4_mono/laravel/Modules/User
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 ./vendor/bin/phpstan analyse --memory-limit=2G
 ```

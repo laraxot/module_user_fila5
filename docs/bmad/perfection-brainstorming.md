@@ -167,7 +167,11 @@ schema da ripulire, non exploitable ora.
 <<<<<<< HEAD
   `model_type='Modules\Quaeris\Models\User'` riguardano il tenant **Quaeris**, non
 =======
+<<<<<<< HEAD
+  `model_type='Modules\Quaeris\Models\User'` riguardano il tenant **Quaeris**, non
+=======
   `model_type='Modules\<nome progetto>\Models\User'` riguardano il tenant **<nome progetto>**, non
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   questa installazione. Verifica read-only su Ptv (`SELECT ... GROUP BY` via tinker,
   connessione `user`, host 10.100.200.53): `model_has_role` ha **482/482 righe con

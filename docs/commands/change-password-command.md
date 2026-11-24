@@ -363,7 +363,11 @@ php artisan test --filter=ChangePasswordCommandIntegrationTest
 <<<<<<< HEAD
 - [README Comandi Console](README.md)
 =======
+<<<<<<< HEAD
+- [README Comandi Console](README.md)
+=======
 - [README Comandi Console](./readme.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - [PasswordData](../datas/passworddata.md)
 - [NewPasswordSet Event](../events/newpasswordset.md)

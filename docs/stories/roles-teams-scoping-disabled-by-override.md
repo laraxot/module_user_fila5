@@ -22,7 +22,11 @@ related:
 <<<<<<< HEAD
   - ../../../Quaeris/docs/stories/19-15-retire-legacy-top-level-question-chart-resource.md
 =======
+<<<<<<< HEAD
+  - ../../../Quaeris/docs/stories/19-15-retire-legacy-top-level-question-chart-resource.md
+=======
   - ../../../<nome progetto>/docs/stories/19-15-retire-legacy-top-level-question-chart-resource.md
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 github:
   repository: https://github.com/laraxot/module_user_fila5
@@ -146,7 +150,11 @@ Due conseguenze, opposte fra loro:
 <<<<<<< HEAD
   un widget Filament del modulo Quaeris (vedi story correlata): il guard funziona
 =======
+<<<<<<< HEAD
+  un widget Filament del modulo Quaeris (vedi story correlata): il guard funziona
+=======
   un widget Filament del modulo <nome progetto> (vedi story correlata): il guard funziona
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   oggi e smetterebbe di funzionare al primo allineamento del team id.
 - Migrazione dati: `roles.team_id` e la colonna team sul pivot `model_has_roles`
@@ -188,7 +196,11 @@ Due conseguenze, opposte fra loro:
 <<<<<<< HEAD
   `Modules/Quaeris`. Non e' un difetto di Quaeris: e' del layer di autorizzazione,
 =======
+<<<<<<< HEAD
+  `Modules/Quaeris`. Non e' un difetto di Quaeris: e' del layer di autorizzazione,
+=======
   `Modules/<nome progetto>`. Non e' un difetto di <nome progetto>: e' del layer di autorizzazione,
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   e per questo la story vive in `module:User`.
 - Il difetto e' del tipo peggiore: oggi non produce sintomi. Si manifesta solo

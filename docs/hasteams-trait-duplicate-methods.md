@@ -95,7 +95,11 @@ Nel trait `HasTeams` sono presenti diversi metodi con lo stesso nome ma implemen
 <<<<<<< HEAD
 - [Indice documentazione User](./index.md)
 =======
+<<<<<<< HEAD
+- [Indice documentazione User](./index.md)
+=======
 - [Indice documentazione User](./README.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - [Modello User](./models/user.md)
 - [Best practices trait](./best-practices-traits.md)

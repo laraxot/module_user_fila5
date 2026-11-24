@@ -10,7 +10,11 @@
 <<<<<<< HEAD
 - PHPStan 485 errori: 309 `class.notFound` (test `User`, `Profile`, `Quaeris`), duplicati import
 =======
+<<<<<<< HEAD
+- PHPStan 485 errori: 309 `class.notFound` (test `User`, `Profile`, `Quaeris`), duplicati import
+=======
 - PHPStan 485 errori: 309 `class.notFound` (test `User`, `Profile`, `<nome progetto>`), duplicati import
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - `XotData::getProfileClass()`: `main_module=''` → `InvalidArgumentException`
 - `Profile.php`: `@property-read User|null $user` (non esistente)
@@ -28,7 +32,11 @@
 <<<<<<< HEAD
 - `Quaeris` → `User` sostituito nel codice
 =======
+<<<<<<< HEAD
+- `Quaeris` → `User` sostituito nel codice
+=======
 - `<nome progetto>` → `User` sostituito nel codice
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ## Verify

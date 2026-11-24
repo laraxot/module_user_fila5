@@ -163,7 +163,11 @@ protected static string $view = 'user::widgets.edit-user';
 <<<<<<< HEAD
 - [Filament Widget Conventions](../modules/xot/docs/filament-widgets.md)
 =======
+<<<<<<< HEAD
+- [Filament Widget Conventions](../modules/xot/docs/filament-widgets.md)
+=======
 - [Filament Widget Conventions](filament-widgets.md)
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 ## Memory Integration
 This document serves as a reference for:

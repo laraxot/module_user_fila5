@@ -325,6 +325,8 @@ docs/graphify
 resources/lang
 .merge_file_*
 audit-coverage/
+<<<<<<< HEAD
+=======
 
 # Tooling locale e config agenti (module-theme-root-hygiene)
 .agents/
@@ -336,6 +338,10 @@ audit-coverage/
 docs/legacy/
 tests/coverage-*.*
 docs/screenshots/
+<<<<<<< .merge_file_20pTD2
 
 # graphify lanciato su tests/ scrive tests/graphify-out/: output rigenerabile, mai committare
 tests/graphify-out/
+=======
+>>>>>>> laraxot/dev
+>>>>>>> .merge_file_BUOi1N

@@ -90,6 +90,9 @@ Verificare che:
 
 ## Collegamenti
 <<<<<<< HEAD
+- [User Module Documentation](README.md)
+=======
+<<<<<<< HEAD
 - [User Module Documentation](readme.md)
 =======
 <<<<<<< .merge_file_3n6iMX
@@ -97,6 +100,7 @@ Verificare che:
 =======
 - [User Module Documentation](README.md)
 >>>>>>> .merge_file_uwV21y
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 - [Authentication Widgets Guide](auth_widgets.md)
 - [Filament Form Components](filament_form_components.md)
