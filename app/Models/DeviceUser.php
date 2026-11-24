@@ -55,8 +55,6 @@ use Modules\Xot\Contracts\UserContract;
  */
 class DeviceUser extends BasePivot
 {
-    use DeviceUserRelationsTrait;
-
     /** @var list<string> */
     protected $fillable = [
         'id',

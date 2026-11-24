@@ -8,7 +8,7 @@ return [
         'plural' => 'Clients',
         'group' => [
             'name' => 'User management',
-            'description' => 'Gestione dei client e delle loro autorizzazioni',
+            'description' => 'Manage clients and their permissions',
         ],
         'label' => 'Client',
         'sort' => '92',

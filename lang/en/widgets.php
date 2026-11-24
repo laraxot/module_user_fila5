@@ -179,15 +179,17 @@ return [
             'label' => 'End date:',
         ],
     ],
-    'users_chart' => [
-        'heading' => 'New users',
-    ],
     'recent_logins' => [
+        'heading' => 'Recent logins',
         'columns' => [
             'user' => 'User',
-            'login_at' => 'Signed in',
+            'login_at' => 'Login time',
             'ip_address' => 'IP address',
             'user_agent' => 'Browser',
         ],
+    ],
+    'users_chart' => [
+        'heading' => 'New users',
+        'label' => 'New users',
     ],
 ];

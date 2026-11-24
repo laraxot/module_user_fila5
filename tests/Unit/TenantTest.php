@@ -8,6 +8,7 @@ use Modules\User\Models\Tenant;
 use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
 use Spatie\MediaLibrary\HasMedia;
+use Modules\User\Tests\TestCase;
 
 uses(TestCase::class);
 

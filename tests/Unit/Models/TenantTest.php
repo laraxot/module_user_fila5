@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 use Mockery\MockInterface;
+use Modules\User\Models\Tenant;
 use Modules\User\Tests\TestCase;
 
 uses(TestCase::class);

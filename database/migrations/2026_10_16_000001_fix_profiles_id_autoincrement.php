@@ -17,19 +17,12 @@ use Modules\Xot\Actions\Cast\SafeStringCastAction;
  */
 return new class extends Migration
 {
-    protected $connection = 'user';
-
     public function up(): void
     {
         $connection = $this->connectionName();
         $schema = Schema::connection($connection);
 
         if (! in_array(DB::connection($connection)->getDriverName(), ['mysql', 'mariadb'], true)) {
-            return;
-        }
-
-        // `MODIFY ... AUTO_INCREMENT` esiste solo in MySQL/MariaDB (SQLite dei test: niente da convertire).
-        if (! in_array(DB::connection('user')->getDriverName(), ['mysql', 'mariadb'], true)) {
             return;
         }
 

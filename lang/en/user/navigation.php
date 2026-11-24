@@ -11,7 +11,7 @@ return [
     'plural' => 'Users',
     'group' => [
         'name' => 'User management',
-        'description' => 'Gestione degli utenti e dei loro permessi',
+        'description' => 'Management of users and their permissions',
     ],
     'label' => 'Users',
     'sort' => '26',

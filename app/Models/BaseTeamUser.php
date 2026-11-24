@@ -52,7 +52,6 @@ use Parental\HasChildren;
  */
 abstract class BaseTeamUser extends BasePivot
 {
-    use BaseTeamUserRelationsTrait;
     use HasChildren;
 
     protected $connection = 'user';

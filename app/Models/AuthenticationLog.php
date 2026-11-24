@@ -59,7 +59,6 @@ use Modules\Xot\Contracts\ProfileContract;
  */
 class AuthenticationLog extends BaseModel
 {
-    use AuthenticationLogRelationsTrait;
     use MassPrunable;
 
     // public $timestamps = false;

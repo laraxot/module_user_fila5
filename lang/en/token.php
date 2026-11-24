@@ -8,7 +8,7 @@ return [
         'plural' => 'Tokens',
         'group' => [
             'name' => 'User management',
-            'description' => 'Gestione dei token di accesso',
+            'description' => 'Manage access tokens',
         ],
         'label' => 'Token',
         'sort' => '29',

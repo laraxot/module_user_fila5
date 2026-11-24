@@ -78,8 +78,6 @@ use Modules\Xot\Contracts\UserContract;
  */
 class Device extends BaseModel
 {
-    use DeviceRelationsTrait;
-
     protected $connection = 'user';
 
     /** @var list<string> */
