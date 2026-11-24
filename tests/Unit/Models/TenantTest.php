@@ -13,7 +13,11 @@ use Mockery\MockInterface;
 use Modules\User\Models\Tenant;
 use Modules\User\Tests\TestCase;
 
+<<<<<<< HEAD
 uses(TestCase::class);
+=======
+uses(\Modules\User\Tests\TestCase::class);
+>>>>>>> laraxot/dev
 
 class TenantTest extends TestCase
 {
