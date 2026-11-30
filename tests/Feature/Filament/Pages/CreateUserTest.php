@@ -12,7 +12,6 @@ use Modules\User\Filament\Resources\UserResource;
 use Modules\User\Filament\Resources\UserResource\Pages\CreateUser;
 use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
-use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 use PHPUnit\Framework\Assert;
 
@@ -74,7 +73,9 @@ test('create user page handles form submission structure', function (): void {
     // Il payload inviato nasce dai campi dello schema: nome, email e password devono avere un input.
     $form = app(UserResource::getFormClass());
     Assert::assertInstanceOf(XotBaseResourceForm::class, $form);
-    $fieldNames = createUserFormFieldNames($form->getFormSchema());
+    /** @var array<Filament\Schemas\Components\Component> $schema */
+    $schema = $form->getFormSchema();
+    $fieldNames = createUserFormFieldNames($schema);
 
     foreach (['name', 'email', 'password'] as $required) {
         Assert::assertContains($required, $fieldNames);
@@ -116,11 +117,13 @@ test('create user page has basic form functionality', function (): void {
     Assert::assertSame(UserResource::class, TestCase::requireCreateUserPage()->getResource());
     $form = app(UserResource::getFormClass());
     Assert::assertInstanceOf(XotBaseResourceForm::class, $form);
-    Assert::assertNotEmpty($form->getFormSchema());
+    /** @var array<Filament\Schemas\Components\Component> $schema */
+    $schema = $form->getFormSchema();
+    Assert::assertNotEmpty($schema);
 });
 
 test('create user page follows filament conventions', function (): void {
     $page = TestCase::requireCreateUserPage();
     Assert::assertSame(UserResource::class, $page->getResource());
-    Assert::assertSame(XotData::make()->getUserClass(), $page->getModel());
+    Assert::assertSame(User::class, $page->getModel());
 });
