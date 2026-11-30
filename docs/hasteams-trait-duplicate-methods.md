@@ -92,23 +92,11 @@ Nel trait `HasTeams` sono presenti diversi metodi con lo stesso nome ma implemen
 - [ ] Verificare la compatibilità con i moduli che usano il trait
 
 ## Collegamenti correlati
-- [Indice documentazione User](./index.md)
+- [Indice documentazione User](./README.md)
 - [Modello User](./models/user.md)
 - [Best practices trait](./best-practices-traits.md)
 - [Refactor checklist](./refactor-checklist.md)
-<<<<<<< .merge_file_vsqiGR
-<<<<<<< .merge_file_RNA2pd
-- [XotData helper](../../Xot/docs/standards/readme.md)
-=======
 - [XotData helper](../../Xot/docs/standards/README.md)
->>>>>>> .merge_file_Fcwmi0
-=======
-<<<<<<< .merge_file_xwUgPG
-- [XotData helper](../../Xot/docs/standards/readme.md)
-=======
-- [XotData helper](../../Xot/docs/standards/README.md)
->>>>>>> .merge_file_XVOoLp
->>>>>>> .merge_file_mI7Bd1
 
 ---
 

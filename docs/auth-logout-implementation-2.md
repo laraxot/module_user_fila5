@@ -54,7 +54,7 @@ mount(function() {
     if (Auth::check()) {
         // Dispatch dell'evento prima del logout
         Event::dispatch('auth.logout.attempting', [Auth::user()]);
-        
+
         // Esegui il logout
         Auth::logout();
         session()->invalidate();
@@ -168,7 +168,7 @@ mount(function() {
     Auth::logout();
     session()->invalidate();
     session()->regenerateToken();
-    
+
     $this->redirect(LaravelLocalization::getLocalizedURL(LaravelLocalization::getCurrentLocale(), route('home')));
 });
 ?>

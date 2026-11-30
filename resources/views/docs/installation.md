@@ -79,10 +79,12 @@ npm run build
 
 ### 8. Assets pubblici
 
+Nessuna copia: gli asset sono serviti tramite symlink da `public_html/` (`php artisan xot:theme-link`): `npm run copy` non serve più.
 Copia gli assets compilati nella directory pubblica:
 
 ```bash
 ```
+Nessuna copia: gli asset sono serviti tramite symlink da `public_html/` (`php artisan xot:theme-link`): `npm run copy` non serve più.
 
 ## Configurazione
 

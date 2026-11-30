@@ -23,21 +23,9 @@ related:
 ## Collegamenti correlati
 - [Documentazione centrale](../../../../docs/README.md)
 - [Collegamenti documentazione](../../../../docs/collegamenti-documentazione.md)
-<<<<<<< .merge_file_GigSGQ
-<<<<<<< .merge_file_YmHVsc
-- [README modulo User](./readme.md)
-=======
 - [README modulo User](./README.md)
->>>>>>> .merge_file_cjxVrb
-=======
-<<<<<<< .merge_file_RknqxA
-- [README modulo User](./readme.md)
-=======
-- [README modulo User](./README.md)
->>>>>>> .merge_file_zgo6mn
->>>>>>> .merge_file_ZObHWj
-- [Convenzioni Path](./path-conventions-user.md)
-- [Volt Errors](./volt-errors.md)
+- [Convenzioni Path](./path-conventions-2.md)
+- [Volt Errors](./volt-errors-2.md)
 - [Volt Folio Logout](./volt-folio-logout-2.md)
 - [Volt Logout Action](./volt-logout-action.md)
 - [Documentazione centrale](../../../../docs/README.md)

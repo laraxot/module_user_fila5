@@ -144,7 +144,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Tenant extends Model
 {
     use HasXotFactory;
-    
+
     protected $connection = 'user';  // Ridondante
     protected $table = 'tenants';
 }

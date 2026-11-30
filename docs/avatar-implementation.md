@@ -21,21 +21,8 @@ related:
 # Implementazione degli Avatar
 
 ## Collegamenti correlati
-<<<<<<< .merge_file_AAgtzp
-<<<<<<< .merge_file_ghCir8
-=======
-<<<<<<< .merge_file_XkBbgV
->>>>>>> .merge_file_iLw1u4
-- [README modulo User](./readme.md)
-- [Implementazione Header con Selettore Lingua](/laravel/modules/user/docs/header-language-selector-with-flags.md)
-=======
 - [README modulo User](./README.md)
-- [Implementazione Header con Selettore Lingua](/laravel/Modules/User/docs/header-language-selector-with-flags.md)
-<<<<<<< .merge_file_AAgtzp
->>>>>>> .merge_file_qhdzSe
-=======
->>>>>>> .merge_file_zXYQ5z
->>>>>>> .merge_file_iLw1u4
+- [Implementazione Header con Selettore Lingua](/laravel/modules/user/docs/header-language-selector-with-flags.md)
 - [Collegamenti Documentazione](/docs/collegamenti-documentazione.md)
 
 ## Panoramica
@@ -154,21 +141,8 @@ Il sistema di avatar può essere esteso in futuro per includere:
 # Implementazione degli Avatar
 
 ## Collegamenti correlati
-<<<<<<< .merge_file_AAgtzp
-<<<<<<< .merge_file_ghCir8
-=======
-<<<<<<< .merge_file_XkBbgV
->>>>>>> .merge_file_iLw1u4
-- [README modulo User](./readme.md)
-- [Implementazione Header con Selettore Lingua](/laravel/modules/user/docs/header-language-selector-with-flags.md)
-=======
 - [README modulo User](./README.md)
-- [Implementazione Header con Selettore Lingua](/laravel/Modules/User/docs/header-language-selector-with-flags.md)
-<<<<<<< .merge_file_AAgtzp
->>>>>>> .merge_file_qhdzSe
-=======
->>>>>>> .merge_file_zXYQ5z
->>>>>>> .merge_file_iLw1u4
+- [Implementazione Header con Selettore Lingua](/laravel/modules/user/docs/header-language-selector-with-flags.md)
 - [Collegamenti Documentazione](/docs/collegamenti-documentazione.md)
 
 ## Panoramica

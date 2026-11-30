@@ -3,6 +3,7 @@ title: "PHPStan L10 User Module — Phase 2 (Resource constraints)"
 status: in_progress
 epic: code-quality
 parent_story: "phpstan-l10-user-lang-fix.story.md"
+
 created: 2026-10-06T14:30Z
 acceptance_criteria:
   - Identify 3–5 fixable PHPStan L10 errors in User module
@@ -54,6 +55,7 @@ acceptance_criteria:
 ## Files
 
 - Story: `laravel/Modules/User/docs/bmad/stories/phpstan-l10-user-phase2.story.md`
+
 - Code: TBD (fixes staged per-commit)
 
 ## References

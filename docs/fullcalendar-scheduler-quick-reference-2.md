@@ -110,7 +110,7 @@ return [
 private function getFullCalendarPlugin(): FilamentFullCalendarPlugin
 {
     $licenseKey = config('fullcalendar.scheduler_license_key');
-    
+
     $plugin = FilamentFullCalendarPlugin::make()
         ->selectable()
         ->editable();

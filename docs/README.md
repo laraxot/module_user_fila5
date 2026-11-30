@@ -1,38 +1,70 @@
 ---
-title: "User Module Documentation"
+title: "User — documentazione"
 type: documentation
-tags: [module, documentation]
-created: 2026-06-05
-updated: 2026-07-27
+status: active
+qmd: "user module documentation authentication authorization roles teams tenants"
 ---
 
-# Modulo User - Documentazione Completa
+# Documentazione del modulo User
 
-## Overview
+User fornisce capacità riusabili di identità, autenticazione,
+autorizzazione, team, tenant, OAuth e gestione dei dispositivi. Questa
+documentazione è volutamente agnostica: il progetto ospitante definisce
+profili verticali, branding, ruoli applicativi e pagine pubbliche.
 
-Il modulo **User** gestisce l'autenticazione, l'autorizzazione e la gestione utenti completa nel sistema [PROJECT_NAME] platform.
+## Ingresso rapido
 
-## Funzionalità Principali
+| Area | Documento |
+| --- | --- |
+| Indice curato | [index.md](./index.md) |
+| Manuali per ruolo | [manuals/](./manuals/) |
+| Decisioni architetturali | [adr/README.md](./adr/README.md) |
+| Contratti delle Action | [contracts/README.md](./contracts/README.md) |
+| Story attive | [stories/](./stories/) |
+| Documenti storici | [archive/docs-legacy/](../archive/docs-legacy/) |
 
-### Autenticazione
-- Login multi-tenant
-- Gestione sessioni sicure
-- Two-factor authentication (opzionale)
+<<<<<<< .merge_file_8CFzQ0
+## Manuali
+=======
 
-### Autorizzazione
-- RBAC (Role-Based Access Control) via Spatie Permission
-- Teams e Tenant isolation
-- Policy Filament integrate
+Regole sui nomi: kebab-case, **nessuna data nel nome** di file o cartelle (la data va nel frontmatter `created:`/`updated:`).
+>>>>>>> .merge_file_xPGx0J
 
-### Modelli
+- [Utente front office](./manuals/manuale-utente-frontoffice.md)
+- [Utente completo](./manuals/manuale-utente.md)
+- [Admin](./manuals/manuale-admin.md)
+- [Super admin](./manuals/manuale-super-admin.md)
+- [Altre figure](./manuals/manuale-altre-figure.md)
 
-```php
-// User base model
-Modules\User\Models\User extends BaseModel
+## Confini del modulo
 
-// Team management
-Modules\User\Models\Team
+User gestisce:
 
+- account, identità, login, logout, verifica email e recupero password;
+- ruoli, permessi e policy;
+- team, inviti e contesto tenant;
+- OAuth/Passport e provider Socialite configurabili dall'host;
+- log di autenticazione, dispositivi e sessioni;
+- risorse Filament per gli utenti autorizzati.
+
+Non gestisce il dominio operativo del progetto che lo installa. Un profilo
+verticale, un dipendente, un cittadino o un altro tipo di attore devono essere
+definiti dall'applicazione ospitante e collegati tramite contratti stabili.
+
+## Regole di manutenzione
+
+- Una promessa di un'Action vive in `contracts/`.
+- Una decisione irreversibile vive in `adr/`.
+- Il lavoro in corso vive in `stories/`.
+- Non duplicare qui documentazione del progetto ospitante.
+- Prima di aggiungere un Markdown cercare l'indice esistente e mantenere il
+  limite di 100 file `.md` ricorsivi in `docs/`.
+
+## Verifica
+
+<<<<<<< .merge_file_8CFzQ0
+Dal progetto Laravel host:
+=======
 // Tenant isolation
 Modules\User\Models\Tenant
 ```
@@ -64,6 +96,17 @@ In compliance with the [Global Rule](../../../../docs/wiki/rules/module-root-php
 - **app/**: Home for all PHP functional code (mapped via PSR-4).
 - **database/**: Strictly lowercase for migrations/factories/seeders.
 
+### PHPStan — dove guardare (DRY)
+
+| Ruolo | Path |
+|-------|------|
+| Procedura / saturazione host | [11-phpstan.md](../../../../bashscripts/docs/prompts/11-phpstan.md) |
+| Story zero errori User | [stories/phpstan-zero-errors-user.story.md](./stories/phpstan-zero-errors-user.story.md) |
+
+| Snapshot compliance | [phpstan-compliance.md](./phpstan-compliance.md) |
+| Decine di `phpstan-*.md` in docs/ | **storici** — non SSoT; non aggiungere file con date nel nome |
+
+Memoria: `php -d memory_limit=-1 ./vendor/bin/phpstan analyse [target] --memory-limit=-1` (da `laravel/`). Non lanciare `analyse Modules` se host saturo.
 ### PHPStan Memory Management
 Per evitare crash dei parallel workers su analisi massive, usare sempre:
 `php -d memory_limit=-1 ./vendor/bin/phpstan analyse [target] --memory-limit=-1`
@@ -97,7 +140,7 @@ Rule: never commit files with conflict markers. Fix immediately when found.
 ## Requisiti
 
 - PHP 8.3+
-- Laravel 11/12
+- Laravel 13
 - Spatie Laravel Permission
 - Filament v5
 
@@ -105,7 +148,7 @@ Rule: never commit files with conflict markers. Fix immediately when found.
 ## Standard Rules & Workflow
 
 - [[BMAD Method](../../../../docs/wiki/concepts/bmad-method.md)]
-- [[Context Engineering](../../../../docs/wiki/concepts/context-engineering.md)]
+- [[Context Engineering](../../../../bashscripts/ai/wiki/concepts/context-token-optimization.md#context-engineering)]
 - [[LLM Wiki Governance](../../../../docs/wiki/concepts/llm-wiki-governance.md)]
 
 ## Documentation
@@ -1217,6 +1260,7 @@ See [roadmap.md](./roadmap.md) for details.
 - [Laravel Authorization](https://laravel.com/docs/12.x/authorization)
 - [Spatie Permission](https://spatie.be/docs/laravel-permission)
 - [Laravel Sanctum](https://laravel.com/docs/12.x/sanctum)
+- [Filament Authentication](https://filamentphp.com/docs/5.x/users/overview)
 - [Filament Authentication](https://filamentphp.com/docs/4.x/panels/users)
 
 ---
@@ -2160,164 +2204,12 @@ Event::listen(UserLoggedIn::class, function ($event) {
 - **Critical Components**: 95%+
 
 ### Running Tests
+>>>>>>> .merge_file_xPGx0J
 
 ```bash
-# All User module tests
+./vendor/bin/phpstan analyse Modules/User
 ./vendor/bin/pest Modules/User
-
-# Authentication tests
-./vendor/bin/pest Modules/User/tests/Feature/AuthenticationTest.php
-
-# Permission tests
-./vendor/bin/pest Modules/User/tests/Feature/PermissionTest.php
-
-# With coverage
-./vendor/bin/pest Modules/User --coverage --min=90
 ```
 
-### Test Examples
-
-#### Authentication Test
-```php
-test('user can login with valid credentials', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password'),
-    ]);
-
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'password',
-    ]);
-
-    $response->assertRedirect('/dashboard');
-    $this->assertAuthenticatedAs($user);
-});
-```
-
-#### Permission Test
-```php
-test('user with permission can perform action', function () {
-    $user = User::factory()->create();
-    $user->givePermissionTo('edit-posts');
-
-    $this->actingAs($user);
-
-    expect($user->can('edit-posts'))->toBeTrue();
-});
-```
-
-#### Team Test
-```php
-test('user can switch teams', function () {
-    $user = User::factory()->create();
-    $team1 = Team::factory()->create();
-    $team2 = Team::factory()->create();
-
-    $user->teams()->attach([$team1->id, $team2->id]);
-    $user->switchTeam($team2);
-
-    expect($user->currentTeam->id)->toBe($team2->id);
-});
-```
-
----
-
-## 📚 Documentation Index
-
-### Architecture
-- [User Model Architecture](./architecture/user-model.md) - User model design
-- [Permission System](./architecture/permission-system.md) - RBAC architecture
-- [Multi-Tenancy](./architecture/multi-tenancy.md) - Tenant isolation
-- [Team System](./architecture/teams.md) - Team collaboration
-
-### Authentication
-- [Authentication Flow](./auth/authentication-flow.md) - Login/logout process
-- [OAuth Integration](./auth/oauth.md) - Social login setup
-- [SSO Integration](./auth/sso.md) - Single Sign-On
-- [Two-Factor Auth](./auth/2fa.md) - 2FA implementation
-
-### Authorization
-- [Roles & Permissions](./authorization/roles-permissions.md) - RBAC guide
-- [Policies](./authorization/policies.md) - Policy-based authorization
-- [Permission Checking](./authorization/checking.md) - How to check permissions
-
-### Development
-- [Creating User Types](./development/user-types.md) - STI implementation
-- [Custom Authentication](./development/custom-auth.md) - Custom auth methods
-- [API Integration](./development/api.md) - API usage guide
-
-### Security
-- [Security Best Practices](./security/best-practices.md) - Security guidelines
-- [Password Policies](./security/passwords.md) - Password requirements
-- [Audit Logging](./security/audit-log.md) - Security audit trail
-
-### Troubleshooting
-- [Common Issues](./troubleshooting/common-issues.md) - Frequently encountered problems
-- [Login Component Troubleshooting](./troubleshooting-login-component.md) - Login widget issues
-- [FAQ](./troubleshooting/faq.md) - Frequently asked questions
-
----
-
-## 🔄 Recent Updates
-
-### v2.5.0 - 2025-12-05
-- **Added**: Laravel 12 compatibility
-- **Added**: Filament 4 support
-- **Fixed**: Merge conflicts in EditProfile and PasswordResetConfirmWidget
-- **Improved**: PHPStan Level 10 compliance
-
-### v2.4.0 - 2025-11-04
-- **Added**: Device management features
-- **Added**: Enhanced authentication logging
-- **Fixed**: File locking pattern implementation
-- **Improved**: Security alert widgets
-
-See [CHANGELOG.md](./CHANGELOG.md) for full history.
-
----
-
-## 🗺️ Roadmap
-
-### Next Release (v2.6.0)
-- [ ] Enhanced two-factor authentication
-- [ ] Biometric authentication support
-- [ ] Advanced session management
-- [ ] WebAuthn integration
-
-### Future Plans
-- Passwordless authentication
-- Magic link login
-- Social login enhancements
-- Advanced audit reporting
-
-See [roadmap.md](./roadmap.md) for details.
-
----
-
-## 📖 Related Documentation
-
-### Internal Modules
-- [Xot Module](../../Xot/docs/README.md) - Core foundation
-- [Activity Module](../../Activity/docs/README.md) - Activity tracking
-- [Lang Module](../../Lang/docs/README.md) - Translations
-- [Tenant Module](../../Tenant/docs/README.md) - Enhanced tenancy
-
-### Project Documentation
-- [CLAUDE.md](../../../claude.md) - Project architecture
-- [Security Guidelines](../../../../docs/SECURITY.md)
-
-### External Resources
-- [Laravel Authentication](https://laravel.com/docs/12.x/authentication)
-- [Laravel Authorization](https://laravel.com/docs/12.x/authorization)
-- [Spatie Permission](https://spatie.be/docs/laravel-permission)
-- [Laravel Sanctum](https://laravel.com/docs/12.x/sanctum)
-- [Filament Authentication](https://filamentphp.com/docs/4.x/panels/users)
-
----
-
-**Module**: User (Authentication & Authorization)
-**Version**: 2.5.0
-**Framework**: Laravel 12 + Filament 4
-**PHPStan**: Level 10 ✅
-**Test Coverage**: 88%+ ✅
-**Security**: OWASP Compliant ✅
+Per i contratti e gli indici Markdown, verificare anche i link relativi e la
+coerenza con il codice owner.

@@ -26,7 +26,7 @@ Questa documentazione descrive la relazione many-to-many tra utenti e team nel m
 
 ## Collegamenti
 - [Documentazione generale sulle migrazioni](mdc:../../../../docs/database-migrations.md)
-- [Best practice XotBaseMigration](mdc:../../xot/docs/migrations.md)
+- [Best practice XotBaseMigration](migrations.md)
 
 ---
 

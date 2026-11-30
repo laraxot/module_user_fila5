@@ -186,8 +186,8 @@ return [
             'error' => 'Errore durante il caricamento dei documenti',
         ],
         'register' => [
-            'icon' => 'register',
             'label' => 'Registrati',
+            'icon' => 'register',
         ],
         'profile' => [
             'icon' => 'profile',

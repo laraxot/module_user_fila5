@@ -21,19 +21,7 @@ related:
 # Analisi Corretta del File logout.blade.php
 
 ## Collegamenti correlati
-<<<<<<< .merge_file_dR5Nlk
-<<<<<<< .merge_file_CODV4Y
-- [README modulo User](./readme.md)
-=======
 - [README modulo User](./README.md)
->>>>>>> .merge_file_Pe7HC4
-=======
-<<<<<<< .merge_file_R3gxGH
-- [README modulo User](./readme.md)
-=======
-- [README modulo User](./README.md)
->>>>>>> .merge_file_2XkVMv
->>>>>>> .merge_file_g7AHFu
 - [Volt Folio Logout](./volt-folio-logout-2.md)
 - [Auth Pages Implementation](./auth-pages-implementation.md)
 - [Logout Blade Implementation](./logout-blade-implementation-2.md)
@@ -108,7 +96,7 @@ try {
                    class="flex-1 flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                     {{ __('Annulla') }}
                 </a>
-                
+
                 <form action="{{ url()->current() }}" method="post" class="flex-1">
                     @csrf
                     <button type="submit"

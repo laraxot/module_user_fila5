@@ -14,17 +14,7 @@ Documentation for `user` module categorized as **integrations**.
 ## Files
 
 - [`00-index.md`](./00-index.md)
-<<<<<<< .merge_file_lD7tyJ
-<<<<<<< .merge_file_jTpc1K
-=======
 - [`00-index.md`](./00-index.md)
->>>>>>> .merge_file_bgW6Qz
-=======
-<<<<<<< .merge_file_uuV2jd
-=======
-- [`00-index.md`](./00-index.md)
->>>>>>> .merge_file_pTVASc
->>>>>>> .merge_file_ZYJ04A
 - [`2fa-guide.md`](./2fa-guide.md)
 - [`2fa.md`](./2fa.md)
 - [`API.md`](./API.md)
@@ -51,25 +41,10 @@ Documentation for `user` module categorized as **integrations**.
 - [`PHPSTAN_FIX_PLAN.md`](./PHPSTAN_FIX_PLAN.md)
 - [`PHPSTAN_L10.md`](./PHPSTAN_L10.md)
 - [`PHPSTAN_STATUS.md`](./PHPSTAN_STATUS.md)
-<<<<<<< .merge_file_lD7tyJ
-<<<<<<< .merge_file_jTpc1K
-=======
-<<<<<<< .merge_file_uuV2jd
->>>>>>> .merge_file_ZYJ04A
-- [`PRODUCT_LAUNCH_PLAN.md`](./PRODUCT_LAUNCH_PLAN.md)
-- [`PRODUCT_STRATEGY.md`](./PRODUCT_STRATEGY.md)
-- [`PROJECT-STRUCTURE.md`](./project-structure.md)
-- [`QMD-SETUP.md`](./QMD-SETUP.md)
-=======
 - [`product_launch_plan.md`](./product_launch_plan.md)
 - [`product_strategy.md`](./product_strategy.md)
 - [`project-structure.md`](./project-structure.md)
 - [`qmd-setup.md`](./qmd-setup.md)
-<<<<<<< .merge_file_lD7tyJ
->>>>>>> .merge_file_bgW6Qz
-=======
->>>>>>> .merge_file_pTVASc
->>>>>>> .merge_file_ZYJ04A
 - [`QUALITY_STATUS.md`](./QUALITY_STATUS.md)
 - [`query-optimization-analysis.md`](./query-optimization-analysis.md)
 - [`QUERY_OPTIMIZATION_ANALYSIS.md`](./QUERY_OPTIMIZATION_ANALYSIS.md)
@@ -80,7 +55,7 @@ Documentation for `user` module categorized as **integrations**.
 - [`sprint_planning.md`](./sprint_planning.md)
 - [`SSO-PROVIDERS-IMPLEMENTATION.md`](./SSO-PROVIDERS-IMPLEMENTATION.md)
 - [`SSO_PROVIDERS_IMPLEMENTATION.md`](./SSO_PROVIDERS_IMPLEMENTATION.md)
-- [`testing.md`](./testing.md)
+- [`TESTING.md`](../../../TESTING.md)
 - [`TIMESTAMPS_RULE.md`](./TIMESTAMPS_RULE.md)
 - [`TRANSLATION_KEY_PROTOTYPE.md`](./TRANSLATION_KEY_PROTOTYPE.md)
 - [`user_research.md`](./user_research.md)
@@ -145,7 +120,7 @@ Documentation for `user` module categorized as **integrations**.
 - [`charts-implementation.md`](./charts-implementation.md)
 - [`cms-link.md`](./cms-link.md)
 - [`cms_link.md`](./cms_link.md)
-- [`code-conventions.md`](./code-conventions.md)
+- [`code-conventions.md`](../../../code-conventions.md)
 - [`code-optimization-analysis.md`](./code-optimization-analysis.md)
 - [`code-optimization.md`](./code-optimization.md)
 - [`code-quality-analysis.md`](./code-quality-analysis.md)
@@ -159,21 +134,8 @@ Documentation for `user` module categorized as **integrations**.
 - [`code_quality_analysis.md`](./code_quality_analysis.md)
 - [`codebase-overview.md`](./codebase-overview.md)
 - [`codex-error-fix.md`](./codex-error-fix.md)
-<<<<<<< .merge_file_lD7tyJ
-<<<<<<< .merge_file_jTpc1K
-=======
-<<<<<<< .merge_file_uuV2jd
->>>>>>> .merge_file_ZYJ04A
 - [`component-verification-rules.md`](./component-verification-rules.md)
 - [`component-verification-rules.md`](./component-verification-rules.md)
-=======
-- [`component-verification-rules.md`](./component-verification-rules.md)
-- [`component-verification-rules.md`](./component-verification-rules.md)
-<<<<<<< .merge_file_lD7tyJ
->>>>>>> .merge_file_bgW6Qz
-=======
->>>>>>> .merge_file_pTVASc
->>>>>>> .merge_file_ZYJ04A
 - [`component-verification.md`](./component-verification.md)
 - [`component_verification_rules.md`](./component_verification_rules.md)
 - [`composer-dependencies.md`](./composer-dependencies.md)
@@ -252,7 +214,7 @@ Documentation for `user` module categorized as **integrations**.
 - [`folio-volt-best-practices.md`](./folio-volt-best-practices.md)
 - [`fullcalendar-scheduler-documentation-summary-3.md`](./fullcalendar-scheduler-documentation-summary-3.md)
 - [`fullcalendar-scheduler-documentation-summary.md`](./fullcalendar-scheduler-documentation-summary.md)
-- [`fullcalendar-scheduler-license-key-invalid.md`](./fullcalendar-scheduler-license-key-invalid.md)
+- [`fullcalendar-scheduler-license-key-invalid.md`](../../../fullcalendar-scheduler-license-key-invalid.md)
 - [`fullcalendar-scheduler-license-troubleshooting.md`](./fullcalendar-scheduler-license-troubleshooting.md)
 - [`fullcalendar-scheduler-license.md`](./fullcalendar-scheduler-license.md)
 - [`fullcalendar-scheduler-quick-reference-3.md`](./fullcalendar-scheduler-quick-reference-3.md)
@@ -325,7 +287,7 @@ Documentation for `user` module categorized as **integrations**.
 - [`jss.md`](./jss.md)
 - [`label-hardcoded-prevention.md`](./label-hardcoded-prevention.md)
 - [`label_hardcoded_prevention.md`](./label_hardcoded_prevention.md)
-- [`lang-link-3.md`](./lang-link-3.md)
+- [`lang-link-3.md`](../../../lang-link-3.md)
 - [`lang-link.md`](./lang-link.md)
 - [`lang_link.md`](./lang-link.md)
 - [`laravel-13-upgrade.md`](./laravel-13-upgrade.md)
