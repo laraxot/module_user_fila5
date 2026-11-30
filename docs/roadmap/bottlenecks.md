@@ -165,15 +165,7 @@ related:
 * [bottlenecks.md](../../../xot/docs/bottlenecks.md)
 * [bottlenecks.md](../../../xot/docs/performance/bottlenecks.md)
 * [bottlenecks.md](../../../xot/docs/roadmap/bottlenecks.md)
-<<<<<<< HEAD
-* [bottlenecks.md](bottlenecks.md)
-=======
-<<<<<<< HEAD
-* [bottlenecks.md](../../../user/docs/roadmap/bottlenecks.md)
-=======
-* [bottlenecks.md](bottlenecks.md)
->>>>>>> laraxot/dev
->>>>>>> laraxot/dev
+* [bottlenecks.md](../../../User/docs/roadmap/bottlenecks.md)
 * [bottlenecks.md](../../../ui/docs/roadmap/bottlenecks.md)
 * [bottlenecks.md](../../../Lang/docs/performance/bottlenecks.md)
 * [bottlenecks.md](../../../Job/docs/performance/bottlenecks.md)

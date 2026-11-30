@@ -70,19 +70,11 @@ return [
         'roles' => [
             'label' => 'Ruoli',
         ],
-<<<<<<< .merge_file_K4er2Y
-        'name' => [
-            'label' => 'Nome visualizzato',
-            'placeholder' => 'name',
-            'helper_text' => 'Il nome mostrato nel sito e nei pannelli.',
-            'description' => 'name',
-=======
         'is_active' => [
             'label' => 'Attivo',
         ],
         'updated_at' => [
             'label' => 'Aggiornato il',
->>>>>>> .merge_file_FTfCfG
         ],
     ],
     'actions' => [
@@ -103,13 +95,8 @@ return [
             'label' => '',
         ],
         'worker' => [
-<<<<<<< .merge_file_K4er2Y
-            'label' => 'worker',
-            'heading' => 'worker',
-=======
             'label' => 'Lavoratore',
             'heading' => 'Lavoratore',
->>>>>>> .merge_file_FTfCfG
         ],
     ],
 ];

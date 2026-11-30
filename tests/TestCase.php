@@ -14,10 +14,7 @@ use Filament\Schemas\Schema as FilamentSchema;
 use Filament\Widgets\Widget;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel;
-<<<<<<< .merge_file_GE2Zvl
-=======
 use Illuminate\Database\DatabaseManager;
->>>>>>> .merge_file_wKvWbg
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\DatabaseTransactions;

@@ -1,10 +1,5 @@
 ---
-<<<<<<< .merge_file_u6NvmC
-<<<<<<< HEAD
-title: "Architecture Decision Records"
-=======
 title: "ADR — modulo User"
->>>>>>> .merge_file_JFrRSz
 type: index
 module: User
 tags: [adr, decisioni, user, autenticazione]
@@ -16,56 +11,11 @@ qmd: "User ADR architecture decision record MADR formato decisioni identità ruo
 
 # ADR del modulo User
 
-<<<<<<< .merge_file_u6NvmC
-Il **perche'** delle scelte di questo pacchetto: una decisione per file, con le alternative scartate.
-Il nome del file e' l'argomento, senza date ne' numeri (la data sta nella frontmatter).
-=======
-title: "ADR — modulo User"
-type: index
-tags: [adr, decisioni, user, autenticazione]
-created: 2026-11-18
-updated: 2026-11-24
----
-
-# ADR del modulo User
-
-Il **perché** delle scelte di autenticazione e identità: come si riconosce un utente che entra con SPID/CIE, dove si blocca un account cancellato, come si frenano i moduli aperti agli anonimi, perché l'audit degli accessi non può rompere il login, chi possiede la pagina di login del front office e chi possiede identità, ruoli e team.
-
-Leggili prima di toccare `app/Actions/Auth/*`, i widget di login/registrazione o il provider utenti, e prima di "semplificare" un controllo che sembra ridondante.
-
-## Metodo Harness
-
-Scrivere un ADR solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Un ADR deve rendere leggibili contesto, driver, alternative, decisione, conseguenze e una conferma ripetibile; non e' un diario ne' una spiegazione retroattiva inventata.
-
-Le decisioni vanno verificate contro codice e test correnti. Una modifica sostanziale crea un nuovo ADR e collega il precedente come `superseded` o `deprecated`.
-
-Il nome del file e' l'argomento in kebab-case, senza date ne' numeri (la data sta nella frontmatter). Questo README e' l'unico indice della cartella: ogni ADR compare qui come `[titolo](file.md)`.
-
-Regola canonica del formato: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md); standard condivisi: [Xot ADR](../../../Xot/docs/adr/README.md).
->>>>>>> laraxot/dev
-=======
-Il **perché** delle scelte di autenticazione e identità: come si riconosce un utente che entra con SPID/CIE, dove si blocca un account cancellato, come si frenano i moduli aperti agli anonimi, perché l'audit degli accessi non può rompere il login, chi possiede la pagina di login del front office e chi possiede identità, ruoli e team.
->>>>>>> .merge_file_JFrRSz
+Il **perché** delle scelte di autenticazione e identità: come si riconosce un utente che entra con SPID/CIE, dove si blocca un account cancellato, come si frenano i moduli aperti agli anonimi, perché l'audit degli accessi non può rompere il login, chi possiede la pagina di login del front office e chi possiede identità, ruoli e team. Una decisione per file, con le alternative scartate.
 
 Leggili prima di toccare `app/Actions/Auth/*`, i widget di login/registrazione o il provider utenti, e prima di «semplificare» un controllo che sembra ridondante. Cosa promettono le singole Action: [contratti](../contracts/README.md).
 
-<<<<<<< .merge_file_u6NvmC
-```markdown
----
-title: "ADR — <decisione in una riga>"
-type: decision
-<<<<<<< HEAD
-status: accepted | superseded | deprecated
-=======
-status: proposed | accepted | superseded | deprecated
->>>>>>> laraxot/dev
-created: AAAA-MM-GG
-updated: AAAA-MM-GG
-issues: []
----
-=======
 ## Metodo
->>>>>>> .merge_file_JFrRSz
 
 Un ADR solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Non è un diario né una spiegazione retroattiva. Una modifica sostanziale crea un nuovo ADR e segna il vecchio `superseded` (con `superseded_by`).
 Il nome del file è `NNNN-argomento-in-kebab-case.md`, senza date (la data sta nella frontmatter): lo impone `Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`. Intestazioni in italiano, imposte da `PackagesHaveContractsAndAdrTest.php`.
@@ -73,18 +23,21 @@ Regola canonica: [action-behavioral-contract](../../../Xot/docs/rules/action-beh
 
 ## Formato
 
-<<<<<<< .merge_file_u6NvmC
-<<<<<<< HEAD
-=======
+```markdown
+---
+title: "ADR — <decisione in una riga>"
+type: decision
+status: proposed | accepted | superseded | deprecated
+created: AAAA-MM-GG
+updated: AAAA-MM-GG
+issues: []
+---
+```
+
+Frontmatter: `title`, `type: decision`, `status` (`proposed`, `accepted`, `superseded`, `deprecated`), `superseded_by` se superato, `created`, `updated`, `module`, `decision-makers`. Sezioni `##` in quest'ordine:
+
 ## Driver
 Facoltativa: vincoli, rischi e obiettivi che pesano sulla scelta.
-
->>>>>>> laraxot/dev
-## Decisione
-Cosa si fa, in concreto, e dove sta nel codice.
-=======
-Frontmatter: `title`, `type: decision`, `status` (`proposed`, `accepted`, `superseded`, `deprecated`), `superseded_by` se superato, `created`, `updated`, `module`, `decision-makers`. Sezioni `##` in quest'ordine:
->>>>>>> .merge_file_JFrRSz
 
 1. `Contesto`: fatti, vincoli e la domanda.
 2. `Driver della decisione`.
@@ -93,14 +46,18 @@ Frontmatter: `title`, `type: decision`, `status` (`proposed`, `accepted`, `super
 5. `Conseguenze`: buone e cattive.
 6. `Conferma`: come si controlla che il codice rispetti la decisione (test con percorso che esiste, comando eseguibile da `laravel/`, o regola di review). Se non c'è un controllo automatico lo dice: «Nessuna conferma automatica oggi; proposta: …».
 
-<<<<<<< .merge_file_u6NvmC
 ## Conseguenze
 Pro, contro, debito che resta, cosa misurare. Chi cambia la decisione scrive un nuovo ADR e segna questo `superseded`.
-<<<<<<< HEAD
-```
-=======
+
 Se il codice di oggi contraddice l'ADR si aggiunge `## Stato attuale` con ciò che il codice fa davvero (file e riga); la storia non si riscrive.
->>>>>>> .merge_file_JFrRSz
+
+## Conferma
+Facoltativa: controllo ripetibile (test, guard source-level, review). La presenza dell'ADR non prova l'implementazione.
+
+## Verifica
+Comandi e test che esistono davvero; i path `Modules/...php` citati devono esistere.
+
+Almeno un ADR per pacchetto e' "sostanziale": ha anche `## Driver` e `## Conferma`.
 
 ## Decisioni
 
@@ -132,6 +89,15 @@ Se il codice di oggi contraddice l'ADR si aggiunge `## Stato attuale` con ciò c
 
 Le decisioni precedenti in formato libero sono state eliminate come file stale
 (`.deprecated.md.old`) nella bonifica docs del 2026-11-26; la storia resta in git.
+Le decisioni precedenti in formato libero, non ancora ADR:
+
+- [contracts-and-lang-backup-archival](../wiki/decisions/contracts-and-lang-backup-archival.md)
+- [contracts-and-lang-backup-archival.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
+- [contracts-and-lang-backup-archival-](../wiki/decisions/contracts-and-lang-backup-archival-.md)
+- [contracts-and-lang-backup-archival-.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-.deprecated.md)
+- [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-30.md)
+- [contracts-and-lang-backup-archival-30.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-30.deprecated.md)
+- [archiviazione orfani (ponytail audit)](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
 
 ## Riferimenti
 
@@ -143,46 +109,7 @@ Le decisioni precedenti in formato libero sono state eliminate come file stale
 
 Questo indice appartiene a **module_user_fila5**: ogni decisione su codice, dominio o tema va nell'ADR del package owner; il root registra soltanto i vincoli di composizione. Un ADR richiede una scelta reale con alternative e conseguenze, più una **Conferma** ripetibile (oppure la dichiarazione esplicita che manca). Non creare ADR fittizi per riempire un indice.
 
-<<<<<<< .merge_file_u6NvmC
-- [contracts-and-lang-backup-archival-.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-.deprecated.md)
-- [contracts-and-lang-backup-archival-](../wiki/decisions/contracts-and-lang-backup-archival-.md)
-- [contracts-and-lang-backup-archival-30.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-30.deprecated.md)
-- [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
-- [contracts-and-lang-backup-archival.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
-- [contracts-and-lang-backup-archival](../wiki/decisions/contracts-and-lang-backup-archival.md)
-=======
-
-## Conferma
-Facoltativa: controllo ripetibile (test, guard source-level, review). La presenza dell'ADR non prova l'implementazione.
-
-## Verifica
-Comandi e test che esistono davvero; i path `Modules/...php` citati devono esistere.
-```
-
-Almeno un ADR per pacchetto e' "sostanziale": ha anche `## Driver` e `## Conferma`.
-
-## Decisioni
-
-- [L'utente SPID/CIE si riconosce dal codice fiscale](digital-identity-upsert-by-fiscal-code.md) — CF prima, email solo se verificata, segnaposto `@noemail.local`.
-- [L'account cancellato si blocca nel provider utenti](deleted-account-blocked-in-user-provider.md) — filtro `deleted_at` nel provider, niente `SoftDeletes`, token revocati.
-- [Freno per IP ed email prima di validare](auth-submission-throttle-before-validation.md) — registrazione e recupero password contano ogni invio, chiavi hashate.
-- [Il registro degli accessi non rompe mai il login](authentication-log-never-breaks-login.md) — connessione `user`, tabella assente = warning.
-- [La pagina login del front office segue il tema](frontoffice-login-page-ownership.md) — logica nel `LoginWidget`, resa del tema attivo, fallback del modulo che monta lo stesso widget.
-- [User possiede identità, ruoli e team](user-owns-identity-and-roles.md) — gli altri moduli usano policy e contratti User.
-
-## Decisioni precedenti (formato libero, non ancora ADR)
-
-- [contracts-and-lang-backup-archival](../wiki/decisions/contracts-and-lang-backup-archival.md)
-- [contracts-and-lang-backup-archival.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
-- [contracts-and-lang-backup-archival-](../wiki/decisions/contracts-and-lang-backup-archival-.md)
-- [contracts-and-lang-backup-archival-.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-.deprecated.md)
-- [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-30.md)
-- [contracts-and-lang-backup-archival-30.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-30.deprecated.md)
-- [archiviazione orfani (ponytail audit)](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
->>>>>>> laraxot/dev
-=======
 - [Confine LaravelDay/harness Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/adr/0042-laravel-day-harness-adoption-boundary.md); [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md).
 - **BMAD**: la story owner-local conserva `scope`, `must_not_change`, `evidence`, `approval_required` nei cambi rischiosi.
 - **ECC**: nessun marker di merge; distinguere la prova eseguita dal semplice riferimento a un test; se la conferma non è disponibile segnare `non eseguita`.
 - **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie degli ADR. [Runbook](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md) · [Rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
->>>>>>> .merge_file_JFrRSz

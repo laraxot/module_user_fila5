@@ -149,18 +149,8 @@ Related:
 
 ## Related Documentation
 
-<<<<<<< .merge_file_iJtJlD
-<<<<<<< HEAD
-- [Project Wiki Integration](../../docs/wiki/README.md)
-- [Project Wiki Agent Instructions](../../docs/wiki/AGENTS.md)
-=======
 - [Project Wiki Integration](../wiki/readme.md)
 - [Project Wiki Agent Instructions](../wiki/agents.md)
->>>>>>> laraxot/dev
-=======
-- [Project Wiki Integration](../wiki/readme.md)
-- [Project Wiki Agent Instructions](../wiki/agents.md)
->>>>>>> .merge_file_zUnMHM
 - [Module Documentation](../README.md)
 
 
@@ -305,14 +295,6 @@ Related:
 
 ## Related Documentation
 
-<<<<<<< .merge_file_iJtJlD
-<<<<<<< HEAD
-- [Project Wiki Integration](../../docs/wiki/README.md)
-=======
 - [Project Wiki Integration](../wiki/readme.md)
->>>>>>> laraxot/dev
-=======
-- [Project Wiki Integration](../wiki/readme.md)
->>>>>>> .merge_file_zUnMHM
 - [Project Wiki Agent Instructions](../../docs/wiki/agents.md)
 - [Module Documentation](../README.md)

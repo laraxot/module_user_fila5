@@ -1,4 +1,3 @@
-<<<<<<< .merge_file_LwBjVG
 ---
 title: "Index"
 module: User
@@ -7,8 +6,6 @@ status: active
 updated: '2026-11-23'
 ---
 
-=======
->>>>>>> .merge_file_pCma24
 # Documentation Index
 
 ## -integration
@@ -30,15 +27,12 @@ updated: '2026-11-23'
 - [sso.md](./-integration/sso.md)
 - [stats.md](./-integration/stats.md)
 - [tailwind.md](./-integration/tailwind.md)
-<<<<<<< .merge_file_LwBjVG
 - [terms-and-conditions-1.md](./-integration/terms-and-conditions.md)
 - [terms-and-conditions-2.md](./-integration/terms-and-conditions.md)
 - [terms-and-conditions.md](./-integration/terms-and-conditions.md)
 - [tips.md](./-integration/tips.md)
 - [two-factor-1.md](./-integration/two-factor.md)
 - [two-factor-2.md](./-integration/two-factor.md)
-=======
->>>>>>> .merge_file_pCma24
 - [terms-and-conditions-1.md](./-integration/terms-and-conditions-1.md)
 - [terms-and-conditions-2.md](./-integration/terms-and-conditions-2.md)
 - [terms-and-conditions.md](./-integration/terms-and-conditions.md)
@@ -78,7 +72,6 @@ updated: '2026-11-23'
 ## archive
 
 - [actions-path-convention.md](./archive/actions-path-convention.md)
-<<<<<<< .merge_file_LwBjVG
 - [actions-structure-1.md](./archive/actions-structure.md)
 - [actions-structure.md](./archive/actions-structure.md)
 - [architecture-rules.md](./archive/architecture-rules.md)
@@ -97,8 +90,6 @@ updated: '2026-11-23'
 - [auth-widgets-view-namespaces-1.md](./archive/auth-widgets-view-namespaces.md)
 - [auth-widgets-view-namespaces.md](./archive/auth-widgets-view-namespaces.md)
 - [avatar-implementation-1.md](./archive/avatar-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [actions-structure-1.md](./archive/actions-structure-1.md)
 - [actions-structure.md](./archive/actions-structure.md)
 - [architecture-rules.md](./archive/architecture-rules.md)
@@ -154,7 +145,6 @@ updated: '2026-11-23'
 - [filament-4x-compatibility.md](./archive/filament-4x-compatibility.md)
 - [filament-components-reference.md](./archive/filament-components-reference.md)
 - [filament-errors.md](./archive/filament-errors.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-namespace-rules-1.md](./archive/filament-namespace-rules.md)
 - [filament-namespace-rules.md](./archive/filament-namespace-rules.md)
 - [filament-relation-managers-1.md](./archive/filament-relation-managers.md)
@@ -171,8 +161,6 @@ updated: '2026-11-23'
 - [fullcalendar-scheduler-quick-reference-1.md](./archive/fullcalendar-scheduler-quick-reference.md)
 - [fullcalendar-scheduler-quick-reference.md](./archive/fullcalendar-scheduler-quick-reference.md)
 - [generic-user-moderation-strategy-1.md](./archive/generic-user-moderation-strategy.md)
-=======
->>>>>>> .merge_file_pCma24
 - [filament-namespace-rules-1.md](./archive/filament-namespace-rules-1.md)
 - [filament-namespace-rules.md](./archive/filament-namespace-rules.md)
 - [filament-relation-managers-1.md](./archive/filament-relation-managers-1.md)
@@ -202,7 +190,6 @@ updated: '2026-11-23'
 - [hasteams-trait-analysis.md](./archive/hasteams-trait-analysis.md)
 - [hasteams-trait-duplicate-methods-1.md](./archive/hasteams-trait-duplicate-methods-1.md)
 - [hasteams-trait-duplicate-methods.md](./archive/hasteams-trait-duplicate-methods.md)
-<<<<<<< .merge_file_LwBjVG
 - [hasteams-trait-filosofia-e-correzione-completa-1.md](./archive/hasteams-trait-filosofia-e-correzione-completa.md)
 - [hasteams-trait-filosofia-e-correzione-completa.md](./archive/hasteams-trait-filosofia-e-correzione-completa.md)
 - [header-components.md](./archive/header-components.md)
@@ -216,8 +203,6 @@ updated: '2026-11-23'
 - [jetstream-vs-laraxot-philosophy.md](./archive/jetstream-vs-laraxot-philosophy.md)
 - [label-hardcoded-prevention.md](./archive/label-hardcoded-prevention.md)
 - [lang-link-1.md](./archive/lang-link.md)
-=======
->>>>>>> .merge_file_pCma24
 - [hasteams-trait-filosofia-e-correzione-completa-1.md](./archive/hasteams-trait-filosofia-e-correzione-completa-1.md)
 - [hasteams-trait-filosofia-e-correzione-completa.md](./archive/hasteams-trait-filosofia-e-correzione-completa.md)
 - [header-components.md](./archive/header-components.md)
@@ -237,7 +222,6 @@ updated: '2026-11-23'
 - [login-widget-analysis.md](./archive/login-widget-analysis.md)
 - [login-widget-conversion.md](./archive/login-widget-conversion.md)
 - [logout-analysis.md](./archive/logout-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-blade-analysis-1.md](./archive/logout-blade-analysis.md)
 - [logout-blade-analysis.md](./archive/logout-blade-analysis.md)
 - [logout-blade-conclusions-1.md](./archive/logout-blade-conclusions.md)
@@ -265,8 +249,6 @@ updated: '2026-11-23'
 - [logout-implementation-with-laravel-localization.md](./archive/logout-implementation-with-laravel-localization.md)
 - [logout-page-fix.md](./archive/logout-page-fix.md)
 - [logout-page-implementation-1.md](./archive/logout-page-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-blade-analysis-1.md](./archive/logout-blade-analysis-1.md)
 - [logout-blade-analysis.md](./archive/logout-blade-analysis.md)
 - [logout-blade-conclusions-1.md](./archive/logout-blade-conclusions-1.md)
@@ -326,11 +308,7 @@ updated: '2026-11-23'
 - [phpstan-dry-kiss-improvements-2025-10-17.deprecated.md](./archive/phpstan-dry-kiss-improvements-2025-10-17.deprecated.md)
 - [phpstan-dry-kiss-improvements.md](./archive/phpstan-dry-kiss-improvements.md)
 - [phpstan-fixes-.md](./archive/phpstan-fixes-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-1.md](./archive/phpstan-fixes-correzioni-livello-modulo-user.md)
-=======
-- [phpstan-fixes-1.md](./archive/phpstan-fixes-1.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-2.md](./archive/phpstan-fixes-2.md)
 - [phpstan-fixes-2025-10-01.deprecated.md](./archive/phpstan-fixes-2025-10-01.deprecated.md)
 - [phpstan-fixes-2025.md](./archive/phpstan-fixes-2025.md)
@@ -340,7 +318,6 @@ updated: '2026-11-23'
 - [phpstan-relationship-fix.md](./archive/phpstan-relationship-fix.md)
 - [phpstan-roadmap.md](./archive/phpstan-roadmap.md)
 - [profile-management.md](./archive/profile-management.md)
-<<<<<<< .merge_file_LwBjVG
 - [quality-status-11.md](./archive/quality-status.md)
 - [quality-status-2025-11.md](./archive/quality-status-2025-11.md)
 - [query-optimization-analysis.md](./archive/query-optimization-analysis.md)
@@ -352,8 +329,6 @@ updated: '2026-11-23'
 - [registration-widget-update.md](./archive/registration-widget-update.md)
 - [registration-widget.md](./archive/registration-widget.md)
 - [roles-permissions-1.md](./archive/roles-permissions.md)
-=======
->>>>>>> .merge_file_pCma24
 - [quality-status-11.md](./archive/quality-status-11.md)
 - [quality-status-2025-11.md](./archive/quality-status-2025-11.md)
 - [query-optimization-analysis.md](./archive/query-optimization-analysis.md)
@@ -388,7 +363,6 @@ updated: '2026-11-23'
 - [translation-city-field-refactor-2025-08-08.deprecated.md](./archive/translation-city-field-refactor-2025-08-08.deprecated.md)
 - [translation-city-field-refactor.md](./archive/translation-city-field-refactor.md)
 - [translation-keys-rules.md](./archive/translation-keys-rules.md)
-<<<<<<< .merge_file_LwBjVG
 - [updates-12.md](./archive/updates.md)
 - [user-factory-advanced-integration-1.md](./archive/user-factory-advanced-integration.md)
 - [user-factory-advanced-integration.md](./archive/user-factory-advanced-integration.md)
@@ -411,8 +385,6 @@ updated: '2026-11-23'
 - [volt-folio-logout-1.md](./archive/volt-folio-logout.md)
 - [volt-folio-logout-debug.md](./archive/volt-folio-logout-debug.md)
 - [volt-folio-logout-error-1.md](./archive/volt-folio-logout-error.md)
-=======
->>>>>>> .merge_file_pCma24
 - [updates-12.md](./archive/updates-12.md)
 - [user-factory-advanced-integration-1.md](./archive/user-factory-advanced-integration-1.md)
 - [user-factory-advanced-integration.md](./archive/user-factory-advanced-integration.md)
@@ -455,7 +427,6 @@ updated: '2026-11-23'
 - [analysis.md](./archive/historical/analysis.md)
 - [architecture-rules.md](./archive/historical/architecture-rules.md)
 - [auth-blade-structure.md](./archive/historical/auth-blade-structure.md)
-<<<<<<< .merge_file_LwBjVG
 - [auth-components-best-practices-1.md](./archive/historical/auth-components-best-practices-componenti-autenticazione.md)
 - [auth-components-best-practices.md](./archive/historical/auth-components-best-practices.md)
 - [auth-login-implementation-1.md](./archive/historical/auth-login-implementation-implementazione-corretta-pagina.md)
@@ -471,8 +442,6 @@ updated: '2026-11-23'
 - [auth-widgets-view-namespaces.md](./archive/historical/auth-widgets-view-namespaces.md)
 - [authentication-troubleshooting.md](./archive/historical/authentication-troubleshooting.md)
 - [avatar-implementation-1.md](./archive/historical/avatar-implementation-implementazione.md)
-=======
->>>>>>> .merge_file_pCma24
 - [auth-components-best-practices-1.md](./archive/historical/auth-components-best-practices-1.md)
 - [auth-components-best-practices.md](./archive/historical/auth-components-best-practices.md)
 - [auth-login-implementation-1.md](./archive/historical/auth-login-implementation-1.md)
@@ -499,11 +468,7 @@ updated: '2026-11-23'
 - [case-sensitivity-rules.md](./archive/historical/case-sensitivity-rules.md)
 - [chartjs-datalabels-user-integration.md](./archive/historical/chartjs-datalabels-user-integration.md)
 - [charts-implementation.md](./archive/historical/charts-implementation.md)
-<<<<<<< .merge_file_LwBjVG
 - [cms-link-1.md](./archive/historical/cms-link-collegamento-al-modulo.md)
-=======
-- [cms-link-1.md](./archive/historical/cms-link-1.md)
->>>>>>> .merge_file_pCma24
 - [cms-link.md](./archive/historical/cms-link.md)
 - [code-optimization-analysis.md](./archive/historical/code-optimization-analysis.md)
 - [code-quality-analysis.md](./archive/historical/code-quality-analysis.md)
@@ -518,14 +483,11 @@ updated: '2026-11-23'
 - [coverage.md](./archive/historical/coverage.md)
 - [critical-filament-rule-getinfolistschema-string-keys.md](./archive/historical/critical-filament-rule-getinfolistschema-string-keys.md)
 - [cross-database-relations-issue.md](./archive/historical/cross-database-relations-issue.md)
-<<<<<<< .merge_file_LwBjVG
 - [custom-login-1.md](./archive/historical/custom-login-implementazione-personalizzato.md)
 - [custom-login.md](./archive/historical/custom-login.md)
 - [cyclomatic-complexity-report.md](./archive/historical/cyclomatic-complexity-report.md)
 - [database-errors.md](./archive/historical/database-errors.md)
 - [database-issues-1.md](./archive/historical/database-issues-user-module.md)
-=======
->>>>>>> .merge_file_pCma24
 - [custom-login-1.md](./archive/historical/custom-login-1.md)
 - [custom-login.md](./archive/historical/custom-login.md)
 - [cyclomatic-complexity-report.md](./archive/historical/cyclomatic-complexity-report.md)
@@ -540,11 +502,7 @@ updated: '2026-11-23'
 - [doctor-registration-widget.md](./archive/historical/doctor-registration-widget.md)
 - [doctor-registration.md](./archive/historical/doctor-registration.md)
 - [documentation-standards.md](./archive/historical/documentation-standards.md)
-<<<<<<< .merge_file_LwBjVG
 - [dry-kiss-analysis-1.md](./archive/historical/dry-kiss-analysis-modulo-user.md)
-=======
-- [dry-kiss-analysis-1.md](./archive/historical/dry-kiss-analysis-1.md)
->>>>>>> .merge_file_pCma24
 - [dry-kiss-analysis-conflict-018b09.md](./archive/historical/dry-kiss-analysis-conflict-018b09.md)
 - [dry-kiss-analysis-conflict.md](./archive/historical/dry-kiss-analysis-conflict.md)
 - [dry-kiss-analysis.md](./archive/historical/dry-kiss-analysis.md)
@@ -562,11 +520,7 @@ updated: '2026-11-23'
 - [features.md](./archive/historical/features.md)
 - [filament-4-actions-namespace.md](./archive/historical/filament-4-actions-namespace.md)
 - [filament-4-widget-rendering-guide.md](./archive/historical/filament-4-widget-rendering-guide.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-4x-compatibility-1.md](./archive/historical/filament-4x-compatibility-compatibilita-modulo-user.md)
-=======
-- [filament-4x-compatibility-1.md](./archive/historical/filament-4x-compatibility-1.md)
->>>>>>> .merge_file_pCma24
 - [filament-4x-compatibility-conflict.md](./archive/historical/filament-4x-compatibility-conflict.md)
 - [filament-4x-compatibility.md](./archive/historical/filament-4x-compatibility.md)
 - [filament-auth-pages-exceptions.md](./archive/historical/filament-auth-pages-exceptions.md)
@@ -575,13 +529,10 @@ updated: '2026-11-23'
 - [filament-components-reference.md](./archive/historical/filament-components-reference.md)
 - [filament-errors.md](./archive/historical/filament-errors.md)
 - [filament-filters-and-widgets.md](./archive/historical/filament-filters-and-widgets.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-namespace-rules-1.md](./archive/historical/filament-namespace-rules.md)
 - [filament-namespace-rules.md](./archive/historical/filament-namespace-rules.md)
 - [filament-nesting-opportunities.md](./archive/historical/filament-nesting-opportunities.md)
 - [filament-relation-managers-1.md](./archive/historical/filament-relation-managers-modulo-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [filament-namespace-rules-1.md](./archive/historical/filament-namespace-rules-1.md)
 - [filament-namespace-rules.md](./archive/historical/filament-namespace-rules.md)
 - [filament-nesting-opportunities.md](./archive/historical/filament-nesting-opportunities.md)
@@ -597,7 +548,6 @@ updated: '2026-11-23'
 - [final-summary.md](./archive/historical/final-summary.md)
 - [fixes-user-module-phpstan.md](./archive/historical/fixes-user-module-phpstan.md)
 - [folio-volt-best-practices.md](./archive/historical/folio-volt-best-practices.md)
-<<<<<<< .merge_file_LwBjVG
 - [fullcalendar-scheduler-documentation-summary-1.md](./archive/historical/fullcalendar-scheduler-documentation-summary-documentazione-completa.md)
 - [fullcalendar-scheduler-documentation-summary.md](./archive/historical/fullcalendar-scheduler-documentation-summary.md)
 - [fullcalendar-scheduler-license-1.md](./archive/historical/fullcalendar-scheduler-license.md)
@@ -608,8 +558,6 @@ updated: '2026-11-23'
 - [fullcalendar-scheduler-quick-reference.md](./archive/historical/fullcalendar-scheduler-quick-reference.md)
 - [gdpr.md](./archive/historical/gdpr.md)
 - [generic-user-moderation-strategy-1.md](./archive/historical/generic-user-moderation-strategy.md)
-=======
->>>>>>> .merge_file_pCma24
 - [fullcalendar-scheduler-documentation-summary-1.md](./archive/historical/fullcalendar-scheduler-documentation-summary-1.md)
 - [fullcalendar-scheduler-documentation-summary.md](./archive/historical/fullcalendar-scheduler-documentation-summary.md)
 - [fullcalendar-scheduler-license-1.md](./archive/historical/fullcalendar-scheduler-license-1.md)
@@ -628,7 +576,6 @@ updated: '2026-11-23'
 - [git-conflicts-resolution-summary.md](./archive/historical/git-conflicts-resolution-summary.md)
 - [git-conflicts-resolution.md](./archive/historical/git-conflicts-resolution.md)
 - [guida-migrazione-step-by-step.md](./archive/historical/guida-migrazione-step-by-step.md)
-<<<<<<< .merge_file_LwBjVG
 - [hasteams-currentteam-method-choice-1.md](./archive/historical/hasteams-currentteam-method-choice.md)
 - [hasteams-currentteam-method-choice.md](./archive/historical/hasteams-currentteam-method-choice.md)
 - [hasteams-trait-analysis.md](./archive/historical/hasteams-trait-analysis.md)
@@ -639,8 +586,6 @@ updated: '2026-11-23'
 - [header-language-avatar-implementation-1.md](./archive/historical/header-language-avatar-implementation-implementazione-selettore-lingua-utente.md)
 - [header-language-avatar-implementation.md](./archive/historical/header-language-avatar-implementation.md)
 - [header-language-selector-with-flags-1.md](./archive/historical/header-language-selector-with-flags-implementazione-selettore-lingua-bandiere.md)
-=======
->>>>>>> .merge_file_pCma24
 - [hasteams-currentteam-method-choice-1.md](./archive/historical/hasteams-currentteam-method-choice-1.md)
 - [hasteams-currentteam-method-choice.md](./archive/historical/hasteams-currentteam-method-choice.md)
 - [hasteams-trait-analysis.md](./archive/historical/hasteams-trait-analysis.md)
@@ -662,11 +607,7 @@ updated: '2026-11-23'
 - [jpgraph-integration.md](./archive/historical/jpgraph-integration.md)
 - [js-conflicts.md](./archive/historical/js-conflicts.md)
 - [label-hardcoded-prevention.md](./archive/historical/label-hardcoded-prevention.md)
-<<<<<<< .merge_file_LwBjVG
 - [lang-link-1.md](./archive/historical/lang-link-collegamento-alle-traduzioni-modulo.md)
-=======
-- [lang-link-1.md](./archive/historical/lang-link-1.md)
->>>>>>> .merge_file_pCma24
 - [lang-link.md](./archive/historical/lang-link.md)
 - [laraxot-migration-philosophy.md](./archive/historical/laraxot-migration-philosophy.md)
 - [laraxot-migration-policy.md](./archive/historical/laraxot-migration-policy.md)
@@ -679,11 +620,7 @@ updated: '2026-11-23'
 - [login-filament-widget-error.md](./archive/historical/login-filament-widget-error.md)
 - [login-issue-resolution-report.md](./archive/historical/login-issue-resolution-report.md)
 - [login-widget-analysis.md](./archive/historical/login-widget-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [login-widget-conversion-1.md](./archive/historical/login-widget-conversion-conversione-livewire-auth-filament.md)
-=======
-- [login-widget-conversion-1.md](./archive/historical/login-widget-conversion-1.md)
->>>>>>> .merge_file_pCma24
 - [login-widget-conversion.md](./archive/historical/login-widget-conversion.md)
 - [login-widget-filament-schema-errors-roadmap.md](./archive/historical/login-widget-filament-schema-errors-roadmap.md)
 - [login-widget-livewire-binding-fix.md](./archive/historical/login-widget-livewire-binding-fix.md)
@@ -692,7 +629,6 @@ updated: '2026-11-23'
 - [login-widget-translation-audit.md](./archive/historical/login-widget-translation-audit.md)
 - [loginwidget-error-analysis.md](./archive/historical/loginwidget-error-analysis.md)
 - [logout-analysis.md](./archive/historical/logout-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-blade-analysis-1.md](./archive/historical/logout-blade-analysis-analisi-file-php.md)
 - [logout-blade-analysis.md](./archive/historical/logout-blade-analysis.md)
 - [logout-blade-conclusions-1.md](./archive/historical/logout-blade-conclusions-conclusioni-raccomandazioni-php.md)
@@ -720,8 +656,6 @@ updated: '2026-11-23'
 - [logout-implementation-with-laravel-localization.md](./archive/historical/logout-implementation-with-laravel-localization.md)
 - [logout-page-fix.md](./archive/historical/logout-page-fix.md)
 - [logout-page-implementation-1.md](./archive/historical/logout-page-implementation-implementazione-pagina-tema-one.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-blade-analysis-1.md](./archive/historical/logout-blade-analysis-1.md)
 - [logout-blade-analysis.md](./archive/historical/logout-blade-analysis.md)
 - [logout-blade-conclusions-1.md](./archive/historical/logout-blade-conclusions-1.md)
@@ -789,7 +723,6 @@ updated: '2026-11-23'
 - [module-analysis-complete.md](./archive/historical/module-analysis-complete.md)
 - [module-analysis.md](./archive/historical/module-analysis.md)
 - [module-structure.md](./archive/historical/module-structure.md)
-<<<<<<< .merge_file_LwBjVG
 - [module-user-1.md](./archive/historical/module-user-modulo.md)
 - [module-user.md](./archive/historical/module-user.md)
 - [namespace-conventions-1.md](./archive/historical/namespace-conventions-convenzioni-modulo-user.md)
@@ -797,8 +730,6 @@ updated: '2026-11-23'
 - [navigation-structure.md](./archive/historical/navigation-structure.md)
 - [navigation-translations-completion-roadmap.md](./archive/historical/navigation-translations-completion-roadmap.md)
 - [navigation-translations-fixes-january-2026.md](./archive/historical/navigation-translations-fixes.md)
-=======
->>>>>>> .merge_file_pCma24
 - [module-user-1.md](./archive/historical/module-user-1.md)
 - [module-user.md](./archive/historical/module-user.md)
 - [namespace-conventions-1.md](./archive/historical/namespace-conventions-1.md)
@@ -824,11 +755,7 @@ updated: '2026-11-23'
 - [ottimizzazioni-super-dry-kiss.md](./archive/historical/ottimizzazioni-super-dry-kiss.md)
 - [ottimizzazioni-user.md](./archive/historical/ottimizzazioni-user.md)
 - [packages.md](./archive/historical/packages.md)
-<<<<<<< .merge_file_LwBjVG
 - [parental-inheritance-1.md](./archive/historical/parental-inheritance-ereditarieta-tabella-singola-nome.md)
-=======
-- [parental-inheritance-1.md](./archive/historical/parental-inheritance-1.md)
->>>>>>> .merge_file_pCma24
 - [parental-inheritance.md](./archive/historical/parental-inheritance.md)
 - [parental.md](./archive/historical/parental.md)
 - [passport-admin-actions.md](./archive/historical/passport-admin-actions.md)
@@ -876,11 +803,7 @@ updated: '2026-11-23'
 - [phpstan-final-progress.md](./archive/historical/phpstan-final-progress.md)
 - [phpstan-fix-plan-.md](./archive/historical/phpstan-fix-plan-.md)
 - [phpstan-fix-roadmap.md](./archive/historical/phpstan-fix-roadmap.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-1.md](./archive/historical/phpstan-fixes-correzioni-livello-modulo-user.md)
-=======
-- [phpstan-fixes-1.md](./archive/historical/phpstan-fixes-1.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-2.md](./archive/historical/phpstan-fixes-2.md)
 - [phpstan-fixes-2025-10-01.deprecated.md](./archive/historical/phpstan-fixes-2025-10-01.deprecated.md)
 - [phpstan-fixes-2025.md](./archive/historical/phpstan-fixes-2025.md)
@@ -918,18 +841,13 @@ updated: '2026-11-23'
 - [policies.md](./archive/historical/policies.md)
 - [policy-phpstan-errors.md](./archive/historical/policy-phpstan-errors.md)
 - [quality-improvements-summary.md](./archive/historical/quality-improvements-summary.md)
-<<<<<<< .merge_file_LwBjVG
 - [quality-status-11.md](./archive/historical/quality-status-user-module-november.md)
-=======
-- [quality-status-11.md](./archive/historical/quality-status-11.md)
->>>>>>> .merge_file_pCma24
 - [quality-status.md](./archive/historical/quality-status.md)
 - [quality-tooling.md](./archive/historical/quality-tooling.md)
 - [quality-tools-final-report-.md](./archive/historical/quality-tools-final-report-.md)
 - [quality-tools-report.md](./archive/historical/quality-tools-report.md)
 - [quality-tools.md](./archive/historical/quality-tools.md)
 - [query-optimization-analysis.md](./archive/historical/query-optimization-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [readme-fullcalendar-scheduler-1.md](./archive/historical/readme-fullcalendar-scheduler-documentation.md)
 - [readme-fullcalendar-scheduler.md](./archive/historical/readme-fullcalendar-scheduler.md)
 - [readme-new.md](./archive/historical/readme-new.md)
@@ -940,8 +858,6 @@ updated: '2026-11-23'
 - [registration-widget-fileupload-fix-1.md](./archive/historical/registration-widget-fileupload-fix-registrationwidget.md)
 - [registration-widget-fileupload-fix.md](./archive/historical/registration-widget-fileupload-fix.md)
 - [registration-widget-update-1.md](./archive/historical/registration-widget-update-aggiornamento-relativo-doctorresource-php.md)
-=======
->>>>>>> .merge_file_pCma24
 - [readme-fullcalendar-scheduler-1.md](./archive/historical/readme-fullcalendar-scheduler-1.md)
 - [readme-fullcalendar-scheduler.md](./archive/historical/readme-fullcalendar-scheduler.md)
 - [readme-new.md](./archive/historical/readme-new.md)
@@ -965,11 +881,7 @@ updated: '2026-11-23'
 - [roadmap-complete.md](./archive/historical/roadmap-complete.md)
 - [roadmap-conflict.md](./archive/historical/roadmap-conflict.md)
 - [roles-migration-philosophy-fix.md](./archive/historical/roles-migration-philosophy-fix.md)
-<<<<<<< .merge_file_LwBjVG
 - [roles-permissions-1.md](./archive/historical/roles-permissions-gestione-coerente-guard-name.md)
-=======
-- [roles-permissions-1.md](./archive/historical/roles-permissions-1.md)
->>>>>>> .merge_file_pCma24
 - [roles-permissions.md](./archive/historical/roles-permissions.md)
 - [routing-best-practices.md](./archive/historical/routing-best-practices.md)
 - [routing-error-solution.md](./archive/historical/routing-error-solution.md)
@@ -987,11 +899,7 @@ updated: '2026-11-23'
 - [structure.md](./archive/historical/structure.md)
 - [sushi-schema-fix.md](./archive/historical/sushi-schema-fix.md)
 - [syntax-errors-to-fix.md](./archive/historical/syntax-errors-to-fix.md)
-<<<<<<< .merge_file_LwBjVG
 - [team-bindings-fix-1.md](./archive/historical/team-bindings-fix-binding-models-modulo-user.md)
-=======
-- [team-bindings-fix-1.md](./archive/historical/team-bindings-fix-1.md)
->>>>>>> .merge_file_pCma24
 - [team-bindings-fix.md](./archive/historical/team-bindings-fix.md)
 - [team-contract-usage-reasoning.md](./archive/historical/team-contract-usage-reasoning.md)
 - [team-user-composite-primary-key-fix.md](./archive/historical/team-user-composite-primary-key-fix.md)
@@ -1005,15 +913,9 @@ updated: '2026-11-23'
 - [theme-translation-conflicts-resolution.md](./archive/historical/theme-translation-conflicts-resolution.md)
 - [third-party-model-patterns.md](./archive/historical/third-party-model-patterns.md)
 - [todo.md](./archive/historical/todo.md)
-<<<<<<< .merge_file_LwBjVG
 - [traits-complete-guide-1.md](./archive/historical/traits-complete-guide-guida-completa-ai-trait.md)
 - [traits-complete-guide.md](./archive/historical/traits-complete-guide.md)
 - [traits-hasteams-analisi-corretta-1.md](./archive/historical/traits-hasteams-analisi-corretta-trait-filosofia-laraxot.md)
-=======
-- [traits-complete-guide-1.md](./archive/historical/traits-complete-guide-1.md)
-- [traits-complete-guide.md](./archive/historical/traits-complete-guide.md)
-- [traits-hasteams-analisi-corretta-1.md](./archive/historical/traits-hasteams-analisi-corretta-1.md)
->>>>>>> .merge_file_pCma24
 - [traits-hasteams-analisi-corretta.md](./archive/historical/traits-hasteams-analisi-corretta.md)
 - [traits-hasteams-analysis-corrected.md](./archive/historical/traits-hasteams-analysis-corrected.md)
 - [traits-hasteams-analysis-corretta.md](./archive/historical/traits-hasteams-analysis-corretta.md)
@@ -1033,7 +935,6 @@ updated: '2026-11-23'
 - [translations.md](./archive/historical/translations.md)
 - [troubleshooting-login-component.md](./archive/historical/troubleshooting-login-component.md)
 - [type-safety-improvements.md](./archive/historical/type-safety-improvements.md)
-<<<<<<< .merge_file_LwBjVG
 - [updates-12.md](./archive/historical/updates.md)
 - [updates.md](./archive/historical/updates.md)
 - [user-factory-advanced-integration-1.md](./archive/historical/user-factory-advanced-integration-userfactory-modulo-nome-progetto.md)
@@ -1044,8 +945,6 @@ updated: '2026-11-23'
 - [user-factory-integration.md](./archive/historical/user-factory-integration.md)
 - [user-management.md](./archive/historical/user-management.md)
 - [user-moderation-strategy-1.md](./archive/historical/user-moderation-strategy.md)
-=======
->>>>>>> .merge_file_pCma24
 - [updates-12.md](./archive/historical/updates-12.md)
 - [updates.md](./archive/historical/updates.md)
 - [user-factory-advanced-integration-1.md](./archive/historical/user-factory-advanced-integration-1.md)
@@ -1062,7 +961,6 @@ updated: '2026-11-23'
 - [uuid-trait-conflict-resolution.md](./archive/historical/uuid-trait-conflict-resolution.md)
 - [vendor-extension-pattern.md](./archive/historical/vendor-extension-pattern.md)
 - [viewclient-infolist-implementation-philosophy.md](./archive/historical/viewclient-infolist-implementation-philosophy.md)
-<<<<<<< .merge_file_LwBjVG
 - [volt-blade-implementation-1.md](./archive/historical/volt-blade-implementation-implementazione-form-widget-filament.md)
 - [volt-blade-implementation-error-1.md](./archive/historical/volt-blade-implementation-error-analisi-dell-errore-implementazione.md)
 - [volt-blade-implementation-error.md](./archive/historical/volt-blade-implementation-error.md)
@@ -1074,8 +972,6 @@ updated: '2026-11-23'
 - [volt-folio-logout-1.md](./archive/historical/volt-folio-logout-implementazione-corretta.md)
 - [volt-folio-logout-debug.md](./archive/historical/volt-folio-logout-debug.md)
 - [volt-folio-logout-error-1.md](./archive/historical/volt-folio-logout-error-errore.md)
-=======
->>>>>>> .merge_file_pCma24
 - [volt-blade-implementation-1.md](./archive/historical/volt-blade-implementation-1.md)
 - [volt-blade-implementation-error-1.md](./archive/historical/volt-blade-implementation-error-1.md)
 - [volt-blade-implementation-error.md](./archive/historical/volt-blade-implementation-error.md)
@@ -1093,11 +989,7 @@ updated: '2026-11-23'
 - [volt-logout.md](./archive/historical/volt-logout.md)
 - [volt-missing-directive.md](./archive/historical/volt-missing-directive.md)
 - [widget-rendering-analysis.md](./archive/historical/widget-rendering-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [widget-translation-rules-1.md](./archive/historical/widget-translation-rules-nome-progetto-project.md)
-=======
-- [widget-translation-rules-1.md](./archive/historical/widget-translation-rules-1.md)
->>>>>>> .merge_file_pCma24
 - [widget-translation-rules.md](./archive/historical/widget-translation-rules.md)
 - [widgets-structure.md](./archive/historical/widgets-structure.md)
 - [xotbase-resource-getpages-automatic.md](./archive/historical/xotbase-resource-getpages-automatic.md)
@@ -1115,11 +1007,7 @@ updated: '2026-11-23'
 - [phpstan-corrections.md](./archive/old_tasks/phpstan-corrections.md)
 - [phpstan-dry-kiss-improvements.md](./archive/old_tasks/phpstan-dry-kiss-improvements.md)
 - [phpstan-fixes-2025.md](./archive/old_tasks/phpstan-fixes-2025.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-gennaio-2025.md](./archive/old_tasks/phpstan-fixes-modulo-user-gennaio.md)
-=======
-- [phpstan-fixes-gennaio-2025.md](./archive/old_tasks/phpstan-fixes-gennaio-2025.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-gennaio-complete.md](./archive/old_tasks/phpstan-fixes-gennaio-complete.md)
 - [phpstan-fixes-gennaio.md](./archive/old_tasks/phpstan-fixes-gennaio.md)
 - [phpstan-fixes-gennaiocomplete.md](./archive/old_tasks/phpstan-fixes-gennaiocomplete.md)
@@ -1279,15 +1167,9 @@ updated: '2026-11-23'
 
 ## database
 
-<<<<<<< .merge_file_LwBjVG
 - [migration-safety-rules-1.md](./database/migration-safety-rules-never-destroy-data.md)
 - [migration-safety-rules.md](./database/migration-safety-rules.md)
 - [profile-uuid-philosophy-1.md](./database/profile-uuid-philosophy.md)
-=======
-- [migration-safety-rules-1.md](./database/migration-safety-rules-1.md)
-- [migration-safety-rules.md](./database/migration-safety-rules.md)
-- [profile-uuid-philosophy-1.md](./database/profile-uuid-philosophy-1.md)
->>>>>>> .merge_file_pCma24
 - [profile-uuid-philosophy.md](./database/profile-uuid-philosophy.md)
 
 ## database/migrations
@@ -1325,7 +1207,6 @@ updated: '2026-11-23'
 
 ## filament
 
-<<<<<<< .merge_file_LwBjVG
 - [filament-table-columns-1.md](./filament/filament-table-columns.md)
 - [filament-table-columns-2.md](./filament/filament-table-columns.md)
 - [filament-table-columns-3.md](./filament/filament-table-columns-convenzione-metodo-gettablecolumns.md)
@@ -1333,8 +1214,6 @@ updated: '2026-11-23'
 - [teams-relation-manager-1.md](./filament/teams-relation-manager.md)
 - [teams-relation-manager-2.md](./filament/teams-relation-manager.md)
 - [teams-relation-manager-3.md](./filament/teams-relation-manager-teamsrelationmanager-user-module.md)
-=======
->>>>>>> .merge_file_pCma24
 - [filament-table-columns-1.md](./filament/filament-table-columns-1.md)
 - [filament-table-columns-2.md](./filament/filament-table-columns-2.md)
 - [filament-table-columns-3.md](./filament/filament-table-columns-3.md)
@@ -2243,14 +2122,11 @@ updated: '2026-11-23'
 
 ## performance
 
-<<<<<<< .merge_file_LwBjVG
 - [authentication-performance-optimization-1.md](./performance/authentication-performance-optimization.md)
 - [authentication-performance-optimization-2.md](./performance/authentication-performance-optimization.md)
 - [authentication-performance-optimization-3.md](./performance/authentication-performance-optimization.md)
 - [authentication-performance-optimization-4.md](./performance/authentication-performance-optimization.md)
 - [authentication-performance-optimization-5.md](./performance/authentication-performance-optimization.md)
-=======
->>>>>>> .merge_file_pCma24
 - [authentication-performance-optimization-1.md](./performance/authentication-performance-optimization-1.md)
 - [authentication-performance-optimization-2.md](./performance/authentication-performance-optimization-2.md)
 - [authentication-performance-optimization-3.md](./performance/authentication-performance-optimization-3.md)
@@ -2351,11 +2227,7 @@ updated: '2026-11-23'
 
 ## roadmap/legacy
 
-<<<<<<< .merge_file_LwBjVG
 - [legacy-roadmap-1.md](./roadmap/legacy/legacy-roadmap-user-module.md)
-=======
-- [legacy-roadmap-1.md](./roadmap/legacy/legacy-roadmap-1.md)
->>>>>>> .merge_file_pCma24
 - [legacy-roadmap-and-issues.md](./roadmap/legacy/legacy-roadmap-and-issues.md)
 - [legacy-roadmap-ands.md](./roadmap/legacy/legacy-roadmap-ands.md)
 - [legacy-roadmap-complete.md](./roadmap/legacy/legacy-roadmap-complete.md)
@@ -2365,23 +2237,16 @@ updated: '2026-11-23'
 
 ## root
 
-<<<<<<< .merge_file_LwBjVG
 - [00-index-1.md](./00-index-indice-documentazione-modulo-user.md)
-=======
-- [00-index-1.md](./00-index-1.md)
->>>>>>> .merge_file_pCma24
 - [00-index.md](./00-index.md)
 - [2025-12-01-teams-migration-laraxot-compliance.deprecated.md](./2025-12-01-teams-migration-laraxot-compliance.deprecated.md)
 - [2fa-guide.md](./2fa-guide.md)
 - [2fa.md](./2fa.md)
 - [accessor-delegation-pattern.md](./accessor-delegation-pattern.md)
-<<<<<<< .merge_file_LwBjVG
 - [actions-path-convention-1.md](./actions-path-convention.md)
 - [actions-path-convention-2.md](./actions-path-convention-convenzione-percorsi.md)
 - [actions-path-convention.md](./actions-path-convention.md)
 - [actions-structure-1.md](./actions-structure.md)
-=======
->>>>>>> .merge_file_pCma24
 - [actions-path-convention-1.md](./actions-path-convention-1.md)
 - [actions-path-convention-2.md](./actions-path-convention-2.md)
 - [actions-path-convention.md](./actions-path-convention.md)
@@ -2404,13 +2269,10 @@ updated: '2026-11-23'
 - [architecture-rules-2.md](./architecture-rules-2.md)
 - [architecture-rules.md](./architecture-rules.md)
 - [architecture.md](./architecture.md)
-<<<<<<< .merge_file_LwBjVG
 - [auth-blade-structure-1.md](./auth-blade-structure.md)
 - [auth-blade-structure-2.md](./auth-blade-structure.md)
 - [auth-blade-structure.md](./auth-blade-structure.md)
 - [auth-components-best-practices-1.md](./auth-components-best-practices.md)
-=======
->>>>>>> .merge_file_pCma24
 - [auth-blade-structure-1.md](./auth-blade-structure-1.md)
 - [auth-blade-structure-2.md](./auth-blade-structure-2.md)
 - [auth-blade-structure.md](./auth-blade-structure.md)
@@ -2419,7 +2281,6 @@ updated: '2026-11-23'
 - [auth-components-best-practices-3.md](./auth-components-best-practices-3.md)
 - [auth-components-best-practices.md](./auth-components-best-practices.md)
 - [auth-header-button.md](./auth-header-button.md)
-<<<<<<< .merge_file_LwBjVG
 - [auth-login-implementation-1.md](./auth-login-implementation.md)
 - [auth-login-implementation-2.md](./auth-login-implementation-2.md)
 - [auth-login-implementation-3.md](./auth-login-implementation-3.md)
@@ -2430,8 +2291,6 @@ updated: '2026-11-23'
 - [auth-logout-blade-2.md](./auth-logout-blade.md)
 - [auth-logout-blade.md](./auth-logout-blade.md)
 - [auth-logout-implementation-1.md](./auth-logout-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [auth-login-implementation-1.md](./auth-login-implementation-1.md)
 - [auth-login-implementation-2.md](./auth-login-implementation-2.md)
 - [auth-login-implementation-3.md](./auth-login-implementation-3.md)
@@ -2447,7 +2306,6 @@ updated: '2026-11-23'
 - [auth-logout-implementation.md](./auth-logout-implementation.md)
 - [auth-logout.md](./auth-logout.md)
 - [auth-pages-implementation-1-1.md](./auth-pages-implementation-1-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [auth-pages-implementation-1.md](./auth-pages-implementation.md)
 - [auth-pages-implementation-2.md](./auth-pages-implementation-2.md)
 - [auth-pages-implementation.md](./auth-pages-implementation.md)
@@ -2459,8 +2317,6 @@ updated: '2026-11-23'
 - [auth-widgets-view-namespaces-1.md](./auth-widgets-view-namespaces.md)
 - [auth-widgets-view-namespaces-2.md](./auth-widgets-view-namespaces.md)
 - [auth-widgets-view-namespaces-3.md](./auth-widgets-view-namespaces-widget-autenticazione-namespace.md)
-=======
->>>>>>> .merge_file_pCma24
 - [auth-pages-implementation-1.md](./auth-pages-implementation-1.md)
 - [auth-pages-implementation-2.md](./auth-pages-implementation-2.md)
 - [auth-pages-implementation.md](./auth-pages-implementation.md)
@@ -2494,7 +2350,6 @@ updated: '2026-11-23'
 - [baseuserry-violation.md](./baseuserry-violation.md)
 - [baseusers.md](./baseusers.md)
 - [best-practices.md](./best-practices.md)
-<<<<<<< .merge_file_LwBjVG
 - [boost-skill-fix-summary-1.md](./boost-skill-fix-summary.md)
 - [boost-skill-fix-summary-2.md](./boost-skill-fix-summary.md)
 - [boost-skill-fix-summary.md](./boost-skill-fix-summary.md)
@@ -2511,8 +2366,6 @@ updated: '2026-11-23'
 - [business-logic-deep-dive-3.md](./business-logic-deep-dive.md)
 - [business-logic-deep-dive-4.md](./business-logic-deep-dive.md)
 - [business-logic-deep-dive-5.md](./business-logic-deep-dive.md)
-=======
->>>>>>> .merge_file_pCma24
 - [boost-skill-fix-summary-1.md](./boost-skill-fix-summary-1.md)
 - [boost-skill-fix-summary-2.md](./boost-skill-fix-summary-2.md)
 - [boost-skill-fix-summary.md](./boost-skill-fix-summary.md)
@@ -2544,7 +2397,6 @@ updated: '2026-11-23'
 - [cms-link-1.md](./cms-link-1.md)
 - [cms-link-2.md](./cms-link-2.md)
 - [cms-link.md](./cms-link.md)
-<<<<<<< .merge_file_LwBjVG
 - [code-conventions-1.md](./code-conventions.md)
 - [code-conventions-2.md](./code-conventions-2.md)
 - [code-conventions.md](./code-conventions.md)
@@ -2557,8 +2409,6 @@ updated: '2026-11-23'
 - [code-quality-analysis-3.md](./code-quality-analysis.md)
 - [code-quality-analysis-4.md](./code-quality-analysis.md)
 - [code-quality-analysis-5.md](./code-quality-analysis.md)
-=======
->>>>>>> .merge_file_pCma24
 - [code-conventions-1.md](./code-conventions-1.md)
 - [code-conventions-2.md](./code-conventions-2.md)
 - [code-conventions.md](./code-conventions.md)
@@ -2610,7 +2460,6 @@ updated: '2026-11-23'
 - [crossatabase-relations.md](./crossatabase-relations.md)
 - [cursor-rules.md](./cursor-rules.md)
 - [cursor.md](./cursor.md)
-<<<<<<< .merge_file_LwBjVG
 - [custom-login-1.md](./custom-login-implementazione-personalizzato.md)
 - [custom-login.md](./custom-login.md)
 - [cyclomatic-complexity-report.md](./cyclomatic-complexity-report.md)
@@ -2621,8 +2470,6 @@ updated: '2026-11-23'
 - [database-issues-1.md](./database-issues.md)
 - [database-issues-2.md](./database-issues.md)
 - [database-issues-3.md](./database-issues.md)
-=======
->>>>>>> .merge_file_pCma24
 - [custom-login-1.md](./custom-login-1.md)
 - [custom-login.md](./custom-login.md)
 - [cyclomatic-complexity-report.md](./cyclomatic-complexity-report.md)
@@ -2660,13 +2507,10 @@ updated: '2026-11-23'
 - [dor-registration.md](./dor-registration.md)
 - [dry-kiss-018b09.md](./dry-kiss-018b09.md)
 - [dry-kiss-analysis-.md](./dry-kiss-analysis-.md)
-<<<<<<< .merge_file_LwBjVG
 - [dry-kiss-analysis-1.md](./dry-kiss-analysis-modulo-user.md)
 - [dry-kiss-analysis-2.md](./dry-kiss-analysis.md)
 - [dry-kiss-analysis-2025-10-15.deprecated.md](./dry-kiss-analysis-2025-10-15.deprecated.md)
 - [dry-kiss-analysis-3.md](./dry-kiss-analysis.md)
-=======
->>>>>>> .merge_file_pCma24
 - [dry-kiss-analysis-1.md](./dry-kiss-analysis-1.md)
 - [dry-kiss-analysis-2.md](./dry-kiss-analysis-2.md)
 - [dry-kiss-analysis-2025-10-15.deprecated.md](./dry-kiss-analysis-2025-10-15.deprecated.md)
@@ -2679,11 +2523,7 @@ updated: '2026-11-23'
 - [dry-kiss.md](./dry-kiss.md)
 - [dry-violation-fix.md](./dry-violation-fix.md)
 - [dry-violation.md](./dry-violation.md)
-<<<<<<< .merge_file_LwBjVG
 - [duplicate-methods-1.md](./duplicate-methods-metodi-duplicati-user.md)
-=======
-- [duplicate-methods-1.md](./duplicate-methods-1.md)
->>>>>>> .merge_file_pCma24
 - [duplicate-methods-analysis.md](./duplicate-methods-analysis.md)
 - [duplicate-methods-report.md](./duplicate-methods-report.md)
 - [duplicate-methods.md](./duplicate-methods.md)
@@ -2707,11 +2547,7 @@ updated: '2026-11-23'
 - [filament-4-widget-rendering.md](./filament-4-widget-rendering.md)
 - [filament-4x-compatibility-1-1.md](./filament-4x-compatibility-1-1.md)
 - [filament-4x-compatibility-1.md](./filament-4x-compatibility-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-4x-compatibility-2.md](./filament-4x-compatibility-resources-user.md)
-=======
-- [filament-4x-compatibility-2.md](./filament-4x-compatibility-2.md)
->>>>>>> .merge_file_pCma24
 - [filament-4x-compatibility-conflict.md](./filament-4x-compatibility-conflict.md)
 - [filament-4x-compatibility.md](./filament-4x-compatibility.md)
 - [filament-5-panel-governance-rule.md](./filament-5-panel-governance-rule.md)
@@ -2719,7 +2555,6 @@ updated: '2026-11-23'
 - [filament-auth-pages-exceptions.md](./filament-auth-pages-exceptions.md)
 - [filament-best-practices.md](./filament-best-practices.md)
 - [filament-charts-implementation.md](./filament-charts-implementation.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-components-reference-1.md](./filament-components-reference.md)
 - [filament-components-reference-2.md](./filament-components-reference.md)
 - [filament-components-reference.md](./filament-components-reference.md)
@@ -2730,8 +2565,6 @@ updated: '2026-11-23'
 - [filament-namespace-rules-1-1.md](./filament-namespace-rules.md)
 - [filament-namespace-rules-1.md](./filament-namespace-rules.md)
 - [filament-namespace-rules-2.md](./filament-namespace-rules.md)
-=======
->>>>>>> .merge_file_pCma24
 - [filament-components-reference-1.md](./filament-components-reference-1.md)
 - [filament-components-reference-2.md](./filament-components-reference-2.md)
 - [filament-components-reference.md](./filament-components-reference.md)
@@ -2775,7 +2608,6 @@ updated: '2026-11-23'
 - [fullcalendar-scheduler-documentation-summary-3.md](./fullcalendar-scheduler-documentation-summary-3.md)
 - [fullcalendar-scheduler-documentation-summary.md](./fullcalendar-scheduler-documentation-summary.md)
 - [fullcalendar-scheduler-license-1-1.md](./fullcalendar-scheduler-license-1-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [fullcalendar-scheduler-license-1.md](./fullcalendar-scheduler-license.md)
 - [fullcalendar-scheduler-license-2.md](./fullcalendar-scheduler-license-2.md)
 - [fullcalendar-scheduler-license-key-invalid-1.md](./fullcalendar-scheduler-license-key-invalid.md)
@@ -2787,8 +2619,6 @@ updated: '2026-11-23'
 - [fullcalendar-scheduler-license-troubleshooting.md](./fullcalendar-scheduler-license-troubleshooting.md)
 - [fullcalendar-scheduler-license.md](./fullcalendar-scheduler-license.md)
 - [fullcalendar-scheduler-quick-reference-1.md](./fullcalendar-scheduler-quick-reference.md)
-=======
->>>>>>> .merge_file_pCma24
 - [fullcalendar-scheduler-license-1.md](./fullcalendar-scheduler-license-1.md)
 - [fullcalendar-scheduler-license-2.md](./fullcalendar-scheduler-license-2.md)
 - [fullcalendar-scheduler-license-key-invalid-1.md](./fullcalendar-scheduler-license-key-invalid-1.md)
@@ -2804,11 +2634,7 @@ updated: '2026-11-23'
 - [fullcalendar-scheduler-quick-reference-3.md](./fullcalendar-scheduler-quick-reference-3.md)
 - [fullcalendar-scheduler-quick-reference.md](./fullcalendar-scheduler-quick-reference.md)
 - [fullcalendar-schedulerocumentation.md](./fullcalendar-schedulerocumentation.md)
-<<<<<<< .merge_file_LwBjVG
 - [gdpr-compliance-1.md](./gdpr-compliance-guide-registration.md)
-=======
-- [gdpr-compliance-1.md](./gdpr-compliance-1.md)
->>>>>>> .merge_file_pCma24
 - [gdpr-compliance-complete.md](./gdpr-compliance-complete.md)
 - [gdpr-compliance.md](./gdpr-compliance.md)
 - [gdpr-register-enhancement.md](./gdpr-register-enhancement.md)
@@ -2822,7 +2648,6 @@ updated: '2026-11-23'
 - [git-conflict-resolution-2.md](./git-conflict-resolution-2.md)
 - [git-conflict-resolution.md](./git-conflict-resolution.md)
 - [git-conflicts-models-phpdoc.md](./git-conflicts-models-phpdoc.md)
-<<<<<<< .merge_file_LwBjVG
 - [git-conflicts-resolution--1.md](./git-conflicts-resolution.md)
 - [git-conflicts-resolution-.md](./git-conflicts-resolution-.md)
 - [git-conflicts-resolution-1.md](./git-conflicts-resolution.md)
@@ -2832,8 +2657,6 @@ updated: '2026-11-23'
 - [git-conflicts-resolution-4.md](./git-conflicts-resolution-4.md)
 - [git-conflicts-resolution-5.md](./git-conflicts-resolution.md)
 - [git-conflicts-resolution-6.md](./git-conflicts-resolution.md)
-=======
->>>>>>> .merge_file_pCma24
 - [git-conflicts-resolution--1.md](./git-conflicts-resolution--1.md)
 - [git-conflicts-resolution-.md](./git-conflicts-resolution-.md)
 - [git-conflicts-resolution-1.md](./git-conflicts-resolution-1.md)
@@ -2853,7 +2676,6 @@ updated: '2026-11-23'
 - [gits-resolution-06cb77.md](./gits-resolution-06cb77.md)
 - [gits-resolution.md](./gits-resolution.md)
 - [guida-migrazione-step-by-step.md](./guida-migrazione-step-by-step.md)
-<<<<<<< .merge_file_LwBjVG
 - [hasteams-currentteam-method-choice-1.md](./hasteams-currentteam-method-choice.md)
 - [hasteams-currentteam-method-choice-2.md](./hasteams-currentteam-method-choice-2.md)
 - [hasteams-currentteam-method-choice-3.md](./hasteams-currentteam-method-choice-3.md)
@@ -2863,8 +2685,6 @@ updated: '2026-11-23'
 - [hasteams-trait-analysis.md](./hasteams-trait-analysis.md)
 - [hasteams-trait-duplicate-methods-1.md](./hasteams-trait-duplicate-methods.md)
 - [hasteams-trait-duplicate-methods-2.md](./hasteams-trait-duplicate-methods-analisi-metodi-duplicati.md)
-=======
->>>>>>> .merge_file_pCma24
 - [hasteams-currentteam-method-choice-1.md](./hasteams-currentteam-method-choice-1.md)
 - [hasteams-currentteam-method-choice-2.md](./hasteams-currentteam-method-choice-2.md)
 - [hasteams-currentteam-method-choice-3.md](./hasteams-currentteam-method-choice-3.md)
@@ -2882,13 +2702,10 @@ updated: '2026-11-23'
 - [hasteams-trait.md](./hasteams-trait.md)
 - [hasteams-traituplicate-methods.md](./hasteams-traituplicate-methods.md)
 - [header-auth-button.md](./header-auth-button.md)
-<<<<<<< .merge_file_LwBjVG
 - [header-components-1.md](./header-components.md)
 - [header-components-2.md](./header-components-componenti.md)
 - [header-components.md](./header-components.md)
 - [header-language-avatar-implementation-1.md](./header-language-avatar-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [header-components-1.md](./header-components-1.md)
 - [header-components-2.md](./header-components-2.md)
 - [header-components.md](./header-components.md)
@@ -2897,7 +2714,6 @@ updated: '2026-11-23'
 - [header-language-avatar-implementation-3.md](./header-language-avatar-implementation-3.md)
 - [header-language-avatar-implementation.md](./header-language-avatar-implementation.md)
 - [header-language-selector-with-flags-1-1.md](./header-language-selector-with-flags-1-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [header-language-selector-with-flags-1.md](./header-language-selector-with-flags.md)
 - [header-language-selector-with-flags-2.md](./header-language-selector-with-flags-2.md)
 - [header-language-selector-with-flags.md](./header-language-selector-with-flags.md)
@@ -2908,8 +2724,6 @@ updated: '2026-11-23'
 - [implementation-summary.md](./implementation-summary.md)
 - [implementation.md](./implementation.md)
 - [index-1.md](./index.md)
-=======
->>>>>>> .merge_file_pCma24
 - [header-language-selector-with-flags-1.md](./header-language-selector-with-flags-1.md)
 - [header-language-selector-with-flags-2.md](./header-language-selector-with-flags-2.md)
 - [header-language-selector-with-flags.md](./header-language-selector-with-flags.md)
@@ -2952,7 +2766,6 @@ updated: '2026-11-23'
 - [livewire-filament-parameter-passing.md](./livewire-filament-parameter-passing.md)
 - [livewire-form-statepath-issue.md](./livewire-form-statepath-issue.md)
 - [livewire-form-statepath.md](./livewire-form-statepath.md)
-<<<<<<< .merge_file_LwBjVG
 - [livewire-namespace-1.md](./livewire-namespace.md)
 - [livewire-namespace-2.md](./livewire-namespace-2.md)
 - [livewire-namespace.md](./livewire-namespace.md)
@@ -2964,8 +2777,6 @@ updated: '2026-11-23'
 - [logging-performance.md](./logging-performance.md)
 - [login-filament-widget-error-1.md](./login-filament-widget-error.md)
 - [login-filament-widget-error-2.md](./login-filament-widget-error.md)
-=======
->>>>>>> .merge_file_pCma24
 - [livewire-namespace-1.md](./livewire-namespace-1.md)
 - [livewire-namespace-2.md](./livewire-namespace-2.md)
 - [livewire-namespace.md](./livewire-namespace.md)
@@ -2981,14 +2792,11 @@ updated: '2026-11-23'
 - [login-filament-widget.md](./login-filament-widget.md)
 - [login-issue-resolution-report.md](./login-issue-resolution-report.md)
 - [login-resolution.md](./login-resolution.md)
-<<<<<<< .merge_file_LwBjVG
 - [login-widget-analysis-1.md](./login-widget-analysis.md)
 - [login-widget-analysis-2.md](./login-widget-analysis.md)
 - [login-widget-analysis.md](./login-widget-analysis.md)
 - [login-widget-conversion-1-1.md](./login-widget-conversion.md)
 - [login-widget-conversion-1.md](./login-widget-conversion-conversione-livewire-auth-filament.md)
-=======
->>>>>>> .merge_file_pCma24
 - [login-widget-analysis-1.md](./login-widget-analysis-1.md)
 - [login-widget-analysis-2.md](./login-widget-analysis-2.md)
 - [login-widget-analysis.md](./login-widget-analysis.md)
@@ -3012,7 +2820,6 @@ updated: '2026-11-23'
 - [loginwidget-error-analysis.md](./loginwidget-error-analysis.md)
 - [loginwidget.md](./loginwidget.md)
 - [logout-analysis-1.md](./logout-analysis-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-analysis-2.md](./logout-analysis.md)
 - [logout-analysis.md](./logout-analysis.md)
 - [logout-blade-analysis-1.md](./logout-blade-analysis.md)
@@ -3024,8 +2831,6 @@ updated: '2026-11-23'
 - [logout-blade-conclusions-2.md](./logout-blade-conclusions-2.md)
 - [logout-blade-conclusions.md](./logout-blade-conclusions.md)
 - [logout-blade-corrected-analysis-1.md](./logout-blade-corrected-analysis.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-analysis-2.md](./logout-analysis-2.md)
 - [logout-analysis.md](./logout-analysis.md)
 - [logout-blade-analysis-1.md](./logout-blade-analysis-1.md)
@@ -3041,15 +2846,12 @@ updated: '2026-11-23'
 - [logout-blade-corrected-analysis-3.md](./logout-blade-corrected-analysis-3.md)
 - [logout-blade-corrected-analysis.md](./logout-blade-corrected-analysis.md)
 - [logout-blade-corrected.md](./logout-blade-corrected.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-blade-error-analysis-1.md](./logout-blade-error-analysis.md)
 - [logout-blade-error-analysis-2.md](./logout-blade-error-analysis-analisi-approfondita-dell-errore.md)
 - [logout-blade-error-analysis-3.md](./logout-blade-error-analysis-3.md)
 - [logout-blade-error-analysis.md](./logout-blade-error-analysis.md)
 - [logout-blade-implementation-1-1.md](./logout-blade-implementation-implementazione-corretta-php.md)
 - [logout-blade-implementation-1.md](./logout-blade-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-blade-error-analysis-1.md](./logout-blade-error-analysis-1.md)
 - [logout-blade-error-analysis-2.md](./logout-blade-error-analysis-2.md)
 - [logout-blade-error-analysis-3.md](./logout-blade-error-analysis-3.md)
@@ -3062,7 +2864,6 @@ updated: '2026-11-23'
 - [logout-blade-structure-2.md](./logout-blade-structure-2.md)
 - [logout-blade-structure.md](./logout-blade-structure.md)
 - [logout-blade.md](./logout-blade.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-error-analysis-1-1.md](./logout-error-analysis-analisi-errore.md)
 - [logout-error-analysis-1.md](./logout-error-analysis.md)
 - [logout-error-analysis-2.md](./logout-error-analysis-2.md)
@@ -3098,8 +2899,6 @@ updated: '2026-11-23'
 - [logout-page-fix.md](./logout-page-fix.md)
 - [logout-page-implementation-1.md](./logout-page-implementation.md)
 - [logout-page-implementation-2.md](./logout-page-implementation-implementazione-pagina-tema-one.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-error-analysis-1-1.md](./logout-error-analysis-1-1.md)
 - [logout-error-analysis-1.md](./logout-error-analysis-1.md)
 - [logout-error-analysis-2.md](./logout-error-analysis-2.md)
@@ -3159,7 +2958,6 @@ updated: '2026-11-23'
 - [memory-optimization.md](./memory-optimization.md)
 - [merge-conflict-files-list.md](./merge-conflict-files-list.md)
 - [merge-conflicts-list.md](./merge-conflicts-list.md)
-<<<<<<< .merge_file_LwBjVG
 - [metodi-duplicati-analisi-1.md](./metodi-duplicati-analisi.md)
 - [metodi-duplicati-analisi-2.md](./metodi-duplicati-analisi.md)
 - [metodi-duplicati-analisi-3.md](./metodi-duplicati-analisi.md)
@@ -3174,8 +2972,6 @@ updated: '2026-11-23'
 - [microsoft-oauth-socialite.md](./microsoft-oauth-socialite.md)
 - [migration-best-practices-1.md](./migration-best-practices.md)
 - [migration-best-practices-2.md](./migration-best-practices.md)
-=======
->>>>>>> .merge_file_pCma24
 - [metodi-duplicati-analisi-1.md](./metodi-duplicati-analisi-1.md)
 - [metodi-duplicati-analisi-2.md](./metodi-duplicati-analisi-2.md)
 - [metodi-duplicati-analisi-3.md](./metodi-duplicati-analisi-3.md)
@@ -3197,11 +2993,7 @@ updated: '2026-11-23'
 - [migration-dry-violations-report.md](./migration-dry-violations-report.md)
 - [migration-duplicate-resolution.md](./migration-duplicate-resolution.md)
 - [migration-execution-safety.md](./migration-execution-safety.md)
-<<<<<<< .merge_file_LwBjVG
 - [migration-filament-4.md](./migration-filament-user-module-migrazione.md)
-=======
-- [migration-filament-4.md](./migration-filament-4.md)
->>>>>>> .merge_file_pCma24
 - [migration-filament.md](./migration-filament.md)
 - [migration-fix-tenants.md](./migration-fix-tenants.md)
 - [migration-internal.md](./migration-internal.md)
@@ -3234,7 +3026,6 @@ updated: '2026-11-23'
 - [missing-filament-resources-analysis.md](./missing-filament-resources-analysis.md)
 - [missing-filament-resources.md](./missing-filament-resources.md)
 - [model-classification.md](./model-classification.md)
-<<<<<<< .merge_file_LwBjVG
 - [model-inheritance-analysis-1.md](./model-inheritance-analysis.md)
 - [model-inheritance-analysis-2.md](./model-inheritance-analysis-2.md)
 - [model-inheritance-analysis-3.md](./model-inheritance-analysis.md)
@@ -3244,8 +3035,6 @@ updated: '2026-11-23'
 - [model-inheritance-fixes-1.md](./model-inheritance-fixes-1.md)
 - [model-inheritance-fixes-2.md](./model-inheritance-fixes.md)
 - [model-inheritance-fixes-3.md](./model-inheritance-fixes.md)
-=======
->>>>>>> .merge_file_pCma24
 - [model-inheritance-analysis-1.md](./model-inheritance-analysis-1.md)
 - [model-inheritance-analysis-2.md](./model-inheritance-analysis-2.md)
 - [model-inheritance-analysis-3.md](./model-inheritance-analysis-3.md)
@@ -3269,14 +3058,11 @@ updated: '2026-11-23'
 - [moderation-actions.md](./moderation-actions.md)
 - [moderation-contracts.md](./moderation-contracts.md)
 - [moderation-doctor-1.md](./moderation-doctor-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [moderation-doctor-2.md](./moderation-doctor.md)
 - [moderation-doctor.md](./moderation-doctor.md)
 - [moderation-notifications.md](./moderation-notifications.md)
 - [moderation-wizard-generic-1.md](./moderation-wizard-generic.md)
 - [moderation-wizard-generic-2.md](./moderation-wizard-generic.md)
-=======
->>>>>>> .merge_file_pCma24
 - [moderation-doctor-2.md](./moderation-doctor-2.md)
 - [moderation-doctor.md](./moderation-doctor.md)
 - [moderation-notifications.md](./moderation-notifications.md)
@@ -3286,7 +3072,6 @@ updated: '2026-11-23'
 - [moderationor.md](./moderationor.md)
 - [module-analysis-complete.md](./module-analysis-complete.md)
 - [module-analysis.md](./module-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [module-structure-1.md](./module-structure.md)
 - [module-structure-2.md](./module-structure-user.md)
 - [module-structure.md](./module-structure.md)
@@ -3296,8 +3081,6 @@ updated: '2026-11-23'
 - [namespace-conventions-1.md](./namespace-conventions.md)
 - [namespace-conventions-2.md](./namespace-conventions.md)
 - [namespace-conventions-3.md](./namespace-conventions-convenzioni-modulo-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [module-structure-1.md](./module-structure-1.md)
 - [module-structure-2.md](./module-structure-2.md)
 - [module-structure.md](./module-structure.md)
@@ -3332,14 +3115,11 @@ updated: '2026-11-23'
 - [oauth-passport-model-wrappers.md](./oauth-passport-model-wrappers.md)
 - [oauth-token-relations-ide-helper.md](./oauth-token-relations-ide-helper.md)
 - [on-demand-pattern.md](./on-demand-pattern.md)
-<<<<<<< .merge_file_LwBjVG
 - [optimization-analysis-1.md](./optimization-analysis-user-module-documentation.md)
 - [optimization-analysis-2.md](./optimization-analysis.md)
 - [optimization-analysis-dry-kiss.md](./optimization-analysis-dry-kiss.md)
 - [optimization-analysis.md](./optimization-analysis.md)
 - [optimization-recommendations-1.md](./optimization-recommendations-raccomandazioni-ottimizzazione-modulo-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [optimization-analysis-1.md](./optimization-analysis-1.md)
 - [optimization-analysis-2.md](./optimization-analysis-2.md)
 - [optimization-analysis-dry-kiss.md](./optimization-analysis-dry-kiss.md)
@@ -3360,14 +3140,11 @@ updated: '2026-11-23'
 - [ottimizzazioniry-kiss.md](./ottimizzazioniry-kiss.md)
 - [overview-extended.md](./overview-extended.md)
 - [packages.md](./packages.md)
-<<<<<<< .merge_file_LwBjVG
 - [parental-inheritance-1.md](./parental-inheritance.md)
 - [parental-inheritance.md](./parental-inheritance.md)
 - [parental.md](./parental.md)
 - [passport-admin-actions-1.md](./passport-admin-actions.md)
 - [passport-admin-actions-2.md](./passport-admin-actions.md)
-=======
->>>>>>> .merge_file_pCma24
 - [parental-inheritance-1.md](./parental-inheritance-1.md)
 - [parental-inheritance.md](./parental-inheritance.md)
 - [parental.md](./parental.md)
@@ -3414,7 +3191,6 @@ updated: '2026-11-23'
 - [passport.md](./passport.md)
 - [password-translation-completion-.md](./password-translation-completion-.md)
 - [password-translation-completion-1.md](./password-translation-completion-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [password-translation-completion-2.md](./password-translation-completion.md)
 - [password-translation-completion-2025-1.md](./password-translation-completion-historical.md)
 - [password-translation-completion-2025.md](./password-translation-completion-historical.md)
@@ -3422,8 +3198,6 @@ updated: '2026-11-23'
 - [password.md](./password.md)
 - [path-conventions-1.md](./path-conventions.md)
 - [path-conventions-2.md](./path-conventions-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [password-translation-completion-2.md](./password-translation-completion-2.md)
 - [password-translation-completion-2025-1.md](./password-translation-completion-historical-1.md)
 - [password-translation-completion-2025.md](./password-translation-completion-historical.md)
@@ -3446,11 +3220,7 @@ updated: '2026-11-23'
 - [phpinsightss.md](./phpinsightss.md)
 - [phpmd-errors.md](./phpmd-errors.md)
 - [phpmd-phpinsights-corrections-.md](./phpmd-phpinsights-corrections-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpmd-phpinsights-corrections-1.md](./phpmd-phpinsights-corrections-php-insights.md)
-=======
-- [phpmd-phpinsights-corrections-1.md](./phpmd-phpinsights-corrections-1.md)
->>>>>>> .merge_file_pCma24
 - [phpmd-phpinsights-corrections.md](./phpmd-phpinsights-corrections.md)
 - [phpmd-report.md](./phpmd-report.md)
 - [phpmd.md](./phpmd.md)
@@ -3478,14 +3248,11 @@ updated: '2026-11-23'
 - [phpstan-errors-roadmap.md](./phpstan-errors-roadmap.md)
 - [phpstan-final-progress.md](./phpstan-final-progress.md)
 - [phpstan-fix-plan-.md](./phpstan-fix-plan-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fix-plan-1.md](./phpstan-fix-plan.md)
 - [phpstan-fix-plan-2.md](./phpstan-fix-plan.md)
 - [phpstan-fix-plan-3.md](./phpstan-fix-plan.md)
 - [phpstan-fix-plan-4.md](./phpstan-fix-plan.md)
 - [phpstan-fix-plan-5.md](./phpstan-fix-plan.md)
-=======
->>>>>>> .merge_file_pCma24
 - [phpstan-fix-plan-1.md](./phpstan-fix-plan-1.md)
 - [phpstan-fix-plan-2.md](./phpstan-fix-plan-2.md)
 - [phpstan-fix-plan-3.md](./phpstan-fix-plan-3.md)
@@ -3495,7 +3262,6 @@ updated: '2026-11-23'
 - [phpstan-fix-plan.md](./phpstan-fix-plan.md)
 - [phpstan-fix-roadmap.md](./phpstan-fix-roadmap.md)
 - [phpstan-fixes-.md](./phpstan-fixes-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-1-1.md](./phpstan-fixes-correzioni-livello-modulo-user.md)
 - [phpstan-fixes-1.md](./phpstan-fixes-1.md)
 - [phpstan-fixes-2-1.md](./phpstan-fixes.md)
@@ -3513,8 +3279,6 @@ updated: '2026-11-23'
 - [phpstan-fixes-8.md](./phpstan-fixes.md)
 - [phpstan-fixes-archive-1.md](./phpstan-fixes-archive-1.md)
 - [phpstan-fixes-archive-2.md](./phpstan-fixes-archive.md)
-=======
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-1-1.md](./phpstan-fixes-1-1.md)
 - [phpstan-fixes-1.md](./phpstan-fixes-1.md)
 - [phpstan-fixes-2-1.md](./phpstan-fixes-2-1.md)
@@ -3537,11 +3301,7 @@ updated: '2026-11-23'
 - [phpstan-fixes-conflict-2e.md](./phpstan-fixes-conflict-2e.md)
 - [phpstan-fixes-conflict.md](./phpstan-fixes-conflict.md)
 - [phpstan-fixes-gennaio-.md](./phpstan-fixes-gennaio-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-gennaio-1.md](./phpstan-fixes-gennaio-modulo-user.md)
-=======
-- [phpstan-fixes-gennaio-1.md](./phpstan-fixes-gennaio-1.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-gennaio-2.md](./phpstan-fixes-gennaio-2.md)
 - [phpstan-fixes-gennaio-2025-complete.md](./phpstan-fixes-gennaio-2025-complete.md)
 - [phpstan-fixes-gennaio-2025.md](./phpstan-fixes-gennaio-2025.md)
@@ -3574,13 +3334,8 @@ updated: '2026-11-23'
 - [phpstan-progress-report.md](./phpstan-progress-report.md)
 - [phpstan-progress-summary.md](./phpstan-progress-summary.md)
 - [phpstan-progress.md](./phpstan-progress.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-relationship-fix-1.md](./phpstan-relationship-fix.md)
 - [phpstan-relationship-fix-2.md](./phpstan-relationship-fix-correzione-type-hints.md)
-=======
-- [phpstan-relationship-fix-1.md](./phpstan-relationship-fix-1.md)
-- [phpstan-relationship-fix-2.md](./phpstan-relationship-fix-2.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-relationship-fix.md](./phpstan-relationship-fix.md)
 - [phpstan-relationship.md](./phpstan-relationship.md)
 - [phpstan-report-initial.md](./phpstan-report-initial.md)
@@ -3596,14 +3351,11 @@ updated: '2026-11-23'
 - [phpstan-user.md](./phpstan-user.md)
 - [phpstan.md](./phpstan.md)
 - [phpstanebate.md](./phpstanebate.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstanes-1.md](./phpstanes.md)
 - [phpstanes-2.md](./phpstanes.md)
 - [phpstanes-276dc0.md](./phpstanes-276dc0.md)
 - [phpstanes-2e.md](./phpstanes-2e.md)
 - [phpstanes-3.md](./phpstanes.md)
-=======
->>>>>>> .merge_file_pCma24
 - [phpstanes-1.md](./phpstanes-1.md)
 - [phpstanes-2.md](./phpstanes-2.md)
 - [phpstanes-276dc0.md](./phpstanes-276dc0.md)
@@ -3622,7 +3374,6 @@ updated: '2026-11-23'
 - [ponytail-audit-over-engineering.md](./ponytail-audit-over-engineering.md)
 - [ponytail-audit.md](./ponytail-audit.md)
 - [prd.md](./prd.md)
-<<<<<<< .merge_file_LwBjVG
 - [product-launch-plan-1.md](./product-launch-plan.md)
 - [product-launch-plan-2.md](./product-launch-plan-user-module.md)
 - [product-launch-plan.md](./product-launch-plan.md)
@@ -3635,8 +3386,6 @@ updated: '2026-11-23'
 - [product-strategy.md](./product-strategy.md)
 - [profile-management-1.md](./profile-management.md)
 - [profile-management-2.md](./profile-management.md)
-=======
->>>>>>> .merge_file_pCma24
 - [product-launch-plan-1.md](./product-launch-plan-1.md)
 - [product-launch-plan-2.md](./product-launch-plan-2.md)
 - [product-launch-plan.md](./product-launch-plan.md)
@@ -3654,7 +3403,6 @@ updated: '2026-11-23'
 - [profiles-id-uuid-policy.md](./profiles-id-uuid-policy.md)
 - [project-structure.md](./project-structure.md)
 - [qmd-setup.md](./qmd-setup.md)
-<<<<<<< .merge_file_LwBjVG
 - [quality-1.md](./quality.md)
 - [quality-11.md](./quality.md)
 - [quality-improvements-summary.md](./quality-improvements-summary.md)
@@ -3663,8 +3411,6 @@ updated: '2026-11-23'
 - [quality-status-11.md](./quality-status.md)
 - [quality-status-2.md](./quality-status.md)
 - [quality-status-2025-11.md](./quality-status.md)
-=======
->>>>>>> .merge_file_pCma24
 - [quality-1.md](./quality-1.md)
 - [quality-11.md](./quality-11.md)
 - [quality-improvements-summary.md](./quality-improvements-summary.md)
@@ -3683,14 +3429,11 @@ updated: '2026-11-23'
 - [quality-tools-report.md](./quality-tools-report.md)
 - [quality-tools.md](./quality-tools.md)
 - [quality.md](./quality.md)
-<<<<<<< .merge_file_LwBjVG
 - [query-optimization-analysis-1.md](./query-optimization-analysis.md)
 - [query-optimization-analysis-2.md](./query-optimization-analysis.md)
 - [query-optimization-analysis-3.md](./query-optimization-analysis.md)
 - [query-optimization-analysis-4.md](./query-optimization-analysis.md)
 - [query-optimization-analysis-5.md](./query-optimization-analysis.md)
-=======
->>>>>>> .merge_file_pCma24
 - [query-optimization-analysis-1.md](./query-optimization-analysis-1.md)
 - [query-optimization-analysis-2.md](./query-optimization-analysis-2.md)
 - [query-optimization-analysis-3.md](./query-optimization-analysis-3.md)
@@ -3716,7 +3459,6 @@ updated: '2026-11-23'
 - [redundancy-fixes.md](./redundancy-fixes.md)
 - [redundancy-report.md](./redundancy-report.md)
 - [redundancyes.md](./redundancyes.md)
-<<<<<<< .merge_file_LwBjVG
 - [registration-widget-1.md](./registration-widget.md)
 - [registration-widget-2.md](./registration-widget-documentation.md)
 - [registration-widget-3.md](./registration-widget-3.md)
@@ -3727,8 +3469,6 @@ updated: '2026-11-23'
 - [registration-widget-fileupload.md](./registration-widget-fileupload.md)
 - [registration-widget-update-1-1.md](./registration-widget-update-aggiornamento-relativo-doctorresource-php.md)
 - [registration-widget-update-1.md](./registration-widget-update.md)
-=======
->>>>>>> .merge_file_pCma24
 - [registration-widget-1.md](./registration-widget-1.md)
 - [registration-widget-2.md](./registration-widget-2.md)
 - [registration-widget-3.md](./registration-widget-3.md)
@@ -3790,14 +3530,11 @@ updated: '2026-11-23'
 - [schema.md](./schema.md)
 - [second-brain.md](./second-brain.md)
 - [service-provider-architecture.md](./service-provider-architecture.md)
-<<<<<<< .merge_file_LwBjVG
 - [service-provider-warning-1.md](./service-provider-warning.md)
 - [service-provider-warning-2.md](./service-provider-warning-user.md)
 - [service-provider-warning.md](./service-provider-warning.md)
 - [session-management-1.md](./session-management-1.md)
 - [session-management-2.md](./session-management.md)
-=======
->>>>>>> .merge_file_pCma24
 - [service-provider-warning-1.md](./service-provider-warning-1.md)
 - [service-provider-warning-2.md](./service-provider-warning-2.md)
 - [service-provider-warning.md](./service-provider-warning.md)
@@ -3813,7 +3550,6 @@ updated: '2026-11-23'
 - [socialite.md](./socialite.md)
 - [spatie-models-verification.md](./spatie-models-verification.md)
 - [spatie-permission-philosophy.md](./spatie-permission-philosophy.md)
-<<<<<<< .merge_file_LwBjVG
 - [spatie-permission-teams-laravel-13.md](./spatie-permission-teams-laravel.md)
 - [spatie-permission.md](./spatie-permission.md)
 - [spatie-permissions-1.md](./spatie-permissions-1.md)
@@ -3831,8 +3567,6 @@ updated: '2026-11-23'
 - [sprint-planning.md](./sprint-planning.md)
 - [sso-guide.md](./sso-guide.md)
 - [sso-providers-implementation-1.md](./sso-providers-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [spatie-permission-teams-laravel-13.md](./spatie-permission-teams-laravel-13.md)
 - [spatie-permission.md](./spatie-permission.md)
 - [spatie-permissions-1.md](./spatie-permissions-1.md)
@@ -3872,7 +3606,6 @@ updated: '2026-11-23'
 - [task-schema-org-person-enhancement.md](./task-schema-org-person-enhancement.md)
 - [task-test-socialite-actions.md](./task-test-socialite-actions.md)
 - [tasks-schema-org-person.md](./tasks-schema-org-person.md)
-<<<<<<< .merge_file_LwBjVG
 - [team-bindings-fix-1.md](./team-bindings-fix.md)
 - [team-bindings-fix-2.md](./team-bindings-fix-binding-models-modulo-user.md)
 - [team-bindings-fix-3.md](./team-bindings-fix-3.md)
@@ -3880,8 +3613,6 @@ updated: '2026-11-23'
 - [team-bindings.md](./team-bindings.md)
 - [team-contract-usage-reasoning-1.md](./team-contract-usage-reasoning.md)
 - [team-contract-usage-reasoning-2.md](./team-contract-usage-reasoning.md)
-=======
->>>>>>> .merge_file_pCma24
 - [team-bindings-fix-1.md](./team-bindings-fix-1.md)
 - [team-bindings-fix-2.md](./team-bindings-fix-2.md)
 - [team-bindings-fix-3.md](./team-bindings-fix-3.md)
@@ -3894,11 +3625,7 @@ updated: '2026-11-23'
 - [team-user-composite-priy-key.md](./team-user-composite-priy-key.md)
 - [team-user-permissions-fix.md](./team-user-permissions-fix.md)
 - [team-user-permissions.md](./team-user-permissions.md)
-<<<<<<< .merge_file_LwBjVG
 - [teams-migration-laraxot-compliance-1.md](./teams-migration-laraxot-compliance-fix.md)
-=======
-- [teams-migration-laraxot-compliance-1.md](./teams-migration-laraxot-compliance-1.md)
->>>>>>> .merge_file_pCma24
 - [teams-migration-laraxot-compliance-2.md](./teams-migration-laraxot-compliance-2.md)
 - [teams-migration-laraxot-compliance.md](./teams-migration-laraxot-compliance.md)
 - [teams.md](./teams.md)
@@ -3918,13 +3645,8 @@ updated: '2026-11-23'
 - [testing-user-command-integration-fix.md](./testing-user-command-integration-fix.md)
 - [testing-user-command-integration.md](./testing-user-command-integration.md)
 - [testing.md](./testing.md)
-<<<<<<< .merge_file_LwBjVG
 - [theme-translation-conflicts-resolution-1.md](./theme-translation-conflicts-resolution-user.md)
 - [theme-translation-conflicts-resolution-2.md](./theme-translation-conflicts-resolution.md)
-=======
-- [theme-translation-conflicts-resolution-1.md](./theme-translation-conflicts-resolution-1.md)
-- [theme-translation-conflicts-resolution-2.md](./theme-translation-conflicts-resolution-2.md)
->>>>>>> .merge_file_pCma24
 - [theme-translation-conflicts-resolution.md](./theme-translation-conflicts-resolution.md)
 - [theme-translations-resolution.md](./theme-translations-resolution.md)
 - [third-party-model-patterns.md](./third-party-model-patterns.md)
@@ -3933,13 +3655,10 @@ updated: '2026-11-23'
 - [tips.md](./tips.md)
 - [todo.md](./todo.md)
 - [traits-complete-guide-1-1.md](./traits-complete-guide-1-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [traits-complete-guide-1.md](./traits-complete-guide.md)
 - [traits-complete-guide-2.md](./traits-complete-guide-2.md)
 - [traits-complete-guide.md](./traits-complete-guide.md)
 - [traits-hasteams-analisi-corretta-1.md](./traits-hasteams-analisi-corretta.md)
-=======
->>>>>>> .merge_file_pCma24
 - [traits-complete-guide-1.md](./traits-complete-guide-1.md)
 - [traits-complete-guide-2.md](./traits-complete-guide-2.md)
 - [traits-complete-guide.md](./traits-complete-guide.md)
@@ -3987,7 +3706,6 @@ updated: '2026-11-23'
 - [two-factor-2.md](./two-factor-2.md)
 - [two-factor.md](./two-factor.md)
 - [type-safety-improvements.md](./type-safety-improvements.md)
-<<<<<<< .merge_file_LwBjVG
 - [updates-1.md](./updates.md)
 - [updates-12.md](./updates.md)
 - [updates-2025.md](./updates-historical.md)
@@ -4013,8 +3731,6 @@ updated: '2026-11-23'
 - [user-moderation-strategy-1.md](./user-moderation-strategy.md)
 - [user-moderation-strategy-2.md](./user-moderation-strategy-2.md)
 - [user-moderation-strategy-3.md](./user-moderation-strategy.md)
-=======
->>>>>>> .merge_file_pCma24
 - [updates-1.md](./updates-1.md)
 - [updates-12.md](./updates-12.md)
 - [updates-2025.md](./updates-historical.md)
@@ -4060,7 +3776,6 @@ updated: '2026-11-23'
 - [vendor-extension.md](./vendor-extension.md)
 - [viewclient-infolist-implementation-philosophy.md](./viewclient-infolist-implementation-philosophy.md)
 - [viewclient-infolist-implementation.md](./viewclient-infolist-implementation.md)
-<<<<<<< .merge_file_LwBjVG
 - [volt-blade-implementation-1.md](./volt-blade-implementation.md)
 - [volt-blade-implementation-2.md](./volt-blade-implementation-implementazione-form-widget-filament.md)
 - [volt-blade-implementation-3.md](./volt-blade-implementation-3.md)
@@ -4087,8 +3802,6 @@ updated: '2026-11-23'
 - [volt-folio-logout-debug.md](./volt-folio-logout-debug.md)
 - [volt-folio-logout-error-1.md](./volt-folio-logout-error.md)
 - [volt-folio-logout-error-2.md](./volt-folio-logout-error-errore.md)
-=======
->>>>>>> .merge_file_pCma24
 - [volt-blade-implementation-1.md](./volt-blade-implementation-1.md)
 - [volt-blade-implementation-2.md](./volt-blade-implementation-2.md)
 - [volt-blade-implementation-3.md](./volt-blade-implementation-3.md)
@@ -4122,7 +3835,6 @@ updated: '2026-11-23'
 - [volt-folio.md](./volt-folio.md)
 - [volt-logout-1.md](./volt-logout-1.md)
 - [volt-logout-2.md](./volt-logout-2.md)
-<<<<<<< .merge_file_LwBjVG
 - [volt-logout-action-1.md](./volt-logout-action.md)
 - [volt-logout-action-2.md](./volt-logout-action.md)
 - [volt-logout-action.md](./volt-logout-action.md)
@@ -4146,8 +3858,6 @@ updated: '2026-11-23'
 - [widget-translation.md](./widget-translation.md)
 - [widgets-structure-1.md](./widgets-structure.md)
 - [widgets-structure-2.md](./widgets-structure-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [volt-logout-action-1.md](./volt-logout-action-1.md)
 - [volt-logout-action-2.md](./volt-logout-action-2.md)
 - [volt-logout-action.md](./volt-logout-action.md)
@@ -4461,15 +4171,12 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [sso.md](./-integration/sso.md)
 - [stats.md](./-integration/stats.md)
 - [tailwind.md](./-integration/tailwind.md)
-<<<<<<< .merge_file_LwBjVG
 - [terms-and-conditions-1.md](./-integration/terms-and-conditions.md)
 - [terms-and-conditions-2.md](./-integration/terms-and-conditions.md)
 - [terms-and-conditions.md](./-integration/terms-and-conditions.md)
 - [tips.md](./-integration/tips.md)
 - [two-factor-1.md](./-integration/two-factor.md)
 - [two-factor-2.md](./-integration/two-factor.md)
-=======
->>>>>>> .merge_file_pCma24
 - [terms-and-conditions-1.md](./-integration/terms-and-conditions-1.md)
 - [terms-and-conditions-2.md](./-integration/terms-and-conditions-2.md)
 - [terms-and-conditions.md](./-integration/terms-and-conditions.md)
@@ -4509,7 +4216,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 ## archive
 
 - [actions-path-convention.md](./archive/actions-path-convention.md)
-<<<<<<< .merge_file_LwBjVG
 - [actions-structure-1.md](./archive/actions-structure.md)
 - [actions-structure.md](./archive/actions-structure.md)
 - [architecture-rules.md](./archive/architecture-rules.md)
@@ -4528,8 +4234,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [auth-widgets-view-namespaces-1.md](./archive/auth-widgets-view-namespaces.md)
 - [auth-widgets-view-namespaces.md](./archive/auth-widgets-view-namespaces.md)
 - [avatar-implementation-1.md](./archive/avatar-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [actions-structure-1.md](./archive/actions-structure-1.md)
 - [actions-structure.md](./archive/actions-structure.md)
 - [architecture-rules.md](./archive/architecture-rules.md)
@@ -4585,7 +4289,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [filament-4x-compatibility.md](./archive/filament-4x-compatibility.md)
 - [filament-components-reference.md](./archive/filament-components-reference.md)
 - [filament-errors.md](./archive/filament-errors.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-namespace-rules-1.md](./archive/filament-namespace-rules.md)
 - [filament-namespace-rules.md](./archive/filament-namespace-rules.md)
 - [filament-relation-managers-1.md](./archive/filament-relation-managers.md)
@@ -4602,8 +4305,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [fullcalendar-scheduler-quick-reference-1.md](./archive/fullcalendar-scheduler-quick-reference.md)
 - [fullcalendar-scheduler-quick-reference.md](./archive/fullcalendar-scheduler-quick-reference.md)
 - [generic-user-moderation-strategy-1.md](./archive/generic-user-moderation-strategy.md)
-=======
->>>>>>> .merge_file_pCma24
 - [filament-namespace-rules-1.md](./archive/filament-namespace-rules-1.md)
 - [filament-namespace-rules.md](./archive/filament-namespace-rules.md)
 - [filament-relation-managers-1.md](./archive/filament-relation-managers-1.md)
@@ -4633,7 +4334,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [hasteams-trait-analysis.md](./archive/hasteams-trait-analysis.md)
 - [hasteams-trait-duplicate-methods-1.md](./archive/hasteams-trait-duplicate-methods-1.md)
 - [hasteams-trait-duplicate-methods.md](./archive/hasteams-trait-duplicate-methods.md)
-<<<<<<< .merge_file_LwBjVG
 - [hasteams-trait-filosofia-e-correzione-completa-1.md](./archive/hasteams-trait-filosofia-e-correzione-completa.md)
 - [hasteams-trait-filosofia-e-correzione-completa.md](./archive/hasteams-trait-filosofia-e-correzione-completa.md)
 - [header-components.md](./archive/header-components.md)
@@ -4647,8 +4347,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [jetstream-vs-laraxot-philosophy.md](./archive/jetstream-vs-laraxot-philosophy.md)
 - [label-hardcoded-prevention.md](./archive/label-hardcoded-prevention.md)
 - [lang-link-1.md](./archive/lang-link.md)
-=======
->>>>>>> .merge_file_pCma24
 - [hasteams-trait-filosofia-e-correzione-completa-1.md](./archive/hasteams-trait-filosofia-e-correzione-completa-1.md)
 - [hasteams-trait-filosofia-e-correzione-completa.md](./archive/hasteams-trait-filosofia-e-correzione-completa.md)
 - [header-components.md](./archive/header-components.md)
@@ -4662,7 +4360,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [jetstream-vs-laraxot-philosophy.md](./archive/jetstream-vs-laraxot-philosophy.md)
 - [label-hardcoded-prevention.md](./archive/label-hardcoded-prevention.md)
 - [lang-link-1.md](./archive/lang-link-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [lang-link.md](./archive/lang-link.md)
 - [livewire-namespace.md](./archive/livewire-namespace.md)
 - [login-filament-widget-error.md](./archive/login-filament-widget-error.md)
@@ -4696,14 +4393,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [logout-implementation-with-laravel-localization.md](./archive/logout-implementation-with-laravel-localization.md)
 - [logout-page-fix.md](./archive/logout-page-fix.md)
 - [logout-page-implementation-1.md](./archive/logout-page-implementation.md)
-=======
-- [lang-link.md](./archive/lang-link.md)
-- [livewire-namespace.md](./archive/livewire-namespace.md)
-- [login-filament-widget-error.md](./archive/login-filament-widget-error.md)
-- [login-widget-analysis.md](./archive/login-widget-analysis.md)
-- [login-widget-conversion.md](./archive/login-widget-conversion.md)
-- [logout-analysis.md](./archive/logout-analysis.md)
->>>>>>> .merge_file_pCma24
 - [logout-blade-analysis-1.md](./archive/logout-blade-analysis-1.md)
 - [logout-blade-analysis.md](./archive/logout-blade-analysis.md)
 - [logout-blade-conclusions-1.md](./archive/logout-blade-conclusions-1.md)
@@ -4763,11 +4452,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-dry-kiss-improvements.deprecated.md](./archive/phpstan-dry-kiss-improvements.deprecated.md)
 - [phpstan-dry-kiss-improvements.md](./archive/phpstan-dry-kiss-improvements.md)
 - [phpstan-fixes-.md](./archive/phpstan-fixes-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-1.md](./archive/phpstan-fixes-correzioni-livello-modulo-user.md)
-=======
-- [phpstan-fixes-1.md](./archive/phpstan-fixes-1.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-2.md](./archive/phpstan-fixes-2.md)
 - [phpstan-fixes.deprecated.md](./archive/phpstan-fixes.deprecated.md)
 - [phpstan-fixes-2025.md](./archive/phpstan-fixes-2025.md)
@@ -4777,7 +4462,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-relationship-fix.md](./archive/phpstan-relationship-fix.md)
 - [phpstan-roadmap.md](./archive/phpstan-roadmap.md)
 - [profile-management.md](./archive/profile-management.md)
-<<<<<<< .merge_file_LwBjVG
 - [quality-status-11.md](./archive/quality-status.md)
 - [quality-status-2025-11.md](./archive/quality-status-2025-11.md)
 - [query-optimization-analysis.md](./archive/query-optimization-analysis.md)
@@ -4789,8 +4473,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [registration-widget-update.md](./archive/registration-widget-update.md)
 - [registration-widget.md](./archive/registration-widget.md)
 - [roles-permissions-1.md](./archive/roles-permissions.md)
-=======
->>>>>>> .merge_file_pCma24
 - [quality-status-11.md](./archive/quality-status-11.md)
 - [quality-status-2025-11.md](./archive/quality-status-2025-11.md)
 - [query-optimization-analysis.md](./archive/query-optimization-analysis.md)
@@ -4825,7 +4507,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [translation-city-field-refactor.deprecated.md](./archive/translation-city-field-refactor.deprecated.md)
 - [translation-city-field-refactor.md](./archive/translation-city-field-refactor.md)
 - [translation-keys-rules.md](./archive/translation-keys-rules.md)
-<<<<<<< .merge_file_LwBjVG
 - [updates-12.md](./archive/updates.md)
 - [user-factory-advanced-integration-1.md](./archive/user-factory-advanced-integration.md)
 - [user-factory-advanced-integration.md](./archive/user-factory-advanced-integration.md)
@@ -4848,8 +4529,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [volt-folio-logout-1.md](./archive/volt-folio-logout.md)
 - [volt-folio-logout-debug.md](./archive/volt-folio-logout-debug.md)
 - [volt-folio-logout-error-1.md](./archive/volt-folio-logout-error.md)
-=======
->>>>>>> .merge_file_pCma24
 - [updates-12.md](./archive/updates-12.md)
 - [user-factory-advanced-integration-1.md](./archive/user-factory-advanced-integration-1.md)
 - [user-factory-advanced-integration.md](./archive/user-factory-advanced-integration.md)
@@ -4892,7 +4571,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [analysis.md](./archive/historical/analysis.md)
 - [architecture-rules.md](./archive/historical/architecture-rules.md)
 - [auth-blade-structure.md](./archive/historical/auth-blade-structure.md)
-<<<<<<< .merge_file_LwBjVG
 - [auth-components-best-practices-1.md](./archive/historical/auth-components-best-practices-componenti-autenticazione.md)
 - [auth-components-best-practices.md](./archive/historical/auth-components-best-practices.md)
 - [auth-login-implementation-1.md](./archive/historical/auth-login-implementation-implementazione-corretta-pagina.md)
@@ -4908,8 +4586,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [auth-widgets-view-namespaces.md](./archive/historical/auth-widgets-view-namespaces.md)
 - [authentication-troubleshooting.md](./archive/historical/authentication-troubleshooting.md)
 - [avatar-implementation-1.md](./archive/historical/avatar-implementation-implementazione.md)
-=======
->>>>>>> .merge_file_pCma24
 - [auth-components-best-practices-1.md](./archive/historical/auth-components-best-practices-1.md)
 - [auth-components-best-practices.md](./archive/historical/auth-components-best-practices.md)
 - [auth-login-implementation-1.md](./archive/historical/auth-login-implementation-1.md)
@@ -4936,11 +4612,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [case-sensitivity-rules.md](./archive/historical/case-sensitivity-rules.md)
 - [chartjs-datalabels-user-integration.md](./archive/historical/chartjs-datalabels-user-integration.md)
 - [charts-implementation.md](./archive/historical/charts-implementation.md)
-<<<<<<< .merge_file_LwBjVG
 - [cms-link-1.md](./archive/historical/cms-link-collegamento-al-modulo.md)
-=======
-- [cms-link-1.md](./archive/historical/cms-link-1.md)
->>>>>>> .merge_file_pCma24
 - [cms-link.md](./archive/historical/cms-link.md)
 - [code-optimization-analysis.md](./archive/historical/code-optimization-analysis.md)
 - [code-quality-analysis.md](./archive/historical/code-quality-analysis.md)
@@ -4955,14 +4627,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [coverage.md](./archive/historical/coverage.md)
 - [critical-filament-rule-getinfolistschema-string-keys.md](./archive/historical/critical-filament-rule-getinfolistschema-string-keys.md)
 - [cross-database-relations-issue.md](./archive/historical/cross-database-relations-issue.md)
-<<<<<<< .merge_file_LwBjVG
 - [custom-login-1.md](./archive/historical/custom-login-implementazione-personalizzato.md)
 - [custom-login.md](./archive/historical/custom-login.md)
 - [cyclomatic-complexity-report.md](./archive/historical/cyclomatic-complexity-report.md)
 - [database-errors.md](./archive/historical/database-errors.md)
 - [database-issues-1.md](./archive/historical/database-issues-user-module.md)
-=======
->>>>>>> .merge_file_pCma24
 - [custom-login-1.md](./archive/historical/custom-login-1.md)
 - [custom-login.md](./archive/historical/custom-login.md)
 - [cyclomatic-complexity-report.md](./archive/historical/cyclomatic-complexity-report.md)
@@ -4977,11 +4646,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [doctor-registration-widget.md](./archive/historical/doctor-registration-widget.md)
 - [doctor-registration.md](./archive/historical/doctor-registration.md)
 - [documentation-standards.md](./archive/historical/documentation-standards.md)
-<<<<<<< .merge_file_LwBjVG
 - [dry-kiss-analysis-1.md](./archive/historical/dry-kiss-analysis-modulo-user.md)
-=======
-- [dry-kiss-analysis-1.md](./archive/historical/dry-kiss-analysis-1.md)
->>>>>>> .merge_file_pCma24
 - [dry-kiss-analysis-conflict-018b09.md](./archive/historical/dry-kiss-analysis-conflict-018b09.md)
 - [dry-kiss-analysis-conflict.md](./archive/historical/dry-kiss-analysis-conflict.md)
 - [dry-kiss-analysis.md](./archive/historical/dry-kiss-analysis.md)
@@ -4999,11 +4664,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [features.md](./archive/historical/features.md)
 - [filament-4-actions-namespace.md](./archive/historical/filament-4-actions-namespace.md)
 - [filament-4-widget-rendering-guide.md](./archive/historical/filament-4-widget-rendering-guide.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-4x-compatibility-1.md](./archive/historical/filament-4x-compatibility-compatibilita-modulo-user.md)
-=======
-- [filament-4x-compatibility-1.md](./archive/historical/filament-4x-compatibility-1.md)
->>>>>>> .merge_file_pCma24
 - [filament-4x-compatibility-conflict.md](./archive/historical/filament-4x-compatibility-conflict.md)
 - [filament-4x-compatibility.md](./archive/historical/filament-4x-compatibility.md)
 - [filament-auth-pages-exceptions.md](./archive/historical/filament-auth-pages-exceptions.md)
@@ -5012,13 +4673,10 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [filament-components-reference.md](./archive/historical/filament-components-reference.md)
 - [filament-errors.md](./archive/historical/filament-errors.md)
 - [filament-filters-and-widgets.md](./archive/historical/filament-filters-and-widgets.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-namespace-rules-1.md](./archive/historical/filament-namespace-rules.md)
 - [filament-namespace-rules.md](./archive/historical/filament-namespace-rules.md)
 - [filament-nesting-opportunities.md](./archive/historical/filament-nesting-opportunities.md)
 - [filament-relation-managers-1.md](./archive/historical/filament-relation-managers-modulo-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [filament-namespace-rules-1.md](./archive/historical/filament-namespace-rules-1.md)
 - [filament-namespace-rules.md](./archive/historical/filament-namespace-rules.md)
 - [filament-nesting-opportunities.md](./archive/historical/filament-nesting-opportunities.md)
@@ -5034,7 +4692,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [final-summary.md](./archive/historical/final-summary.md)
 - [fixes-user-module-phpstan.md](./archive/historical/fixes-user-module-phpstan.md)
 - [folio-volt-best-practices.md](./archive/historical/folio-volt-best-practices.md)
-<<<<<<< .merge_file_LwBjVG
 - [fullcalendar-scheduler-documentation-summary-1.md](./archive/historical/fullcalendar-scheduler-documentation-summary-documentazione-completa.md)
 - [fullcalendar-scheduler-documentation-summary.md](./archive/historical/fullcalendar-scheduler-documentation-summary.md)
 - [fullcalendar-scheduler-license-1.md](./archive/historical/fullcalendar-scheduler-license.md)
@@ -5045,8 +4702,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [fullcalendar-scheduler-quick-reference.md](./archive/historical/fullcalendar-scheduler-quick-reference.md)
 - [gdpr.md](./archive/historical/gdpr.md)
 - [generic-user-moderation-strategy-1.md](./archive/historical/generic-user-moderation-strategy.md)
-=======
->>>>>>> .merge_file_pCma24
 - [fullcalendar-scheduler-documentation-summary-1.md](./archive/historical/fullcalendar-scheduler-documentation-summary-1.md)
 - [fullcalendar-scheduler-documentation-summary.md](./archive/historical/fullcalendar-scheduler-documentation-summary.md)
 - [fullcalendar-scheduler-license-1.md](./archive/historical/fullcalendar-scheduler-license-1.md)
@@ -5065,7 +4720,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [git-conflicts-resolution-summary.md](./archive/historical/git-conflicts-resolution-summary.md)
 - [git-conflicts-resolution.md](./archive/historical/git-conflicts-resolution.md)
 - [guida-migrazione-step-by-step.md](./archive/historical/guida-migrazione-step-by-step.md)
-<<<<<<< .merge_file_LwBjVG
 - [hasteams-currentteam-method-choice-1.md](./archive/historical/hasteams-currentteam-method-choice.md)
 - [hasteams-currentteam-method-choice.md](./archive/historical/hasteams-currentteam-method-choice.md)
 - [hasteams-trait-analysis.md](./archive/historical/hasteams-trait-analysis.md)
@@ -5076,8 +4730,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [header-language-avatar-implementation-1.md](./archive/historical/header-language-avatar-implementation-implementazione-selettore-lingua-utente.md)
 - [header-language-avatar-implementation.md](./archive/historical/header-language-avatar-implementation.md)
 - [header-language-selector-with-flags-1.md](./archive/historical/header-language-selector-with-flags-implementazione-selettore-lingua-bandiere.md)
-=======
->>>>>>> .merge_file_pCma24
 - [hasteams-currentteam-method-choice-1.md](./archive/historical/hasteams-currentteam-method-choice-1.md)
 - [hasteams-currentteam-method-choice.md](./archive/historical/hasteams-currentteam-method-choice.md)
 - [hasteams-trait-analysis.md](./archive/historical/hasteams-trait-analysis.md)
@@ -5099,11 +4751,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [jpgraph-integration.md](./archive/historical/jpgraph-integration.md)
 - [js-conflicts.md](./archive/historical/js-conflicts.md)
 - [label-hardcoded-prevention.md](./archive/historical/label-hardcoded-prevention.md)
-<<<<<<< .merge_file_LwBjVG
 - [lang-link-1.md](./archive/historical/lang-link-collegamento-alle-traduzioni-modulo.md)
-=======
-- [lang-link-1.md](./archive/historical/lang-link-1.md)
->>>>>>> .merge_file_pCma24
 - [lang-link.md](./archive/historical/lang-link.md)
 - [laraxot-migration-philosophy.md](./archive/historical/laraxot-migration-philosophy.md)
 - [laraxot-migration-policy.md](./archive/historical/laraxot-migration-policy.md)
@@ -5116,11 +4764,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [login-filament-widget-error.md](./archive/historical/login-filament-widget-error.md)
 - [login-issue-resolution-report.md](./archive/historical/login-issue-resolution-report.md)
 - [login-widget-analysis.md](./archive/historical/login-widget-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [login-widget-conversion-1.md](./archive/historical/login-widget-conversion-conversione-livewire-auth-filament.md)
-=======
-- [login-widget-conversion-1.md](./archive/historical/login-widget-conversion-1.md)
->>>>>>> .merge_file_pCma24
 - [login-widget-conversion.md](./archive/historical/login-widget-conversion.md)
 - [login-widget-filament-schema-errors-roadmap.md](./archive/historical/login-widget-filament-schema-errors-roadmap.md)
 - [login-widget-livewire-binding-fix.md](./archive/historical/login-widget-livewire-binding-fix.md)
@@ -5129,7 +4773,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [login-widget-translation-audit.md](./archive/historical/login-widget-translation-audit.md)
 - [loginwidget-error-analysis.md](./archive/historical/loginwidget-error-analysis.md)
 - [logout-analysis.md](./archive/historical/logout-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-blade-analysis-1.md](./archive/historical/logout-blade-analysis-analisi-file-php.md)
 - [logout-blade-analysis.md](./archive/historical/logout-blade-analysis.md)
 - [logout-blade-conclusions-1.md](./archive/historical/logout-blade-conclusions-conclusioni-raccomandazioni-php.md)
@@ -5157,8 +4800,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [logout-implementation-with-laravel-localization.md](./archive/historical/logout-implementation-with-laravel-localization.md)
 - [logout-page-fix.md](./archive/historical/logout-page-fix.md)
 - [logout-page-implementation-1.md](./archive/historical/logout-page-implementation-implementazione-pagina-tema-one.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-blade-analysis-1.md](./archive/historical/logout-blade-analysis-1.md)
 - [logout-blade-analysis.md](./archive/historical/logout-blade-analysis.md)
 - [logout-blade-conclusions-1.md](./archive/historical/logout-blade-conclusions-1.md)
@@ -5226,7 +4867,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [module-analysis-complete.md](./archive/historical/module-analysis-complete.md)
 - [module-analysis.md](./archive/historical/module-analysis.md)
 - [module-structure.md](./archive/historical/module-structure.md)
-<<<<<<< .merge_file_LwBjVG
 - [module-user-1.md](./archive/historical/module-user-modulo.md)
 - [module-user.md](./archive/historical/module-user.md)
 - [namespace-conventions-1.md](./archive/historical/namespace-conventions-convenzioni-modulo-user.md)
@@ -5234,8 +4874,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [navigation-structure.md](./archive/historical/navigation-structure.md)
 - [navigation-translations-completion-roadmap.md](./archive/historical/navigation-translations-completion-roadmap.md)
 - [navigation-translations-fixes-january-2026.md](./archive/historical/navigation-translations-fixes.md)
-=======
->>>>>>> .merge_file_pCma24
 - [module-user-1.md](./archive/historical/module-user-1.md)
 - [module-user.md](./archive/historical/module-user.md)
 - [namespace-conventions-1.md](./archive/historical/namespace-conventions-1.md)
@@ -5261,11 +4899,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [ottimizzazioni-super-dry-kiss.md](./archive/historical/ottimizzazioni-super-dry-kiss.md)
 - [ottimizzazioni-user.md](./archive/historical/ottimizzazioni-user.md)
 - [packages.md](./archive/historical/packages.md)
-<<<<<<< .merge_file_LwBjVG
 - [parental-inheritance-1.md](./archive/historical/parental-inheritance-ereditarieta-tabella-singola-nome.md)
-=======
-- [parental-inheritance-1.md](./archive/historical/parental-inheritance-1.md)
->>>>>>> .merge_file_pCma24
 - [parental-inheritance.md](./archive/historical/parental-inheritance.md)
 - [parental.md](./archive/historical/parental.md)
 - [passport-admin-actions.md](./archive/historical/passport-admin-actions.md)
@@ -5313,11 +4947,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-final-progress.md](./archive/historical/phpstan-final-progress.md)
 - [phpstan-fix-plan-.md](./archive/historical/phpstan-fix-plan-.md)
 - [phpstan-fix-roadmap.md](./archive/historical/phpstan-fix-roadmap.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-1.md](./archive/historical/phpstan-fixes-correzioni-livello-modulo-user.md)
-=======
-- [phpstan-fixes-1.md](./archive/historical/phpstan-fixes-1.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-2.md](./archive/historical/phpstan-fixes-2.md)
 - [phpstan-fixes.deprecated.md](./archive/historical/phpstan-fixes.deprecated.md)
 - [phpstan-fixes-2025.md](./archive/historical/phpstan-fixes-2025.md)
@@ -5355,18 +4985,13 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [policies.md](./archive/historical/policies.md)
 - [policy-phpstan-errors.md](./archive/historical/policy-phpstan-errors.md)
 - [quality-improvements-summary.md](./archive/historical/quality-improvements-summary.md)
-<<<<<<< .merge_file_LwBjVG
 - [quality-status-11.md](./archive/historical/quality-status-user-module-november.md)
-=======
-- [quality-status-11.md](./archive/historical/quality-status-11.md)
->>>>>>> .merge_file_pCma24
 - [quality-status.md](./archive/historical/quality-status.md)
 - [quality-tooling.md](./archive/historical/quality-tooling.md)
 - [quality-tools-final-report-.md](./archive/historical/quality-tools-final-report-.md)
 - [quality-tools-report.md](./archive/historical/quality-tools-report.md)
 - [quality-tools.md](./archive/historical/quality-tools.md)
 - [query-optimization-analysis.md](./archive/historical/query-optimization-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [readme-fullcalendar-scheduler-1.md](./archive/historical/readme-fullcalendar-scheduler-documentation.md)
 - [readme-fullcalendar-scheduler.md](./archive/historical/readme-fullcalendar-scheduler.md)
 - [readme-new.md](./archive/historical/readme-new.md)
@@ -5377,8 +5002,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [registration-widget-fileupload-fix-1.md](./archive/historical/registration-widget-fileupload-fix-registrationwidget.md)
 - [registration-widget-fileupload-fix.md](./archive/historical/registration-widget-fileupload-fix.md)
 - [registration-widget-update-1.md](./archive/historical/registration-widget-update-aggiornamento-relativo-doctorresource-php.md)
-=======
->>>>>>> .merge_file_pCma24
 - [readme-fullcalendar-scheduler-1.md](./archive/historical/readme-fullcalendar-scheduler-1.md)
 - [readme-fullcalendar-scheduler.md](./archive/historical/readme-fullcalendar-scheduler.md)
 - [readme-new.md](./archive/historical/readme-new.md)
@@ -5402,11 +5025,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [roadmap-complete.md](./archive/historical/roadmap-complete.md)
 - [roadmap-conflict.md](./archive/historical/roadmap-conflict.md)
 - [roles-migration-philosophy-fix.md](./archive/historical/roles-migration-philosophy-fix.md)
-<<<<<<< .merge_file_LwBjVG
 - [roles-permissions-1.md](./archive/historical/roles-permissions-gestione-coerente-guard-name.md)
-=======
-- [roles-permissions-1.md](./archive/historical/roles-permissions-1.md)
->>>>>>> .merge_file_pCma24
 - [roles-permissions.md](./archive/historical/roles-permissions.md)
 - [routing-best-practices.md](./archive/historical/routing-best-practices.md)
 - [routing-error-solution.md](./archive/historical/routing-error-solution.md)
@@ -5424,11 +5043,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [structure.md](./archive/historical/structure.md)
 - [sushi-schema-fix.md](./archive/historical/sushi-schema-fix.md)
 - [syntax-errors-to-fix.md](./archive/historical/syntax-errors-to-fix.md)
-<<<<<<< .merge_file_LwBjVG
 - [team-bindings-fix-1.md](./archive/historical/team-bindings-fix-binding-models-modulo-user.md)
-=======
-- [team-bindings-fix-1.md](./archive/historical/team-bindings-fix-1.md)
->>>>>>> .merge_file_pCma24
 - [team-bindings-fix.md](./archive/historical/team-bindings-fix.md)
 - [team-contract-usage-reasoning.md](./archive/historical/team-contract-usage-reasoning.md)
 - [team-user-composite-primary-key-fix.md](./archive/historical/team-user-composite-primary-key-fix.md)
@@ -5442,15 +5057,9 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [theme-translation-conflicts-resolution.md](./archive/historical/theme-translation-conflicts-resolution.md)
 - [third-party-model-patterns.md](./archive/historical/third-party-model-patterns.md)
 - [todo.md](./archive/historical/todo.md)
-<<<<<<< .merge_file_LwBjVG
 - [traits-complete-guide-1.md](./archive/historical/traits-complete-guide-guida-completa-ai-trait.md)
 - [traits-complete-guide.md](./archive/historical/traits-complete-guide.md)
 - [traits-hasteams-analisi-corretta-1.md](./archive/historical/traits-hasteams-analisi-corretta-trait-filosofia-laraxot.md)
-=======
-- [traits-complete-guide-1.md](./archive/historical/traits-complete-guide-1.md)
-- [traits-complete-guide.md](./archive/historical/traits-complete-guide.md)
-- [traits-hasteams-analisi-corretta-1.md](./archive/historical/traits-hasteams-analisi-corretta-1.md)
->>>>>>> .merge_file_pCma24
 - [traits-hasteams-analisi-corretta.md](./archive/historical/traits-hasteams-analisi-corretta.md)
 - [traits-hasteams-analysis-corrected.md](./archive/historical/traits-hasteams-analysis-corrected.md)
 - [traits-hasteams-analysis-corretta.md](./archive/historical/traits-hasteams-analysis-corretta.md)
@@ -5470,7 +5079,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [translations.md](./archive/historical/translations.md)
 - [troubleshooting-login-component.md](./archive/historical/troubleshooting-login-component.md)
 - [type-safety-improvements.md](./archive/historical/type-safety-improvements.md)
-<<<<<<< .merge_file_LwBjVG
 - [updates-12.md](./archive/historical/updates.md)
 - [updates.md](./archive/historical/updates.md)
 - [user-factory-advanced-integration-1.md](./archive/historical/user-factory-advanced-integration-userfactory-modulo-nome-progetto.md)
@@ -5481,8 +5089,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [user-factory-integration.md](./archive/historical/user-factory-integration.md)
 - [user-management.md](./archive/historical/user-management.md)
 - [user-moderation-strategy-1.md](./archive/historical/user-moderation-strategy.md)
-=======
->>>>>>> .merge_file_pCma24
 - [updates-12.md](./archive/historical/updates-12.md)
 - [updates.md](./archive/historical/updates.md)
 - [user-factory-advanced-integration-1.md](./archive/historical/user-factory-advanced-integration-1.md)
@@ -5499,7 +5105,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [uuid-trait-conflict-resolution.md](./archive/historical/uuid-trait-conflict-resolution.md)
 - [vendor-extension-pattern.md](./archive/historical/vendor-extension-pattern.md)
 - [viewclient-infolist-implementation-philosophy.md](./archive/historical/viewclient-infolist-implementation-philosophy.md)
-<<<<<<< .merge_file_LwBjVG
 - [volt-blade-implementation-1.md](./archive/historical/volt-blade-implementation-implementazione-form-widget-filament.md)
 - [volt-blade-implementation-error-1.md](./archive/historical/volt-blade-implementation-error-analisi-dell-errore-implementazione.md)
 - [volt-blade-implementation-error.md](./archive/historical/volt-blade-implementation-error.md)
@@ -5511,8 +5116,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [volt-folio-logout-1.md](./archive/historical/volt-folio-logout-implementazione-corretta.md)
 - [volt-folio-logout-debug.md](./archive/historical/volt-folio-logout-debug.md)
 - [volt-folio-logout-error-1.md](./archive/historical/volt-folio-logout-error-errore.md)
-=======
->>>>>>> .merge_file_pCma24
 - [volt-blade-implementation-1.md](./archive/historical/volt-blade-implementation-1.md)
 - [volt-blade-implementation-error-1.md](./archive/historical/volt-blade-implementation-error-1.md)
 - [volt-blade-implementation-error.md](./archive/historical/volt-blade-implementation-error.md)
@@ -5530,11 +5133,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [volt-logout.md](./archive/historical/volt-logout.md)
 - [volt-missing-directive.md](./archive/historical/volt-missing-directive.md)
 - [widget-rendering-analysis.md](./archive/historical/widget-rendering-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [widget-translation-rules-1.md](./archive/historical/widget-translation-rules-nome-progetto-project.md)
-=======
-- [widget-translation-rules-1.md](./archive/historical/widget-translation-rules-1.md)
->>>>>>> .merge_file_pCma24
 - [widget-translation-rules.md](./archive/historical/widget-translation-rules.md)
 - [widgets-structure.md](./archive/historical/widgets-structure.md)
 - [xotbase-resource-getpages-automatic.md](./archive/historical/xotbase-resource-getpages-automatic.md)
@@ -5552,11 +5151,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-corrections.md](./archive/old_tasks/phpstan-corrections.md)
 - [phpstan-dry-kiss-improvements.md](./archive/old_tasks/phpstan-dry-kiss-improvements.md)
 - [phpstan-fixes-2025.md](./archive/old_tasks/phpstan-fixes-2025.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-gennaio-2025.md](./archive/old_tasks/phpstan-fixes-modulo-user-gennaio.md)
-=======
-- [phpstan-fixes-gennaio-2025.md](./archive/old_tasks/phpstan-fixes-gennaio-2025.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-gennaio-complete.md](./archive/old_tasks/phpstan-fixes-gennaio-complete.md)
 - [phpstan-fixes-gennaio.md](./archive/old_tasks/phpstan-fixes-gennaio.md)
 - [phpstan-fixes-gennaiocomplete.md](./archive/old_tasks/phpstan-fixes-gennaiocomplete.md)
@@ -5716,15 +5311,9 @@ Ultimo aggiornamento: 14 Maggio 2025
 
 ## database
 
-<<<<<<< .merge_file_LwBjVG
 - [migration-safety-rules-1.md](./database/migration-safety-rules-never-destroy-data.md)
 - [migration-safety-rules.md](./database/migration-safety-rules.md)
 - [profile-uuid-philosophy-1.md](./database/profile-uuid-philosophy.md)
-=======
-- [migration-safety-rules-1.md](./database/migration-safety-rules-1.md)
-- [migration-safety-rules.md](./database/migration-safety-rules.md)
-- [profile-uuid-philosophy-1.md](./database/profile-uuid-philosophy-1.md)
->>>>>>> .merge_file_pCma24
 - [profile-uuid-philosophy.md](./database/profile-uuid-philosophy.md)
 
 ## database/migrations
@@ -5762,7 +5351,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 
 ## filament
 
-<<<<<<< .merge_file_LwBjVG
 - [filament-table-columns-1.md](./filament/filament-table-columns.md)
 - [filament-table-columns-2.md](./filament/filament-table-columns.md)
 - [filament-table-columns-3.md](./filament/filament-table-columns-convenzione-metodo-gettablecolumns.md)
@@ -5770,8 +5358,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [teams-relation-manager-1.md](./filament/teams-relation-manager.md)
 - [teams-relation-manager-2.md](./filament/teams-relation-manager.md)
 - [teams-relation-manager-3.md](./filament/teams-relation-manager-teamsrelationmanager-user-module.md)
-=======
->>>>>>> .merge_file_pCma24
 - [filament-table-columns-1.md](./filament/filament-table-columns-1.md)
 - [filament-table-columns-2.md](./filament/filament-table-columns-2.md)
 - [filament-table-columns-3.md](./filament/filament-table-columns-3.md)
@@ -6680,14 +6266,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 
 ## performance
 
-<<<<<<< .merge_file_LwBjVG
 - [authentication-performance-optimization-1.md](./performance/authentication-performance-optimization.md)
 - [authentication-performance-optimization-2.md](./performance/authentication-performance-optimization.md)
 - [authentication-performance-optimization-3.md](./performance/authentication-performance-optimization.md)
 - [authentication-performance-optimization-4.md](./performance/authentication-performance-optimization.md)
 - [authentication-performance-optimization-5.md](./performance/authentication-performance-optimization.md)
-=======
->>>>>>> .merge_file_pCma24
 - [authentication-performance-optimization-1.md](./performance/authentication-performance-optimization-1.md)
 - [authentication-performance-optimization-2.md](./performance/authentication-performance-optimization-2.md)
 - [authentication-performance-optimization-3.md](./performance/authentication-performance-optimization-3.md)
@@ -6788,11 +6371,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 
 ## roadmap/legacy
 
-<<<<<<< .merge_file_LwBjVG
 - [legacy-roadmap-1.md](./roadmap/legacy/legacy-roadmap-user-module.md)
-=======
-- [legacy-roadmap-1.md](./roadmap/legacy/legacy-roadmap-1.md)
->>>>>>> .merge_file_pCma24
 - [legacy-roadmap-and-issues.md](./roadmap/legacy/legacy-roadmap-and-issues.md)
 - [legacy-roadmap-ands.md](./roadmap/legacy/legacy-roadmap-ands.md)
 - [legacy-roadmap-complete.md](./roadmap/legacy/legacy-roadmap-complete.md)
@@ -6802,23 +6381,16 @@ Ultimo aggiornamento: 14 Maggio 2025
 
 ## root
 
-<<<<<<< .merge_file_LwBjVG
 - [00-index-1.md](./00-index-indice-documentazione-modulo-user.md)
-=======
-- [00-index-1.md](./00-index-1.md)
->>>>>>> .merge_file_pCma24
 - [00-index.md](./00-index.md)
 - [2025-12-01-teams-migration-laraxot-compliance.deprecated.md](./2025-12-01-teams-migration-laraxot-compliance.deprecated.md)
 - [2fa-guide.md](./2fa-guide.md)
 - [2fa.md](./2fa.md)
 - [accessor-delegation-pattern.md](./accessor-delegation-pattern.md)
-<<<<<<< .merge_file_LwBjVG
 - [actions-path-convention-1.md](./actions-path-convention.md)
 - [actions-path-convention-2.md](./actions-path-convention-convenzione-percorsi.md)
 - [actions-path-convention.md](./actions-path-convention.md)
 - [actions-structure-1.md](./actions-structure.md)
-=======
->>>>>>> .merge_file_pCma24
 - [actions-path-convention-1.md](./actions-path-convention-1.md)
 - [actions-path-convention-2.md](./actions-path-convention-2.md)
 - [actions-path-convention.md](./actions-path-convention.md)
@@ -6841,13 +6413,10 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [architecture-rules-2.md](./architecture-rules-2.md)
 - [architecture-rules.md](./architecture-rules.md)
 - [architecture.md](./architecture.md)
-<<<<<<< .merge_file_LwBjVG
 - [auth-blade-structure-1.md](./auth-blade-structure.md)
 - [auth-blade-structure-2.md](./auth-blade-structure.md)
 - [auth-blade-structure.md](./auth-blade-structure.md)
 - [auth-components-best-practices-1.md](./auth-components-best-practices.md)
-=======
->>>>>>> .merge_file_pCma24
 - [auth-blade-structure-1.md](./auth-blade-structure-1.md)
 - [auth-blade-structure-2.md](./auth-blade-structure-2.md)
 - [auth-blade-structure.md](./auth-blade-structure.md)
@@ -6856,7 +6425,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [auth-components-best-practices-3.md](./auth-components-best-practices-3.md)
 - [auth-components-best-practices.md](./auth-components-best-practices.md)
 - [auth-header-button.md](./auth-header-button.md)
-<<<<<<< .merge_file_LwBjVG
 - [auth-login-implementation-1.md](./auth-login-implementation.md)
 - [auth-login-implementation-2.md](./auth-login-implementation-2.md)
 - [auth-login-implementation-3.md](./auth-login-implementation-3.md)
@@ -6867,8 +6435,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [auth-logout-blade-2.md](./auth-logout-blade.md)
 - [auth-logout-blade.md](./auth-logout-blade.md)
 - [auth-logout-implementation-1.md](./auth-logout-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [auth-login-implementation-1.md](./auth-login-implementation-1.md)
 - [auth-login-implementation-2.md](./auth-login-implementation-2.md)
 - [auth-login-implementation-3.md](./auth-login-implementation-3.md)
@@ -6884,7 +6450,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [auth-logout-implementation.md](./auth-logout-implementation.md)
 - [auth-logout.md](./auth-logout.md)
 - [auth-pages-implementation-1-1.md](./auth-pages-implementation-1-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [auth-pages-implementation-1.md](./auth-pages-implementation.md)
 - [auth-pages-implementation-2.md](./auth-pages-implementation-2.md)
 - [auth-pages-implementation.md](./auth-pages-implementation.md)
@@ -6896,8 +6461,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [auth-widgets-view-namespaces-1.md](./auth-widgets-view-namespaces.md)
 - [auth-widgets-view-namespaces-2.md](./auth-widgets-view-namespaces.md)
 - [auth-widgets-view-namespaces-3.md](./auth-widgets-view-namespaces-widget-autenticazione-namespace.md)
-=======
->>>>>>> .merge_file_pCma24
 - [auth-pages-implementation-1.md](./auth-pages-implementation-1.md)
 - [auth-pages-implementation-2.md](./auth-pages-implementation-2.md)
 - [auth-pages-implementation.md](./auth-pages-implementation.md)
@@ -6931,7 +6494,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [baseuserry-violation.md](./baseuserry-violation.md)
 - [baseusers.md](./baseusers.md)
 - [best-practices.md](./best-practices.md)
-<<<<<<< .merge_file_LwBjVG
 - [boost-skill-fix-summary-1.md](./boost-skill-fix-summary.md)
 - [boost-skill-fix-summary-2.md](./boost-skill-fix-summary.md)
 - [boost-skill-fix-summary.md](./boost-skill-fix-summary.md)
@@ -6948,8 +6510,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [business-logic-deep-dive-3.md](./business-logic-deep-dive.md)
 - [business-logic-deep-dive-4.md](./business-logic-deep-dive.md)
 - [business-logic-deep-dive-5.md](./business-logic-deep-dive.md)
-=======
->>>>>>> .merge_file_pCma24
 - [boost-skill-fix-summary-1.md](./boost-skill-fix-summary-1.md)
 - [boost-skill-fix-summary-2.md](./boost-skill-fix-summary-2.md)
 - [boost-skill-fix-summary.md](./boost-skill-fix-summary.md)
@@ -6981,7 +6541,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [cms-link-1.md](./cms-link-1.md)
 - [cms-link-2.md](./cms-link-2.md)
 - [cms-link.md](./cms-link.md)
-<<<<<<< .merge_file_LwBjVG
 - [code-conventions-1.md](./code-conventions.md)
 - [code-conventions-2.md](./code-conventions-2.md)
 - [code-conventions.md](./code-conventions.md)
@@ -6994,8 +6553,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [code-quality-analysis-3.md](./code-quality-analysis.md)
 - [code-quality-analysis-4.md](./code-quality-analysis.md)
 - [code-quality-analysis-5.md](./code-quality-analysis.md)
-=======
->>>>>>> .merge_file_pCma24
 - [code-conventions-1.md](./code-conventions-1.md)
 - [code-conventions-2.md](./code-conventions-2.md)
 - [code-conventions.md](./code-conventions.md)
@@ -7047,7 +6604,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [crossatabase-relations.md](./crossatabase-relations.md)
 - [cursor-rules.md](./cursor-rules.md)
 - [cursor.md](./cursor.md)
-<<<<<<< .merge_file_LwBjVG
 - [custom-login-1.md](./custom-login-implementazione-personalizzato.md)
 - [custom-login.md](./custom-login.md)
 - [cyclomatic-complexity-report.md](./cyclomatic-complexity-report.md)
@@ -7058,8 +6614,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [database-issues-1.md](./database-issues.md)
 - [database-issues-2.md](./database-issues.md)
 - [database-issues-3.md](./database-issues.md)
-=======
->>>>>>> .merge_file_pCma24
 - [custom-login-1.md](./custom-login-1.md)
 - [custom-login.md](./custom-login.md)
 - [cyclomatic-complexity-report.md](./cyclomatic-complexity-report.md)
@@ -7097,13 +6651,10 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [dor-registration.md](./dor-registration.md)
 - [dry-kiss-018b09.md](./dry-kiss-018b09.md)
 - [dry-kiss-analysis-.md](./dry-kiss-analysis-.md)
-<<<<<<< .merge_file_LwBjVG
 - [dry-kiss-analysis-1.md](./dry-kiss-analysis-modulo-user.md)
 - [dry-kiss-analysis-2.md](./dry-kiss-analysis.md)
 - [dry-kiss-analysis.deprecated.md](./dry-kiss-analysis.deprecated.md)
 - [dry-kiss-analysis-3.md](./dry-kiss-analysis.md)
-=======
->>>>>>> .merge_file_pCma24
 - [dry-kiss-analysis-1.md](./dry-kiss-analysis-1.md)
 - [dry-kiss-analysis-2.md](./dry-kiss-analysis-2.md)
 - [dry-kiss-analysis.deprecated.md](./dry-kiss-analysis.deprecated.md)
@@ -7116,11 +6667,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [dry-kiss.md](./dry-kiss.md)
 - [dry-violation-fix.md](./dry-violation-fix.md)
 - [dry-violation.md](./dry-violation.md)
-<<<<<<< .merge_file_LwBjVG
 - [duplicate-methods-1.md](./duplicate-methods-metodi-duplicati-user.md)
-=======
-- [duplicate-methods-1.md](./duplicate-methods-1.md)
->>>>>>> .merge_file_pCma24
 - [duplicate-methods-analysis.md](./duplicate-methods-analysis.md)
 - [duplicate-methods-report.md](./duplicate-methods-report.md)
 - [duplicate-methods.md](./duplicate-methods.md)
@@ -7144,11 +6691,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [filament-4-widget-rendering.md](./filament-4-widget-rendering.md)
 - [filament-4x-compatibility-1-1.md](./filament-4x-compatibility-1-1.md)
 - [filament-4x-compatibility-1.md](./filament-4x-compatibility-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-4x-compatibility-2.md](./filament-4x-compatibility-resources-user.md)
-=======
-- [filament-4x-compatibility-2.md](./filament-4x-compatibility-2.md)
->>>>>>> .merge_file_pCma24
 - [filament-4x-compatibility-conflict.md](./filament-4x-compatibility-conflict.md)
 - [filament-4x-compatibility.md](./filament-4x-compatibility.md)
 - [filament-5-panel-governance-rule.md](./filament-5-panel-governance-rule.md)
@@ -7156,7 +6699,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [filament-auth-pages-exceptions.md](./filament-auth-pages-exceptions.md)
 - [filament-best-practices.md](./filament-best-practices.md)
 - [filament-charts-implementation.md](./filament-charts-implementation.md)
-<<<<<<< .merge_file_LwBjVG
 - [filament-components-reference-1.md](./filament-components-reference.md)
 - [filament-components-reference-2.md](./filament-components-reference.md)
 - [filament-components-reference.md](./filament-components-reference.md)
@@ -7167,8 +6709,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [filament-namespace-rules-1-1.md](./filament-namespace-rules.md)
 - [filament-namespace-rules-1.md](./filament-namespace-rules.md)
 - [filament-namespace-rules-2.md](./filament-namespace-rules.md)
-=======
->>>>>>> .merge_file_pCma24
 - [filament-components-reference-1.md](./filament-components-reference-1.md)
 - [filament-components-reference-2.md](./filament-components-reference-2.md)
 - [filament-components-reference.md](./filament-components-reference.md)
@@ -7212,7 +6752,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [fullcalendar-scheduler-documentation-summary-3.md](./fullcalendar-scheduler-documentation-summary-3.md)
 - [fullcalendar-scheduler-documentation-summary.md](./fullcalendar-scheduler-documentation-summary.md)
 - [fullcalendar-scheduler-license-1-1.md](./fullcalendar-scheduler-license-1-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [fullcalendar-scheduler-license-1.md](./fullcalendar-scheduler-license.md)
 - [fullcalendar-scheduler-license-2.md](./fullcalendar-scheduler-license-2.md)
 - [fullcalendar-scheduler-license-key-invalid-1.md](./fullcalendar-scheduler-license-key-invalid.md)
@@ -7224,8 +6763,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [fullcalendar-scheduler-license-troubleshooting.md](./fullcalendar-scheduler-license-troubleshooting.md)
 - [fullcalendar-scheduler-license.md](./fullcalendar-scheduler-license.md)
 - [fullcalendar-scheduler-quick-reference-1.md](./fullcalendar-scheduler-quick-reference.md)
-=======
->>>>>>> .merge_file_pCma24
 - [fullcalendar-scheduler-license-1.md](./fullcalendar-scheduler-license-1.md)
 - [fullcalendar-scheduler-license-2.md](./fullcalendar-scheduler-license-2.md)
 - [fullcalendar-scheduler-license-key-invalid-1.md](./fullcalendar-scheduler-license-key-invalid-1.md)
@@ -7241,11 +6778,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [fullcalendar-scheduler-quick-reference-3.md](./fullcalendar-scheduler-quick-reference-3.md)
 - [fullcalendar-scheduler-quick-reference.md](./fullcalendar-scheduler-quick-reference.md)
 - [fullcalendar-schedulerocumentation.md](./fullcalendar-schedulerocumentation.md)
-<<<<<<< .merge_file_LwBjVG
 - [gdpr-compliance-1.md](./gdpr-compliance-guide-registration.md)
-=======
-- [gdpr-compliance-1.md](./gdpr-compliance-1.md)
->>>>>>> .merge_file_pCma24
 - [gdpr-compliance-complete.md](./gdpr-compliance-complete.md)
 - [gdpr-compliance.md](./gdpr-compliance.md)
 - [gdpr-register-enhancement.md](./gdpr-register-enhancement.md)
@@ -7259,7 +6792,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [git-conflict-resolution-2.md](./git-conflict-resolution-2.md)
 - [git-conflict-resolution.md](./git-conflict-resolution.md)
 - [git-conflicts-models-phpdoc.md](./git-conflicts-models-phpdoc.md)
-<<<<<<< .merge_file_LwBjVG
 - [git-conflicts-resolution--1.md](./git-conflicts-resolution.md)
 - [git-conflicts-resolution-.md](./git-conflicts-resolution-.md)
 - [git-conflicts-resolution-1.md](./git-conflicts-resolution.md)
@@ -7269,8 +6801,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [git-conflicts-resolution-4.md](./git-conflicts-resolution-4.md)
 - [git-conflicts-resolution-5.md](./git-conflicts-resolution.md)
 - [git-conflicts-resolution-6.md](./git-conflicts-resolution.md)
-=======
->>>>>>> .merge_file_pCma24
 - [git-conflicts-resolution--1.md](./git-conflicts-resolution--1.md)
 - [git-conflicts-resolution-.md](./git-conflicts-resolution-.md)
 - [git-conflicts-resolution-1.md](./git-conflicts-resolution-1.md)
@@ -7290,7 +6820,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [gits-resolution-06cb77.md](./gits-resolution-06cb77.md)
 - [gits-resolution.md](./gits-resolution.md)
 - [guida-migrazione-step-by-step.md](./guida-migrazione-step-by-step.md)
-<<<<<<< .merge_file_LwBjVG
 - [hasteams-currentteam-method-choice-1.md](./hasteams-currentteam-method-choice.md)
 - [hasteams-currentteam-method-choice-2.md](./hasteams-currentteam-method-choice-2.md)
 - [hasteams-currentteam-method-choice-3.md](./hasteams-currentteam-method-choice-3.md)
@@ -7300,8 +6829,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [hasteams-trait-analysis.md](./hasteams-trait-analysis.md)
 - [hasteams-trait-duplicate-methods-1.md](./hasteams-trait-duplicate-methods.md)
 - [hasteams-trait-duplicate-methods-2.md](./hasteams-trait-duplicate-methods-analisi-metodi-duplicati.md)
-=======
->>>>>>> .merge_file_pCma24
 - [hasteams-currentteam-method-choice-1.md](./hasteams-currentteam-method-choice-1.md)
 - [hasteams-currentteam-method-choice-2.md](./hasteams-currentteam-method-choice-2.md)
 - [hasteams-currentteam-method-choice-3.md](./hasteams-currentteam-method-choice-3.md)
@@ -7319,13 +6846,10 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [hasteams-trait.md](./hasteams-trait.md)
 - [hasteams-traituplicate-methods.md](./hasteams-traituplicate-methods.md)
 - [header-auth-button.md](./header-auth-button.md)
-<<<<<<< .merge_file_LwBjVG
 - [header-components-1.md](./header-components.md)
 - [header-components-2.md](./header-components-componenti.md)
 - [header-components.md](./header-components.md)
 - [header-language-avatar-implementation-1.md](./header-language-avatar-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [header-components-1.md](./header-components-1.md)
 - [header-components-2.md](./header-components-2.md)
 - [header-components.md](./header-components.md)
@@ -7334,7 +6858,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [header-language-avatar-implementation-3.md](./header-language-avatar-implementation-3.md)
 - [header-language-avatar-implementation.md](./header-language-avatar-implementation.md)
 - [header-language-selector-with-flags-1-1.md](./header-language-selector-with-flags-1-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [header-language-selector-with-flags-1.md](./header-language-selector-with-flags.md)
 - [header-language-selector-with-flags-2.md](./header-language-selector-with-flags-2.md)
 - [header-language-selector-with-flags.md](./header-language-selector-with-flags.md)
@@ -7345,8 +6868,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [implementation-summary.md](./implementation-summary.md)
 - [implementation.md](./implementation.md)
 - [index-1.md](./index.md)
-=======
->>>>>>> .merge_file_pCma24
 - [header-language-selector-with-flags-1.md](./header-language-selector-with-flags-1.md)
 - [header-language-selector-with-flags-2.md](./header-language-selector-with-flags-2.md)
 - [header-language-selector-with-flags.md](./header-language-selector-with-flags.md)
@@ -7389,7 +6910,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [livewire-filament-parameter-passing.md](./livewire-filament-parameter-passing.md)
 - [livewire-form-statepath-issue.md](./livewire-form-statepath-issue.md)
 - [livewire-form-statepath.md](./livewire-form-statepath.md)
-<<<<<<< .merge_file_LwBjVG
 - [livewire-namespace-1.md](./livewire-namespace.md)
 - [livewire-namespace-2.md](./livewire-namespace-2.md)
 - [livewire-namespace.md](./livewire-namespace.md)
@@ -7401,8 +6921,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [logging-performance.md](./logging-performance.md)
 - [login-filament-widget-error-1.md](./login-filament-widget-error.md)
 - [login-filament-widget-error-2.md](./login-filament-widget-error.md)
-=======
->>>>>>> .merge_file_pCma24
 - [livewire-namespace-1.md](./livewire-namespace-1.md)
 - [livewire-namespace-2.md](./livewire-namespace-2.md)
 - [livewire-namespace.md](./livewire-namespace.md)
@@ -7418,14 +6936,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [login-filament-widget.md](./login-filament-widget.md)
 - [login-issue-resolution-report.md](./login-issue-resolution-report.md)
 - [login-resolution.md](./login-resolution.md)
-<<<<<<< .merge_file_LwBjVG
 - [login-widget-analysis-1.md](./login-widget-analysis.md)
 - [login-widget-analysis-2.md](./login-widget-analysis.md)
 - [login-widget-analysis.md](./login-widget-analysis.md)
 - [login-widget-conversion-1-1.md](./login-widget-conversion.md)
 - [login-widget-conversion-1.md](./login-widget-conversion-conversione-livewire-auth-filament.md)
-=======
->>>>>>> .merge_file_pCma24
 - [login-widget-analysis-1.md](./login-widget-analysis-1.md)
 - [login-widget-analysis-2.md](./login-widget-analysis-2.md)
 - [login-widget-analysis.md](./login-widget-analysis.md)
@@ -7449,7 +6964,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [loginwidget-error-analysis.md](./loginwidget-error-analysis.md)
 - [loginwidget.md](./loginwidget.md)
 - [logout-analysis-1.md](./logout-analysis-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-analysis-2.md](./logout-analysis.md)
 - [logout-analysis.md](./logout-analysis.md)
 - [logout-blade-analysis-1.md](./logout-blade-analysis.md)
@@ -7461,8 +6975,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [logout-blade-conclusions-2.md](./logout-blade-conclusions-2.md)
 - [logout-blade-conclusions.md](./logout-blade-conclusions.md)
 - [logout-blade-corrected-analysis-1.md](./logout-blade-corrected-analysis.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-analysis-2.md](./logout-analysis-2.md)
 - [logout-analysis.md](./logout-analysis.md)
 - [logout-blade-analysis-1.md](./logout-blade-analysis-1.md)
@@ -7478,15 +6990,12 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [logout-blade-corrected-analysis-3.md](./logout-blade-corrected-analysis-3.md)
 - [logout-blade-corrected-analysis.md](./logout-blade-corrected-analysis.md)
 - [logout-blade-corrected.md](./logout-blade-corrected.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-blade-error-analysis-1.md](./logout-blade-error-analysis.md)
 - [logout-blade-error-analysis-2.md](./logout-blade-error-analysis-analisi-approfondita-dell-errore.md)
 - [logout-blade-error-analysis-3.md](./logout-blade-error-analysis-3.md)
 - [logout-blade-error-analysis.md](./logout-blade-error-analysis.md)
 - [logout-blade-implementation-1-1.md](./logout-blade-implementation-implementazione-corretta-php.md)
 - [logout-blade-implementation-1.md](./logout-blade-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-blade-error-analysis-1.md](./logout-blade-error-analysis-1.md)
 - [logout-blade-error-analysis-2.md](./logout-blade-error-analysis-2.md)
 - [logout-blade-error-analysis-3.md](./logout-blade-error-analysis-3.md)
@@ -7499,7 +7008,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [logout-blade-structure-2.md](./logout-blade-structure-2.md)
 - [logout-blade-structure.md](./logout-blade-structure.md)
 - [logout-blade.md](./logout-blade.md)
-<<<<<<< .merge_file_LwBjVG
 - [logout-error-analysis-1-1.md](./logout-error-analysis-analisi-errore.md)
 - [logout-error-analysis-1.md](./logout-error-analysis.md)
 - [logout-error-analysis-2.md](./logout-error-analysis-2.md)
@@ -7535,8 +7043,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [logout-page-fix.md](./logout-page-fix.md)
 - [logout-page-implementation-1.md](./logout-page-implementation.md)
 - [logout-page-implementation-2.md](./logout-page-implementation-implementazione-pagina-tema-one.md)
-=======
->>>>>>> .merge_file_pCma24
 - [logout-error-analysis-1-1.md](./logout-error-analysis-1-1.md)
 - [logout-error-analysis-1.md](./logout-error-analysis-1.md)
 - [logout-error-analysis-2.md](./logout-error-analysis-2.md)
@@ -7596,7 +7102,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [memory-optimization.md](./memory-optimization.md)
 - [merge-conflict-files-list.md](./merge-conflict-files-list.md)
 - [merge-conflicts-list.md](./merge-conflicts-list.md)
-<<<<<<< .merge_file_LwBjVG
 - [metodi-duplicati-analisi-1.md](./metodi-duplicati-analisi.md)
 - [metodi-duplicati-analisi-2.md](./metodi-duplicati-analisi.md)
 - [metodi-duplicati-analisi-3.md](./metodi-duplicati-analisi.md)
@@ -7611,8 +7116,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [microsoft-oauth-socialite.md](./microsoft-oauth-socialite.md)
 - [migration-best-practices-1.md](./migration-best-practices.md)
 - [migration-best-practices-2.md](./migration-best-practices.md)
-=======
->>>>>>> .merge_file_pCma24
 - [metodi-duplicati-analisi-1.md](./metodi-duplicati-analisi-1.md)
 - [metodi-duplicati-analisi-2.md](./metodi-duplicati-analisi-2.md)
 - [metodi-duplicati-analisi-3.md](./metodi-duplicati-analisi-3.md)
@@ -7634,11 +7137,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [migration-dry-violations-report.md](./migration-dry-violations-report.md)
 - [migration-duplicate-resolution.md](./migration-duplicate-resolution.md)
 - [migration-execution-safety.md](./migration-execution-safety.md)
-<<<<<<< .merge_file_LwBjVG
 - [migration-filament-4.md](./migration-filament-user-module-migrazione.md)
-=======
-- [migration-filament-4.md](./migration-filament-4.md)
->>>>>>> .merge_file_pCma24
 - [migration-filament.md](./migration-filament.md)
 - [migration-fix-tenants.md](./migration-fix-tenants.md)
 - [migration-internal.md](./migration-internal.md)
@@ -7671,7 +7170,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [missing-filament-resources-analysis.md](./missing-filament-resources-analysis.md)
 - [missing-filament-resources.md](./missing-filament-resources.md)
 - [model-classification.md](./model-classification.md)
-<<<<<<< .merge_file_LwBjVG
 - [model-inheritance-analysis-1.md](./model-inheritance-analysis.md)
 - [model-inheritance-analysis-2.md](./model-inheritance-analysis-2.md)
 - [model-inheritance-analysis-3.md](./model-inheritance-analysis.md)
@@ -7681,8 +7179,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [model-inheritance-fixes-1.md](./model-inheritance-fixes-1.md)
 - [model-inheritance-fixes-2.md](./model-inheritance-fixes.md)
 - [model-inheritance-fixes-3.md](./model-inheritance-fixes.md)
-=======
->>>>>>> .merge_file_pCma24
 - [model-inheritance-analysis-1.md](./model-inheritance-analysis-1.md)
 - [model-inheritance-analysis-2.md](./model-inheritance-analysis-2.md)
 - [model-inheritance-analysis-3.md](./model-inheritance-analysis-3.md)
@@ -7706,14 +7202,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [moderation-actions.md](./moderation-actions.md)
 - [moderation-contracts.md](./moderation-contracts.md)
 - [moderation-doctor-1.md](./moderation-doctor-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [moderation-doctor-2.md](./moderation-doctor.md)
 - [moderation-doctor.md](./moderation-doctor.md)
 - [moderation-notifications.md](./moderation-notifications.md)
 - [moderation-wizard-generic-1.md](./moderation-wizard-generic.md)
 - [moderation-wizard-generic-2.md](./moderation-wizard-generic.md)
-=======
->>>>>>> .merge_file_pCma24
 - [moderation-doctor-2.md](./moderation-doctor-2.md)
 - [moderation-doctor.md](./moderation-doctor.md)
 - [moderation-notifications.md](./moderation-notifications.md)
@@ -7723,7 +7216,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [moderationor.md](./moderationor.md)
 - [module-analysis-complete.md](./module-analysis-complete.md)
 - [module-analysis.md](./module-analysis.md)
-<<<<<<< .merge_file_LwBjVG
 - [module-structure-1.md](./module-structure.md)
 - [module-structure-2.md](./module-structure-user.md)
 - [module-structure.md](./module-structure.md)
@@ -7733,8 +7225,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [namespace-conventions-1.md](./namespace-conventions.md)
 - [namespace-conventions-2.md](./namespace-conventions.md)
 - [namespace-conventions-3.md](./namespace-conventions-convenzioni-modulo-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [module-structure-1.md](./module-structure-1.md)
 - [module-structure-2.md](./module-structure-2.md)
 - [module-structure.md](./module-structure.md)
@@ -7769,14 +7259,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [oauth-passport-model-wrappers.md](./oauth-passport-model-wrappers.md)
 - [oauth-token-relations-ide-helper.md](./oauth-token-relations-ide-helper.md)
 - [on-demand-pattern.md](./on-demand-pattern.md)
-<<<<<<< .merge_file_LwBjVG
 - [optimization-analysis-1.md](./optimization-analysis-user-module-documentation.md)
 - [optimization-analysis-2.md](./optimization-analysis.md)
 - [optimization-analysis-dry-kiss.md](./optimization-analysis-dry-kiss.md)
 - [optimization-analysis.md](./optimization-analysis.md)
 - [optimization-recommendations-1.md](./optimization-recommendations-raccomandazioni-ottimizzazione-modulo-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [optimization-analysis-1.md](./optimization-analysis-1.md)
 - [optimization-analysis-2.md](./optimization-analysis-2.md)
 - [optimization-analysis-dry-kiss.md](./optimization-analysis-dry-kiss.md)
@@ -7797,14 +7284,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [ottimizzazioniry-kiss.md](./ottimizzazioniry-kiss.md)
 - [overview-extended.md](./overview-extended.md)
 - [packages.md](./packages.md)
-<<<<<<< .merge_file_LwBjVG
 - [parental-inheritance-1.md](./parental-inheritance.md)
 - [parental-inheritance.md](./parental-inheritance.md)
 - [parental.md](./parental.md)
 - [passport-admin-actions-1.md](./passport-admin-actions.md)
 - [passport-admin-actions-2.md](./passport-admin-actions.md)
-=======
->>>>>>> .merge_file_pCma24
 - [parental-inheritance-1.md](./parental-inheritance-1.md)
 - [parental-inheritance.md](./parental-inheritance.md)
 - [parental.md](./parental.md)
@@ -7851,7 +7335,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [passport.md](./passport.md)
 - [password-translation-completion-.md](./password-translation-completion-.md)
 - [password-translation-completion-1.md](./password-translation-completion-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [password-translation-completion-2.md](./password-translation-completion.md)
 - [password-translation-completion-2025-1.md](./password-translation-completion-historical.md)
 - [password-translation-completion-2025.md](./password-translation-completion-historical.md)
@@ -7859,8 +7342,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [password.md](./password.md)
 - [path-conventions-1.md](./path-conventions.md)
 - [path-conventions-2.md](./path-conventions-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [password-translation-completion-2.md](./password-translation-completion-2.md)
 - [password-translation-completion-2025-1.md](./password-translation-completion-historical-1.md)
 - [password-translation-completion-2025.md](./password-translation-completion-historical.md)
@@ -7883,11 +7364,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpinsightss.md](./phpinsightss.md)
 - [phpmd-errors.md](./phpmd-errors.md)
 - [phpmd-phpinsights-corrections-.md](./phpmd-phpinsights-corrections-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpmd-phpinsights-corrections-1.md](./phpmd-phpinsights-corrections-php-insights.md)
-=======
-- [phpmd-phpinsights-corrections-1.md](./phpmd-phpinsights-corrections-1.md)
->>>>>>> .merge_file_pCma24
 - [phpmd-phpinsights-corrections.md](./phpmd-phpinsights-corrections.md)
 - [phpmd-report.md](./phpmd-report.md)
 - [phpmd.md](./phpmd.md)
@@ -7915,14 +7392,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-errors-roadmap.md](./phpstan-errors-roadmap.md)
 - [phpstan-final-progress.md](./phpstan-final-progress.md)
 - [phpstan-fix-plan-.md](./phpstan-fix-plan-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fix-plan-1.md](./phpstan-fix-plan.md)
 - [phpstan-fix-plan-2.md](./phpstan-fix-plan.md)
 - [phpstan-fix-plan-3.md](./phpstan-fix-plan.md)
 - [phpstan-fix-plan-4.md](./phpstan-fix-plan.md)
 - [phpstan-fix-plan-5.md](./phpstan-fix-plan.md)
-=======
->>>>>>> .merge_file_pCma24
 - [phpstan-fix-plan-1.md](./phpstan-fix-plan-1.md)
 - [phpstan-fix-plan-2.md](./phpstan-fix-plan-2.md)
 - [phpstan-fix-plan-3.md](./phpstan-fix-plan-3.md)
@@ -7932,7 +7406,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-fix-plan.md](./phpstan-fix-plan.md)
 - [phpstan-fix-roadmap.md](./phpstan-fix-roadmap.md)
 - [phpstan-fixes-.md](./phpstan-fixes-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-1-1.md](./phpstan-fixes-correzioni-livello-modulo-user.md)
 - [phpstan-fixes-1.md](./phpstan-fixes-1.md)
 - [phpstan-fixes-2-1.md](./phpstan-fixes.md)
@@ -7950,8 +7423,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-fixes-8.md](./phpstan-fixes.md)
 - [phpstan-fixes-archive-1.md](./phpstan-fixes-archive-1.md)
 - [phpstan-fixes-archive-2.md](./phpstan-fixes-archive.md)
-=======
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-1-1.md](./phpstan-fixes-1-1.md)
 - [phpstan-fixes-1.md](./phpstan-fixes-1.md)
 - [phpstan-fixes-2-1.md](./phpstan-fixes-2-1.md)
@@ -7974,11 +7445,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-fixes-conflict-2e.md](./phpstan-fixes-conflict-2e.md)
 - [phpstan-fixes-conflict.md](./phpstan-fixes-conflict.md)
 - [phpstan-fixes-gennaio-.md](./phpstan-fixes-gennaio-.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-fixes-gennaio-1.md](./phpstan-fixes-gennaio-modulo-user.md)
-=======
-- [phpstan-fixes-gennaio-1.md](./phpstan-fixes-gennaio-1.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-fixes-gennaio-2.md](./phpstan-fixes-gennaio-2.md)
 - [phpstan-fixes-gennaio-2025-complete.md](./phpstan-fixes-gennaio-2025-complete.md)
 - [phpstan-fixes-gennaio-2025.md](./phpstan-fixes-gennaio-2025.md)
@@ -8011,13 +7478,8 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-progress-report.md](./phpstan-progress-report.md)
 - [phpstan-progress-summary.md](./phpstan-progress-summary.md)
 - [phpstan-progress.md](./phpstan-progress.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstan-relationship-fix-1.md](./phpstan-relationship-fix.md)
 - [phpstan-relationship-fix-2.md](./phpstan-relationship-fix-correzione-type-hints.md)
-=======
-- [phpstan-relationship-fix-1.md](./phpstan-relationship-fix-1.md)
-- [phpstan-relationship-fix-2.md](./phpstan-relationship-fix-2.md)
->>>>>>> .merge_file_pCma24
 - [phpstan-relationship-fix.md](./phpstan-relationship-fix.md)
 - [phpstan-relationship.md](./phpstan-relationship.md)
 - [phpstan-report-initial.md](./phpstan-report-initial.md)
@@ -8033,14 +7495,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [phpstan-user.md](./phpstan-user.md)
 - [phpstan.md](./phpstan.md)
 - [phpstanebate.md](./phpstanebate.md)
-<<<<<<< .merge_file_LwBjVG
 - [phpstanes-1.md](./phpstanes.md)
 - [phpstanes-2.md](./phpstanes.md)
 - [phpstanes-276dc0.md](./phpstanes-276dc0.md)
 - [phpstanes-2e.md](./phpstanes-2e.md)
 - [phpstanes-3.md](./phpstanes.md)
-=======
->>>>>>> .merge_file_pCma24
 - [phpstanes-1.md](./phpstanes-1.md)
 - [phpstanes-2.md](./phpstanes-2.md)
 - [phpstanes-276dc0.md](./phpstanes-276dc0.md)
@@ -8059,7 +7518,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [ponytail-audit-over-engineering.md](./ponytail-audit-over-engineering.md)
 - [ponytail-audit.md](./ponytail-audit.md)
 - [prd.md](./prd.md)
-<<<<<<< .merge_file_LwBjVG
 - [product-launch-plan-1.md](./product-launch-plan.md)
 - [product-launch-plan-2.md](./product-launch-plan-user-module.md)
 - [product-launch-plan.md](./product-launch-plan.md)
@@ -8072,8 +7530,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [product-strategy.md](./product-strategy.md)
 - [profile-management-1.md](./profile-management.md)
 - [profile-management-2.md](./profile-management.md)
-=======
->>>>>>> .merge_file_pCma24
 - [product-launch-plan-1.md](./product-launch-plan-1.md)
 - [product-launch-plan-2.md](./product-launch-plan-2.md)
 - [product-launch-plan.md](./product-launch-plan.md)
@@ -8091,7 +7547,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [profiles-id-uuid-policy.md](./profiles-id-uuid-policy.md)
 - [project-structure.md](./project-structure.md)
 - [qmd-setup.md](./qmd-setup.md)
-<<<<<<< .merge_file_LwBjVG
 - [quality-1.md](./quality.md)
 - [quality-11.md](./quality.md)
 - [quality-improvements-summary.md](./quality-improvements-summary.md)
@@ -8100,8 +7555,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [quality-status-11.md](./quality-status.md)
 - [quality-status-2.md](./quality-status.md)
 - [quality-status-2025-11.md](./quality-status.md)
-=======
->>>>>>> .merge_file_pCma24
 - [quality-1.md](./quality-1.md)
 - [quality-11.md](./quality-11.md)
 - [quality-improvements-summary.md](./quality-improvements-summary.md)
@@ -8120,14 +7573,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [quality-tools-report.md](./quality-tools-report.md)
 - [quality-tools.md](./quality-tools.md)
 - [quality.md](./quality.md)
-<<<<<<< .merge_file_LwBjVG
 - [query-optimization-analysis-1.md](./query-optimization-analysis.md)
 - [query-optimization-analysis-2.md](./query-optimization-analysis.md)
 - [query-optimization-analysis-3.md](./query-optimization-analysis.md)
 - [query-optimization-analysis-4.md](./query-optimization-analysis.md)
 - [query-optimization-analysis-5.md](./query-optimization-analysis.md)
-=======
->>>>>>> .merge_file_pCma24
 - [query-optimization-analysis-1.md](./query-optimization-analysis-1.md)
 - [query-optimization-analysis-2.md](./query-optimization-analysis-2.md)
 - [query-optimization-analysis-3.md](./query-optimization-analysis-3.md)
@@ -8153,7 +7603,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [redundancy-fixes.md](./redundancy-fixes.md)
 - [redundancy-report.md](./redundancy-report.md)
 - [redundancyes.md](./redundancyes.md)
-<<<<<<< .merge_file_LwBjVG
 - [registration-widget-1.md](./registration-widget.md)
 - [registration-widget-2.md](./registration-widget-documentation.md)
 - [registration-widget-3.md](./registration-widget-3.md)
@@ -8164,8 +7613,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [registration-widget-fileupload.md](./registration-widget-fileupload.md)
 - [registration-widget-update-1-1.md](./registration-widget-update-aggiornamento-relativo-doctorresource-php.md)
 - [registration-widget-update-1.md](./registration-widget-update.md)
-=======
->>>>>>> .merge_file_pCma24
 - [registration-widget-1.md](./registration-widget-1.md)
 - [registration-widget-2.md](./registration-widget-2.md)
 - [registration-widget-3.md](./registration-widget-3.md)
@@ -8227,14 +7674,11 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [schema.md](./schema.md)
 - [second-brain.md](./second-brain.md)
 - [service-provider-architecture.md](./service-provider-architecture.md)
-<<<<<<< .merge_file_LwBjVG
 - [service-provider-warning-1.md](./service-provider-warning.md)
 - [service-provider-warning-2.md](./service-provider-warning-user.md)
 - [service-provider-warning.md](./service-provider-warning.md)
 - [session-management-1.md](./session-management-1.md)
 - [session-management-2.md](./session-management.md)
-=======
->>>>>>> .merge_file_pCma24
 - [service-provider-warning-1.md](./service-provider-warning-1.md)
 - [service-provider-warning-2.md](./service-provider-warning-2.md)
 - [service-provider-warning.md](./service-provider-warning.md)
@@ -8250,7 +7694,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [socialite.md](./socialite.md)
 - [spatie-models-verification.md](./spatie-models-verification.md)
 - [spatie-permission-philosophy.md](./spatie-permission-philosophy.md)
-<<<<<<< .merge_file_LwBjVG
 - [spatie-permission-teams-laravel-13.md](./spatie-permission-teams-laravel.md)
 - [spatie-permission.md](./spatie-permission.md)
 - [spatie-permissions-1.md](./spatie-permissions-1.md)
@@ -8268,8 +7711,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [sprint-planning.md](./sprint-planning.md)
 - [sso-guide.md](./sso-guide.md)
 - [sso-providers-implementation-1.md](./sso-providers-implementation.md)
-=======
->>>>>>> .merge_file_pCma24
 - [spatie-permission-teams-laravel-13.md](./spatie-permission-teams-laravel-13.md)
 - [spatie-permission.md](./spatie-permission.md)
 - [spatie-permissions-1.md](./spatie-permissions-1.md)
@@ -8309,7 +7750,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [task-schema-org-person-enhancement.md](./task-schema-org-person-enhancement.md)
 - [task-test-socialite-actions.md](./task-test-socialite-actions.md)
 - [tasks-schema-org-person.md](./tasks-schema-org-person.md)
-<<<<<<< .merge_file_LwBjVG
 - [team-bindings-fix-1.md](./team-bindings-fix.md)
 - [team-bindings-fix-2.md](./team-bindings-fix-binding-models-modulo-user.md)
 - [team-bindings-fix-3.md](./team-bindings-fix-3.md)
@@ -8317,8 +7757,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [team-bindings.md](./team-bindings.md)
 - [team-contract-usage-reasoning-1.md](./team-contract-usage-reasoning.md)
 - [team-contract-usage-reasoning-2.md](./team-contract-usage-reasoning.md)
-=======
->>>>>>> .merge_file_pCma24
 - [team-bindings-fix-1.md](./team-bindings-fix-1.md)
 - [team-bindings-fix-2.md](./team-bindings-fix-2.md)
 - [team-bindings-fix-3.md](./team-bindings-fix-3.md)
@@ -8331,11 +7769,7 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [team-user-composite-priy-key.md](./team-user-composite-priy-key.md)
 - [team-user-permissions-fix.md](./team-user-permissions-fix.md)
 - [team-user-permissions.md](./team-user-permissions.md)
-<<<<<<< .merge_file_LwBjVG
 - [teams-migration-laraxot-compliance-1.md](./teams-migration-laraxot-compliance-fix.md)
-=======
-- [teams-migration-laraxot-compliance-1.md](./teams-migration-laraxot-compliance-1.md)
->>>>>>> .merge_file_pCma24
 - [teams-migration-laraxot-compliance-2.md](./teams-migration-laraxot-compliance-2.md)
 - [teams-migration-laraxot-compliance.md](./teams-migration-laraxot-compliance.md)
 - [teams.md](./teams.md)
@@ -8355,13 +7789,8 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [testing-user-command-integration-fix.md](./testing-user-command-integration-fix.md)
 - [testing-user-command-integration.md](./testing-user-command-integration.md)
 - [testing.md](./testing.md)
-<<<<<<< .merge_file_LwBjVG
 - [theme-translation-conflicts-resolution-1.md](./theme-translation-conflicts-resolution-user.md)
 - [theme-translation-conflicts-resolution-2.md](./theme-translation-conflicts-resolution.md)
-=======
-- [theme-translation-conflicts-resolution-1.md](./theme-translation-conflicts-resolution-1.md)
-- [theme-translation-conflicts-resolution-2.md](./theme-translation-conflicts-resolution-2.md)
->>>>>>> .merge_file_pCma24
 - [theme-translation-conflicts-resolution.md](./theme-translation-conflicts-resolution.md)
 - [theme-translations-resolution.md](./theme-translations-resolution.md)
 - [third-party-model-patterns.md](./third-party-model-patterns.md)
@@ -8370,13 +7799,10 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [tips.md](./tips.md)
 - [todo.md](./todo.md)
 - [traits-complete-guide-1-1.md](./traits-complete-guide-1-1.md)
-<<<<<<< .merge_file_LwBjVG
 - [traits-complete-guide-1.md](./traits-complete-guide.md)
 - [traits-complete-guide-2.md](./traits-complete-guide-2.md)
 - [traits-complete-guide.md](./traits-complete-guide.md)
 - [traits-hasteams-analisi-corretta-1.md](./traits-hasteams-analisi-corretta.md)
-=======
->>>>>>> .merge_file_pCma24
 - [traits-complete-guide-1.md](./traits-complete-guide-1.md)
 - [traits-complete-guide-2.md](./traits-complete-guide-2.md)
 - [traits-complete-guide.md](./traits-complete-guide.md)
@@ -8424,7 +7850,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [two-factor-2.md](./two-factor-2.md)
 - [two-factor.md](./two-factor.md)
 - [type-safety-improvements.md](./type-safety-improvements.md)
-<<<<<<< .merge_file_LwBjVG
 - [updates-1.md](./updates.md)
 - [updates-12.md](./updates.md)
 - [updates-2025.md](./updates-historical.md)
@@ -8450,8 +7875,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [user-moderation-strategy-1.md](./user-moderation-strategy.md)
 - [user-moderation-strategy-2.md](./user-moderation-strategy-2.md)
 - [user-moderation-strategy-3.md](./user-moderation-strategy.md)
-=======
->>>>>>> .merge_file_pCma24
 - [updates-1.md](./updates-1.md)
 - [updates-12.md](./updates-12.md)
 - [updates-2025.md](./updates-historical.md)
@@ -8497,7 +7920,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [vendor-extension.md](./vendor-extension.md)
 - [viewclient-infolist-implementation-philosophy.md](./viewclient-infolist-implementation-philosophy.md)
 - [viewclient-infolist-implementation.md](./viewclient-infolist-implementation.md)
-<<<<<<< .merge_file_LwBjVG
 - [volt-blade-implementation-1.md](./volt-blade-implementation.md)
 - [volt-blade-implementation-2.md](./volt-blade-implementation-implementazione-form-widget-filament.md)
 - [volt-blade-implementation-3.md](./volt-blade-implementation-3.md)
@@ -8524,8 +7946,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [volt-folio-logout-debug.md](./volt-folio-logout-debug.md)
 - [volt-folio-logout-error-1.md](./volt-folio-logout-error.md)
 - [volt-folio-logout-error-2.md](./volt-folio-logout-error-errore.md)
-=======
->>>>>>> .merge_file_pCma24
 - [volt-blade-implementation-1.md](./volt-blade-implementation-1.md)
 - [volt-blade-implementation-2.md](./volt-blade-implementation-2.md)
 - [volt-blade-implementation-3.md](./volt-blade-implementation-3.md)
@@ -8559,7 +7979,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [volt-folio.md](./volt-folio.md)
 - [volt-logout-1.md](./volt-logout-1.md)
 - [volt-logout-2.md](./volt-logout-2.md)
-<<<<<<< .merge_file_LwBjVG
 - [volt-logout-action-1.md](./volt-logout-action.md)
 - [volt-logout-action-2.md](./volt-logout-action.md)
 - [volt-logout-action.md](./volt-logout-action.md)
@@ -8583,8 +8002,6 @@ Ultimo aggiornamento: 14 Maggio 2025
 - [widget-translation.md](./widget-translation.md)
 - [widgets-structure-1.md](./widgets-structure.md)
 - [widgets-structure-2.md](./widgets-structure-user.md)
-=======
->>>>>>> .merge_file_pCma24
 - [volt-logout-action-1.md](./volt-logout-action-1.md)
 - [volt-logout-action-2.md](./volt-logout-action-2.md)
 - [volt-logout-action.md](./volt-logout-action.md)

@@ -1,13 +1,8 @@
 ---
-<<<<<<< .merge_file_lBSiGv
-<<<<<<< HEAD
-title: "Contratti"
-=======
 title: "Contratti — modulo User"
->>>>>>> .merge_file_r2ZSHc
 type: index
 module: User
-tags: [contracts, actions, user, autenticazione]
+tags: [contracts, actions, interfaces, user, autenticazione]
 created: 2026-11-18
 updated: 2026-11-26
 owner: User
@@ -16,22 +11,17 @@ qmd: "User contract comportamentali autenticazione ruoli permessi SPID CIE invar
 
 # Contratti del modulo User
 
-<<<<<<< .merge_file_lBSiGv
-Cosa promette la superficie pubblica di questo pacchetto: le Action che scrivono dati, chiamano servizi esterni o hanno
-effetti collaterali, e le interfacce (`app/Contracts`). Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
-=======
-title: "Contratti — modulo User"
-type: index
-tags: [contracts, actions, interfaces, user]
-created: 2026-11-18
-updated: 2026-11-24
----
-
-# Contratti del modulo User
-
 ## Metodo Harness
 
 Un contratto descrive una singola operazione pubblica con effetti collaterali, chiamate esterne o invarianti di dominio. Documenta il comportamento osservabile, inclusi errori e non-goals, senza trasformare ogni metodo interno in un contratto.
+
+Un contratto descrive cosa **promette** un'Action (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa) e distingue il
+**promesso** dal **dimostrato**: la colonna `Group Pest` contiene l'ID solo se esiste un test con `->group('<ID>')`
+(`cd laravel && vendor/bin/pest --group=<ID>`), altrimenti «— (non dimostrato)». Regola e formato:
+[action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md), ADR [0012](../../../Xot/docs/adr/0012-behavioral-contract-governance.md).
+Un file per Action, nome in kebab-case della classe, sei sezioni nell'ordine `Input`, `Output`, `Invarianti`, `Effetti collaterali`, `Errori`, `Non fa`;
+il docblock della classe contiene `@see` e `@contract docs/contracts/<file>.md`. Scheletro: [_template](_template.md). Perché le scelte di User sono quelle:
+[ADR del modulo](../adr/README.md).
 
 Ogni invariante ha un ID stabile, nel formato `USER-INV-N` o, per operazione, `USER-<OPERAZIONE>-INV-<N>`; il test Pest
 corrispondente usa lo stesso ID come group. La classe implementatrice deve contenere `@contract docs/contracts/<file>.md`;
@@ -43,16 +33,6 @@ documentate qui. Il group Pest, se c'è, prova l'invariante
 
 Leggili prima di chiamare, modificare o imitare un'Action di autenticazione. Formato e regola:
 `Modules/Xot/docs/rules/action-behavioral-contract.md`.
->>>>>>> laraxot/dev
-=======
-Un contratto descrive cosa **promette** un'Action (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa) e distingue il
-**promesso** dal **dimostrato**: la colonna `Group Pest` contiene l'ID solo se esiste un test con `->group('<ID>')`
-(`cd laravel && vendor/bin/pest --group=<ID>`), altrimenti «— (non dimostrato)». Regola e formato:
-[action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md), ADR [0012](../../../Xot/docs/adr/0012-behavioral-contract-governance.md).
-Un file per Action, nome in kebab-case della classe, sei sezioni nell'ordine `Input`, `Output`, `Invarianti`, `Effetti collaterali`, `Errori`, `Non fa`;
-il docblock della classe contiene `@see` e `@contract docs/contracts/<file>.md`. Scheletro: [_template](_template.md). Perché le scelte di User sono quelle:
-[ADR del modulo](../adr/README.md).
->>>>>>> .merge_file_r2ZSHc
 
 ## Stato di copertura (misurato il 2026-11-26)
 
@@ -68,42 +48,14 @@ il docblock della classe contiene `@see` e `@contract docs/contracts/<file>.md`.
 I group sono stati aggiunti il 2026-11-26 ai test che provano davvero l'invariante (solo l'annotazione `->group()`, nessun test nuovo). Un gruppo non garantisce che il test sia verde:
 i test con database richiedono un database di test migrato e non sono stati eseguiti in questo passaggio (nessuna esecuzione Pest, per non scrivere sul database di sviluppo).
 
-<<<<<<< .merge_file_lBSiGv
-<<<<<<< HEAD
-Il docblock dell'Action rimanda al file con la riga `Contratto di comportamento: docs/contracts/<file>.md`.
-Chi cambia il comportamento aggiorna il contratto nello stesso commit.
-=======
 ## Contratti sensibili (verificati)
->>>>>>> .merge_file_r2ZSHc
 
 Autenticazione, registrazione, OAuth, identità SPID/CIE, token, ruoli: chi può fare cosa. Ogni riga è stata riletta contro il sorgente e i test.
 
-<<<<<<< .merge_file_lBSiGv
-=======
 Il docblock dell'Action rimanda al file con il marker `@contract docs/contracts/<file>.md`, quello verificato dai test; la
 riga legacy `Contratto di comportamento: docs/contracts/<file>.md` può restare. Chi cambia il comportamento aggiorna il
 contratto nello stesso commit.
 
-## Contratti di Action
-
-- [HasVerifiedIdentityAction](has-verified-identity-action.md) — decide se l'utente è verificato: email verificata oppure accesso `spid`/`cie`; senza utente risponde `false`, non scrive nulla.
-- [UpsertUserFromDigitalIdentityAction](upsert-user-from-digital-identity-action.md) — trova o crea l'utente SPID/CIE per codice fiscale.
-- [RevokeUserAccessAction](revoke-user-access-action.md) — revoca token Passport, refresh token e cookie "ricordami".
-- [ConsumeAuthSubmissionSlotAction](consume-auth-submission-slot-action.md) — conta un invio di registrazione/recupero per IP ed email.
-- [SendOtpByUserAction](send-otp-by-user-action.md) — sostituisce la password con un OTP hashato e lo manda per email.
-- [RecordAuthenticationLogAction](record-authentication-log-action.md) — scrive il registro degli accessi senza mai rompere il login.
-
-## Interfacce (`app/Contracts`)
-
-- [HasTeamsAndUserContract](hasteamsandusercontract.md) — unione di `HasTeamsContract` e `UserContract`, con i metodi di ruolo nel team.
-- [TeamContract](teamcontract.md) — cosa deve offrire un modello team (membri, permessi, inviti).
-
-## Indice e template
-
-- [INDEX](INDEX.md) — tabella operativa operazione, contratto, classe, invarianti; è un elenco precedente a questo README e alcuni suoi nomi di file e classi non coincidono con i contratti qui sopra.
-- [Template di contratto](_template.md) — scheletro con le sei sezioni e la tabella degli invarianti, da copiare per una nuova Action.
->>>>>>> laraxot/dev
-=======
 | Contratto | Scopo | Invarianti dimostrate |
 |---|---|---|
 | [UpsertUserFromDigitalIdentityAction](upsert-user-from-digital-identity-action.md) | Trova o crea l'utente SPID/CIE per codice fiscale; collega per email solo se verificata. | 5/6 |
@@ -268,4 +220,3 @@ I seguenti file **esistono nel repository su `dev`** e non erano tutti collegati
 
 - [HasTeamsAndUserContract](./hasteamsandusercontract.md)
 - [TeamContract](./teamcontract.md)
->>>>>>> .merge_file_r2ZSHc

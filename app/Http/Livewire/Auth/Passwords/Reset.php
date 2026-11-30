@@ -76,11 +76,7 @@ class Reset extends Component
         $translated = trans($response);
         Assert::string($translated);
 
-<<<<<<< .merge_file_W6aCyA
-        if (Password::PASSWORD_RESET === $response) {
-=======
         if ($response === Password::PASSWORD_RESET) {
->>>>>>> .merge_file_2e6EFQ
             session()->flash($translated);
 
             return redirect(route('home'));

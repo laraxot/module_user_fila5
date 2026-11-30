@@ -2,34 +2,15 @@
 title: "Contratto — HasVerifiedIdentityAction"
 type: contract
 action: "Modules\\User\\Actions\\Auth\\HasVerifiedIdentityAction"
-<<<<<<< .merge_file_19AusA
-created: 2026-11-23
-updated: 2026-11-23
-=======
 module: User
 status: accepted
 created: 2026-11-26
 updated: 2026-11-26
 tags: [contract, action, autorizzazione, identita, spid, cie]
->>>>>>> .merge_file_TA8A5z
 ---
 
 # HasVerifiedIdentityAction
 
-<<<<<<< .merge_file_19AusA
-## Input
-- Utente autenticabile opzionale.
-## Output
-- `true` per email verificata o metodo `spid`/`cie`; `false` per utente assente o non verificato.
-## Invarianti
-- SPID/CIE attestano l'identità applicativa, ma non impostano `email_verified_at`.
-## Effetti collaterali
-- Nessuno: legge sessione e attributi grezzi.
-## Errori
-- Nessun errore applicativo per utente nullo: restituisce `false`.
-## Non fa
-- Non invia email, non modifica l'utente e non concede ruoli o permessi.
-=======
 Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`. Sorgente: `app/Actions/Auth/HasVerifiedIdentityAction.php`.
 Decide se un utente ha «identità verificata»: è il cancello che il middleware `app/Http/Middleware/EnsureVerifiedIdentity.php`
 e i widget del progetto host usano per proteggere i flussi autenticati. Sbagliare qui significa far passare
@@ -74,4 +55,3 @@ Test: `tests/Unit/Actions/Auth/HasVerifiedIdentityActionTest.php` (modelli non s
 - Limite noto: INV-4 apre il cancello a ogni `Authenticatable` senza `MustVerifyEmail` (per esempio un modello utente legacy). Con il modello di progetto
   (`BaseUser`) non succede; chi introduce un altro modello autenticabile deve saperlo.
 - Una modifica a `users.auth_method` da qualunque altro percorso (admin Filament, import) rende l'utente verificato senza passare dall'IdP.
->>>>>>> .merge_file_TA8A5z

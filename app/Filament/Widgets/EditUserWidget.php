@@ -201,24 +201,4 @@ class EditUserWidget extends XotBaseSchemaWidget
 
         return $user;
     }
-<<<<<<< .merge_file_tk4XWp
-    /**
-     * @param  array<int|string, mixed>  $schema
-     * @return array<int|string, Component>
-     */
-    private static function normalizeFormSchema(array $schema): array
-    {
-        $normalized = [];
-        foreach ($schema as $key => $component) {
-            if (! $component instanceof Component) {
-                return [];
-            }
-
-            $normalized[$key] = $component;
-        }
-
-        return $normalized;
-    }
-=======
->>>>>>> .merge_file_pdlmg2
 }

@@ -146,24 +146,4 @@ class RegistrationWidget extends XotBaseSchemaWidget
         // return redirect()->route('pages.view', ['slug' => $this->type . '_register_complete','lang'=>$lang]);
         return redirect($route);
     }
-<<<<<<< .merge_file_1ECT2h
-    /**
-     * @param  array<int|string, mixed>  $schema
-     * @return array<int|string, Component>
-     */
-    private static function normalizeFormSchema(array $schema): array
-    {
-        $normalized = [];
-        foreach ($schema as $key => $component) {
-            if (! $component instanceof Component) {
-                return [];
-            }
-
-            $normalized[$key] = $component;
-        }
-
-        return $normalized;
-    }
-=======
->>>>>>> .merge_file_T784aA
 }

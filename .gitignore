@@ -221,11 +221,6 @@ docs/graphify
 resources/lang
 .merge_file_*
 audit-coverage/
-<<<<<<< .merge_file_aia2hA
-<<<<<<< HEAD
-=======
-=======
->>>>>>> .merge_file_RrzbM6
 
 # Tooling locale e config agenti (module-theme-root-hygiene)
 .agents/
@@ -234,44 +229,27 @@ audit-coverage/
 .qwen/
 .php-cs-fixer.php
 .php-cs-fixer.dist.php
-<<<<<<< .merge_file_aia2hA
 docs/legacy/
 tests/coverage-*.*
 docs/screenshots/
-<<<<<<< .merge_file_20pTD2
-
-# graphify lanciato su tests/ scrive tests/graphify-out/: output rigenerabile, mai committare
 tests/graphify-out/
-=======
->>>>>>> laraxot/dev
->>>>>>> .merge_file_BUOi1N
-=======
->>>>>>> .merge_file_RrzbM6
 
 # screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/
 docs/visual-comparison/
-<<<<<<< .merge_file_aia2hA
-=======
 docs/legacy/
 tests/coverage-*.*
 docs/screenshots/
-# screenshot di comparazione visiva (artefatti locali)
-# Regole portate dal remoto laraxot/dev (sync del 24/11), unite alla base senza perdere nulla
-# graphify lanciato su tests/ scrive tests/graphify-out/: output rigenerabile, mai committare
-# fila5-guard: mai nel repo di un modulo/tema
 /laravel/
 /tests/coverage/
 /tests/coverage.xml/
 /tests/*coverage*.xml
 docs/archivio/
 docs/**/archivio/
-# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
 docs/**/_archive/
 docs/**/*backup*/
 docs/**/wiki-archive/
 docs/**/historical/
-# No docs archive folders — restore via Git only (Xot ADR 0041)
 docs/_archive/
 docs/archived/
 docs/historical/
@@ -280,4 +258,3 @@ docs/**/backup/
 docs/backups/
 docs/**/backups/
 .docs-archive/
->>>>>>> .merge_file_RrzbM6

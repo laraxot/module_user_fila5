@@ -2,11 +2,7 @@
 module: User
 topic: METODI_DUPLICATI_ANALISI
 tags: [metodi-duplicati, refactoring]
-<<<<<<< HEAD
 canonical: ../../../Themes/One/docs/shared-components/metodi_duplicati_analisi.md
-=======
-canonical: ../../../Themes/One/docs/shared-components/METODI_DUPLICATI_ANALISI.md
->>>>>>> laraxot/dev
 ---
 
 # Metodi Duplicati — Analisi User

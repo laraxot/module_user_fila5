@@ -2,10 +2,7 @@
 type: contract
 status: proposed
 action: <FQCN>
-<<<<<<< .merge_file_lLNJWs
-=======
 qmd: "template operazione contratto comportamentale"
->>>>>>> .merge_file_HqLALV
 ---
 
 # <operazione> — contratto comportamentale
@@ -40,7 +37,4 @@ Gli ID sono stabili: un test Pest li usa come `group` (`--group=<MODULE>-INV-1`)
 ## Non fa
 
 - <confine esplicito del contratto>
-<<<<<<< .merge_file_lLNJWs
 
-=======
->>>>>>> .merge_file_HqLALV

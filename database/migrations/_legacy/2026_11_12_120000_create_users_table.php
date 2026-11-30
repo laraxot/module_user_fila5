@@ -14,10 +14,7 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  */
 return new class extends XotBaseMigration
 {
-<<<<<<< .merge_file_5zuf8v
 
-=======
->>>>>>> .merge_file_zzj9bd
     /**
      * Run the migrations.
      */

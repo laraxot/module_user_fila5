@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 return [
     'fields' => [
-<<<<<<< .merge_file_ISoowx
-=======
         'user' => [
             'name' => [
                 'label' => 'Utente',
             ],
         ],
->>>>>>> .merge_file_mdBHaF
         'id' => [
             'label' => 'ID',
         ],
@@ -20,11 +17,6 @@ return [
         ],
         'created_at' => [
             'label' => 'Creato il',
-        ],
-        'user' => [
-            'name' => [
-                'label' => 'Utente',
-            ],
         ],
         'first_name' => [
             'label' => 'Nome',

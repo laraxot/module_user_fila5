@@ -211,7 +211,6 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
         });
     }
 
-<<<<<<< .merge_file_tgmBv5
     /** @var array<string, bool> chiave "connessione.tabella" → l'id è una stringa (UUID/ULID) */
     private static array $stringKeyByTable = [];
 
@@ -222,17 +221,6 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
     /**
      * Senza tipo di ritorno, come in Eloquent: i figli che usano HasUuids/HasUlids ridefiniscono questo metodo con la
      * firma del trait, e una firma più stretta qui li farebbe fallire (errore fatale al caricamento della classe).
-=======
-    /**
-     * Tipo PK letto dallo schema reale: alcuni tenant/progetti hanno `profiles.id`
-     * UUID/ULID (stringa). Con `int` fisso un UUID "01a1…" diventava `1` e i link
-     * "modifica" Filament andavano in 404.
-     *
-     * Senza return type nativo: i figli con HasUuids/HasUlids ridefiniscono la
-     * firma del trait; una firma più stretta qui causerebbe errore fatale.
-     *
-     * @see docs/wiki/concepts/profile-id-bigint-uuid-fix.md
->>>>>>> .merge_file_WAD4ZG
      *
      * @return string
      */
@@ -242,27 +230,13 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
         return $this->hasStringKey() ? 'string' : 'int';
     }
 
-<<<<<<< .merge_file_tgmBv5
     /** @return bool */
-=======
-    /**
-     * @see docs/wiki/concepts/profile-id-bigint-uuid-fix.md
-     *
-     * @return bool
-     */
->>>>>>> .merge_file_WAD4ZG
     #[\Override]
     public function getIncrementing()
     {
         return ! $this->hasStringKey();
     }
 
-<<<<<<< .merge_file_tgmBv5
-=======
-    /** @var array<string, bool> chiave "connessione.tabella" → id stringa (UUID/ULID) */
-    private static array $stringKeyByTable = [];
-
->>>>>>> .merge_file_WAD4ZG
     private function hasStringKey(): bool
     {
         $default = config('database.default');
@@ -274,11 +248,7 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
                 $type = Schema::connection($connection)->getColumnType($this->getTable(), $this->getKeyName());
                 self::$stringKeyByTable[$cacheKey] = \in_array($type, ['varchar', 'char', 'string', 'uuid', 'guid', 'text'], true);
             } catch (\Throwable) {
-<<<<<<< .merge_file_tgmBv5
                 // Tabella non ancora migrata o database irraggiungibile: comportamento storico (intero).
-=======
-                // Tabella non migrata o DB irraggiungibile: storico = intero.
->>>>>>> .merge_file_WAD4ZG
                 self::$stringKeyByTable[$cacheKey] = false;
             }
         }
@@ -286,13 +256,7 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
         return self::$stringKeyByTable[$cacheKey];
     }
 
-<<<<<<< .merge_file_tgmBv5
     /** @return array<string, string> */
-=======
-    /**
-     * @return array<string, string>
-     */
->>>>>>> .merge_file_WAD4ZG
     #[\Override]
     protected function casts(): array
     {

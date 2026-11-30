@@ -8,18 +8,10 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Livewire\Component;
 use Modules\Tenant\Actions\Markdown\GetLocalizedMarkdownPathAction;
-<<<<<<< .merge_file_Vb6wbu
-
-use function Safe\file_get_contents;
-
-use Webmozart\Assert\Assert;
-
-=======
 use Webmozart\Assert\Assert;
 
 use function Safe\file_get_contents;
 
->>>>>>> .merge_file_FrV8Bn
 class PrivacyPolicy extends Component
 {
     /**
@@ -29,11 +21,7 @@ class PrivacyPolicy extends Component
     {
         $policyFile = app(GetLocalizedMarkdownPathAction::class)->execute('policy.md');
         Assert::string($policyFile, 'Policy file path must be a string');
-<<<<<<< .merge_file_Vb6wbu
-        if ('' === $policyFile || '#' === $policyFile) {
-=======
         if ($policyFile === '' || $policyFile === '#') {
->>>>>>> .merge_file_FrV8Bn
             throw new \RuntimeException('Policy file path is empty or invalid');
         }
         /**

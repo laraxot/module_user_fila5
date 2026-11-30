@@ -79,26 +79,11 @@ npm run build
 
 ### 8. Assets pubblici
 
-<<<<<<< .merge_file_2Z9XUP
-<<<<<<< HEAD
-=======
-Nessuna copia: gli asset sono serviti tramite symlink da `public_html/` (`php artisan xot:theme-link`): `npm run copy` non serve più.
->>>>>>> laraxot/dev
-=======
-Nessuna copia: gli asset sono serviti tramite symlink da `public_html/` (`php artisan xot:theme-link`): `npm run copy` non serve più.
->>>>>>> .merge_file_1uok1C
 Copia gli assets compilati nella directory pubblica:
 
 ```bash
 ```
-<<<<<<< .merge_file_2Z9XUP
-<<<<<<< HEAD
 Nessuna copia: gli asset sono serviti tramite symlink da `public_html/` (`php artisan xot:theme-link`): `npm run copy` non serve più.
-=======
->>>>>>> laraxot/dev
-=======
-Nessuna copia: gli asset sono serviti tramite symlink da `public_html/` (`php artisan xot:theme-link`): `npm run copy` non serve più.
->>>>>>> .merge_file_1uok1C
 
 ## Configurazione
 

@@ -137,9 +137,5 @@ test('user has timestamps', function (): void {
 // usa `SoftDeletes` (nessun `use SoftDeletes` ne' nel model ne' in `BaseUser`).
 test('user soft delete functionality', function (): void {
     expect(class_uses_recursive(User::class))
-<<<<<<< .merge_file_63sQAX
-        ->not->toContain(Illuminate\Database\Eloquent\SoftDeletes::class);
-=======
         ->not->toContain(SoftDeletes::class);
->>>>>>> .merge_file_ikSEx9
 })->skip('User model does not implement SoftDeletes trait');

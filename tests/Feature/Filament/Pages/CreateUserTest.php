@@ -2,13 +2,10 @@
 
 declare(strict_types=1);
 
-<<<<<<< .merge_file_GJc7C1
-=======
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Component;
->>>>>>> .merge_file_z4AFez
 use Illuminate\Contracts\Support\Htmlable;
 use Modules\User\Enums\UserType;
 use Modules\User\Filament\Resources\UserResource;
@@ -28,11 +25,7 @@ uses(TestCase::class);
 
 beforeEach(function (): void {
     TestCase::$createUserPage = new CreateUser;
-<<<<<<< .merge_file_GJc7C1
-    $this->page = new CreateUser();
-=======
     $this->page = new CreateUser;
->>>>>>> .merge_file_z4AFez
 });
 
 test('create user page has correct resource', function (): void {

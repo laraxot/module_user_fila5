@@ -5,10 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-<<<<<<< .merge_file_uTTpRM
 use Illuminate\Database\Eloquent\Model;
-=======
->>>>>>> .merge_file_9CxKc1
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Modules\User\Contracts\TenantContract;
@@ -73,11 +70,7 @@ class TenantUser extends BasePivot
      * Il tenant dell'appartenenza (usato dal form del pannello: senza la relazione /user/admin/tenant-users/create
      * dava 500 "The relationship [tenant] does not exist").
      *
-<<<<<<< .merge_file_uTTpRM
      * @return BelongsTo<Model&TenantContract, $this>
-=======
-     * @return BelongsTo<Tenant, $this>
->>>>>>> .merge_file_9CxKc1
      */
     public function tenant(): BelongsTo
     {
