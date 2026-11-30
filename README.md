@@ -6,8 +6,6 @@ created: 2026-11-26
 updated: 2026-11-26
 ---
 
-<div align="center">
-
 # 👤 User
 
 **Identità, autenticazione, autorizzazione, ruoli, team, tenant e OAuth per applicazioni Laravel.**
@@ -18,9 +16,7 @@ updated: 2026-11-26
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/laraxot/module_user_fila5/pulls)
 
-<img src="https://raw.githubusercontent.com/laraxot/module_user_fila5/dev/docs/manuals/assets/user-admin-dashboard.webp" alt="Dashboard del pannello User" width="880">
-
-</div>
+<p align="center"><img src="https://raw.githubusercontent.com/laraxot/module_user_fila5/dev/docs/manuals/assets/user-admin-dashboard.webp" alt="Dashboard del pannello User" width="880"></p>
 
 User è un modulo Laravel **standalone e riusabile**: nessuna dipendenza da un
 progetto specifico. L'applicazione ospitante decide branding, tenant, ruoli,

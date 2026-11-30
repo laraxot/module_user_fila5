@@ -52,5 +52,7 @@ dimostra INV-1, non il ramo con una lista.
 ## Limiti noti
 
 - Limite noto: `config/socialite.php:11` ha `'domain_allowlist' => []` e `:14` ha `'registration' => true`. Con questi valori di serie **qualunque account** del provider
-  configurato può accedere e, se nuovo, registrarsi. Nessuna sovrascrittura in `config/local/fixcity/` (cercata con `rg`). Se è voluto per un front office pubblico va deciso e scritto; se no, serve una lista.
+  configurato può accedere e, se nuovo, registrarsi. Eventuali override locali
+  appartengono all'applicazione host e devono essere dichiarati nella sua
+  configurazione; il modulo non assume un path o un prodotto specifico.
 - Il confronto è esatto: `comune.example.it` non ammette `mail.comune.example.it`. Una voce con maiuscole non combacia mai (il dominio dell'email è abbassato, la voce no).

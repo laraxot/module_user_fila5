@@ -12,8 +12,10 @@ tags: [contract, action, spid, cie, identita-digitale, dati-personali]
 # UpsertUserFromDigitalIdentityAction
 
 Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`. Perché è fatta così: [ADR 0005](../adr/0005-digital-identity-upsert-by-fiscal-code.md).
-Sorgente: `app/Actions/Auth/UpsertUserFromDigitalIdentityAction.php`. Chiamanti: `Themes/Sixteen/app/Http/Controllers/SpidAuthController.php`
-e `CieAuthController.php` (e le copie in `Themes/Civic`). Dati personali: codice fiscale, nome, cognome, email.
+Sorgente: `app/Actions/Auth/UpsertUserFromDigitalIdentityAction.php`. I chiamanti
+sono i controller di identità digitale del tema o dell'applicazione host, per
+esempio un controller SPID o CIE. Dati personali: codice fiscale, nome,
+cognome, email.
 
 ## Input
 

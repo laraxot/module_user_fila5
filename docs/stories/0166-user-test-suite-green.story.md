@@ -33,8 +33,8 @@ Scelta: **implementare**, perché i driver sopra.
 ## Contesto
 
 CI `Pest (User)` del 2026-11-10: **149 failed**, 57 skipped, 1292 passed. Job con `DB_CONNECTION=mariadb`,
-connessione `user` su `fixcity_user_test`, `QUEUE_CONNECTION=sync`, `CACHE_STORE=array`.
-`xot:build-test-sqlite` costruisce solo lo SQLite condiviso: il database MariaDB `fixcity_user_test`
+connessione `user` su un database di test dell'applicazione host, `QUEUE_CONNECTION=sync`, `CACHE_STORE=array`.
+`xot:build-test-sqlite` costruisce solo lo SQLite condiviso: il database MariaDB del test host
 nasce vuoto e veniva migrato solo dal primo test che estende `Tests\TestCase` (root).
 
 I due commit "mirror al root" (`becb0d58bd`, `9fd38b4912`) hanno riportato indietro alcune correzioni
@@ -47,7 +47,7 @@ e' passato da `php -l`; la verifica e' la prossima CI.
 
 | Causa | File | Correzione | Test (stima) |
 |---|---|---|---|
-| Schema MariaDB `fixcity_user_test` assente finche' non gira un `Tests\TestCase` ("Table 'fixcity_user_test.users' doesn't exist") | `tests/TestCase.php` | `beginDatabaseTransaction()` lancia `migrate --force` una volta per processo prima delle transazioni (non su sqlite); `connectionsToTransact` + `mariadb`, `fixcity` | 11 |
+| Schema MariaDB del test host assente finche' non gira un `Tests\TestCase` | `tests/TestCase.php` | `beginDatabaseTransaction()` lancia `migrate --force` una volta per processo prima delle transazioni (non su sqlite); `connectionsToTransact` sulle connessioni effettive | 11 |
 | `assertDatabaseHas` sulla connessione di default (`mariadb`) per modelli della connessione `user` | `tests/Unit/Models/{Device,Permission,Profile,Team,Tenant}Test.php` | terzo argomento `'user'` | 21 |
 | `teams()` su BaseUser e' la relazione Spatie (MorphToMany su `model_has_role`, "Unknown column 'role'"); l'appartenenza e' `membershipTeams()` | `tests/Unit/HasTeamsTraitTest.php`, `tests/Unit/Models/Traits/HasTeamsTest.php`, `tests/Unit/HasTeamsTraitPestTest.php`, `tests/Feature/UserBusinessLogicTest.php` | test su `membershipTeams()`; `allTeams()` = posseduti + membri (2) | 20 |
 | Proprietario senza `['*']` in `teamPermissions()` (Jetstream) | `app/Models/Traits/HasTeams.php` | owner -> `['*']`, coerente con `hasTeamPermission()` | 1 |
@@ -80,10 +80,10 @@ e' passato da `php -l`; la verifica e' la prossima CI.
 | **Bug**: `GetUserTeamsOptionAction` invertiva nome/id e non aveva il placeholder | `app/Actions/Team/GetUserTeamsOptionAction.php` | `['' => '--- Select ---', id => nome]` | 4 |
 | **Bug sicurezza** DCP-285: `before()` di XotBasePolicy lascia passare `user::admin` su tutto (ripristino, modifica di un super-admin) | `app/Models/Policies/BaseUserPolicy.php` | `before()` concede a priori solo al super-admin; `user::admin` segue le regole di ADMIN_ROLES | 5 |
 | RolePolicy riserva la gestione dei ruoli al super-admin | `tests/Unit/UserPolicyBehaviorTest.php` | attese `false` | 1 |
-| `$user->profile` usa la classe Profile del progetto (Fixcity, connessione `fixcity`) | `tests/Unit/UserModelsTest.php` | profilo creato con `XotData::getProfileClass()` | 1 |
+| `$user->profile` usa la classe Profile risolta dall'applicazione host | `tests/Unit/UserModelsTest.php` | profilo creato con `XotData::getProfileClass()` | 1 |
 | Confine contrattuale: `instanceof BaseUser` in runtime | `app/Actions/Auth/BuildActiveUserProviderAction.php` | `instanceof UserContract` | 1 |
 | Fixture con hash fittizio di 30 caratteri | `tests/Unit/AuthenticationBusinessLogicTest.php` | hash bcrypt reale | 1 |
-| Mirror `becb0d58bd` aveva riportato i messaggi `uploaded` con `:attribute` (TicketFormImagesLangTest di Fixcity) | `lang/de/validation.php`, `lang/es/validation.php` | ripristinata la versione pre-mirror (anche `file` in de) | Fixcity |
+| Mirror `becb0d58bd` aveva riportato i messaggi `uploaded` con `:attribute` (test di integrazione del progetto host) | `lang/de/validation.php`, `lang/es/validation.php` | ripristinata la versione pre-mirror (anche `file` in de) | integrazione host |
 
 Totale stimato: circa 135 dei 149.
 
@@ -91,8 +91,8 @@ Totale stimato: circa 135 dei 149.
 
 | Test | Motivo |
 |---|---|
-| `SuperAdminWidgetTest` (4) | Il profilo viene da `XotData::getProfileModel()` (Profile Fixcity, connessione `fixcity`) e il ruolo e' assegnato al `Modules\User\Models\User`: da verificare in CI se `hasRole` vede il ruolo (morph class / team id Spatie). Non correggibile alla cieca. |
-| `LoginTranslationParityTest` (1) | La pagina di login usa `fixcity::auth.login.no_account.text` (modulo Fixcity, fuori scope). |
+| `SuperAdminWidgetTest` (4) | Il profilo viene da `XotData::getProfileModel()` e il ruolo e' assegnato al `Modules\User\Models\User`: da verificare in CI se `hasRole` vede il ruolo (morph class / team id Spatie). Non correggibile alla cieca. |
+| `LoginTranslationParityTest` (1) | La pagina di login usa una chiave di traduzione del tema o modulo host, fuori scope. |
 | `NotificationsCenterWidgetTest` redirect guest (1) | `/it/area-personale/notifications` da 404: la rotta/pagina sta nel tema o nel JSON CMS (fuori scope, regola pagine del tema). |
 | `ClientCredentialsTest` (1) | `Invalid key supplied`: in CI mancano le chiavi Passport (`passport:keys` o `PASSPORT_PRIVATE_KEY`/`PUBLIC_KEY` nel workflow). |
 | `DeletedAccountAccessTest` refresh token (1) | Gia' corretto a monte (subquery in RevokeUserAccessAction): verificare alla prossima CI. |
@@ -125,7 +125,7 @@ CI `Pest (User)` sul commit `6b2a90c9bd`: **26 failed, 74 risky**, 6 todos, 52 s
 | URL della pagina CMS e' `area-personale/notifiche` | `tests/Feature/Filament/Widgets/NotificationsCenterWidgetTest.php` | URL aggiornato | 1 |
 | Ruoli assegnati a `Modules\User\Models\User`, il profilo guarda l'utente del progetto (morph class diversa) | `tests/Feature/Filament/Widgets/SuperAdminWidgetTest.php` | ruolo assegnato all'utente di `XotData::getUserClass()` e test su quello | 4 |
 | La pagina di login e' del tema con le frasi del progetto | `tests/Feature/LoginTranslationParityTest.php` | verifica CTA inglesi e assenza di chiavi grezze | 1 |
-| Chiave `user::password.fields.password_confirmation.label` assente (in it il merge aveva tolto `fields`): label di ripiego dagli attributi di validazione Fixcity (`conferma password`) | `lang/it/password.php`, `lang/en/password.php`, `lang/de/password.php` | sezione `fields` con `password` e `password_confirmation` | 1 |
+| Chiave `user::password.fields.password_confirmation.label` assente (in it il merge aveva tolto `fields`): label di ripiego dagli attributi di validazione del progetto host (`conferma password`) | `lang/it/password.php`, `lang/en/password.php`, `lang/de/password.php` | sezione `fields` con `password` e `password_confirmation` | 1 |
 
 Rischiosi (74): 49 erano test "can be instantiated" senza asserzioni; ora usano `expect(...)->toBeInstanceOf()`
 (`tests/Unit/Models/AdditionalModelsTest.php` 21, `tests/Unit/Datas/DataClassesTest.php` 12,

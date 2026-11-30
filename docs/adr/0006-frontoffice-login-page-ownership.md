@@ -16,18 +16,18 @@ qmd: "frontoffice login page ownership pagina front"
 
 Il modulo User deve fornire autenticazione riusabile, mentre il front office deve mantenere il contratto visuale del tema attivo.
 Un fallback Folio del modulo con una form Volt duplicava la logica, nascondeva Google OAuth e poteva ombreggiare la pagina
-Sixteen/Design Comuni. La domanda è quale sia il proprietario della resa e quale sia il fallback sicuro.
+del tema e dell'applicazione ospitante. La domanda è quale sia il proprietario della resa e quale sia il fallback sicuro.
 
 ## Driver della decisione
 
 - Una sola implementazione deve governare schema, throttling, sessione, OAuth e redirect.
-- Il tema attivo deve poter possedere markup, accessibilità e stile senza dipendere da Sixteen.
+- Il tema attivo deve poter possedere markup, accessibilità e stile senza dipendere da un tema specifico.
 - Un fallback deve restare disponibile senza riattivare pagine Folio concorrenti.
 
 ## Alternative scartate
 
 - Mantenere una seconda form Volt nel modulo: duplicava autenticazione, stile e link OAuth.
-- Forzare sempre il markup Sixteen nel modulo: impediva ai temi alternativi di possedere il proprio design.
+- Forzare sempre il markup di un singolo tema nel modulo: impediva ai temi alternativi di possedere il proprio design.
 - Rimuovere il fallback: i progetti senza una pagina login del tema avrebbero perso una pagina funzionante.
 
 ## Decisione

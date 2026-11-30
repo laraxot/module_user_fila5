@@ -13,7 +13,7 @@ tags: [contract, action, autorizzazione, identita, spid, cie]
 
 Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`. Sorgente: `app/Actions/Auth/HasVerifiedIdentityAction.php`.
 Decide se un utente ha «identità verificata»: è il cancello che il middleware `app/Http/Middleware/EnsureVerifiedIdentity.php`
-e i widget Fixcity (`CreateTicketWidget`, `CreateTicketWizardWidget`) usano per far inviare una segnalazione. Sbagliare qui significa far passare
+e i widget del progetto host usano per proteggere i flussi autenticati. Sbagliare qui significa far passare
 (o bloccare) chi non dovrebbe: è un punto di autorizzazione. (Il vecchio ID `HAS-VERIFIED-INV-*` non è mai stato usato in un test: qui diventa `USER-VERIFIED-INV-*`.)
 
 ## Input
