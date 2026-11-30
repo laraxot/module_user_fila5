@@ -89,10 +89,10 @@ return [
             'description' => '',
         ],
         'photo' => [
+            'label' => 'Foto',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Foto',
         ],
         'user' => [
             'name' => [

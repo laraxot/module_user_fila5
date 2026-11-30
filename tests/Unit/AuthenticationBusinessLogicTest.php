@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\User\Tests\Unit;
 
 use Carbon\Carbon;
+use Modules\User\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use stdClass;
-use Modules\User\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -377,7 +377,6 @@ describe('Authentication Business Logic', function () {
             foreach ($requiredScopes as $scope) {
                 Assert::assertContains($scope, $oauth->scopes);
             }
-
         });
 
         it('handles OAuth provider fallbacks', function () {

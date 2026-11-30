@@ -148,7 +148,11 @@ class Login extends Component implements HasActions, HasForms
         );
 
         $adminCount = $adminRoles->count();
+<<<<<<< .merge_file_oOYDkc
         if (1 === $adminCount) {
+=======
+        if ($adminCount === 1) {
+>>>>>>> .merge_file_PaDxRI
             $role = $adminRoles->first();
             Assert::isInstanceOf($role, Role::class);
             $moduleName = str_replace('::admin', '', $role->name);

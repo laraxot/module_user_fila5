@@ -12,7 +12,12 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * 2024_01_01_000007_create_users_table.php nel metodo tableUpdate().
  * Questa migrazione è ridondante e può essere eliminata dopo verifica.
  */
+<<<<<<< .merge_file_xWWLLX
 return new class extends XotBaseMigration {
+=======
+return new class extends XotBaseMigration
+{
+>>>>>>> .merge_file_lH25Z6
     /**
      * Run the migrations.
      */

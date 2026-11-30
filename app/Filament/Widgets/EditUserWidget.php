@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportRedirects\Redirector;
+use Modules\User\Actions\Filament\NormalizeFormSchemaAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
 use Webmozart\Assert\Assert;
@@ -124,7 +125,7 @@ class EditUserWidget extends XotBaseSchemaWidget
         $schema = $this->resource::getFormSchemaWidget();
         Assert::isArray($schema, 'Schema must be array');
 
-        return self::normalizeFormSchema($schema);
+        return app(NormalizeFormSchemaAction::class)->execute($schema);
     }
 
     /**
@@ -200,6 +201,7 @@ class EditUserWidget extends XotBaseSchemaWidget
 
         return $user;
     }
+<<<<<<< .merge_file_tk4XWp
     /**
      * @param  array<int|string, mixed>  $schema
      * @return array<int|string, Component>
@@ -217,4 +219,6 @@ class EditUserWidget extends XotBaseSchemaWidget
 
         return $normalized;
     }
+=======
+>>>>>>> .merge_file_pdlmg2
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\User\Tests;
 
-use Illuminate\Database\DatabaseManager;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Facades\Filament;
@@ -15,6 +14,10 @@ use Filament\Schemas\Schema as FilamentSchema;
 use Filament\Widgets\Widget;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel;
+<<<<<<< .merge_file_GE2Zvl
+=======
+use Illuminate\Database\DatabaseManager;
+>>>>>>> .merge_file_wKvWbg
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -23,6 +26,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Mockery\CompositeExpectation;
+use Mockery\Expectation;
 use Modules\User\Filament\Resources\UserResource\Pages\CreateUser;
 use Modules\User\Filament\Resources\UserResource\Pages\ListUsers;
 use Modules\User\Filament\Widgets\LoginWidget;
@@ -35,8 +40,6 @@ use Modules\User\Models\User;
 use Modules\User\Providers\Filament\AdminPanelProvider;
 use Modules\User\Providers\UserServiceProvider;
 use Modules\Xot\Tests\XotBaseTestCase;
-use Mockery\CompositeExpectation;
-use Mockery\Expectation;
 use PHPUnit\Framework\Assert;
 use PragmaRX\Google2FA\Google2FA;
 
@@ -49,6 +52,8 @@ use function Safe\json_encode;
  * All module connections are mapped by TenantServiceProvider.
  * Migrations must be run ONCE externally: php artisan migrate --env=testing
  * DatabaseTransactions handles rollback between tests.
+ *
+ * @see Modules/User/docs/sync-marker-repair-php-lang-tests.md perche' `$connectionsToTransact` non elenca connessioni di progetto
  *
  * @property User|null $user
  * @property User|null $owner
@@ -110,6 +115,8 @@ abstract class TestCase extends XotBaseTestCase
      *
      * Nessun tipo di ritorno nativo: il metodo del trait non lo dichiara.
      *
+     * @see Modules/User/docs/sync-marker-repair-php-lang-tests.md
+     *
      * @return void
      */
     public function beginDatabaseTransaction()
@@ -118,7 +125,7 @@ abstract class TestCase extends XotBaseTestCase
             static::$userSchemaMigrated = true;
 
             if (config('database.default') !== 'sqlite') {
-                $this->app?->make(\Illuminate\Contracts\Console\Kernel::class)
+                $this->app?->make(Kernel::class)
                     ->call('migrate', ['--force' => true]);
             }
         }

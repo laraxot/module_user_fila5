@@ -18,6 +18,11 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * Handles the creation and dispatch of a One-Time Password (OTP) for secure user authentication.
  *
+<<<<<<< .merge_file_vHTruy
+=======
+ * @see docs/contracts/send-otp-by-user-action.md
+ *
+>>>>>>> .merge_file_KpuhBy
  * @contract docs/contracts/send-otp-by-user-action.md
  */
 class SendOtpByUserAction

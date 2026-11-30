@@ -13,9 +13,13 @@ return [
         'team_id' => [
             'label' => 'Team',
             'helper_text' => 'Facoltativo: lascia vuoto se il ruolo vale per tutto il sito.',
+<<<<<<< .merge_file_uztjv7
             'tooltip' => '',
+=======
+>>>>>>> .merge_file_aAA0t4
             'placeholder' => 'team_id',
             'description' => 'team_id',
+            'tooltip' => '',
         ],
     ],
     'actions' => [

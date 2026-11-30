@@ -6,7 +6,12 @@ use Illuminate\Database\Schema\Blueprint;
 use Modules\Xot\Database\Migrations\XotBaseMigration;
 use Modules\Xot\Datas\XotData;
 
+<<<<<<< .merge_file_9K0I5G
 return new class extends XotBaseMigration {
+=======
+return new class extends XotBaseMigration
+{
+>>>>>>> .merge_file_PUwCMr
     /**
      * Run the migrations.
      */
@@ -39,7 +44,11 @@ return new class extends XotBaseMigration {
             // if (! $this->hasColumn('email')) {
             //    $table->string('email')->nullable();
             // }
+<<<<<<< .merge_file_9K0I5G
             if ('varchar' === $this->getColumnType('token')) {
+=======
+            if ($this->getColumnType('token') === 'varchar') {
+>>>>>>> .merge_file_PUwCMr
                 $table->text('token')->nullable()->change();
             }
             $this->updateTimestamps($table);

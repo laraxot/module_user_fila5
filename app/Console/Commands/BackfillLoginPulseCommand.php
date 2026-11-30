@@ -25,6 +25,7 @@ final class BackfillLoginPulseCommand extends Command
     protected $description = 'Ricostruisce la metrica user_login di Pulse da authentication_logs';
 
     private const string TYPE = 'user_login';
+
     private const string METRIC_KEY = 'all';
 
     private const string SOURCE_CONNECTION = 'user';
@@ -40,11 +41,13 @@ final class BackfillLoginPulseCommand extends Command
 
         if ($days === false || $days < 1 || $chunk === false || $chunk < 1 || $chunk > 1000) {
             $this->error('Parametri non validi: --days >= 1 e --chunk tra 1 e 1000.');
+
             return self::FAILURE;
         }
 
         if (config('pulse.storage.driver') !== 'database') {
             $this->error('Richiesto PULSE_STORAGE_DRIVER=database.');
+
             return self::FAILURE;
         }
 
@@ -104,17 +107,20 @@ final class BackfillLoginPulseCommand extends Command
 
             if ($this->option('dry-run')) {
                 $this->info('Dry-run completato: nessuna modifica.');
+
                 return self::SUCCESS;
             }
 
             if (! $this->option('force') && ! $this->confirm('Ricostruire la metrica user_login?', false)) {
                 $this->warn('Operazione annullata.');
+
                 return self::SUCCESS;
             }
 
             $lock = Cache::lock('user:pulse-backfill-logins', 3600);
             if (! $lock->get()) {
                 $this->error('Un altro backfill è già in esecuzione.');
+
                 return self::FAILURE;
             }
 
@@ -167,6 +173,7 @@ final class BackfillLoginPulseCommand extends Command
             if ($this->output->isVerbose()) {
                 $this->line($e->getTraceAsString());
             }
+
             return self::FAILURE;
         }
     }

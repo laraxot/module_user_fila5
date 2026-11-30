@@ -1,10 +1,15 @@
+<<<<<<< .merge_file_zluEIg
 <<<<<<< HEAD
 const dotenvExpand = require('dotenv-expand');
 dotenvExpand(require('dotenv').config({ path: '../../.env'/*, debug: true*/ }));
 
+=======
+>>>>>>> .merge_file_Ik7u97
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
 
+<<<<<<< .merge_file_zluEIg
 export default defineConfig(
     {
         build: {
@@ -32,6 +37,8 @@ import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
 
+=======
+>>>>>>> .merge_file_Ik7u97
 export default defineConfig({
   plugins: [
     laravel({
@@ -44,4 +51,7 @@ export default defineConfig({
     tailwindcss(),
   ],
 });
+<<<<<<< .merge_file_zluEIg
 >>>>>>> laraxot/dev
+=======
+>>>>>>> .merge_file_Ik7u97

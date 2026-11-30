@@ -1,6 +1,7 @@
 ---
-title: "User Module Documentation"
+title: "User — documentazione"
 type: documentation
+<<<<<<< .merge_file_p8Uu3u
 tags: [module, documentation]
 created: 2026-06-05
 <<<<<<< HEAD
@@ -8,10 +9,15 @@ updated: 2026-07-27
 =======
 updated: 2026-11-19
 >>>>>>> laraxot/dev
+=======
+status: active
+qmd: "user module documentation authentication authorization roles teams tenants"
+>>>>>>> .merge_file_g6XJ1U
 ---
 
-# Modulo User - Documentazione Completa
+# Documentazione del modulo User
 
+<<<<<<< .merge_file_p8Uu3u
 <<<<<<< HEAD
 =======
 ## Indice della documentazione
@@ -31,30 +37,66 @@ Regole sui nomi: kebab-case, **nessuna data nel nome** di file o cartelle (la da
 
 >>>>>>> laraxot/dev
 ## Overview
+=======
+User fornisce capacità riusabili di identità, autenticazione,
+autorizzazione, team, tenant, OAuth e gestione dei dispositivi. Questa
+documentazione è volutamente agnostica: il progetto ospitante definisce
+profili verticali, branding, ruoli applicativi e pagine pubbliche.
+>>>>>>> .merge_file_g6XJ1U
 
-Il modulo **User** gestisce l'autenticazione, l'autorizzazione e la gestione utenti completa nel sistema [PROJECT_NAME] platform.
+## Ingresso rapido
 
-## Funzionalità Principali
+| Area | Documento |
+| --- | --- |
+| Indice curato | [index.md](./index.md) |
+| Manuali per ruolo | [manuals/](./manuals/) |
+| Decisioni architetturali | [adr/README.md](./adr/README.md) |
+| Contratti delle Action | [contracts/README.md](./contracts/README.md) |
+| Story attive | [stories/](./stories/) |
+| Documenti storici | [archive/docs-legacy/](../archive/docs-legacy/) |
 
-### Autenticazione
-- Login multi-tenant
-- Gestione sessioni sicure
-- Two-factor authentication (opzionale)
+<<<<<<< .merge_file_8CFzQ0
+## Manuali
+=======
 
-### Autorizzazione
-- RBAC (Role-Based Access Control) via Spatie Permission
-- Teams e Tenant isolation
-- Policy Filament integrate
+Regole sui nomi: kebab-case, **nessuna data nel nome** di file o cartelle (la data va nel frontmatter `created:`/`updated:`).
+>>>>>>> .merge_file_xPGx0J
 
-### Modelli
+- [Utente front office](./manuals/manuale-utente-frontoffice.md)
+- [Utente completo](./manuals/manuale-utente.md)
+- [Admin](./manuals/manuale-admin.md)
+- [Super admin](./manuals/manuale-super-admin.md)
+- [Altre figure](./manuals/manuale-altre-figure.md)
 
-```php
-// User base model
-Modules\User\Models\User extends BaseModel
+## Confini del modulo
 
-// Team management
-Modules\User\Models\Team
+User gestisce:
 
+- account, identità, login, logout, verifica email e recupero password;
+- ruoli, permessi e policy;
+- team, inviti e contesto tenant;
+- OAuth/Passport e provider Socialite configurabili dall'host;
+- log di autenticazione, dispositivi e sessioni;
+- risorse Filament per gli utenti autorizzati.
+
+Non gestisce il dominio operativo del progetto che lo installa. Un profilo
+verticale, un dipendente, un cittadino o un altro tipo di attore devono essere
+definiti dall'applicazione ospitante e collegati tramite contratti stabili.
+
+## Regole di manutenzione
+
+- Una promessa di un'Action vive in `contracts/`.
+- Una decisione irreversibile vive in `adr/`.
+- Il lavoro in corso vive in `stories/`.
+- Non duplicare qui documentazione del progetto ospitante.
+- Prima di aggiungere un Markdown cercare l'indice esistente e mantenere il
+  limite di 100 file `.md` ricorsivi in `docs/`.
+
+## Verifica
+
+<<<<<<< .merge_file_8CFzQ0
+Dal progetto Laravel host:
+=======
 // Tenant isolation
 Modules\User\Models\Tenant
 ```
@@ -86,7 +128,21 @@ In compliance with the [Global Rule](../../../../docs/wiki/rules/module-root-php
 - **app/**: Home for all PHP functional code (mapped via PSR-4).
 - **database/**: Strictly lowercase for migrations/factories/seeders.
 
+<<<<<<< .merge_file_p8Uu3u
 <<<<<<< HEAD
+=======
+### PHPStan — dove guardare (DRY)
+
+| Ruolo | Path |
+|-------|------|
+| Procedura / saturazione host | [11-phpstan.md](../../../../bashscripts/docs/prompts/11-phpstan.md) |
+| Story zero errori User | [stories/phpstan-zero-errors-user.story.md](./stories/phpstan-zero-errors-user.story.md) |
+
+| Snapshot compliance | [phpstan-compliance.md](./phpstan-compliance.md) |
+| Decine di `phpstan-*.md` in docs/ | **storici** — non SSoT; non aggiungere file con date nel nome |
+
+Memoria: `php -d memory_limit=-1 ./vendor/bin/phpstan analyse [target] --memory-limit=-1` (da `laravel/`). Non lanciare `analyse Modules` se host saturo.
+>>>>>>> .merge_file_g6XJ1U
 ### PHPStan Memory Management
 Per evitare crash dei parallel workers su analisi massive, usare sempre:
 `php -d memory_limit=-1 ./vendor/bin/phpstan analyse [target] --memory-limit=-1`
@@ -138,6 +194,7 @@ Rule: never commit files with conflict markers. Fix immediately when found.
 ## Requisiti
 
 - PHP 8.3+
+<<<<<<< .merge_file_p8Uu3u
 <<<<<<< HEAD
 - Laravel 11/12
 =======
@@ -147,6 +204,9 @@ Rule: never commit files with conflict markers. Fix immediately when found.
 - Laravel 13
 >>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
+=======
+- Laravel 13
+>>>>>>> .merge_file_g6XJ1U
 - Spatie Laravel Permission
 - Filament v5
 
@@ -154,7 +214,7 @@ Rule: never commit files with conflict markers. Fix immediately when found.
 ## Standard Rules & Workflow
 
 - [[BMAD Method](../../../../docs/wiki/concepts/bmad-method.md)]
-- [[Context Engineering](../../../../docs/wiki/concepts/context-engineering.md)]
+- [[Context Engineering](../../../../bashscripts/ai/wiki/concepts/context-token-optimization.md#context-engineering)]
 - [[LLM Wiki Governance](../../../../docs/wiki/concepts/llm-wiki-governance.md)]
 
 ## Documentation
@@ -1266,12 +1326,16 @@ See [roadmap.md](./roadmap.md) for details.
 - [Laravel Authorization](https://laravel.com/docs/12.x/authorization)
 - [Spatie Permission](https://spatie.be/docs/laravel-permission)
 - [Laravel Sanctum](https://laravel.com/docs/12.x/sanctum)
+<<<<<<< .merge_file_p8Uu3u
 <<<<<<< HEAD
 =======
 <<<<<<< .merge_file_e9kYsT
 - [Filament Authentication](https://filamentphp.com/docs/5.x/users/overview)
 =======
 >>>>>>> laraxot/dev
+=======
+- [Filament Authentication](https://filamentphp.com/docs/5.x/users/overview)
+>>>>>>> .merge_file_g6XJ1U
 - [Filament Authentication](https://filamentphp.com/docs/4.x/panels/users)
 
 ---
@@ -2215,40 +2279,14 @@ Event::listen(UserLoggedIn::class, function ($event) {
 - **Critical Components**: 95%+
 
 ### Running Tests
+>>>>>>> .merge_file_xPGx0J
 
 ```bash
-# All User module tests
+./vendor/bin/phpstan analyse Modules/User
 ./vendor/bin/pest Modules/User
-
-# Authentication tests
-./vendor/bin/pest Modules/User/tests/Feature/AuthenticationTest.php
-
-# Permission tests
-./vendor/bin/pest Modules/User/tests/Feature/PermissionTest.php
-
-# With coverage
-./vendor/bin/pest Modules/User --coverage --min=90
 ```
 
-### Test Examples
-
-#### Authentication Test
-```php
-test('user can login with valid credentials', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password'),
-    ]);
-
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'password',
-    ]);
-
-    $response->assertRedirect('/dashboard');
-    $this->assertAuthenticatedAs($user);
-});
-```
-
+<<<<<<< .merge_file_p8Uu3u
 #### Permission Test
 ```php
 test('user with permission can perform action', function () {
@@ -2388,3 +2426,7 @@ See [roadmap.md](./roadmap.md) for details.
 **PHPStan**: Level 10 ✅
 **Test Coverage**: 88%+ ✅
 **Security**: OWASP Compliant ✅
+=======
+Per i contratti e gli indici Markdown, verificare anche i link relativi e la
+coerenza con il codice owner.
+>>>>>>> .merge_file_g6XJ1U

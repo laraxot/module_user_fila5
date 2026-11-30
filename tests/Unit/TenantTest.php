@@ -2,13 +2,20 @@
 
 declare(strict_types=1);
 
+<<<<<<< .merge_file_bmhKC9
+=======
+use Modules\User\Tests\TestCase;
+>>>>>>> .merge_file_D5MKYQ
 use Modules\User\Models\BaseTenant;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Filament\Models\Contracts\HasAvatar;
 use Modules\User\Contracts\TenantContract;
 use Modules\User\Models\Tenant;
 use Modules\User\Models\User;
+<<<<<<< .merge_file_bmhKC9
 use Modules\User\Tests\TestCase;
+=======
+>>>>>>> .merge_file_D5MKYQ
 use Spatie\MediaLibrary\HasMedia;
 
 uses(TestCase::class);

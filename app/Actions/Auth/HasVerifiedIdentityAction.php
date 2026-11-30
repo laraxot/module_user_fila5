@@ -18,6 +18,10 @@ use Spatie\QueueableAction\QueueableAction;
  * continuano a partire solo verso indirizzi confermati.
  *
  * @contract docs/contracts/has-verified-identity-action.md
+<<<<<<< .merge_file_LWD7m0
+=======
+ *
+>>>>>>> .merge_file_1MAO2O
  * @see docs/contracts/has-verified-identity-action.md
  */
 final class HasVerifiedIdentityAction

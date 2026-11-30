@@ -78,44 +78,44 @@ return [
             'description' => '',
         ],
         'updated_at' => [
+            'label' => 'Modificato il',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Modificato il',
         ],
         'created_at' => [
+            'label' => 'Creato il',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Creato il',
         ],
         'users_count' => [
+            'label' => 'Utenti',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Utenti',
         ],
         'name' => [
+            'label' => 'Nome',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Nome',
         ],
         'recordId' => [
             'tooltip' => '',
         ],
         'personal_team' => [
+            'label' => 'Team personale',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Team personale',
         ],
         'role' => [
-            'tooltip' => '',
             'label' => 'Ruolo',
             'description' => 'role',
             'helper_text' => 'role',
             'placeholder' => 'role',
+            'tooltip' => '',
         ],
         'description' => [
             'label' => '',
@@ -147,18 +147,22 @@ return [
         ],
         'create' => [
             'icon' => 'create',
+            'label' => 'create',
         ],
         'logout' => [
             'icon' => 'logout',
+            'label' => 'logout',
         ],
         'reorderRecords' => [
             'icon' => 'reorderRecords',
         ],
         'openColumnManager' => [
             'icon' => 'openColumnManager',
+            'label' => 'openColumnManager',
         ],
         'applyTableColumnManager' => [
             'icon' => 'applyTableColumnManager',
+            'label' => 'applyTableColumnManager',
         ],
         'resetFilters' => [
             'icon' => 'resetFilters',
@@ -186,6 +190,7 @@ return [
         ],
         'profile' => [
             'icon' => 'profile',
+            'label' => 'profile',
         ],
         'delete' => [
             'icon' => 'delete',
@@ -201,6 +206,7 @@ return [
         ],
         'resetColumnManager' => [
             'icon' => 'resetColumnManager',
+            'label' => 'resetColumnManager',
         ],
     ],
     'plural' => [

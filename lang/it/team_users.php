@@ -3,23 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'actions' => [
-        'create' => [
-            'icon' => 'create',
-        ],
-        'layout' => [
-            'icon' => 'layout',
-        ],
-        'delete' => [
-            'icon' => 'delete',
-        ],
-        'edit' => [
-            'icon' => 'edit',
-        ],
-        'view' => [
-            'icon' => 'view',
-        ],
-    ],
     'fields' => [
         'id' => [
             'label' => 'ID',
@@ -47,6 +30,23 @@ return [
         ],
         'updated_at' => [
             'label' => 'Modificato il',
+        ],
+    ],
+    'actions' => [
+        'create' => [
+            'icon' => 'create',
+        ],
+        'layout' => [
+            'icon' => 'layout',
+        ],
+        'delete' => [
+            'icon' => 'delete',
+        ],
+        'edit' => [
+            'icon' => 'edit',
+        ],
+        'view' => [
+            'icon' => 'view',
         ],
     ],
 ];

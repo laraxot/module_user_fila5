@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
+use Modules\User\Tests\TestCase;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Modules\User\Models\AuthenticationLog;
 use Modules\User\Models\Profile;
 use Modules\User\Models\Team;
 use Modules\User\Models\User;
-use Modules\User\Tests\TestCase;
 
 // Era `use Tests\TestCase;`, cioe' la classe della cartella `tests/` della
 // radice: quella cartella e' stata sciolta l'11 novembre e i suoi test spostati

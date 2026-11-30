@@ -8,7 +8,12 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
 /*
  * Class CreateLiveuserUsersTable.
  */
+<<<<<<< .merge_file_25iSZj
 return new class extends XotBaseMigration {
+=======
+return new class extends XotBaseMigration
+{
+>>>>>>> .merge_file_tOUgO3
     /**
      * Run the migrations.
      */
@@ -70,7 +75,11 @@ return new class extends XotBaseMigration {
                 $table->string('password')->nullable()->change();
             }
 
+<<<<<<< .merge_file_25iSZj
             if ('uuid' === $this->getColumnType('id')) {
+=======
+            if ($this->getColumnType('id') === 'uuid') {
+>>>>>>> .merge_file_tOUgO3
                 Schema::disableForeignKeyConstraints();
 
                 $table->dropPrimary(['id']);

@@ -224,7 +224,7 @@ class UserMassSeeder extends Seeder
         }
 
         // Assegna ruoli casuali
-        /** @var Collection<int, \Spatie\Permission\Models\Role> $roles */
+        /** @var Collection<int, Role> $roles */
         $roles = Role::all();
         foreach ($users as $user) {
             $randomRole = $roles->random();
