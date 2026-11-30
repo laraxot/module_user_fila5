@@ -11,11 +11,11 @@ return [
             'tooltip' => '',
         ],
         'team_id' => [
-            'tooltip' => '',
             'label' => 'Team',
             'helper_text' => 'Facoltativo: lascia vuoto se il ruolo vale per tutto il sito.',
             'placeholder' => 'team_id',
             'description' => 'team_id',
+            'tooltip' => '',
         ],
     ],
     'actions' => [

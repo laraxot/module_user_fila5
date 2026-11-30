@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
+use Modules\User\Tests\TestCase;
+use Modules\User\Models\BaseTenant;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Filament\Models\Contracts\HasAvatar;
 use Modules\User\Contracts\TenantContract;
 use Modules\User\Models\Tenant;
 use Modules\User\Models\User;
-use Modules\User\Tests\TestCase;
 use Spatie\MediaLibrary\HasMedia;
 
 uses(TestCase::class);
