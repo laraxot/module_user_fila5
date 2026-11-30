@@ -11,7 +11,7 @@ updated: 2026-11-26
 **Identità, autenticazione, autorizzazione, ruoli, team, tenant e OAuth per applicazioni Laravel.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/laraxot/module_user_fila5/ci.yml?branch=dev&label=CI)](https://github.com/laraxot/module_user_fila5/actions)
-[![PHP](https://img.shields.io/badge/PHP-%3E%3D8.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)<br>
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)<br>
 [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)<br>
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/laraxot/module_user_fila5/pulls)
@@ -43,7 +43,7 @@ permessi, provider OAuth e percorso del pannello.
 
 ## 🗂 Documentazione
 
-- **[Indice docs](docs/index.md)** — mappa di tutta la documentazione del modulo
+- **[Indice docs](docs/INDEX.md)** — mappa di tutta la documentazione del modulo
 - **[ADR](docs/adr/)** — decisioni architetturali e il perché
 - **[Contratti](docs/contracts/)** — cosa promettono le Action pubbliche
 - **[Stories](docs/stories/)** — lavoro tracciato
