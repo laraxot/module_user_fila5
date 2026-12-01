@@ -71,6 +71,26 @@ test('admin panel lets in module admins without global admin role', function ():
     Assert::assertTrue($user->canAccessPanel($panel));
 });
 
+test('expired password cannot access an admin panel', function (): void {
+    $user = new class extends BaseUser
+    {
+        /** @param array<int, string>|Collection<int, string> $roles */
+        public function hasRole($roles, ?string $guard = null): bool
+        {
+            return true;
+        }
+
+        public function isModuleAdmin(): bool
+        {
+            return false;
+        }
+    };
+
+    $user->password_expires_at = now()->subSecond();
+
+    Assert::assertFalse($user->canAccessPanel(app(Panel::class)->id('admin')));
+});
+
 test('password mutator hashes long passphrases instead of storing plaintext', function (): void {
     $user = new class extends BaseUser {};
     $longPassphrase = 'this-is-a-very-long-passphrase-that-exceeds-thirty-two-characters';

@@ -7,6 +7,10 @@ namespace Modules\User\Models;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasName;
 use Filament\Models\Contracts\HasTenants;
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthentication;
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthenticationRecovery;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Builder;
@@ -129,7 +133,7 @@ use Spatie\Permission\Models\Permission;
  *
  * @mixin \Eloquent
  */
-abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuthentications, HasMedia, HasName, HasTeamsContract, HasTenants, MustVerifyEmail, OAuthenticatable, UserContract, UserNotificationsContract
+abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, HasAuthentications, HasMedia, HasName, HasTeamsContract, HasTenants, MustVerifyEmail, OAuthenticatable, UserContract, UserNotificationsContract
 {
     use BaseUserMutators, BaseUserRelations, HasAuthenticationLogTrait, HasSpatiePermission, HasTeams, Notifiable {
         HasSpatiePermission::teams insteadof HasTeams;
@@ -141,6 +145,8 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         HasAuthenticationLogTrait::latestAuthentication insteadof BaseUserRelations;
     }
     use HasApiTokens;
+    use InteractsWithAppAuthentication;
+    use InteractsWithAppAuthenticationRecovery;
     use HasChildren;
     use HasDevices;
     use HasModules;
@@ -290,6 +296,22 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         // P0: niente bypass cieco su panel `access`.
         $deletedAt = $this->getAttribute('deleted_at');
         if (is_string($deletedAt) || $deletedAt instanceof \DateTimeInterface) {
+            return false;
+        }
+
+        // P0: account disattivato dal gestore. `is_active` default true; il gestore può
+        // impostarlo a false per sospendere un utente senza eliminarlo. Le sessioni già
+        // aperte devono essere invalidate separatamente (logout da tutti i dispositivi).
+        // Rif: module_quaeris_fila5#110, REQ-01 gara Viveracqua.
+        $isActive = $this->getAttribute('is_active');
+        if ($isActive === false || $isActive === 0 || $isActive === '0') {
+            return false;
+        }
+
+        // Scadenza credenziali: una data valorizzata nel passato revoca l'accesso
+        // anche quando l'account resta attivo (REQ-01, module_quaeris_fila5#110).
+        $passwordExpiresAt = $this->getAttribute('password_expires_at');
+        if ($passwordExpiresAt instanceof \DateTimeInterface && now()->greaterThanOrEqualTo($passwordExpiresAt)) {
             return false;
         }
 

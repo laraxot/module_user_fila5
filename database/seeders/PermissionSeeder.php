@@ -6,26 +6,20 @@ namespace Modules\User\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Models\Role;
 
 /** Seeder canonico modello Permission (ex PermissionsSeeder). */
 class PermissionSeeder extends Seeder
 {
     public function run(): void
     {
+        // Catalogo dichiarato dei permessi seminati (REQ-18, module_quaeris_fila5#104).
+        // Tolti `*_doctors` (residuo di un altro progetto) e `authentication-log.create|update|
+        // delete|restore|force-delete`: il registro accessi non e' modificabile da nessuno
+        // (AuthenticationLogPolicy), quindi non ha senso poterli concedere. Le righe gia' presenti
+        // nel database non si toccano da qui: pulirle e' una decisione dell'utente.
         $permissions = [
-            'moderate_doctors' => 'Can moderate doctor registrations',
-            'view_doctors' => 'Can view doctors',
-            'create_doctors' => 'Can create doctors',
-            'edit_doctors' => 'Can edit doctors',
-            'delete_doctors' => 'Can delete doctors',
             'authentication-log.view.any' => 'Can view all gli authentication logs',
             'authentication-log.view' => 'Can view own authentication logs',
-            'authentication-log.create' => 'Can create authentication logs',
-            'authentication-log.update' => 'Can update authentication logs',
-            'authentication-log.delete' => 'Can delete authentication logs',
-            'authentication-log.restore' => 'Can restore deleted authentication logs',
-            'authentication-log.force-delete' => 'Can permanently delete authentication logs',
             'oauth-access-token.view.any' => 'Can view all i OAuth access tokens',
             'oauth-access-token.view' => 'Can view own OAuth access tokens',
             'oauth-access-token.create' => 'Can create OAuth access tokens',
@@ -56,14 +50,5 @@ class PermissionSeeder extends Seeder
             ]);
         }
 
-        $role = Role::firstOrCreate([
-            'name' => 'moderator',
-            'guard_name' => 'web',
-        ]);
-
-        $role->givePermissionTo([
-            'moderate_doctors',
-            'view_doctors',
-        ]);
     }
 }
