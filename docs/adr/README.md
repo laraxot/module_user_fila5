@@ -11,7 +11,7 @@ qmd: "User ADR architecture decision record MADR formato decisioni identità ruo
 
 # ADR del modulo User
 
-Il **perché** delle scelte di autenticazione e identità: come si riconosce un utente che entra con SPID/CIE, dove si blocca un account cancellato, come si frenano i moduli aperti agli anonimi, perché l'audit degli accessi non può rompere il login, chi possiede la pagina di login del front office e chi possiede identità, ruoli e team.
+Il **perché** delle scelte di autenticazione e identità: come si riconosce un utente che entra con SPID/CIE, dove si blocca un account cancellato, come si frenano i moduli aperti agli anonimi, perché l'audit degli accessi non può rompere il login, chi possiede la pagina di login del front office e chi possiede identità, ruoli e team. Una decisione per file, con le alternative scartate.
 
 Leggili prima di toccare `app/Actions/Auth/*`, i widget di login/registrazione o il provider utenti, e prima di «semplificare» un controllo che sembra ridondante. Cosa promettono le singole Action: [contratti](../contracts/README.md).
 
@@ -23,7 +23,21 @@ Regola canonica: [action-behavioral-contract](../../../Xot/docs/rules/action-beh
 
 ## Formato
 
+```markdown
+---
+title: "ADR — <decisione in una riga>"
+type: decision
+status: proposed | accepted | superseded | deprecated
+created: AAAA-MM-GG
+updated: AAAA-MM-GG
+issues: []
+---
+```
+
 Frontmatter: `title`, `type: decision`, `status` (`proposed`, `accepted`, `superseded`, `deprecated`), `superseded_by` se superato, `created`, `updated`, `module`, `decision-makers`. Sezioni `##` in quest'ordine:
+
+## Driver
+Facoltativa: vincoli, rischi e obiettivi che pesano sulla scelta.
 
 1. `Contesto`: fatti, vincoli e la domanda.
 2. `Driver della decisione`.
@@ -32,7 +46,18 @@ Frontmatter: `title`, `type: decision`, `status` (`proposed`, `accepted`, `super
 5. `Conseguenze`: buone e cattive.
 6. `Conferma`: come si controlla che il codice rispetti la decisione (test con percorso che esiste, comando eseguibile da `laravel/`, o regola di review). Se non c'è un controllo automatico lo dice: «Nessuna conferma automatica oggi; proposta: …».
 
+## Conseguenze
+Pro, contro, debito che resta, cosa misurare. Chi cambia la decisione scrive un nuovo ADR e segna questo `superseded`.
+
 Se il codice di oggi contraddice l'ADR si aggiunge `## Stato attuale` con ciò che il codice fa davvero (file e riga); la storia non si riscrive.
+
+## Conferma
+Facoltativa: controllo ripetibile (test, guard source-level, review). La presenza dell'ADR non prova l'implementazione.
+
+## Verifica
+Comandi e test che esistono davvero; i path `Modules/...php` citati devono esistere.
+
+Almeno un ADR per pacchetto e' "sostanziale": ha anche `## Driver` e `## Conferma`.
 
 ## Decisioni
 
@@ -64,6 +89,15 @@ Se il codice di oggi contraddice l'ADR si aggiunge `## Stato attuale` con ciò c
 
 Le decisioni precedenti in formato libero sono state eliminate come file stale
 (`.deprecated.md.old`) nella bonifica docs del 2026-11-26; la storia resta in git.
+Le decisioni precedenti in formato libero, non ancora ADR:
+
+- [contracts-and-lang-backup-archival](../wiki/decisions/contracts-and-lang-backup-archival.md)
+- [contracts-and-lang-backup-archival.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
+- [contracts-and-lang-backup-archival-](../wiki/decisions/contracts-and-lang-backup-archival-.md)
+- [contracts-and-lang-backup-archival-.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-.deprecated.md)
+- [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-30.md)
+- [contracts-and-lang-backup-archival-30.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-30.deprecated.md)
+- [archiviazione orfani (ponytail audit)](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
 
 ## Riferimenti
 

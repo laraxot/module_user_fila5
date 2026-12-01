@@ -37,8 +37,8 @@ test('user folio pages do not import modules cms', function (): void {
     }
 });
 
-test('user has no phantom cms pages archive under folio pages', function (): void {
+test('user has no nested phantom pages directory in the active view tree', function (): void {
     $phantomArchive = dirname(__DIR__, 2).'/resources/views/pages/pages';
 
-    expect(is_dir($phantomArchive))->toBeFalse();
+    expect($phantomArchive)->not->toBeDirectory();
 });

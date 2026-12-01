@@ -6,9 +6,11 @@ return [
     'actions' => [
         'profile' => [
             'icon' => 'profile',
+            'label' => 'profile',
         ],
         'logout' => [
             'icon' => 'logout',
+            'label' => 'logout',
         ],
     ],
 ];

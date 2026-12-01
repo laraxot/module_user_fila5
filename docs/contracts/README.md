@@ -2,7 +2,7 @@
 title: "Contratti — modulo User"
 type: index
 module: User
-tags: [contracts, actions, user, autenticazione]
+tags: [contracts, actions, interfaces, user, autenticazione]
 created: 2026-11-18
 updated: 2026-11-26
 owner: User
@@ -11,6 +11,10 @@ qmd: "User contract comportamentali autenticazione ruoli permessi SPID CIE invar
 
 # Contratti del modulo User
 
+## Metodo Harness
+
+Un contratto descrive una singola operazione pubblica con effetti collaterali, chiamate esterne o invarianti di dominio. Documenta il comportamento osservabile, inclusi errori e non-goals, senza trasformare ogni metodo interno in un contratto.
+
 Un contratto descrive cosa **promette** un'Action (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa) e distingue il
 **promesso** dal **dimostrato**: la colonna `Group Pest` contiene l'ID solo se esiste un test con `->group('<ID>')`
 (`cd laravel && vendor/bin/pest --group=<ID>`), altrimenti «— (non dimostrato)». Regola e formato:
@@ -18,6 +22,17 @@ Un contratto descrive cosa **promette** un'Action (input, output, invarianti con
 Un file per Action, nome in kebab-case della classe, sei sezioni nell'ordine `Input`, `Output`, `Invarianti`, `Effetti collaterali`, `Errori`, `Non fa`;
 il docblock della classe contiene `@see` e `@contract docs/contracts/<file>.md`. Scheletro: [_template](_template.md). Perché le scelte di User sono quelle:
 [ADR del modulo](../adr/README.md).
+
+Ogni invariante ha un ID stabile, nel formato `USER-INV-N` o, per operazione, `USER-<OPERAZIONE>-INV-<N>`; il test Pest
+corrispondente usa lo stesso ID come group. La classe implementatrice deve contenere `@contract docs/contracts/<file>.md`;
+contratto, codice e test cambiano nello stesso commit.
+
+Cosa promettono le Action di User che scrivono utenti, token, log o mandano email, e le interfacce di `app/Contracts`
+documentate qui. Il group Pest, se c'è, prova l'invariante
+(`vendor/bin/pest Modules/User/tests --group=<ID>`), «—» è debito dichiarato.
+
+Leggili prima di chiamare, modificare o imitare un'Action di autenticazione. Formato e regola:
+`Modules/Xot/docs/rules/action-behavioral-contract.md`.
 
 ## Stato di copertura (misurato il 2026-11-26)
 
@@ -36,6 +51,10 @@ i test con database richiedono un database di test migrato e non sono stati eseg
 ## Contratti sensibili (verificati)
 
 Autenticazione, registrazione, OAuth, identità SPID/CIE, token, ruoli: chi può fare cosa. Ogni riga è stata riletta contro il sorgente e i test.
+
+Il docblock dell'Action rimanda al file con il marker `@contract docs/contracts/<file>.md`, quello verificato dai test; la
+riga legacy `Contratto di comportamento: docs/contracts/<file>.md` può restare. Chi cambia il comportamento aggiorna il
+contratto nello stesso commit.
 
 | Contratto | Scopo | Invarianti dimostrate |
 |---|---|---|

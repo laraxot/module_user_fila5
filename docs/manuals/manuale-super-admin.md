@@ -135,3 +135,18 @@ Dalla dashboard/sidebar (gruppi e voci verificate in
 - Codice: `app/Filament/Pages/SocialiteProviderSettingsPage.php`,
   `app/Filament/Pages/SettingPage.php`, `app/Providers/SocialiteServiceProvider.php`,
   `app/Providers/PassportServiceProvider.php`, `app/Filament/Resources/`.
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/User/app/Filament/Pages/SocialiteProviderSettingsPage.php
+@see laravel/Modules/User/app/Filament/Pages/SettingPage.php
+@see laravel/Modules/User/app/Providers/SocialiteServiceProvider.php
+@see laravel/Modules/User/app/Providers/PassportServiceProvider.php
+@see laravel/Modules/User/app/Filament/Resources/ClientResource
+@see laravel/Modules/User/app/Filament/Resources/OauthClientResource
+@see laravel/Modules/User/app/Filament/Resources/OauthAccessTokenResource
+@see laravel/Modules/User/app/Filament/Resources/PersonalAccessTokenResource
+@see laravel/Modules/User/lang/it/setting.php
+@see laravel/Modules/User/docs/manuals/screenshots.json
+@see laravel/Modules/User/docs/manuals/manuale-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-utente.md

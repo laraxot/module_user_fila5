@@ -158,3 +158,24 @@ L'ammissione per dominio è controllata da `GetDomainAllowListAction` +
   `authentication-log-query-action.md` in `docs/contracts/`.
 - Widget: `app/Filament/Widgets/Auth/` (`RegisterWidget`, `LoginWidget`,
   `ForgotPasswordWidget`, `ResetPasswordWidget`, `SocialLoginWidget`).
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/User/routes/web_tall.php
+@see laravel/Modules/User/routes/socialite.php
+@see laravel/Modules/User/routes/auth.php
+@see laravel/Modules/User/app/Widgets/Auth/RegisterWidget.php
+@see laravel/Modules/User/app/Widgets/Auth/LoginWidget.php
+@see laravel/Modules/User/app/Widgets/Auth/ForgotPasswordWidget.php
+@see laravel/Modules/User/app/Widgets/Auth/ResetPasswordWidget.php
+@see laravel/Modules/User/app/Widgets/Auth/SocialLoginWidget.php
+@see laravel/Modules/User/app/Actions/IsRegistrationEnabledAction.php
+@see laravel/Modules/User/app/Actions/LogRegistrationAction.php
+@see laravel/Modules/User/app/Actions/BuildPasswordResetUrlAction.php
+@see laravel/Modules/User/app/Actions/CreateSocialiteUserAction.php
+@see laravel/Modules/User/app/Actions/RegisterSocialiteUserAction.php
+@see laravel/Modules/User/app/Actions/GetDomainAllowListAction.php
+@see laravel/Modules/User/app/Actions/IsUserAllowedAction.php
+@see laravel/Modules/User/docs/manuals/screenshots.json
+@see laravel/Modules/User/docs/manuals/manuale-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-super-admin.md

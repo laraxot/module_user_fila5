@@ -24,3 +24,12 @@ documentano le capacità del modulo e le schermate del pannello
 Regole: nomi kebab-case senza date; solo funzionalità verificate nel codice
 (`app/`, `routes/`, `docs/contracts/`); gli screenshot provengono solo da
 `assets/*.webp` esistenti.
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/User/docs/manuals/manuale-utente.md
+@see laravel/Modules/User/docs/manuals/manuale-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-super-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-utente-frontoffice.md
+@see laravel/Modules/User/docs/manuals/manuale-altre-figure.md
+@see laravel/Modules/User/docs/manuals/screenshots.json

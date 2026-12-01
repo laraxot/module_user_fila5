@@ -1,12 +1,12 @@
 ---
 title: "Contratto — SendOtpByUserAction"
 type: contract
-action: "Modules\\User\\Actions\\Otp\\SendOtpByUserAction"
+action: "Modules\User\Actions\Otp\SendOtpByUserAction"
 module: User
 status: accepted
-created: 2026-11-26
+created: 2026-11-24
 updated: 2026-11-26
-tags: [contract, action, otp, password, email, credenziali]
+tags: [contract, action, otp, mail, password, email, credenziali]
 ---
 
 # SendOtpByUserAction

@@ -7,11 +7,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:21:30.114Z",
+        "at": "2026-12-01T11:28:00.165Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/login",
-        "bytes": 9882,
-        "sha256": "6ed4cc1c1dcfed010d2a7b34da72d6e55045bf1671d37a044704ba39ca5080c5"
+        "url": "http://trade.local/user/admin/login",
+        "bytes": 9306,
+        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
       }
     },
     {
@@ -21,11 +21,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:19:16.182Z",
+        "at": "2026-12-01T11:28:08.292Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin",
-        "bytes": 29134,
-        "sha256": "8a9ae1af2fe0861ab817bfb1464c33154c74998df767f3b535f30e4e660a4d3f"
+        "url": "http://trade.local/user/admin",
+        "bytes": 40774,
+        "sha256": "39d391ffdb103627388776cac9ed2c58698341db700086bf7b63b37ac2a1ab09"
       }
     },
     {
@@ -35,11 +35,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:21:38.695Z",
+        "at": "2026-12-01T11:28:12.998Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/my-profile-page",
-        "bytes": 47090,
-        "sha256": "dccba071a6f3f07f621c14f5db96c9cdecd5d4ce185ff8aff078ca529ec17d17"
+        "url": "http://trade.local/user/admin/my-profile-page",
+        "bytes": 45964,
+        "sha256": "b414de79bd32df717b96e5fb52c9969229e5b155b15fc82198bb88c127104805"
       }
     },
     {
@@ -49,11 +49,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:23:00.017Z",
+        "at": "2026-12-01T11:28:18.343Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/users",
-        "bytes": 42396,
-        "sha256": "7fb3fae4841b4a80029bd66d303f8589f82bc71fff5ff86acd5ebab82b3d6189"
+        "url": "http://trade.local/user/admin/users",
+        "bytes": 40436,
+        "sha256": "d8524f6e42afdac06a31a560a83c49f8c9b70b55de4bfb4c5a87de60cfef54a4"
       }
     },
     {
@@ -63,11 +63,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:19:33.099Z",
+        "at": "2026-12-01T11:28:23.113Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/users/create",
-        "bytes": 42924,
-        "sha256": "538462e97a8399304edb0a2a2c9ab2942975dd55c62ce271a05442dcbc468887"
+        "url": "http://trade.local/user/admin/users/create",
+        "bytes": 42202,
+        "sha256": "7578b27cbeb2ac119b2352f4d9208b3d95c3c875f41b187255676fcdce9778a0"
       }
     },
     {
@@ -77,11 +77,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:19:37.307Z",
+        "at": "2026-12-01T11:28:27.856Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/roles",
-        "bytes": 31736,
-        "sha256": "e75f1a04cda2ba8e5da23aa55b36837aabd6f7aae4ff51370409f05220d21bd9"
+        "url": "http://trade.local/user/admin/roles",
+        "bytes": 30766,
+        "sha256": "4abae6dbfd1bccf28f448ebd29634ccd1f0f4169984b9e42b663c4f073afecaa"
       }
     },
     {
@@ -91,11 +91,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:19:42.448Z",
+        "at": "2026-12-01T11:28:32.527Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/permissions",
-        "bytes": 26344,
-        "sha256": "a65695c67c71821f9fcb51c1730dfc3933f77bb948112c4f9c5d0f8499fbca48"
+        "url": "http://trade.local/user/admin/permissions",
+        "bytes": 25276,
+        "sha256": "32ccd3ed4973df492e23ba93fcc302bc30a3db0fd3770e2ee2f9fb80ce1f1b00"
       }
     },
     {
@@ -105,11 +105,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:19:48.703Z",
+        "at": "2026-12-01T11:28:37.712Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/teams",
-        "bytes": 25034,
-        "sha256": "a52204af3cff9a127d5fc843df5cd61225af48366b8e0d5f4826910e3cd1f07a"
+        "url": "http://trade.local/user/admin/teams",
+        "bytes": 24276,
+        "sha256": "7e53d3ddd3a019da75eb835abf5b90f1af0534811c05a5c1bb7220797d1245e0"
       }
     },
     {
@@ -119,11 +119,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:19:53.835Z",
+        "at": "2026-12-01T11:28:42.281Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/tenants",
-        "bytes": 25298,
-        "sha256": "a3b2e712297fd364393932a44ab1229ad3bd48b82ab482698fa567487b804f24"
+        "url": "http://trade.local/user/admin/tenants",
+        "bytes": 24694,
+        "sha256": "3a0aec8bb16d8c20bb418cf3e97b47932e7d49994d3ec87da41a6fdb9d69befa"
       }
     },
     {
@@ -133,11 +133,11 @@
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-11-25T22:19:58.709Z",
+        "at": "2026-12-01T11:28:47.032Z",
         "status": 200,
-        "url": "http://laravelpizza.local/user/admin/setting",
-        "bytes": 30316,
-        "sha256": "d7daf74ec0ae0d43f2ca0a32e28eeba14850d6cb3c78d180f20c66399b0c6f67"
+        "url": "http://trade.local/user/admin/setting",
+        "bytes": 29788,
+        "sha256": "b757d90cb40853fedbcf5ce527cd3e9456d00f11904343cb92f512d19cb67a12"
       }
     }
   ]

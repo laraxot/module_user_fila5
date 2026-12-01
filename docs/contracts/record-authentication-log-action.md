@@ -1,12 +1,12 @@
 ---
 title: "Contratto — RecordAuthenticationLogAction"
 type: contract
-action: "Modules\\User\\Actions\\Auth\\RecordAuthenticationLogAction"
+action: "Modules\User\Actions\Auth\RecordAuthenticationLogAction"
 module: User
 status: accepted
-created: 2026-11-26
+created: 2026-11-24
 updated: 2026-11-26
-tags: [contract, action, audit, log-accessi, dati-personali]
+tags: [contract, action, audit, login, log-accessi, dati-personali]
 ---
 
 # RecordAuthenticationLogAction

@@ -1,12 +1,12 @@
 ---
 title: "Contratto — ConsumeAuthSubmissionSlotAction"
 type: contract
-action: "Modules\\User\\Actions\\Auth\\ConsumeAuthSubmissionSlotAction"
+action: "Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction"
 module: User
 status: accepted
-created: 2026-11-26
+created: 2026-11-24
 updated: 2026-11-26
-tags: [contract, action, throttle, registrazione, recupero-password, sec-012]
+tags: [contract, action, rate-limit, sicurezza, throttle, registrazione, recupero-password, sec-012]
 ---
 
 # ConsumeAuthSubmissionSlotAction

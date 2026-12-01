@@ -127,7 +127,7 @@ function userTestAuthDeviceData(): array
 describe('Authentication Business Logic', function () {
     describe('User Authentication Logic', function () {
         it('validates user account status', function () {
-            $user = (object) $this->userData;
+            $user = (object) userTestAuthUserData();
 
             // Business Logic: User must be active and verified
             Assert::assertTrue($user->is_active);

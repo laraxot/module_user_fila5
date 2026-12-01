@@ -52,3 +52,11 @@ pannello consultare il [manuale admin](./manuale-admin.md).
 
 Il modulo non assume un modello organizzativo specifico e non contiene ruoli
 dipendenti da un singolo progetto.
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/User/docs/manuals/manuale-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-super-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-utente.md
+@see laravel/Modules/User/docs/manuals/manuale-utente-frontoffice.md
+@see laravel/Modules/User/docs/manuals/screenshots.json

@@ -180,3 +180,17 @@ Interruttori e pulsante **Salva**:
 - `app/Filament/Resources/UserResource/Tables/BaseUsersTable.php`.
 - `lang/it/password.php`, `lang/it/setting.php`.
 - Route: `php artisan route:list --path=user/admin`.
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/User/app/Filament/Pages/MyProfilePage.php
+@see laravel/Modules/User/app/Datas/PasswordData.php
+@see laravel/Modules/User/app/Filament/Resources/UserResource/Schemas/UserForm.php
+@see laravel/Modules/User/app/Filament/Resources/UserResource/Tables/BaseUsersTable.php
+@see laravel/Modules/User/app/Models/BaseUser.php
+@see laravel/Modules/User/lang/it/password.php
+@see laravel/Modules/User/lang/it/setting.php
+@see laravel/Modules/User/docs/manuals/screenshots.json
+@see laravel/Modules/User/docs/manuals/manuale-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-super-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-utente-frontoffice.md

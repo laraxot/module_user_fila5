@@ -211,15 +211,16 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
         });
     }
 
+    /** @var array<string, bool> chiave "connessione.tabella" → l'id è una stringa (UUID/ULID) */
+    private static array $stringKeyByTable = [];
+
     /**
-     * Tipo PK letto dallo schema reale: alcuni tenant/progetti hanno `profiles.id`
-     * UUID/ULID (stringa). Con `int` fisso un UUID "01a1…" diventava `1` e i link
-     * "modifica" Filament andavano in 404.
-     *
-     * Senza return type nativo: i figli con HasUuids/HasUlids ridefiniscono la
-     * firma del trait; una firma più stretta qui causerebbe errore fatale.
-     *
-     * @see docs/wiki/concepts/profile-id-bigint-uuid-fix.md
+     * Tipo della chiave preso dalla colonna vera: i progetti creano `profiles` con id intero o UUID (es. una migrazione
+     * di progetto con HasUuids). Con 'int' fisso un UUID "01a1c9ab-…" diventava 1 e i link "modifica" portavano a 404.
+     */
+    /**
+     * Senza tipo di ritorno, come in Eloquent: i figli che usano HasUuids/HasUlids ridefiniscono questo metodo con la
+     * firma del trait, e una firma più stretta qui li farebbe fallire (errore fatale al caricamento della classe).
      *
      * @return string
      */
@@ -229,19 +230,12 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
         return $this->hasStringKey() ? 'string' : 'int';
     }
 
-    /**
-     * @see docs/wiki/concepts/profile-id-bigint-uuid-fix.md
-     *
-     * @return bool
-     */
+    /** @return bool */
     #[\Override]
     public function getIncrementing()
     {
         return ! $this->hasStringKey();
     }
-
-    /** @var array<string, bool> chiave "connessione.tabella" → id stringa (UUID/ULID) */
-    private static array $stringKeyByTable = [];
 
     private function hasStringKey(): bool
     {
@@ -254,7 +248,7 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
                 $type = Schema::connection($connection)->getColumnType($this->getTable(), $this->getKeyName());
                 self::$stringKeyByTable[$cacheKey] = \in_array($type, ['varchar', 'char', 'string', 'uuid', 'guid', 'text'], true);
             } catch (\Throwable) {
-                // Tabella non migrata o DB irraggiungibile: storico = intero.
+                // Tabella non ancora migrata o database irraggiungibile: comportamento storico (intero).
                 self::$stringKeyByTable[$cacheKey] = false;
             }
         }
@@ -262,9 +256,7 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
         return self::$stringKeyByTable[$cacheKey];
     }
 
-    /**
-     * @return array<string, string>
-     */
+    /** @return array<string, string> */
     #[\Override]
     protected function casts(): array
     {

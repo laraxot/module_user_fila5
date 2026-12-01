@@ -1,10 +1,10 @@
 ---
 title: "Contratto — UpsertUserFromDigitalIdentityAction"
 type: contract
-action: "Modules\\User\\Actions\\Auth\\UpsertUserFromDigitalIdentityAction"
+action: "Modules\User\Actions\Auth\UpsertUserFromDigitalIdentityAction"
 module: User
 status: accepted
-created: 2026-11-26
+created: 2026-11-24
 updated: 2026-11-26
 tags: [contract, action, spid, cie, identita-digitale, dati-personali]
 ---

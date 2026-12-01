@@ -98,5 +98,5 @@ return [
         'delete' => 'Delete Account',
     ],
     'my_profile' => 'My Profile',
-    'subheading' => 'Manage your personal details and security',
+    'subheading' => 'Your personal details and password',
 ];

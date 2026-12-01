@@ -1,4 +1,3 @@
----
 title: "INDEX contratti — User"
 type: index
 module: User

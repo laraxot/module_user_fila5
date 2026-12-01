@@ -1,12 +1,12 @@
 ---
 title: "Contratto — RevokeUserAccessAction"
 type: contract
-action: "Modules\\User\\Actions\\Auth\\RevokeUserAccessAction"
+action: "Modules\User\Actions\Auth\RevokeUserAccessAction"
 module: User
 status: accepted
-created: 2026-11-26
+created: 2026-11-24
 updated: 2026-11-26
-tags: [contract, action, token, passport, account-cancellato, sec-05]
+tags: [contract, action, passport, account, sicurezza, token, account-cancellato, sec-05]
 ---
 
 # RevokeUserAccessAction
