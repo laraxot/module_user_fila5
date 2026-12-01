@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
+use Modules\User\Actions\User\RevokeUserAccessAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\HasTeamsContract;
 use Modules\User\Contracts\UserNotificationsContract;
@@ -291,6 +292,20 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         $this->assignRole($role);
     }
 
+    /**
+     * Disattivare un utente (`is_active` true -> false) ne chiude subito sessioni e token: `canAccessPanel()` da
+     * solo rifiuta la richiesta successiva, ma la riga in `sessions` e i token Passport restavano validi
+     * (module_quaeris_fila5#110). Non scatta sugli update di massa via query builder: non emettono eventi.
+     */
+    protected static function booted(): void
+    {
+        static::updated(static function (self $user): void {
+            if ($user->wasChanged('is_active') && ! $user->getAttribute('is_active')) {
+                app(RevokeUserAccessAction::class)->execute($user);
+            }
+        });
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
         // P0: niente bypass cieco su panel `access`.
@@ -315,12 +330,6 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
             return false;
         }
 
-        // Admin e super admin entrano solo nel pannello di amministrazione del ristorante (`restaurant::admin`): il pannello principale `admin`
-        // li rimanderebbe alla home del sito. Comanda, cassa, cucina, banco e HACCP restano dei rispettivi ruoli.
-        if ($panel->getId() === 'restaurant::admin' && $this->hasAnyRole(['super-admin', 'admin'])) {
-            return true;
-        }
-
         // Panel `access`: richiede almeno un ruolo applicativo (niente open-door).
         if ($panel->getId() === 'access') {
             return $this->roles()->exists();
@@ -342,7 +351,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
             return $this->hasRole(Str::contains($role, '::') ? [$role, $operatorRole] : $role);
         }
 
-        if ($this->hasAnyRole(['super-admin', 'admin', 'restaurant::admin'])) {
+        if ($this->hasAnyRole(['super-admin', 'admin'])) {
             return true;
         }
 
