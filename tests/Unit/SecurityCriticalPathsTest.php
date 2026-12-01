@@ -91,6 +91,26 @@ test('expired password cannot access an admin panel', function (): void {
     Assert::assertFalse($user->canAccessPanel(app(Panel::class)->id('admin')));
 });
 
+test('deactivated account cannot access an admin panel even with an admin role', function (): void {
+    $user = new class extends BaseUser
+    {
+        /** @param array<int, string>|Collection<int, string> $roles */
+        public function hasRole($roles, ?string $guard = null): bool
+        {
+            return true;
+        }
+
+        public function isModuleAdmin(): bool
+        {
+            return false;
+        }
+    };
+
+    $user->is_active = false;
+
+    Assert::assertFalse($user->canAccessPanel(app(Panel::class)->id('admin')));
+});
+
 test('password mutator hashes long passphrases instead of storing plaintext', function (): void {
     $user = new class extends BaseUser {};
     $longPassphrase = 'this-is-a-very-long-passphrase-that-exceeds-thirty-two-characters';

@@ -26,7 +26,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
-use Modules\User\Actions\User\RevokeUserAccessAction;
+use Modules\User\Actions\Activity\LogUserActivationChangeAction;
+use Modules\User\Actions\Auth\RevokeUserAccessAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\HasTeamsContract;
 use Modules\User\Contracts\UserNotificationsContract;
@@ -293,14 +294,22 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
     }
 
     /**
-     * Disattivare un utente (`is_active` true -> false) ne chiude subito sessioni e token: `canAccessPanel()` da
-     * solo rifiuta la richiesta successiva, ma la riga in `sessions` e i token Passport restavano validi
-     * (module_quaeris_fila5#110). Non scatta sugli update di massa via query builder: non emettono eventi.
+     * Ogni cambio di `is_active` finisce nell'audit; la disattivazione revoca anche token e cookie "ricordami".
+     * Le sessioni web aperte cadono da sole: il provider utenti non trova piu' l'utente inattivo
+     * (`BuildActiveUserProviderAction`). Non scatta sugli update di massa via query builder: non emettono eventi.
+     * Rif: module_quaeris_fila5#110.
      */
     protected static function booted(): void
     {
         static::updated(static function (self $user): void {
-            if ($user->wasChanged('is_active') && ! $user->getAttribute('is_active')) {
+            if (! $user->wasChanged('is_active')) {
+                return;
+            }
+
+            $isActive = (bool) $user->getAttribute('is_active');
+            app(LogUserActivationChangeAction::class)->execute($user, $isActive);
+
+            if (! $isActive) {
                 app(RevokeUserAccessAction::class)->execute($user);
             }
         });
