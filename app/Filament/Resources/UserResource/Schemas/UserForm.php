@@ -71,7 +71,7 @@ class UserForm extends XotBaseResourceForm
                                 ->password()
                                 ->revealable()
                                 ->autocomplete('new-password')
-                                ->helperText(fn ($livewire) => $livewire instanceof CreateUser
+                                ->helperText(fn (LivewireComponent $livewire) => $livewire instanceof CreateUser
                                     ? 'Temporary password: the user must change it at first sign-in. Use 12+ characters mixing upper and lower case, digits and symbols.'
                                     : 'Leave empty to keep the current password.')
                                 ->dehydrateStateUsing(function (?string $state): ?string {

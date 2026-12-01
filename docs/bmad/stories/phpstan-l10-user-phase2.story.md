@@ -73,3 +73,20 @@ acceptance_criteria:
   `normalizeFormSchema()` e dal ritorno del metodo; nessun cambio di comportamento.
 - Verifica: `php -l` ok, `class_exists` true, PHPStan mirato sul file: 0 errori.
 - Lezione: un `@var` senza variabile e' un residuo di refactor, non un'informazione: toglierlo, non inventare una variabile.
+
+## Campagna `Modules` 2026-12-01: `typeCoverage.paramTypeCoverage` (issue base_trade_fila5#6)
+
+Con `Modules` intero PHPStan misura la copertura dei tipi dei parametri (soglia 99%); ogni parametro senza tipo nativo e'
+una segnalazione, visibile solo in quel run. Nove segnalazioni in User, quattro file:
+
+| File | Scopo | Fix |
+|---|---|---|
+| `Console/Commands/BackfillLoginPulseCommand.php` | Ricostruisce la metrica Pulse `user_login` leggendo `authentication_logs` a blocchi | `chunkById` su `Query\Builder` passa una `Illuminate\Support\Collection<int, \stdClass>` (firma in `vendor/`): closure tipizzata, generics nel docblock |
+| `Filament/Resources/UserResource/Schemas/UserForm.php` | Testo di aiuto della password: diverso in creazione e modifica | `LivewireComponent $livewire`, lo stesso tipo che la closure `required()` due righe sotto usava gia' |
+| `Http/Livewire/Auth/Login.php` | Valida l'email appena cambia | Il parametro `$_state` non veniva letto (Filament inietta `$state` per nome, quindi non corrispondeva): tolto |
+| `tests/Unit/Models/TenantTest.php` | Prova `resolveRouteBindingQuery` per slug, id e uuid | Tre copie identiche della closure del mock (6 parametri senza tipo) portate in un helper `recordingWhereQuery()` con `string $field, string\|int $value` |
+
+Verifica: `php -l` e Pint puliti, PHPStan mirato `[OK] No errors`, `TenantTest` 21 test verdi (2 saltati gia' prima).
+Gap dichiarato: nessun test copre `Login` e `BackfillLoginPulseCommand` direttamente. Test gia' rosso prima di questi edit
+e non toccato: `UserExecuteCoverage50Test` "resource user form deidrata password" chiede la chiave `section01` che
+`UserForm::getFormSchema()` non ha nel commit `HEAD` (la chiave esiste solo in `TeamPermissionForm`).

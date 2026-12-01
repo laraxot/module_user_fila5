@@ -131,7 +131,8 @@ final class BackfillLoginPulseCommand extends Command
                 $pulseDb->transaction(function () use ($storage, $query, $chunk, &$processed): void {
                     $storage->purge([self::TYPE]);
 
-                    $query()->chunkById($chunk, function ($logs) use ($storage, &$processed): void {
+                    /** @param Collection<int, \stdClass> $logs righe di `authentication_logs` del blocco */
+                    $query()->chunkById($chunk, function (Collection $logs) use ($storage, &$processed): void {
                         $entries = new Collection;
 
                         foreach ($logs as $log) {
