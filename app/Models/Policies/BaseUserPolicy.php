@@ -16,6 +16,11 @@ use Modules\Xot\Models\Policies\XotBasePolicy;
  * `super-admin` passa da `XotBasePolicy::before()`. Gli altri ruoli che amministrano gli utenti sono `admin` e `user::admin`
  * (il ruolo che apre il pannello del modulo User, vedi `BaseUser::canAccessPanel`). Chiunque altro vede e aggiorna solo se stesso.
  * Nessuno cancella se stesso, nemmeno il super-admin: la regola sta in `before()`, che per il super-admin altrimenti direbbe sempre si'.
+ *
+ * Scope per gestore (module_quaeris_fila5#110): perche' la chiave e' qualificata e senza global scope,
+ * e come sono stati unificati i due lati del merge laraxot/dev.
+ *
+ * @see Modules/User/docs/bmad/stories/0001-merge-laraxot-dev-tenant-scope-policy.story.md
  */
 class BaseUserPolicy extends XotBasePolicy
 {
@@ -59,7 +64,7 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function view(UserContract $user, Model $model): bool
     {
-        return $this->isSelf($user, $model) || ($this->isUserAdmin($user) && $this->inTenantScope($user, $model));
+        return $this->isSelf($user, $model) || ($this->isUserAdmin($user) && $this->inSameTenantScope($user, $model));
     }
 
     /**
@@ -75,7 +80,9 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function update(UserContract $user, Model $model): bool
     {
-        return ($this->isSelf($user, $model) || ($this->isUserAdmin($user) && $this->inTenantScope($user, $model))) && ! $this->isSuperAdmin($model);
+        $isAdminOfTarget = $this->isUserAdmin($user) && $this->inSameTenantScope($user, $model);
+
+        return ($isAdminOfTarget || $this->isSelf($user, $model)) && ! $this->isSuperAdmin($model);
     }
 
     /**
@@ -83,7 +90,10 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function delete(UserContract $user, Model $model): bool
     {
-        return $this->isUserAdmin($user) && $this->inTenantScope($user, $model) && ! $this->isSelf($user, $model) && ! $this->isSuperAdmin($model);
+        return $this->isUserAdmin($user)
+            && $this->inSameTenantScope($user, $model)
+            && ! $this->isSelf($user, $model)
+            && ! $this->isSuperAdmin($model);
     }
 
     /**
@@ -152,36 +162,44 @@ class BaseUserPolicy extends XotBasePolicy
     }
 
     /**
-     * Un admin senza gestori resta globale; con gestori può agire solo sull'intersezione.
-     */
-    protected function inTenantScope(UserContract $user, Model $model): bool
-    {
-        $userTenants = $this->tenantKeys($user);
-
-        return $userTenants === [] || array_intersect($userTenants, $this->tenantKeys($model)) !== [];
-    }
-
-    /**
-     * Chiave dei gestori associati all'utente. Sovrascrivibile per policy/applicazioni che forniscono lo scope.
-     *
-     * @return array<int|string>
-     */
-    protected function tenantKeys(UserContract $user): array
-    {
-        $relation = $user->tenants();
-
-        return array_map(
-            static fn (mixed $key): string => SafeStringCastAction::cast($key),
-            $relation->pluck($relation->getRelated()->getKeyName())->all(),
-        );
-    }
-
-    /**
      * Un amministratore di modulo non modifica ne' cancella un super-admin: altrimenti cambiandone la password lo diventa.
      */
     protected function isSuperAdmin(Model $model): bool
     {
         return $model->hasRole('super-admin');
+    }
+
+    /**
+     * Un amministratore legato a uno o piu' gestori agisce solo sugli utenti dei propri (module_quaeris_fila5#110).
+     *
+     * Senza gestori (installazione non multi-tenant, amministratore di piattaforma) la regola resta quella di prima:
+     * un `admin` agisce su tutti. Un utente senza gestore non e' "del proprio gestore" di nessuno, quindi un
+     * amministratore legato a un gestore non lo tocca.
+     */
+    protected function inSameTenantScope(UserContract $actor, Model $target): bool
+    {
+        $actorTenants = $this->tenantKeys($actor);
+
+        return $actorTenants === [] || array_intersect($actorTenants, $this->tenantKeys($target)) !== [];
+    }
+
+    /**
+     * Chiavi di tutti i gestori dell'utente, senza lo scope di tenancy del pannello: la policy deve dare la stessa
+     * risposta in qualunque pannello, non solo in quello del gestore corrente.
+     *
+     * @return list<int|string>
+     */
+    protected function tenantKeys(UserContract $user): array
+    {
+        $relation = $user->tenants();
+        $keys = [];
+        foreach ($relation->withoutGlobalScopes()->pluck($relation->getRelated()->getQualifiedKeyName()) as $key) {
+            if (\is_int($key) || \is_string($key)) {
+                $keys[] = $key;
+            }
+        }
+
+        return $keys;
     }
 
     protected function isSelf(UserContract $user, Model $model): bool

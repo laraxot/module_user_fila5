@@ -14,8 +14,8 @@ return [
             'icon' => 'billing',
         ],
         'register' => [
-            'icon' => 'register',
             'label' => 'Registrati',
+            'icon' => 'register',
         ],
         'logout' => [
             'icon' => 'logout',

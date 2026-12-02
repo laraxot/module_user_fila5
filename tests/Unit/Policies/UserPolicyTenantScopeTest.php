@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Collection;
 use Modules\User\Models\BaseUser;
 use Modules\User\Models\Policies\UserPolicy;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
@@ -11,6 +12,8 @@ use PHPUnit\Framework\Assert;
 /*
  * module_quaeris_fila5#110: un amministratore legato a un gestore vede, aggiorna (anche `is_active`) e cancella solo gli utenti
  * dei propri gestori. In memoria, senza database: i gestori di ciascun utente arrivano da una mappa id -> chiavi.
+ *
+ * @see Modules/User/docs/bmad/stories/0001-merge-laraxot-dev-tenant-scope-policy.story.md
  */
 
 /**
@@ -23,10 +26,12 @@ function tenantScopeUser(int $id, array $roles = []): BaseUser
         /** @var list<string> */
         public array $roleNames = [];
 
-        /** @param array<int, string>|string $roles */
+        /** @param string|int|array<int|string>|Collection<int, string> $roles */
         public function hasRole($roles, ?string $guard = null): bool
         {
-            return array_intersect((array) $roles, $this->roleNames) !== [];
+            $requested = $roles instanceof Collection ? $roles->all() : (array) $roles;
+
+            return array_intersect(array_map(SafeStringCastAction::cast(...), $requested), $this->roleNames) !== [];
         }
     };
     $user->forceFill(['id' => $id]);
@@ -48,7 +53,7 @@ function tenantScopePolicy(array $tenantsByUser): UserPolicy
         public function __construct(private array $tenantsByUser) {}
 
         /**
-         * @return array<int, int>
+         * @return list<int>
          */
         protected function tenantKeys(UserContract $user): array
         {

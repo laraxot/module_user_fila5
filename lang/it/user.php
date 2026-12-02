@@ -491,6 +491,12 @@ return [
             'icon' => 'removeAllFilters',
             'label' => 'removeAllFilters',
         ],
+        'deselectAll' => [
+            'label' => 'deselectAll',
+        ],
+        'selectAll' => [
+            'label' => 'selectAll',
+        ],
     ],
     'messages' => [
         'created' => 'Utente creato con successo',

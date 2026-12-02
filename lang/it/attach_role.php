@@ -11,9 +11,9 @@ return [
             'tooltip' => '',
         ],
         'team_id' => [
-            'tooltip' => '',
             'label' => 'Team',
             'helper_text' => 'Facoltativo: lascia vuoto se il ruolo vale per tutto il sito.',
+            'tooltip' => '',
             'placeholder' => 'team_id',
             'description' => 'team_id',
         ],
@@ -36,8 +36,8 @@ return [
         'name' => 'Assegna un ruolo',
         'plural' => 'Assegna un ruolo',
         'group' => [
-            'name' => 'General',
-            'description' => 'General Settings',
+            'name' => 'Generale',
+            'description' => 'Impostazioni generali',
         ],
         'label' => 'Assegna un ruolo',
         'sort' => 1,

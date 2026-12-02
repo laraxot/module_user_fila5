@@ -17,13 +17,9 @@ Leggili prima di toccare `app/Actions/Auth/*`, i widget di login/registrazione o
 
 ## Metodo
 
-Scrivere un ADR solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Un ADR deve rendere leggibili contesto, driver, alternative, decisione, conseguenze e una conferma ripetibile; non e' un diario ne' una spiegazione retroattiva inventata.
-
-Le decisioni vanno verificate contro codice e test correnti. Una modifica sostanziale crea un nuovo ADR e collega il precedente come `superseded` o `deprecated`.
-
-Il nome del file e' l'argomento in kebab-case, senza date ne' numeri (la data sta nella frontmatter). Questo README e' l'indice della cartella: ogni ADR compare qui come `[titolo](file.md)`; la tabella con lo stato di ciascuno e' in [index.md](index.md).
-
-Regola canonica del formato: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md); standard condivisi: [Xot ADR](../../../Xot/docs/adr/README.md).
+Un ADR solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Non è un diario né una spiegazione retroattiva. Una modifica sostanziale crea un nuovo ADR e segna il vecchio `superseded` (con `superseded_by`).
+Il nome del file è `NNNN-argomento-in-kebab-case.md`, senza date (la data sta nella frontmatter): lo impone `Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`. Intestazioni in italiano, imposte da `PackagesHaveContractsAndAdrTest.php`.
+Regola canonica: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md); standard condivisi: [Xot ADR](../../../Xot/docs/adr/README.md); il formato e' descritto nella sezione «Formato» qui sotto (il modulo non ha un `0000-template.md` locale).
 
 ## Formato
 
@@ -65,13 +61,17 @@ Almeno un ADR per pacchetto e' "sostanziale": ha anche `## Driver` e `## Conferm
 
 ## Decisioni
 
-- [L'utente SPID/CIE si riconosce dal codice fiscale](0005-digital-identity-upsert-by-fiscal-code.md) — CF prima, email solo se verificata, segnaposto `@noemail.local`.
-- [L'account cancellato si blocca nel provider utenti](0003-deleted-account-blocked-in-user-provider.md) — filtro `deleted_at` nel provider, niente `SoftDeletes`, token revocati.
-- [Freno per IP ed email prima di validare](0001-auth-submission-throttle-before-validation.md) — registrazione e recupero password contano ogni invio, chiavi hashate.
-- [Il registro degli accessi non rompe mai il login](0002-authentication-log-never-breaks-login.md) — connessione `user`, tabella assente = warning.
-- [La pagina login del front office segue il tema](0006-frontoffice-login-page-ownership.md) — logica nel `LoginWidget`, resa del tema attivo, fallback del modulo che monta lo stesso widget.
-- [User possiede identità, ruoli e team](0007-user-owns-identity-and-roles.md) — gli altri moduli usano policy e contratti User.
-- [Gli account cancellati si escludono nel provider di autenticazione](0004-deleted-accounts-are-filtered-by-auth-provider.md) — ADR in formato MADR sullo stesso tema dell'account cancellato (`deleted_at`, provider utenti).
+| ADR | Stato | Decisione in una riga | Conferma |
+|---|---|---|---|
+| [0001](0001-auth-submission-throttle-before-validation.md) | accepted | Registrazione e recupero password contano ogni invio per IP ed email, prima di validare; chiavi hashate. | test con group `USER-AUTH-THROTTLE-INV-1..4`; l'ordine nei widget è solo revisione |
+| [0002](0002-authentication-log-never-breaks-login.md) | accepted | Il registro degli accessi sta sulla connessione `user`; tabella o connessione assenti sono un warning, mai un 500. | test source-level, group `USER-AUTHLOG-INV-1`, `-3`; il runtime non è provato |
+| [0003](0004-deleted-accounts-are-filtered-by-auth-provider.md) | superseded da 0004 | L'account cancellato si blocca nel provider utenti, non con `SoftDeletes` (duplicato di 0004). | rinvio a 0004 |
+| [0004](0004-deleted-accounts-are-filtered-by-auth-provider.md) | accepted | Filtro `deleted_at IS NULL` in un `EloquentUserProvider` dedicato; revoca di token e remember token alla cancellazione. | test con group `USER-PROVIDER-INV-1..4`, `USER-REVOKE-INV-1..3` (database di test) |
+| [0005](0005-digital-identity-upsert-by-fiscal-code.md) | accepted | L'utente SPID/CIE si riconosce dal codice fiscale; l'email solo se verificata; segnaposto `@noemail.local`. | test con group `USER-SPID-UPSERT-INV-1..5` |
+| [0006](0006-frontoffice-login-page-ownership.md) | accepted (contraddetto dal codice) | La logica di login resta nel `LoginWidget`; la resa della pagina segue il tema; il fallback del modulo monta lo stesso widget. | `rg 'wire:submit="authenticate"'` oggi trova 1 occorrenza: fallisce |
+| [0007](0007-user-owns-identity-and-roles.md) | accepted | User possiede identità, autenticazione, ruoli, permessi e team; gli altri moduli usano policy e contratti User. | revisione; nessun controllo automatico |
+
+## Stato di copertura (misurato il 2026-11-26)
 
 - 7 ADR: 6 `accepted`, 1 `superseded` (0003). Tutti hanno le sei sezioni nell'ordine e `created`/`updated`; l'audit dei documenti non riporta gap su `docs/adr`.
 - Conferma con un test Pest esistente: 0001, 0002 (source-level), 0004, 0005. Nessuna conferma automatica: 0007; 0006 ha una conferma che oggi **fallisce**.
@@ -93,10 +93,10 @@ Le decisioni precedenti in formato libero, non ancora ADR:
 
 - [contracts-and-lang-backup-archival](../wiki/decisions/contracts-and-lang-backup-archival.md)
 - [contracts-and-lang-backup-archival.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
-- [contracts-and-lang-backup-archival-](../wiki/decisions/contracts-and-lang-backup-archival.md)
-- [contracts-and-lang-backup-archival-.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
+- [contracts-and-lang-backup-archival-](../wiki/decisions/contracts-and-lang-backup-archival-.md)
+- [contracts-and-lang-backup-archival-.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-.deprecated.md)
 - [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-30.md)
-- [contracts-and-lang-backup-archival-30.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
+- [contracts-and-lang-backup-archival-30.deprecated](../wiki/decisions/contracts-and-lang-backup-archival-30.deprecated.md)
 - [archiviazione orfani (ponytail audit)](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
 
 ## Riferimenti
@@ -107,7 +107,7 @@ Le decisioni precedenti in formato libero, non ancora ADR:
 
 ## Harness minimo: ownership, evidenza e recupero (2026-11-27)
 
-Elenco con stato: [INDEX.md](index.md). Presenti: [user-owns-identity-and-roles](0007-user-owns-identity-and-roles.md), [frontoffice-login-page-ownership](0006-frontoffice-login-page-ownership.md), [deleted-accounts-are-filtered-by-auth-provider](0004-deleted-accounts-are-filtered-by-auth-provider.md).
+Questo indice appartiene a **module_user_fila5**: ogni decisione su codice, dominio o tema va nell'ADR del package owner; il root registra soltanto i vincoli di composizione. Un ADR richiede una scelta reale con alternative e conseguenze, più una **Conferma** ripetibile (oppure la dichiarazione esplicita che manca). Non creare ADR fittizi per riempire un indice.
 
 - [Confine LaravelDay/harness Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/adr/0042-laravel-day-harness-adoption-boundary.md); [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md).
 - **BMAD**: la story owner-local conserva `scope`, `must_not_change`, `evidence`, `approval_required` nei cambi rischiosi.

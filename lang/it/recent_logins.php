@@ -13,9 +13,8 @@ return [
     'fields' => [
         'authenticatable' => [
             'name' => [
-                'label' => 'authenticatable.name',
+                'label' => 'Utente autenticato',
             ],
-            'label' => '',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',

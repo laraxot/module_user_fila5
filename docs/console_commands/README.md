@@ -205,10 +205,11 @@ Modules/User/
 ```
 
 ## Collegamenti
-- [Console Commands Philosophy](console-commands-philosophy.md)
-- [User Models](../models/readme.md)
+- [Console Commands Philosophy](console_commands_philosophy.md)
+- [User Models](../models/README.md)
 - [Role Management](../models/role-management.md)
-- [README.md](../readme.md)
+- [Password Management](../password.md)
+- [README.md](../README.md)
 
 ## Aggiornamenti Recenti
 

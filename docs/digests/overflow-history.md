@@ -7,7 +7,7 @@ qmd: "digest ceiling 100 overflow-history"
 
 # Overflow history (ceiling 100)
 
-Overflow force-cap: 992 file oltre target 100.
+Overflow force-cap: 1092 file oltre target 100.
 
 ### `2fa-guide.md` — 🔐 TWO-FACTOR AUTHENTICATION (2FA) - GUIDA IMPLEMENTAZIONE
 
@@ -21284,3 +21284,1870 @@ Questo documento spiega la filosofia Laraxot per le migrazioni nel modulo User, 
 2. **OauthAuthCodeResource**
    - ❌ Rimosso: `protected static ?string $recordTitleAttribute = 'id'`
    - ✅ Verificato: File traduzione `oauth_auth_code.php` ha tutte le chiavi richieste
+### `BMAD-SESSION.md` — BMAD + Second Brain — Session Summary (2026-09-04)
+
+# BMAD + Second Brain — Session Summary (2026-09-04)
+
+## Bootstrap
+- Repo: `/var/www/_bases/base_restaurant_fila5/laravel`
+- Stack: Laravel 13.30.1 + PHP 8.4 + MariaDB 10.11
+- Moduli attivi: User, Gdpr, Xot, Activity, Cms, Geo, UI, Restaurant
+- SSoT contratti: `Modules\Xot\Contracts\UserContract`, `ProfileContract`
+
+## Diagnose
+- PHPStan 485 errori: 309 `class.notFound` (test `User`, `Profile`, `<nome progetto>`), duplicati import
+- `XotData::getProfileClass()`: `main_module=''` → `InvalidArgumentException`
+- `Profile.php`: `@property-read User|null $user` (non esistente)
+- `IsProfileTrait.php`: `use UserContract` duplicato
+- `BaseProfile.php`: `id` `char(36)` senza UUID in `booted()` → `PDOException` 1364
+- DB `restaurant_user`: `profiles.id` UUID, senza default
+
+## Fix (SSoT — mai concre
+
+### `BUSINESS-LOGIC-DEEP-DIVE.md` — User Module - Business Logic Deep Dive
+
+# User Module - Business Logic Deep Dive
+
+## 🎯 Module Overview
+
+Il modulo User è il foundation layer per l'authentication, authorization e multi-tenancy dell'intera applicazione. Gestisce utenti, ruoli, permessi, team e tenant con integrazione sociale OAuth.
+
+## 🏗️ Core Architecture
+
+### Authentication Layer
+```
+BaseUser (Authenticatable)
+├── HasApiTokens (Passport)
+├── MustVerifyEmail
+├── HasFactory
+├── Notifiable
+├── HasRoles (Spatie)
+├── HasPermissions (Spatie)
+├── HasTeams (Custom)
+├── HasMedia (Spatie)
+└── HasTenants (Filament)
+
+### `BUSINESS_LOGIC_ANALYSIS.md` — User Module - Business Logic Analysis
+
+# User Module - Business Logic Analysis
+
+## Overview
+The User module provides comprehensive user management, authentication, authorization, and team-based access control for the <nome progetto> platform. It serves as the foundation for all user-related operations across the entire application.
+
+## Business Purpose
+- **Authentication**: Secure user authentication with multiple options
+- **Authorization**: Role-based access control (RBAC) system
+- **Team Management**: Team-based collaboration and access control
+- **Multi-factor Authentication**: Enhanced security with 2FA
+- **Social Login**: OAuth integration for ease of access
+- **User Lifecycle**: Complete user lifecycle management
+
+## Core Business Logic
+
+### 1. User Authentication
+**Purpose**: Secure user access with multiple authenticat
+
+### `CODE-QUALITY-ANALYSIS.md` — Code Quality Analysis - User Module
+
+# Code Quality Analysis - User Module
+
+## 🚨 Critical Issues Identified
+
+### 1. Authentication Performance Issues (HIGH)
+
+#### OtherDeviceLogoutListener - N+1 Updates
+**Location**: `Modules/User/app/Listeners/OtherDeviceLogoutListener.php:42`
+**Problem**: Individual updates in loop causing 50+ queries
+```php
+// ❌ PROBLEMATIC CODE
+foreach ($user->authentications()->whereLoginSuccessful(true)->whereNull('logout_at')->get() as $log) {
+    if ($log->getKey() !== $authenticationLog->getKey()) {
+        $log->update([
+            'cleared_by_user' => true,
+            'logout_at' => now(),
+        ]); // 💀 INDIVIDUAL UPDATE QUERIES
+    }
+}
+```
+
+### `MODEL_INHERITANCE_FIXES.md` — Correzioni Ereditarietà Modelli - Modulo User
+
+# Correzioni Ereditarietà Modelli - Modulo User
+
+## Data Implementazione
+15 Ottobre 2025
+
+## Obiettivo
+Correggere tutti i modelli del modulo User che estendevano direttamente `Illuminate\Database\Eloquent\Model` per farli estendere le classi base corrette del modulo.
+
+## Modelli Corretti
+
+### 1. Tenant.php
+**Prima:**
+```php
+class Tenant extends Model
+```
+
+**Dopo:**
+```php
+class Tenant extends BaseModel
+```
+
+### `QUERY-OPTIMIZATION-ANALYSIS.md` — User Module - Query Optimization Analysis
+
+# User Module - Query Optimization Analysis
+
+## Overview
+The User module has several critical performance issues related to authentication, authorization, and user management. As the foundation for all user operations, these inefficiencies cascade throughout the entire application.
+
+## Critical Query Issues Identified
+
+### 1. Authentication Log Processing (CRITICAL IMPACT)
+
+**File**: `Modules/User/app/Listeners/OtherDeviceLogoutListener.php:42`
+**Current Implementation**:
+```php
+foreach ($user->authentications()->whereLoginSuccessful(true)->whereNull('logout_at')->get() as $log) {
+    if ($log->getKey() !== $authenticationLog->getKey()) {
+        $log->update([
+            'cleared_by_user' => true,
+            'logout_at' => now(),
+        ]);
+    }
+}
+
+### `SPATIE-PERMISSIONS-METHODS.md` — User Module - Spatie Permission Methods Reference
+
+# User Module - Spatie Permission Methods Reference
+
+## Overview
+
+Il modulo User utilizza i package **Spatie Permission** che forniscono automaticamente tutti i metodi necessari per la gestione di ruoli e permessi tramite i trait:
+
+- `Spatie\Permission\Traits\HasRoles`
+- `Spatie\Permission\Traits\HasPermissions`
+
+## ⚠️ IMPORTANTE: Non Duplicare i Metodi
+
+**BaseUser NON deve sovrascrivere i metodi forniti dai trait Spatie** a meno che non sia necessario un comportamento personalizzato.
+
+### Metodi Rimossi da BaseUser (2025-10-15)
+
+I seguenti metodi sono stati rimossi perché **già forniti dai trait**:
+
+```php
+// ❌ RIMOSSO - Duplicato dal trait HasRoles
+public function hasRole(...): bool
+
+### `baseuser-refactoring-completed.deprecated.md` — baseuser-refactoring-completed.deprecated
+
+
+> Questo file è stato rinominato in [baseuser-refactoring-completed-.deprecated.md](./baseuser-refactoring-completed.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+
+### `best-practices/component-verification-rules.md` — Regole per la Verifica dei Componenti Blade
+
+
+# Regole per la Verifica dei Componenti Blade
+
+## ERRORE CRITICO DA NON RIPETERE MAI
+
+**NON usare mai componenti Blade senza verificarne l'esistenza nella documentazione ufficiale!**
+
+### Errore Commesso
+
+```blade
+{{-- ERRORE GRAVE: Componenti inesistenti --}}
+<x-filament::layouts.card>
+<x-filament::section>
+<x-filament::input.wrapper>
+<x-filament::input>
+<x-filament::button>
+```
+
+**Risultato**: Internal Server Error - `Unable to locate a class or view for component [filament::layouts.card]`
+
+
+### `bmad/livewire-widget-conversion.md` — livewire-widget-conversion
+
+
+Canon modulo: [livewire-inventory.md](./livewire-inventory.md) (audit per classe + cluster).
+Mappa hook provider: [livewire-widget-admin-panel-provider.md](./livewire-widget-admin-panel-provider.md).
+Canon piattaforma: [Xot/docs/bmad/livewire-widget-conversion.md](livewire-widget-conversion.md).
+
+Stato 2026-09-21: chrome convertito (3 hook FQCN); residui Cluster C (10.4) e cache `_components.json`.
+
+### `bmad/livewire-widget-epics.md` — livewire-widget-epics
+
+
+Canon epic modulo: [epics.md](./epics.md) (Epic 9 SuperAdmin + Epic 10 restante). Non usare le
+lettere A–D; non esiste Epic 11.
+Canon piattaforma: [Xot/docs/bmad/livewire-widget-epics.md](livewire-widget-epics.md).
+
+### `bmad/stories/phpstan-l10-user-lang-fix.story.md` — PHPStan L10 User + Lang Modules Fix
+
+
+# PHPStan L10 User + Lang Modules Fix
+
+## Status: DONE
+
+Parallel subagent analysis completed with findings and partial implementation.
+
+## Summary
+
+### User Module (Story 8.1)
+**✅ VERIFIED CLEAN**
+
+Confirmation that 77 offsetAccess errors from Story 8.1 remain resolved:
+- Migration file `2026_10_05_174817_create_permission_tables.php`: PHPStan L10 `[OK] No errors`
+- Type casting pattern: `(array) config('permission.table_names')`
+- Type narrowing: `/** @var string $varname */` on extracted variables
+- Conditional narrowing: @var tags in conditional blocks for team_foreign_key
+- No regressions, no suppressions needed
+
+### Lang Module (Story 8.10/8.11)
+
+### `bmad/stories/phpstan-l10-user-phase2.story.md` — PHPStan L10 User Module — Phase 2
+
+
+# PHPStan L10 User Module — Phase 2
+
+**Status: IN PROGRESS** — Resource constraints (WSL2 memory) prevent full-module analysis; using targeted file-by-file review.
+
+## Findings (Session 2026-10-06)
+
+### Fix 1: HasModules trait — Malformed PHPDoc (READY)
+
+**File**: `Modules/User/app/Models/Traits/HasModules.php`
+**Line**: 39
+**Issue**: `/* @var ... */` (single-asterisk comment) should be `/** @var ... */` (double-asterisk PHPDoc)
+**Impact**: PHPStan L10 may not recognize the type hint
+**Fix**: Change line 39
+
+```php
+// BEFORE
+/* @var array<string, Module> $result */
+
+// AFTER
+
+### `bug-fixes/parse-error-orphan-methods-27.md` — parse-error-orphan-methods-27
+
+
+
+### `bug-fixes/parse-error-orphan-methods.deprecated.md` — parse-error-orphan-methods.deprecated
+
+
+> Questo file è stato rinominato in [parse-error-orphan-methods-.deprecated.md](./parse-error-orphan-methods.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+
+### `business-logic-analysis-2.md` — User Module - Business Logic Analysis
+
+
+# User Module - Business Logic Analysis
+
+## Overview
+The User module provides comprehensive user management, authentication, authorization, and team-based access control for the Quaeris platform. It serves as the foundation for all user-related operations across the entire application.
+
+## Business Purpose
+- **Authentication**: Secure user authentication with multiple options
+- **Authorization**: Role-based access control (RBAC) system
+- **Team Management**: Team-based collaboration and access control
+- **Multi-factor Authentication**: Enhanced security with 2FA
+- **Social Login**: OAuth integration for ease of access
+- **User Lifecycle**: Complete user lifecycle management
+
+## Core Business Logic
+
+### 1. User Authentication
+**Purpose**: Secure user access with multiple authentication met
+
+### `commands/console_commands_philosophy.md` — Filosofia dei Comandi Console - Modulo User
+
+# Filosofia dei Comandi Console - Modulo User
+
+## Principi Fondamentali
+
+### 1. Interattività Moderna
+I comandi console del modulo User seguono la filosofia di **interattività moderna** utilizzando esclusivamente Laravel Prompts invece delle API legacy di Laravel Console.
+
+**✅ CORRETTO**:
+```php
+use function Laravel\Prompts\text;
+use function Laravel\Prompts\password;
+use function Laravel\Prompts\multiselect;
+
+$email = text('Inserisci l\'email dell\'utente:');
+$password = password('Inserisci la nuova password:');
+$modules = multiselect('Seleziona moduli:', $options);
+```
+
+**❌ ERRATO**:
+```php
+
+### `conflict_resolution_passwordresetwidget.md` — Risoluzione Conflitti PasswordResetWidget.php
+
+# Risoluzione Conflitti PasswordResetWidget.php
+
+## Contesto del Conflitto
+**File**: `/var/www/html/ptvx/laravel/Modules/User/app/Filament/Widgets/Auth/PasswordResetWidget.php`
+**Linee**: 47-63
+**Tipo**: Conflitto di funzionalità (aggiunta componente error display)
+
+## Descrizione del Conflitto
+Il conflitto riguarda l'aggiunta di un componente per la visualizzazione degli errori nel form di reset password:
+
+### Versione HEAD
+```php
+'error_display'=>\Filament\Forms\Components\Placeholder::make('error_display')
+    ->label('')
+    ->content(function ($get) {
+        $error = Session::get('error');
+        
+        if ($error && is_string($error)) {
+            $str= '<div class="text-red-600 font-medium bg-red-50 p-3 rounded-md border border-red-200">' . $error . '</div>';
+            return
+
+### `conflict_resolution_report.md` — Risoluzione dei Conflitti Git nel Modulo User
+
+# Risoluzione dei Conflitti Git nel Modulo User
+
+## Panoramica
+
+Questo documento descrive i conflitti Git risolti nel modulo User e le decisioni architetturali prese durante il processo di risoluzione. Il documento segue i principi descritti nella [Filosofia della Documentazione](/var/www/html/_bases/base_predict_fila5_mono/docs/DOCUMENTATION_PHILOSOPHY.md) e nelle [Linee Guida per la Risoluzione dei Conflitti](/var/www/html/_bases/base_predict_fila5_mono/docs/CONFLICT_RESOLUTION.md).
+
+## Conflitti Risolti
+
+### 1. File di Traduzione (auth.php)
+
+#### Problema
+Il file `lang/it/auth.php` presentava numerosi conflitti nelle chiavi di traduzione, con due approcci diversi:
+- Versione HEAD: chiavi di traduzione semplici e struttura piatta
+- Versione aurmich/dev: chiavi di traduzione strutturate i
+
+### `core/architecture.md` — Architettura Modulo User
+
+
+# Architettura Modulo User
+
+## 🏗️ Panoramica Architetturale
+
+Il modulo User è il **modulo fondamentale** per la gestione degli utenti, autenticazione e autorizzazione nel sistema Laraxot.
+
+## 🎯 Principi Fondamentali
+
+### **DRY (Don't Repeat Yourself)**
+- **Classe Base Unica:** Ogni modello estende solo il proprio BaseModel
+- **Service Provider Centralizzati:** Funzionalità comuni in XotBaseServiceProvider
+- **Template Standardizzati:** Strutture uniformi per tutti i componenti
+
+### **KISS (Keep It Simple, Stupid)**
+- **Ereditarietà Lineare:** Struttura semplice e prevedibile
+- **Convenzioni Uniche:** Una sola convenzione per tutto il sistema
+- **Interfacce Minimali:** Solo i metodi essenziali nelle classi base
+
+## 🏛️ Struttura delle Classi Base
+
+### `cross-database-relations-issue-belongstomanyx-sqlite-problem.md` — Cross Database Relations Issue - belongsToManyX SQLite Problem
+
+
+# Cross Database Relations Issue - belongsToManyX SQLite Problem
+
+## Problema Identificato
+
+**Errore**: `SQLSTATE[HY000]: General error: 1 no such table: <nome progetto>_data.customer_user`
+
+**Contesto**: Il trait `HasTenants` utilizza `belongsToManyX` per creare relazioni cross-database tra User (<nome progetto>_user) e Customer (<nome progetto>_data).
+
+## Analisi del Trait HasTenants
+
+### Codice Problematico
+```php
+// In HasTenants.php, riga 62
+return $this->belongsToManyX($tenant_class);
+```
+
+### Flusso di Esecuzione
+1. `User::tenants()` chiama `belongsToManyX(Customer::class)`
+2. `belongsToManyX` rileva che User è in `<nome progetto>_user` e Customer è in `<nome progetto>_data`
+
+### `cross-database-relations-issue-belongstomanyx-sqlite.md` — Cross Database Relations Issue - belongsToManyX SQLite Problem
+
+
+# Cross Database Relations Issue - belongsToManyX SQLite Problem
+
+## Problema Identificato
+
+**Errore**: `SQLSTATE[HY000]: General error: 1 no such table: app_data.customer_user`
+
+**Contesto**: Il trait `HasTenants` utilizza `belongsToManyX` per creare relazioni cross-database tra User (app_user) e Customer (app_data).
+
+## Analisi del Trait HasTenants
+
+### Codice Problematico
+```php
+// In HasTenants.php, riga 62
+return $this->belongsToManyX($tenant_class);
+```
+
+### Flusso di Esecuzione
+1. `User::tenants()` chiama `belongsToManyX(Customer::class)`
+2. `belongsToManyX` rileva che User è in `app_user` e Customer è in `app_data`
+
+### `cross_database_relations_issue.md` — Cross Database Relations Issue - belongsToManyX SQLite Problem
+
+# Cross Database Relations Issue - belongsToManyX SQLite Problem
+
+## Problema Identificato
+
+**Errore**: `SQLSTATE[HY000]: General error: 1 no such table: <nome progetto>_data.customer_user`
+
+**Contesto**: Il trait `HasTenants` utilizza `belongsToManyX` per creare relazioni cross-database tra User (<nome progetto>_user) e Customer (<nome progetto>_data).
+
+## Analisi del Trait HasTenants
+
+### Codice Problematico
+```php
+// In HasTenants.php, riga 62
+return $this->belongsToManyX($tenant_class);
+```
+
+### Flusso di Esecuzione
+1. `User::tenants()` chiama `belongsToManyX(Customer::class)`
+2. `belongsToManyX` rileva che User è in `<nome progetto>_user` e Customer è in `<nome progetto>_data`
+3. Cerca la tabella pivot `CustomerUser` nel database `<nome progetto>_data`
+
+### `docs/filament-version.md` — Filament Version Declaration — {ModuleOrThemeName}
+
+# Filament Version Declaration — {ModuleOrThemeName}
+
+**Current Version**: Filament v5 (Livewire v4 + Schemas)
+
+This module/theme is developed against **Filament v5**.
+
+All resources, forms, tables, infolists, widgets and actions must follow the v5 + XotBase patterns documented in:
+
+- `docs/wiki/rules/filament-rules-summary.md`
+- `docs/wiki/memories/filament-version-policy.md`
+- `laravel/Modules/Xot/docs/filament-5-laraxot-rules.md`
+
+**Legacy v4 documents** in this folder (if any) are historical only and must not be used as current reference.
+
+**Last verified**: 2026-05-21
+
+**Firmato:** Cursor Agent (Composer) — template propagato ai package `docs/`
+
+### `fullcalendar-scheduler-documentation-summary-completa.md` — FullCalendar Scheduler - Documentazione Completa
+
+
+# FullCalendar Scheduler - Documentazione Completa
+
+## Panoramica
+
+Questa documentazione fornisce una guida completa per la gestione delle licenze FullCalendar Scheduler nel progetto <nome progetto>, basata sulla ricerca approfondita della documentazione ufficiale e dei problemi comuni riscontrati nella community.
+
+## Documenti Disponibili
+
+### 📚 Documentazione Principale
+
+#### 1. [FullCalendar Scheduler Troubleshooting](./fullcalendar-scheduler-license-troubleshooting.md)
+**Documento principale** - Guida completa e dettagliata che copre:
+- Tipi di licenza disponibili (Commerciale, Non-Profit, GPLv3)
+- Problemi comuni e soluzioni dettagliate
+- Configurazione completa per Laravel/Filament
+- Best practices per <nome progetto>
+- Testing e debugging avanzato
+- Sicurezza e gestione ambienti
+
+
+### `fullcalendar-scheduler-quick-reference-2.md` — FullCalendar Scheduler - Riferimento Rapido
+
+
+# FullCalendar Scheduler - Riferimento Rapido
+
+## 🚨 Problemi Comuni e Soluzioni Immediate
+
+### ❌ "Unknown option 'schedulerLicenseKey'"
+
+**Causa:** Plugin premium non importato
+```javascript
+// ✅ SOLUZIONE: Importare plugin premium
+import resourceTimelinePlugin from '@fullcalendar/resource-timeline';
+
+var calendar = new Calendar(calendarEl, {
+  schedulerLicenseKey: 'YOUR-KEY',
+  plugins: [resourceTimelinePlugin], // ← NECESSARIO
+  initialView: 'resourceTimelineWeek'
+});
+```
+
+**Workaround TypeScript/Angular:**
+
+### `git-conflicts-resolution.deprecated.md` — git-conflicts-resolution.deprecated
+
+
+> Questo file è stato rinominato in [git-conflicts-resolution-.deprecated.md](./git-conflicts-resolution.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+
+### `git-push-lfs-issue-28.md` — User Module — Git Push & LFS Issue (2026-07-28)
+
+
+# User Module — Git Push & LFS Issue (2026-07-28)
+
+## Problem
+
+Push to `provtv/module_user_fila5` fails with LFS (Git Large File Storage) error:
+
+```
+remote: error: GH008: Your push referenced at least 11 unknown Git LFS objects:
+  e400cd031a594c8b3ea19d7711c0394f1315eeabb182f13351602aaf935cde53
+  d82a070ef9ee39f25805bce168450feaeabef237ff9b9177afdb77ed88860b26
+  5375e5ef35f8c770fd8d39c1702e6c90f715fd6752c8fec51c9d0f9b410f4f48
+  (8 more...)
+```
+
+## Root Cause
+
+Latest commit `45470612` references 11 image files tracked as LFS pointers:
+- docs/img/{create_user.jpg, create-user.jpg, roles_list.jpg, roles-list.jpg, set_password.jpg, set-password.jpg}
+- docs/screenshots/event-detail-page.png
+
+### `git-push-lfs-issue.md` — User Module — Git Push & LFS Issue (2026-07-28)
+
+
+# User Module — Git Push & LFS Issue (2026-07-28)
+
+## Problem
+
+Push to `provtv/module_user_fila5` fails with LFS (Git Large File Storage) error:
+
+```
+remote: error: GH008: Your push referenced at least 11 unknown Git LFS objects:
+  e400cd031a594c8b3ea19d7711c0394f1315eeabb182f13351602aaf935cde53
+  d82a070ef9ee39f25805bce168450feaeabef237ff9b9177afdb77ed88860b26
+  5375e5ef35f8c770fd8d39c1702e6c90f715fd6752c8fec51c9d0f9b410f4f48
+  (8 more...)
+```
+
+## Root Cause
+
+Latest commit `45470612` references 11 image files tracked as LFS pointers:
+- docs/img/{create_user.jpg, create-user.jpg, roles_list.jpg, roles-list.jpg, set_password.jpg, set-password.jpg}
+- docs/screenshots/event-detail-page.png
+
+### `hasteams-currentteam-method-choice-trait.md` — Choice of currentTeam() Method in HasTeams Trait
+
+
+# Choice of currentTeam() Method in HasTeams Trait
+
+## Analysis and Decision
+
+In the `HasTeams.php` trait, there are two definitions of the `currentTeam()` method. After analysis, the following decision was made:
+
+- **Chosen Method**: The second definition (lines 223-243) was retained as the active method. This version is more comprehensive, including logic for default team switching if no team is selected and handling edge cases like empty team lists. It also uses `TeamContract` for return type hinting, which aligns with the project's preference for abstraction via contracts/interfaces.
+
+- **Commented Method**: The first definition was commented out due to its simplicity and direct use of the `Team` class instead of `TeamContract`. It lacked the additional logic for context switching and
+
+### `hasteams_trait_duplicate_methods.md` — Analisi metodi duplicati in HasTeams (trait)
+
+# Analisi metodi duplicati in HasTeams (trait)
+
+## Introduzione
+Nel trait `HasTeams` sono presenti diversi metodi con lo stesso nome ma implementazioni differenti. Questo documento elenca i metodi in ordine alfabetico, individua i duplicati e fornisce criteri oggettivi per decidere quale versione mantenere in fase di refactor.
+
+## Elenco metodi (in ordine alfabetico)
+
+- allTeams()
+- belongsToTeam()
+- belongsToTeams()
+- canAddTeamMember()
+- canCreateTeam()
+- canDeleteTeam()
+- canLeaveTeam()
+- canManageTeam()
+- canRemoveTeamMember()
+- canUpdateTeam()
+- canUpdateTeamMember()
+- canViewTeam()
+- currentTeam()
+
+### `hasteams_trait_filosofia_e_correzione_completa.md` — HasTeams Trait - Filosofia Laraxot e Strategia di Correzione Completa
+
+# HasTeams Trait - Filosofia Laraxot e Strategia di Correzione Completa
+
+## 🧠 LA FILOSOFIA LARAXOT: Perché `belongsToManyX` invece di `belongsToMany`
+
+### La Religione del Codice Laraxot
+La preferenza per `belongsToManyX` non è casuale, ma rappresenta una **filosofia architetturale profonda**:
+
+#### 1. **AUTOMAZIONE INTELLIGENTE**
+```php
+// ❌ Laravel Standard - Manuale e ripetitivo
+public function teams(): BelongsToMany
+{
+    return $this->belongsToMany(Team::class, 'team_user')
+                ->withTimestamps()
+                ->withPivot(['role', 'permissions', 'status'])
+                ->using(TeamUser::class);
+}
+
+// ✅ Laraxot Philosophy - Intelligente e automatico
+public function teams(): BelongsToMany
+
+### `logout-page-implementation-implementazione-pagina-tema-one.md` — Implementazione della Pagina di Logout nel Tema One
+
+
+# Implementazione della Pagina di Logout nel Tema One
+
+## Struttura Corretta
+
+Il file `logout.blade.php` deve essere implementato come una pagina Folio statica nel tema One, seguendo queste linee guida:
+
+### 1. Posizione del File
+```
+/var/www/html/<nome progetto>/laravel/Themes/One/resources/views/pages/auth/logout.blade.php
+```
+
+### 2. Implementazione Corretta
+```blade
+@php
+    use Illuminate\Support\Facades\Auth;
+
+    // Esegui il logout
+    Auth::logout();
+
+
+### `modelli-factory-seeder-analisi-modulo-user.md` — Analisi Modelli, Factory e Seeder - Modulo User
+
+
+# Analisi Modelli, Factory e Seeder - Modulo User
+
+## Panoramica
+Questo documento analizza tutti i modelli del modulo User verificando la presenza di factory e seeder corrispondenti, identificando modelli non utilizzati nella business logic principale.
+
+## Modelli Attivi e Business Logic
+
+### Modelli Core Authentication (Utilizzati)
+| Modello | Factory | Seeder | Utilizzo Business Logic |
+|---------|---------|---------|------------------------|
+| **User** | ✅ UserFactory | ✅ UserSeeder | Core - Utente base del sistema |
+| **Profile** | ✅ ProfileFactory | ❌ | Core - Profilo utente esteso |
+| **Team** | ✅ TeamFactory | ❌ | Core - Team collaboration |
+| **TeamUser** | ✅ TeamUserFactory | ❌ | Core - Relazione team-utente |
+| **Tenant** | ✅ TenantFactory | ❌ | Core - Multi-tenancy |
+| **Tenant
+
+### `optimization-recommendations-1.md` — Raccomandazioni di Ottimizzazione - Modulo User
+
+
+# Raccomandazioni di Ottimizzazione - Modulo User
+
+## 🎯 Stato Attuale e Problemi Critici
+
+### ❌ PROBLEMI CRITICI IDENTIFICATI
+
+#### 1. Documentazione Gigantesca e Frammentata
+- **README.md**: 955 righe (troppo lungo per essere utile)
+- **Duplicazioni**: Versioni HEAD/Incoming multiple
+- **Collegamenti**: 500+ link nel README (confusione)
+- **Struttura**: Informazioni sparse senza organizzazione logica
+
+#### 2. Riusabilità Compromessa  
+- **141+ occorrenze hardcoded** di "Quaeris"
+- **210+ occorrenze** di `User::` senza XotData
+- **Import diretti** da moduli project-specific
+- **Path hardcoded** in documentazione
+
+#### 3. Architettura Confusa
+
+### `optimization-recommendations-raccomandazioni-ottimizzazione-modulo-user.md` — Raccomandazioni di Ottimizzazione - Modulo User
+
+
+# Raccomandazioni di Ottimizzazione - Modulo User
+
+## 🎯 Stato Attuale e Problemi Critici
+
+### ❌ PROBLEMI CRITICI IDENTIFICATI
+
+#### 1. Documentazione Gigantesca e Frammentata
+- **README.md**: 955 righe (troppo lungo per essere utile)
+- **Duplicazioni**: Versioni HEAD/Incoming multiple
+- **Collegamenti**: 500+ link nel README (confusione)
+- **Struttura**: Informazioni sparse senza organizzazione logica
+
+#### 2. Riusabilità Compromessa
+- **141+ occorrenze hardcoded** di "<nome progetto>"
+- **210+ occorrenze** di `User::` senza XotData
+- **Import diretti** da moduli project-specific
+- **Path hardcoded** in documentazione
+
+#### 3. Architettura Confusa
+
+### `quality-gates-28.md` — Quality Gates Analysis — laravel/Modules/User
+
+
+# Quality Gates Analysis — laravel/Modules/User
+
+## Execution Summary
+
+**Date:** 2026-07-28  
+**Executor:** Claude Code (Session continuation)  
+**Scope:** Entire `laravel/Modules/User` directory  
+**Tools:** PHPStan L10, PHPMD, PHP Insights
+
+---
+
+## 1. LFS Issue Resolution ✅
+
+### Problem
+Git push failed with "GH008: Your push referenced at least 11 unknown Git LFS objects"
+
+### Root Cause
+11 image files tracked as Git LFS pointers (in commit 4547061) but LFS objects missing from filesystem.
+
+
+### `quality-gates.md` — Quality Gates Analysis — laravel/Modules/User
+
+
+# Quality Gates Analysis — laravel/Modules/User
+
+## Execution Summary
+
+**Date:** 2026-07-28  
+**Executor:** Claude Code (Session continuation)  
+**Scope:** Entire `laravel/Modules/User` directory  
+**Tools:** PHPStan L10, PHPMD, PHP Insights
+
+---
+
+## 1. LFS Issue Resolution ✅
+
+### Problem
+Git push failed with "GH008: Your push referenced at least 11 unknown Git LFS objects"
+
+### Root Cause
+11 image files tracked as Git LFS pointers (in commit 4547061) but LFS objects missing from filesystem.
+
+
+### `redundancy-audit-21.md` — User redundancy audit 2026-05-21
+
+
+# User redundancy audit 2026-05-21
+
+High-risk findings:
+- Duplicate FQCNs exist in both root-level folders and `app/`: `CreateUserAction`, `UserRegistered`, ownership use-case contracts.
+- Duplicate factory path: `Database/factories/DeviceProfileFactory.php` and `database/factories/DeviceProfileFactory.php`.
+- Several migrations are byte-identical or near-identical with different timestamps, including teams, devices, team_user, tenant_user, roles, permissions, and model_has_roles.
+- UI components are byte-identical to `Modules/UI`, including button, modal, input, checkbox, badge, link, nav-link, text-link, placeholder, layout, and marketing components.
+- Docs include case-only duplicates such as `QUERY_OPTIMIZATION_ANALYSIS.md` and `query_optimization_analysis.md`.
+
+Risk:
+- Duplicate FQCN
+
+### `redundancy-audit.md` — User redundancy audit 2026-05-21
+
+
+# User redundancy audit 2026-05-21
+
+High-risk findings:
+- Duplicate FQCNs exist in both root-level folders and `app/`: `CreateUserAction`, `UserRegistered`, ownership use-case contracts.
+- Duplicate factory path: `Database/factories/DeviceProfileFactory.php` and `database/factories/DeviceProfileFactory.php`.
+- Several migrations are byte-identical or near-identical with different timestamps, including teams, devices, team_user, tenant_user, roles, permissions, and model_has_roles.
+- UI components are byte-identical to `Modules/UI`, including button, modal, input, checkbox, badge, link, nav-link, text-link, placeholder, layout, and marketing components.
+- Docs include case-only duplicates such as `query-optimization-analysis.md` and `query_optimization-analysis-2.md`.
+
+Risk:
+- Duplicate FQ
+
+### `registration-widget-documentation.md` — Registration Widget Documentation
+
+
+# Registration Widget Documentation
+
+## Overview
+
+Il file `RegistrationWidget.php` si trova in `/var/www/html/<nome progetto>/laravel/Modules/User/app/Filament/Widgets/RegistrationWidget.php`. Questo widget è utilizzato per la registrazione di diversi tipi di utenti in applicazioni basate su Laravel con Filament. Il modulo `User` è progettato per essere riutilizzabile in vari progetti, quindi la logica del widget deve essere flessibile e adattabile a contesti diversi.
+
+## Current Issues
+
+Dopo aver esaminato il codice, ho notato che manca la parte relativa al salvataggio vero e proprio dei dati dell'utente e all'impostazione dello stato dell'utente dopo la registrazione. Questo è essenziale per completare il flusso di registrazione. Inoltre, il widget deve gestire diversi tipi di utenti, q
+
+### `roadmap.md` — User Module - Complete Roadmap 2026
+
+
+# User Module - Complete Roadmap 2026
+
+**Generated**: 2026-01-02
+**Status**: Authentication & Authorization Foundation
+**Methodology**: Super Mucca (DRY + KISS + Deep Understanding)
+**PHPStan Level**: 10 ✅ (0 errors)
+
+---
+
+## 🎯 **MODULE IDENTITY**
+
+### **Domain**: Authentication & Authorization
+### **Purpose**: Enterprise-grade security and user management foundation
+### **Philosophy**: "Security is not a feature - it's the foundation"
+
+**Core Mission**: Provide bulletproof authentication, granular authorization, and seamless multi-tenant user management that scales from startup to enterprise while maintaining zero-compromise security.
+
+---
+
+
+### `stories/06-phpstan-cleanup-user.story.md` — [STORY] PHPStan cleanup modulo User
+
+
+# [STORY] PHPStan cleanup modulo User
+
+## User Request
+
+> «sistema tutte le segnalazioni di phpstan [...] concentrati sullo scopo/funzionalita', non sull'errore;
+> aumenta la qualita' del codice; usa enum al posto delle costanti».
+
+Gruppo: `User` — 108 errori in 43 file (`laravel/Modules/User/**`), livello `max`.
+
+## Analysis
+
+Ogni segnalazione e' stata letta come sintomo dello *scopo* del codice, non come riga da zittire.
+
+| Area | Scopo del codice | Cosa diceva l'errore davvero |
+|------|------------------|------------------------------|
+| Migrazione `2026_10_05_174817_create_permission_tables` (+ 2 copie legacy) | Creare le tabelle Spatie **con i nomi di `config/permission.php`** (immutabili: `model_has_permission`, ...) | `config()` e' `mixed`: i `@var` inline erano finti e PHPStan (`
+
+### `stories/10.3.retire-auth-livewire-twins.story.md` — 10.3: Ritiro auth Livewire HTTP (gemelli)
+
+
+# 10.3: Ritiro auth Livewire HTTP (gemelli)
+
+**Story ID:** 10.3  
+**Epic:** 10 — Http/Livewire restante → widget  
+
+**Epic:** 10: Http/Livewire restante → widget  
+**Slug:** retire-auth-livewire-twins  
+**Status:** done
+
+> **Non implementare ora.** Non toccare `AdminPanelProvider`.
+
+## GitHub (tracciamento)
+
+| Risorsa | Ruolo |
+|---------|-------|
+| [laraxot/module_user_fila5#100](https://github.com/laraxot/module_user_fila5/issues/100) | Campagna padre |
+| [discussions/101](https://github.com/laraxot/module_user_fila5/discussions/101) | Architettura widget-only |
+
+## Story
+
+### `stories/2.1.profile-contract-migration.story.md` — Story 2.1: User/Profile Contract Migration — User Module
+
+# Story 2.1: User/Profile Contract Migration — User Module
+
+**Status**: awaiting-analysis
+**Module**: User (core, used by Lang + others)
+**Pattern**: Replace <nome progetto>\Profile with Xot\Contracts\ProfileContract
+**Effort**: TBD (depends on scope)
+**Owned by**: TBD (high priority)
+
+## Rationale
+
+User module contains ProfileContract. Earlier session (Lang fix 2026-09-06) replaced <nome progetto>\Profile with XotContract globally. Need to verify User module itself exports the correct contract and that all references are updated.
+
+## Discovery
+
+- Lang module: Replaced <nome progetto>\Profile with Xot\Contracts\ProfileContract FQCN
+- User module: Need to scan for:
+  - Old <nome progetto>\Profile references
+  - ProfileContract interface definition
+  - FQCN consistency across module
+
+
+### `stories/3.11.admin-manual-email-verification.story.md` — 3.11: Admin — verifica manuale email account (nessuna mail inviata)
+
+
+# 3.11: Admin — verifica manuale email account (nessuna mail inviata)
+
+**Story ID:** 3.11
+**Epic:** 3 — Access Control & Security
+**Slug:** admin-manual-email-verification
+**Status:** done
+
+## Story
+
+Come amministratore del pannello Filament,
+voglio un bottone/azione su ogni account (in `EditUser` e/o nella tabella `ListUsers`) che marchi l'email come verificata con un click,
+così da poter sbloccare un account bloccato da `email-verification/prompt` senza dover inviare (o far inviare) nessuna email di verifica reale.
+
+## Contesto / trigger
+
+In produzione (manager.<nome progetto>.it), dopo aver configurato il driver SMS in Impostazioni ed essere loggato come admin, l'utente è stato reindirizzato a `/<nome progetto>/admin/email-verification/prompt` mentre tentava di lanciare il comando di m
+
+### `stories/9.4.super-admin-widget-tests.story.md` — 9.4: Test Pest SuperAdmin widget
+
+
+# 9.4: Test Pest SuperAdmin widget
+
+**Story ID:** 9.4  
+**Epic:** 9 — SuperAdmin user-menu widget  
+
+**Epic:** 9: SuperAdmin user-menu widget  
+**Slug:** super-admin-widget-tests  
+**Status:** ready-for-dev
+
+## GitHub (tracciamento)
+
+| Risorsa | Ruolo |
+|---------|-------|
+| DA CREARE | issue `laraxot/module_user_fila5` |
+| DA CREARE | discussion |
+
+```bash
+gh -R laraxot/module_user_fila5 issue create --title "9.4 Pest SuperAdminWidget" --body "Canon: laravel/Modules/User/docs/stories/9.4.super-admin-widget-tests.story.md"
+```
+
+### `stories/auth-i18n-all-locales-07.story.md` — Pagine auth e segnalazioni in tutte le lingue (it, en, de, es)
+
+# Pagine auth e segnalazioni in tutte le lingue (it, en, de, es)
+
+- Stato: done (2026-10-07)
+- Fase BMAD: Quick Flow (audit sistematico, fix, test di regressione)
+- Owner: Modules/User (lang auth), Modules/Fixcity (lang ticket/global), tema Sixteen (lang navigation, view logout)
+
+## Problema
+
+`/en/auth/login` era in italiano. Causa strutturale: `fallback_locale = it`, quindi una chiave mancante in en/de/es mostra l'italiano
+senza errori. Il difetto riguardava tutte le lingue e piu' pagine.
+
+## Metodo
+
+`bashscripts/tools/i18n/audit-locales.py` (vedi `bashscripts/docs/i18n-locale-audit.md`): per ogni pagina e lingua confronta le righe
+visibili con la stessa pagina in italiano (identiche = non tradotte) e cerca chiavi grezze `ns::gruppo.chiave`.
+
+## Trovato e corretto
+
+- `/auth/password/reset
+
+### `stories/auth-pages-i18n-en-de-es-.story.md` — Login e registrazione in inglese, tedesco e spagnolo
+
+# Login e registrazione in inglese, tedesco e spagnolo
+
+- Stato: done (2026-10-07), con aperti elencati sotto
+- Fase BMAD: Quick Flow (analisi, fix, verifica a browser e test)
+- Owner: Modules/User (lang), Themes/Sixteen (view)
+- Collegata a: [login-page-it-translations-fix-2026-10-07.story.md](./login-page-it-translations-fix-2026-10-07.story.md)
+  (la sua voce "Aperto" sui locali non italiani e' chiusa qui)
+
+## Problema
+
+`/en/auth/login` mostrava titolo e tutti i testi in italiano, e le etichette dei campi come chiavi
+grezze minuscole (`email*`, `password*`, `remember` due volte). `de` e `es` avevano lo stesso difetto.
+
+## Cause radice
+
+1. `login_page.*` mancava in en/de/es e `register_page.*` in de/es: Laravel ricade sul locale
+   di fallback (`it`).
+2. Le 4 chiavi `login.no_account`, `
+
+### `stories/auth-pages-i18n-en-de-es.story.md` — Login e registrazione in inglese, tedesco e spagnolo
+
+# Login e registrazione in inglese, tedesco e spagnolo
+
+- Stato: done (2026-10-07), con aperti elencati sotto
+- Fase BMAD: Quick Flow (analisi, fix, verifica a browser e test)
+- Owner: Modules/User (lang), Themes/Sixteen (view)
+- Collegata a: [login-page-it-translations-fix-2026-10-07.story.md](./login-page-it-translations-fix-2026-10-07.story.md)
+  (la sua voce "Aperto" sui locali non italiani e' chiusa qui)
+
+## Problema
+
+`/en/auth/login` mostrava titolo e tutti i testi in italiano, e le etichette dei campi come chiavi
+grezze minuscole (`email*`, `password*`, `remember` due volte). `de` e `es` avevano lo stesso difetto.
+
+## Cause radice
+
+1. `login_page.*` mancava in en/de/es e `register_page.*` in de/es: Laravel ricade sul locale
+   di fallback (`it`).
+2. Le 4 chiavi `login.no_account`, `
+
+### `stories/cache-store-env-var-test-infra-21.story.md` — phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
+
+
+# phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
+
+## Contesto
+
+Durante verifica del fix concorrente su `HasSpatiePermission::hasPermissionToOrCreate()`
+(vedi sezione "Feature verificata" sotto), i test in
+`Modules/User/tests/Feature/HasSpatiePermissionAutoCreateTest.php` fallivano con:
+
+```
+QueryException: SQLSTATE[42S02]: Base table or view not found:
+1146 Table 'quaeris_data_test.cache' doesn't exist
+```
+
+## Causa radice
+
+- `config/cache.php:19` → `'default' => env('CACHE_STORE', 'database')`. Legge **solo**
+  `CACHE_STORE`. Non legge `CACHE_DRIVER` (nome deprecato, pre-Laravel 11).
+- `phpunit.xml` impostava `<env name="CACHE_DRIVER" value="array" />` — nessun effetto,
+  var mai letta.
+
+### `stories/cache-store-env-var-test-infra.story.md` — phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
+
+
+# phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
+
+## Contesto
+
+Durante verifica del fix concorrente su `HasSpatiePermission::hasPermissionToOrCreate()`
+(vedi sezione "Feature verificata" sotto), i test in
+`Modules/User/tests/Feature/HasSpatiePermissionAutoCreateTest.php` fallivano con:
+
+```
+QueryException: SQLSTATE[42S02]: Base table or view not found:
+1146 Table '<nome progetto>_data_test.cache' doesn't exist
+
+```
+
+## Causa radice
+
+- `config/cache.php:19` → `'default' => env('CACHE_STORE', 'database')`. Legge **solo**
+  `CACHE_STORE`. Non legge `CACHE_DRIVER` (nome deprecato, pre-Laravel 11).
+- `phpunit.xml` impostava `<env name="CACHE_DRIVER" value="array" />`: nessun effetto,
+
+### `stories/continuation-11.story.md` — User Module — Continuation Task
+
+# User Module — Continuation Task
+
+## Stato
+Modulo con modifiche non ancora sincronizzate nel proprio .git.
+
+## Task
+1. Aggiungere `protected static string $model =` a tutte le table class mancanti
+2. Audit `getTableColumns()` — verificare campi modello
+3. Migliorare UI/UX (badge, toggleable, sortable)
+4. `php -l` su tutti i file toccati
+5. `git commit -m "BMAD: table audit"`
+
+## Modelli attesi (da verificare)
+- Tabella: `Modules\$m\Filament\Resources\*`
+- Modello: `Modules\$m\Models\*`
+
+### `stories/dashboard-lang-collateral-damage-21.story.md` — STORY — 500 reale su /user/admin da file lang troncato, audit blast radius commit 0701a777a
+
+
+# STORY — 500 reale su /user/admin da file lang troncato, audit blast radius commit 0701a777a
+
+## Contesto
+
+Utente ha riportato un `TypeError` reale (report Laravel/Filament completo:
+stack trace, request, query log) su `GET /user/admin`,
+`192.168.1.35:8000`, PHP 8.4.25, Laravel 13.26.1:
+
+```
+array_replace_recursive(): Argument #2 must be of type array, int given
+```
+
+`vendor/laravel/framework/.../Translation/FileLoader.php:129`, dentro
+`loadNamespaceOverrides()`, chiamato da
+`Modules/Lang/app/Actions/Filament/AutoLabelAction.php:113` (`trans($label_key)`),
+agganciato via `Action::configureUsing()` in `LangServiceProvider` a OGNI
+Filament Action — incluse le action del menu utente sulla Dashboard, da cui il 500.
+
+## Root cause
+
+### `stories/docs-index-audit.story.md` — Story: audit indice documentazione (Modules/User/docs)
+
+
+# Story: audit indice documentazione (Modules/User/docs)
+
+## User story
+
+Come manutentore del modulo User, voglio un `docs/index.md` organizzato per argomento su tutti i ~3238 file `.md` presenti, cosi' da poter trovare la documentazione corrente senza scorrere manualmente le cartelle `archive/`, `legacy/`, `wiki-archive/` e le decine di varianti duplicate (`-1`, `_underscore`, `.deprecated`, snapshot datati).
+
+## Acceptance criteria
+
+- [x] `docs/index.md` creato/aggiornato con 26 sezioni tematiche e link relativi a 1170 file attivi (root + sottocartelle)
+- [x] Nessun file `.md` esistente rinominato, spostato o cancellato
+- [x] Duplicati e contenuto storico raggruppati sotto "Storico / da consolidare" (cartelle di archivio in blocco con conteggio, varianti root/sottocartella per cluster, 
+
+### `stories/docs-merge-conflict-markers-cleanup.story.md` — User: marker di conflitto git residui in docs/ — pulizia + aggiornamento indice
+
+
+# User: marker di conflitto git residui in docs/ — pulizia + aggiornamento indice
+
+# User: marker di conflitto git residui in docs/: pulizia + aggiornamento indice
+
+## Contesto
+
+Story figlia del follow-up second-brain segnalato (ma non eseguito) in
+`uppercase-root-dirs-database-application.story.md`: "`Modules/User/docs/` ha
+rumore evidente da ripulire in una story dedicata". Task delegato con lock
+`laravel/Modules/User:docs` (non l'intero modulo — un'altra sessione lavorava
+
+`laravel/Modules/User:docs` (non l'intero modulo: un'altra sessione lavorava
+in parallelo su `Application/`/`Database/` a root modulo, esplicitamente
+esclusi da questa story).
+
+## Investigazione
+
+Il comando di ricerca inizialmente suggerito
+(`grep -rl '^<<<<<<< \|^=======$\|^>>>>>>> ' docs/`) dava troppi falsi
+
+### `stories/docs-user-studio-e-ingressi.story.md` — User: studio del modulo, ingressi docs e cause dei link rotti
+
+
+# User: studio del modulo, ingressi docs e cause dei link rotti
+
+Fase BMAD: documentazione e qualita' (DOC-010 e DOC-002 del piano `bmad-output/stories/docs-organization/`).
+
+## Richiesta
+
+Studiare `laravel/Modules/User`, confrontare codice e `docs/`, correggere gli ingressi con fatti verificati e spiegare perche' i link
+sono rotti in massa (audit di partenza: 3360 file `.md`, 1538 nella radice, 16149 link, 56% rotti, 632 stub, 1100 corpi duplicati).
+Vietato spostare, rinominare o cancellare file e lanciare `dups --fix`.
+
+## Analisi
+
+**Il modulo.** `Modules\User`: 50 modelli e 39 policy, 14 trait, 59 Actions, 232 file Filament (26 risorse), 14 componenti Livewire,
+16 comandi Artisan, 102 migrazioni, 32 cartelle `lang/`, 316 file in `tests/` (185 `.php`). Rotte caricate: `POST /logout`,
+`P
+
+### `stories/form-column-parity.story.md` — Story: parita' Forms/Components ↔ Tables/Columns (User)
+
+
+# Story: parita' Forms/Components ↔ Tables/Columns (User)
+
+## User story
+
+Come sviluppatore del modulo User,
+voglio `UserColumn` e `SingleRoleSelectColumn` come gemelli di `UserSection` e `SingleRoleSelect`,
+allineandomi alla regola piattaforma gia' applicata in Ptv.
+
+## Acceptance criteria
+
+- [x] `UserColumn` raggruppa `first_name`, `last_name`, `email`
+- [x] `SingleRoleSelectColumn` riusa le stesse opzioni di `SingleRoleSelect`
+- [x] Test `FormColumnParityTest` verde
+- [x] Documentazione [form-column-parity.md](../form-column-parity.md)
+
+## Riferimenti
+
+- [form-column-parity.md](../form-column-parity.md)
+- [Ptv form-column-parity.md](../form-column-parity.md)
+
+### `stories/login-page-it-translations-fix-07.story.md` — Login FO /it/auth/login: traduzioni mancanti e copy errato
+
+# Login FO /it/auth/login: traduzioni mancanti e copy errato
+
+- Stato: done (2026-10-07)
+- Fase BMAD: Quick Flow (analisi, fix, verifica)
+- Owner: Modules/User (lang, UserForm), tema Sixteen (view widget)
+
+## Problema
+
+La pagina mostrava 12 chiavi grezze (`user::login.no_account`, `user::auth.login_page.*`),
+il bottone in inglese ("Login"), "Parola d'ordine" al posto di "Password" e la regola
+di registrazione ("Minimo 12 caratteri...") sotto la password del login.
+
+## Cause radice
+
+1. `lang/it/login.php` svuotato nel commit 6c1a42617: persi `no_account`, `register_now`,
+   `forgot_password_text`, `reset_it`.
+2. `user::auth.login_page.*` non esisteva in nessun lang file.
+3. `Modules/Fixcity/lang/it.json`: `"Password": "Parola d'ordine"` (override globale).
+4. `UserForm` e' condiviso da logi
+
+### `stories/login-unknown-database-fixcity-user-07.story.md` — Login FO: Unknown database 'fixcity_user'
+
+# Login FO: Unknown database 'fixcity_user'
+
+- Stato: parziale (2026-10-07)
+- Fase BMAD: Quick Flow (investigate, fix, verifica)
+- Owner: Modules/User (connessione `user`), toccati Media, Rating, Fixcity (migrazioni)
+
+## Problema
+
+`POST /livewire/update` da `/it/auth/login`: `SQLSTATE[1049] Unknown database 'fixcity_user'`
+in `LoginWidget::login()` (`Auth::attempt`).
+
+## Causa radice
+
+I database `fixcity_user` e `fixcity_data` non esistevano su MariaDB locale (solo `fixcity_data_test`).
+Non e' un bug di codice. Lo script citato dalla wiki (`provision-local-mysql.sh`) non esiste piu'.
+
+## Azioni
+
+- `CREATE DATABASE IF NOT EXISTS` per `fixcity_user` e `fixcity_data` (utf8mb4_unicode_ci, come `trade_*`).
+- `php artisan migrate --database=user`: su DB fresco falliva per migrazioni raw (`Schema
+
+### `stories/logout-post-localized-route-07.story.md` — Logout: POST /{lang}/auth/logout rispondeva 405
+
+# Logout: POST /{lang}/auth/logout rispondeva 405
+
+- Stato: done (2026-10-07)
+- Fase BMAD: Quick Flow (errore da trace, causa, fix, verifica HTTP)
+- Owner: Modules/User (`LogoutAction`), route dell'app (`laravel/routes/web.php`)
+
+## Problema
+
+`MethodNotAllowedHttpException`: "The POST method is not supported for route it/auth/logout.
+Supported methods: GET, HEAD." Gli header del tema inviano un form POST con CSRF a `route('logout')`.
+
+## Cause radice
+
+1. `route('logout')` e' la pagina Folio `auth/logout`, che accetta solo GET/HEAD.
+2. L'handler POST esisteva ma in `Modules/User/routes/web.php`, che **non viene mai caricato**:
+   `XotBaseRouteServiceProvider::map()` e' disabilitato di proposito ("Folio + Volt").
+3. `LogoutAction` faceva `redirect()->route('home')`, route inesistente: avrebb
+
+### `stories/phpstan-merge-bootstrap.story.md` — User: PHP merge-marker bootstrap
+
+
+# User: PHP merge-marker bootstrap
+
+## GateGuard (first touch)
+
+1. **Existing related docs (not duplicates of this scope):**
+   - `docs-merge-conflict-markers-cleanup.story.md` — solo `docs/`, già done
+   - `resolve-conflict-markers-user-app-tests.story.md` — 10 file storici, status blocked-verification; inventory attuale è 150 PHP
+   - `resolve-conflict-markers-user-lang.story.md` — 6 file lang storici
+   - `user-nested-conflict-marker-cleanup.story.md` — cleanup nested docs/markers legacy
+2. **Linked from:** claim table di questa lane swarm; riferimenti crociati nelle story `supersedes`/`related` sopra; write-back progress in questa story.
+3. **Perché nuovo file:** nome canonico richiesto dal task multi-agente (`phpstan-merge-bootstrap.story.md`) con claim table su **tutti** i PHP User 
+
+### `stories/phpstan-modules-zero-remediation.story.md` — PHPStan zero errori nel modulo User
+
+
+# PHPStan zero errori nel modulo User
+
+## Scopo
+
+Portare a zero gli errori di `phpstan analyse Modules` nel perimetro `laravel/Modules/User/`, correggendo la sorgente e non il messaggio: niente `@phpstan-ignore*`, niente baseline, niente `mixed` come scorciatoia, niente modifiche a `laravel/phpstan.neon`. L'inventario di partenza contava 96 errori in 7 file, di cui 91 in due test Pest (`tests/Unit/PermissionTest.php` e `tests/Feature/Filament/Resources/UserResourceTest.php`).
+
+Ogni test deve continuare a guardare lo stesso comportamento; Pest non e' eseguibile in questo ambiente (vedi Verifica).
+
+## Causa alla sorgente
+
+**1. `PermissionTest.php` (61 errori, `property.nonObject`, `method.nonObject`, `offsetAccess.nonOffsetAccessible`, `argument.type`).**
+Il test voleva dare a ogni caso un 
+
+### `stories/register-logout-verify-email-07.story.md` — Registrazione, logout e verifica email (FO)
+
+# Registrazione, logout e verifica email (FO)
+
+- Stato: done (2026-10-07)
+- Fase BMAD: Quick Flow (investigate, fix, verifica nel browser reale)
+- Owner: Modules/User; toccati Notify (mail), Themes/Sixteen (Folio, header)
+
+## Problemi trovati
+
+1. Logout: gli header POSTano a `route('logout')`, che e la pagina Folio `auth/logout` (solo GET): `405 Method Not Allowed`.
+   `LogoutAction` esisteva ma non era collegata a nessuna route e rimandava a `route('home')`, inesistente.
+2. Da `/en` il form di logout puntava a `/it/auth/logout` (la route Folio risolve sempre il locale di default).
+3. Registrazione: utente creato ma risposta 500, nessuna mail: `verification.verify` non definita; poi layout mail rotto
+   (`html_layout_path` NULL, sintassi Handlebars in un motore Mustache), poi template di v
+
+### `stories/register-page-ui-ux-07.story.md` — Registrazione FO /it/auth/register: traduzioni, struttura card, mobile
+
+# Registrazione FO /it/auth/register: traduzioni, struttura card, mobile
+
+- Stato: done (2026-10-07). Parte posta: vedi `../auth-register-email.md`
+- Fase BMAD: Quick Flow (analisi, fix, verifica nel browser)
+- Owner: Modules/User (lang, widget), tema Sixteen (view e CSS)
+
+## Problema
+
+9 chiavi `user::...` grezze (titolo, sottotitolo, sidebar, pulsante, "hai gia' un account"), quattro riquadri annidati,
+contenuto tagliato su mobile, campo password senza larghezza per colpa del pulsante "Mostra password",
+CTA come contorno bianco mentre il login ha il CTA pieno.
+
+## Cause radice
+
+1. Chiavi mai definite in `lang/it` (`auth.register_page.*` e `registration.actions.register.*`, `registration.already_registered`).
+2. `register.blade.php` del widget annidava `x-filament::section` e padding dentr
+
+### `stories/superadmin-widget-crown-icons-21.story.md` — SuperAdminWidget: icone corona + fix bug reale @svg()
+
+
+# SuperAdminWidget: icone corona + fix bug reale @svg()
+
+## Richiesta
+
+"metti una icona stile marvel per superadmin, qualcosa se vuoi divertente elegante
+stile outline, con leggera animazione fatti i 2 svg" — evoluzione della story
+precedente (`superadmin-widget-icons-2026-09-21.story.md`).
+
+Nota copyright: nessun logo Marvel riprodotto (rischio trademark). Direzione presa:
+corona outline generica (tema "super"-admin), non un personaggio specifico.
+
+## Bug reale trovato e corretto
+
+Durante l'ennesima riscrittura concorrente del file (5a+ versione della stessa
+sessione pomeridiana), e' comparsa questa chiamata:
+
+```blade
+@svg('user::svg.super-admin', 'w-7 h-7 ...')
+```
+
+### `stories/superadmin-widget-icons-21.story.md` — SuperAdminWidget: icone piu' adeguate
+
+
+# SuperAdminWidget: icone piu' adeguate
+
+## Richiesta
+
+"sul filament widget superuser devi migliorare le 2 icone .. magari qualcosa di piu'
+adeguato" — icone originali (`git diff` verso HEAD): `fas-chess-king` (FontAwesome)
+usata due volte, seconda copia ruotata 180 gradi via CSS (`rotate-180`) per
+rappresentare lo stato "negato". Design fragile: stessa icona, trucco CSS, nessun
+significato visivo immediato.
+
+## Race multi-agente sullo stesso file (5+ versioni in pochi minuti)
+
+`Modules/User/resources/views/filament/widgets/profile/super-admin.blade.php` e'
+stato riscritto da una sessione concorrente mentre lavoravo, in sequenza:
+
+1. `user-superadmin` / `user-negate-superadmin` (icon set custom, mai registrato in
+   `config/blade-icons.php` — nomi morti, probabile 404 icona)
+2. `heroicon-
+
+### `stories/superadmin-widget-negate-icon-fix-21.story.md` — SuperAdminWidget: icona "negato" ambigua, ripristinata a simbolo di divieto standard
+
+# SuperAdminWidget: icona "negato" ambigua, ripristinata a simbolo di divieto standard
+
+Status: done
+Data: 2026-09-21
+Modulo owner: User
+
+## Richiesta
+
+"sul filament widget superuser devi migliorare le 2 icone .. magari qualcosa di piu' adeguato".
+
+## Analisi BMAD
+
+**B (business)**: il widget `SuperAdminWidget` mostra un solo toggle icona, stato attivo (corona,
+`color="warning"`) o negato (corona sbarrata, `color="danger"`). L'icona negata deve comunicare
+"accesso vietato" a colpo d'occhio, non un'astrazione ambigua.
+
+**M (model)**: icone risolte via `blade-ui-kit/blade-icons`, set `user` (prefix `user`, path
+`Modules/User/resources/svg/`) — vedi `config/blade-icons.php` (sets vuoto in config, il set
+`user` e' registrato altrove nel bootstrap Filament del modulo, confermato via
+`app(\Blade
+
+### `stories/user-hash-password-solo-nelle-actions.story.md` — Password hashate solo in un'Action
+
+
+# Password hashate solo in un'Action
+
+Fase BMAD: Dev (analisi chiusa, pronta per l'implementazione senza DB).
+
+## Richiesta
+
+Come maintainer del modulo User voglio che l'hash della password si calcoli in un solo posto (una Action piu' il mutator del model come rete di sicurezza), cosi' che widget, pagine e form Filament non decidano da soli come si cambia una password.
+
+Il brief temeva un doppio hash per un cast `'password' => 'hashed'`. Quel cast non e' attivo. Il rischio vero e' un altro, ed e' piu' grave: vedi "Stato misurato".
+
+## Scopo
+
+Cambiare, reimpostare o creare una password deve sempre: hashare una volta sola, rinnovare la scadenza (`password_expires_at`), azzerare `is_otp`, ruotare il `remember_token` e lanciare `NewPasswordSet`. Oggi ogni sito lo fa a modo suo (alcuni dimenti
+
+### `stories/user-module-closure-11.story.md` — User: chiusura modulo 2026-09-11
+
+
+# User: chiusura modulo 2026-09-11
+
+## Story
+
+Come manutentore, voglio chiudere il modulo User secondo il protocollo
+standard (pillar 5: phpstan + phpmd + phpinsights + pest, coverage.md,
+commit+push su tutti i remote) dopo le modifiche fatte oggi in questo
+modulo durante la saga `XotBaseManageRelatedRecords` (migrazione
+`ManageRolePermissions` ai 5 hook, fix conflitto `git stash` in
+`BaseProfilesTable.php`), così che l'utente non debba chiedermelo di nuovo
+e le cose "da risolvere" restanti (root+User non ancora committati) siano
+gestite subito, non rimandate con una domanda.
+
+## Contesto / Baseline
+
+`git status --porcelain` nel modulo User mostra un diff MOLTO più ampio
+delle mie sole modifiche: ~50 file `Tables/*.php` toccati, 20 file
+`.github/workflows/*` CANCELLATI, `.codeclimate.yml`
+
+### `stories/user-nested-conflict-marker-cleanup-22.story.md` — User: marker di conflitto annidati residui + disposizione .wip/.corrected
+
+
+# User: marker di conflitto annidati residui + disposizione .wip/.corrected
+
+## Contesto
+
+Audit richiesto dall'utente il 2026-09-22 sul repo indipendente
+`laravel/Modules/User` (remote `laraxot` = `git@github.com:laraxot/module_user_fila5.git`,
+branch `dev`). `git status` all'apertura: 9 file `M` non staged (nessun rebase attivo),
+branch **diverged da laraxot/dev: 58 commit avanti, 79 indietro**.
+
+Firma nota (memoria second brain `project-local-autocommit-daemon-per-module.md`):
+uno script della famiglia `merge_remote_repo_2.sh`/`dummy_push()` ha eseguito merge
+automatici che hanno committato marker letterali non risolti — **gia' presenti anche
+sul remote `laraxot/dev`** (verificato con `git show laraxot/dev:<path>`, non solo
+locale). Commit-hash ricorrenti nei marker: `87273113 (.)` (qua
+
+### `stories/user-nested-conflict-marker-cleanup.story.md` — User: marker di conflitto annidati residui + disposizione .wip/.corrected
+
+
+# User: marker di conflitto annidati residui + disposizione .wip/.corrected
+
+## Contesto
+
+Audit richiesto dall'utente il 2026-09-22 sul repo indipendente
+`laravel/Modules/User` (remote `laraxot` = `git@github.com:laraxot/module_user_fila5.git`,
+branch `dev`). `git status` all'apertura: 9 file `M` non staged (nessun rebase attivo),
+branch **diverged da laraxot/dev: 58 commit avanti, 79 indietro**.
+
+Firma nota (memoria second brain `project-local-autocommit-daemon-per-module.md`):
+uno script della famiglia `merge_remote_repo_2.sh`/`dummy_push()` ha eseguito merge
+automatici che hanno committato marker letterali non risolti — **gia' presenti anche
+sul remote `laraxot/dev`** (verificato con `git show laraxot/dev:<path>`, non solo
+locale). Commit-hash ricorrenti nei marker: `87273113 (.)` (qua
+
+### `stories/user-pagine-appearance-salvataggio-o-nascondi.story.md` — Pagine Appearance di User: implementare il salvataggio o nasconderle
+
+
+# Pagine Appearance di User: implementare il salvataggio o nasconderle
+
+Fase BMAD: Analisi chiusa, in attesa della decisione dell'utente; poi Dev.
+
+## Richiesta
+Come maintainer del pannello `user::admin` voglio che ogni voce di menu faccia qualcosa di vero, cosi' che chi preme "Salva" non trovi un errore.
+Oggi sei pagine del cluster Appearance sono nel menu e "Salva" lancia `LogicException`: il salvataggio non e' mai stato scritto e nessun codice legge quei valori.
+
+## Scopo
+Le sei pagine (Logo, Colors, Background, Alignment, Favicon, CustomCss) erano il pannello "aspetto" copiato da uno scaffold di terze parti (ipotesi, non verificabile: nessun pacchetto in `vendor`; i campi sono quelli tipici di un pannello auth: logo chiaro/scuro, 5 colori, sfondo con overlay, allineamento, favicon, CS
+
+### `stories/user-profile-volt-instanceof-wrong-user-class.md` — STORY — ProfileEditVoltComponent controllava instanceof contro la classe User sbagliata
+
+
+# STORY — ProfileEditVoltComponent controllava instanceof contro la classe User sbagliata
+
+## Contesto
+
+Emersa due volte, in modo indipendente, in due sessioni concorrenti lo stesso
+giorno (2026-09-03/04): un `phpstan analyse Modules` di routine segnalava 4
+errori `cast.string` / `argument.type` / `method.nonObject` su
+`ProfileEditVoltComponent.php` (mount/updateProfile/updatePassword/deleteAccount).
+
+## Problema
+
+`config/auth.php`:
+
+```php
+//'model' => env('AUTH_MODEL', Modules\User\Models\User::class),
+'model' => Modules\<nome progetto>\Models\User::class,
+```
+
+Il model di auth reale e' `Modules\<nome progetto>\Models\User`, non
+
+### `stories/user-quality-gate-04.story.md` — Story: Quality-gate closure — Modules/User (2026-09-04)
+
+# Story: Quality-gate closure — Modules/User (2026-09-04)
+
+## BMAD phase
+Build + Measure (standing order pillar 5 — chiusura gate qualità di modulo).
+
+## Contesto
+PHPStan era già stato misurato a 0 errori su `Modules/User` in una sessione precedente della stessa
+giornata (2026-09-04), con e senza path arg, dopo un refresh `ide-helper:generate/meta/models`. Questa
+story copre il resto del gate: phpmd, phpinsights (verificato non disponibile), pest, coverage, git.
+
+## Coordinamento
+- Letti `docs/chat/*.md` per note/collisioni su User prima di editare. Rilevanti:
+  `swarm-sync-user-cloudstorage-ownership.md` (fix `dddx()` hot-path pregressi, non in conflitto),
+  `user-profile-instanceof-two-independent-fixes.md` (`ProfileEditVoltComponent.php` — due varianti dello
+  stesso fix di sicurezza gi
+
+### `stories/user-stringhe-ui-tradotte.story.md` — Stringhe UI del Filament User tradotte
+
+
+# Stringhe UI del Filament User tradotte
+
+Fase BMAD: Dev (inventario completo, lavoro diviso in 5 tranche con PHPStan).
+
+## Richiesta
+
+Come utente o amministratore che usa il pannello in italiano, inglese o tedesco voglio che ogni etichetta, segnaposto, suggerimento e titolo di notifica del modulo User venga da `lang/`, cosi' che non compaiano testi in una lingua sola o inglese dentro un'interfaccia italiana.
+
+La story 12.2 ha fatto l'inventario di 23 etichette in 8 file ed e' ancora in backlog. Questa ne misura l'intero perimetro (83 righe, 19 file) e lo spezza in tranche eseguibili.
+
+## Scopo
+
+Le stringhe scritte nel codice (`->label('Nome')`) scavalcano il sistema di chiavi di Xot: la chiave attesa e' `user::<classe_in_snake>.fields.<campo>.label` (regola in `Modules/Xot/app/Actions/Ge
+
+### `stories/user-tenant-fillable-cast-e-colonne.story.md` — Tenant User: fillable, cast e colonne allineati alla migration
+
+
+# Tenant User: fillable, cast e colonne allineati alla migration
+
+Fase BMAD: Dev (verifica dei fatti fatta, pronta per l'implementazione senza DB).
+
+## Richiesta
+
+Come maintainer del modulo User voglio che `Modules\User\Models\Tenant` dichiari `$fillable`, `casts()` e `@property` coerenti con le colonne che la migration crea davvero, cosi' che form, tabelle e test leggano e scrivano `domain`, `is_active`, `trial_ends_at` e `settings` con il tipo giusto.
+
+Oggi il model non casta nulla: `is_active` torna come intero, `trial_ends_at` come stringa e `settings` come JSON grezzo. I test lo aggirano a mano.
+
+## Scopo
+
+La tabella `tenants` (connessione `user`) descrive i clienti multi-tenant: nome, slug, dominio, database dedicato, attivo si/no, fine prova e impostazioni. Chi la usa sono la `Tena
+
+### `stories/user-test-igiene-phpunit-testcase-e-svuotati.story.md` — Igiene dei test User: file non eseguiti, tautologie, stile PHPUnit
+
+
+# Igiene dei test User: file non eseguiti, tautologie, stile PHPUnit
+
+Fase BMAD: Dev (story pronta; i test non si lanciano finche' la guardia DB non e' dentro).
+
+## Richiesta
+Come maintainer del modulo User voglio che ogni test scritto giri davvero e possa fallire, cosi' che il verde significhi qualcosa.
+Oggi due file con test veri non sono mai caricati, 26 test non possono fallire e 7 classi sono in stile PHPUnit mentre il progetto usa Pest.
+
+## Scopo
+I test servono a proteggere il comportamento di User (auth, team, ruoli, OAuth). Un test dentro un `try` con `catch` vuoto, o in un file che `phpunit.xml` non vede, da' copertura apparente: la regola e' "riscritti o rimossi alla fonte" (`7.2.phpstan-test-harness-contracts.story.md`, criterio 3). Il lavoro sul database (`RefreshDatabase`, `T
+
+### `stories/user-test-senza-refresh-database.story.md` — Test User senza RefreshDatabase
+
+
+# Test User senza RefreshDatabase
+
+Fase BMAD: Dev (story pronta, esecuzione dei test bloccata fino alla guardia e al verdetto utente).
+
+## Richiesta
+
+Come maintainer del modulo User voglio che nessun test del modulo possa lanciare `migrate:fresh`, cosi' che un agente o un CI che esegue Pest non possa mai cancellare lo schema di un database.
+
+Il 2026-10-20 un agente ha eseguito Pest su file User con `RefreshDatabase`. La regola di progetto lo vieta (`bashscripts/ai/wiki/rules/data-sacred-no-destructive-db.md`, sezione "Cosa fare invece / Test"): l'isolamento si ottiene con `DatabaseTransactions` nel `TestCase` del modulo.
+
+## Scopo
+
+I test dei model User (Device, Permission, Profile, Team, Tenant, BaseUser), dell'action `GetCurrentDeviceAction` e della logica utente/ruoli/permessi devono v
+
+### `tasks/auditipendenze-user.md` — auditipendenze-user
+
+
+See canonical documentation: ../../../../Themes/docs/shared-components/audit-dipendenze-user.md
+
+### `tasks/features/two-factor-authentication.md` — Two-Factor Authentication (2FA) - User
+
+# Two-Factor Authentication (2FA) - User
+
+**Task ID**: USER-FEATURE-001
+**Module**: User
+**Priority**: High
+**Percentage Complete**: 30%
+**Estimated Completion**: 2026-02-28
+**Status**: In Progress
+
+## Description
+Implement enhanced two-factor authentication support with multiple 2FA methods (TOTP, SMS, Email), backup codes, and recovery options.
+
+## Requirements
+- [ ] Create TwoFactorAuth model
+- [ ] Implement TOTP authentication
+- [ ] Add SMS-based 2FA
+- [ ] Add email-based 2FA
+- [ ] Create backup codes system
+- [ ] Build 2FA setup UI
+
+
+### `tasks/fixoc-merge-kers.md` — fixoc-merge-kers
+
+
+See canonical documentation: ../../../../Themes/docs/shared-components/fix-doc-merge-markers.md
+
+### `tasks/query-optimization-user.md` — Task: Query Optimization User
+
+# Task: Query Optimization User
+
+**Modulo**: User  
+**Fase**: 3 - Performance e Ottimizzazioni  
+**Priorità**: Media  
+**Stima**: 8-12 ore
+
+## Obiettivo
+
+Eliminare N+1 queries e ottimizzare le query per large datasets (User, Profile, Roles, Teams).
+
+## Sottotask
+
+- [ ] Analizzare query con Laravel Debugbar
+- [ ] Aggiungere eager loading dove necessario
+- [ ] Ottimizzare relazioni User → Profile → Roles
+- [ ] Ottimizzare Team queries
+- [ ] Benchmark performance prima/dopo
+
+## Dipendenze
+
+### `tasks/user-cleanupocs.md` — user-cleanupocs
+
+
+See canonical documentation: ../../../../Themes/docs/shared-components/user-cleanup-docs.md
+
+### `tasks/user-management-system.md` — user-management-system
+
+
+See canonical documentation: ../../../../Themes/docs/shared-components/001-user-management-system.md
+
+### `team-bindings-fix-binding-models-modulo-user.md` — Fix Binding Team Models nel Modulo User
+
+
+# Fix Binding Team Models nel Modulo User
+
+## Panoramica
+
+Questo documento descrive la risoluzione dell'errore critico `BindingResolutionException` per i modelli team nel modulo User, che impediva l'utilizzo delle funzionalità di team in tutto il sistema.
+
+## Problema Identificato
+
+### Errore
+```
+Illuminate\Contracts\Container\BindingResolutionException
+Target class [team_user_model] does not exist.
+```
+
+### Causa
+Il trait `HasTeams` utilizzava binding dinamici del container Laravel per i modelli team, ma questi binding non erano mai stati registrati nel `UserServiceProvider`.
+
+## Binding Registrati
+
+
+### `translation-city-field-refactor-08.md` — Refactor Completo Campi "Città" - Modulo User
+
+# Refactor Completo Campi "Città" - Modulo User
+
+## Riepilogo Intervento
+
+Sono stati identificati e corretti tutti i file di traduzione non italiani contenenti "Città" nel modulo User, applicando la struttura completa a 7 elementi secondo gli standard Laraxot SaluteOra.
+
+## File Corretti
+
+### 1. `/lang/de/registration.php`
+**Problema**: Campo 'city' conteneva testo in italiano invece di tedesco
+**Soluzione**: Applicata struttura completa con traduzione tedesca corretta
+
+```php
+// Prima (❌ ERRATO)
+'city' => [
+    'label' => 'Città',
+    'placeholder' => 'Inserisci la città',
+    'help' => 'Città di residenza o domicilio',
+],
+
+
+### `translation-city-field-refactor.deprecated.md` — translation-city-field-refactor.deprecated
+
+
+> Questo file è stato rinominato in [translation-city-field-refactor-.deprecated.md](./translation-city-field-refactor.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+
+### `user-factory-advanced-integration-2.md` — UserFactory Advanced Integration - Modulo User & Quaeris
+
+
+# UserFactory Advanced Integration - Modulo User & Quaeris
+
+## Post Deep-Study Analysis 
+
+Dopo uno studio approfondito dei modelli User, Patient, Doctor e Admin, l'integrazione UserFactory ha raggiunto un livello di eccellenza enterprise-grade con supporto completo per:
+
+## 🎯 STI Architecture Completamente Implementata
+
+### Hierarchy Mapping
+```
+BaseUser (User Module)
+├── User (Quaeris) - STI Base + Business Logic
+    ├── Patient (HasParent) - Healthcare Consumer
+    ├── Doctor (HasParent) - Healthcare Provider  
+    └── Admin (HasParent) - System Administrator
+```
+
+### Cross-Module Compatibility Matrix
+
+
+### `user-factory-advanced-integration-userfactory-modulo-quaeris.md` — UserFactory Advanced Integration - Modulo User & <nome progetto>
+
+
+# UserFactory Advanced Integration - Modulo User & <nome progetto>
+
+## Post Deep-Study Analysis
+
+Dopo uno studio approfondito dei modelli User, Patient, Doctor e Admin, l'integrazione UserFactory ha raggiunto un livello di eccellenza enterprise-grade con supporto completo per:
+
+## 🎯 STI Architecture Completamente Implementata
+
+### Hierarchy Mapping
+```
+BaseUser (User Module)
+├── User (<nome progetto>) - STI Base + Business Logic
+    ├── Patient (HasParent) - Healthcare Consumer
+    ├── Doctor (HasParent) - Healthcare Provider
+    └── Admin (HasParent) - System Administrator
+```
+
+### Cross-Module Compatibility Matrix
+
+
+### `userfactory-advanced-implementation-complete-1.md` — UserFactory Advanced Implementation - COMPLETE ✅
+
+
+# UserFactory Advanced Implementation - COMPLETE ✅
+
+## 🎉 Mission Accomplished
+
+L'implementazione **avanzata** della UserFactory del modulo Quaeris è stata **completata con successo**, elevando la factory da ottima a **eccellenza enterprise-grade**.
+
+## 📊 Results Summary
+
+| Metric | Before | After | Improvement |
+|--------|--------|-------|-------------|
+| **States Supported** | 5 basic | 7 complete + transitions | +40% |
+| **Healthcare Realism** | Generic | Italian medical domain | +200% |
+| **GDPR Compliance** | None | Complete | +∞ |
+| **Testing Scenarios** | Basic | Comprehensive datasets | +300% |
+| **Cross-Module Support** | Limited | Full integration | +500% |
+| **Code Quality** | PHPStan L9 | Enterprise grade | ✅ |
+
+## 🏆 Advanced Features Delivered
+
+
+### `userfactory-advanced-implementation-complete-mission-accomplished.md` — UserFactory Advanced Implementation - COMPLETE ✅
+
+
+# UserFactory Advanced Implementation - COMPLETE ✅
+
+## 🎉 Mission Accomplished
+
+L'implementazione **avanzata** della UserFactory del modulo <nome progetto> è stata **completata con successo**, elevando la factory da ottima a **eccellenza enterprise-grade**.
+
+## 📊 Results Summary
+
+| Metric | Before | After | Improvement |
+|--------|--------|-------|-------------|
+| **States Supported** | 5 basic | 7 complete + transitions | +40% |
+| **Healthcare Realism** | Generic | Italian medical domain | +200% |
+| **GDPR Compliance** | None | Complete | +∞ |
+| **Testing Scenarios** | Basic | Comprehensive datasets | +300% |
+| **Cross-Module Support** | Limited | Full integration | +500% |
+| **Code Quality** | PHPStan L9 | Enterprise grade | ✅ |
+
+## 🏆 Advanced Features Delivered
+
+
+### `widget_translation_rules.md` — Widget Translation Rules - SaluteOra Project
+
+# Widget Translation Rules - SaluteOra Project
+
+## Core Principles
+
+### Translation File Structure
+- All widget translations MUST be in `Modules/{ModuleName}/lang/{locale}/widgets.php`
+- Use expanded structure with `label`, `placeholder`, `help` for all fields
+- Never use hardcoded strings in widgets or views
+
+### Widget Implementation Rules
+- NEVER use `->label()`, `->placeholder()`, or `->help()` in form components
+- NEVER use `__()` or `trans()` functions directly in form components
+- Let LangServiceProvider handle automatic translation loading
+- Use translation keys for select options and dynamic content
+
+### View Path Convention
+- Widget views MUST use path: `modulename::filament.widgets.widget-name`
+- NEVER use `modulename::widgets.widget-name` (missing filament prefix)
+- Views locat
+
+### `wiki/topics/auth-pages.md` — Topic auth-pages
+
+
+# Topic auth-pages
+
+Sintesi automatica di 3 documenti (chiave `auth-pages`).
+
+## Implementazione Corretta delle Pagine Auth
+
+_Fonte: `auth-pages-implementation-1.md`_
+
+# Implementazione Corretta delle Pagine Auth
+
+## Collegamenti correlati
+- [Documentazione centrale](../../../../docs/README.md)
+- [Collegamenti documentazione](../../../../docs/collegamenti-documentazione.md)
+- [README modulo User](./README.md)
+- [Convenzioni Path](./path-conventions-2.md)
+- [Volt Errors](./volt-errors-2.md)
+- [Volt Folio Logout](./volt-folio-logout-2.md)
+- [Volt Logout Action](./volt-logout-action-2.md)
+
+
+### `wiki/topics/dry-kiss.md` — Topic dry-kiss
+
+
+# Topic dry-kiss
+
+Sintesi automatica di 3 documenti (chiave `dry-kiss`).
+
+## DRY & KISS Analysis - Modulo User
+
+_Fonte: `dry-kiss-analysis-15.md`_
+
+# DRY & KISS Analysis - Modulo User
+
+**Data:** 15 Ottobre 2025  
+**Modulo:** User  
+**DRY Score:** ✅ 95%  
+**KISS Score:** ✅ 92%
+
+## 📊 Stato Attuale
+
+### ✅ Punti di Forza
+
+
+### `wiki/topics/stories:oauth-access-token-permi.md` — Topic stories:oauth-access-token-permi
+
+
+# Topic stories:oauth-access-token-permi
+
+Sintesi automatica di 3 documenti (chiave `stories:oauth-access-token-permi`).
+
+## Permission self-heal: PermissionDoesNotExist non deve piu' produrre 500
+
+_Fonte: `stories/oauth-access-token-permission-self-heal-21.story.md`_
+
+# Permission self-heal: PermissionDoesNotExist non deve piu' produrre 500
+
+Status: done
+Data: 2026-09-21
+Modulo owner: User
+
+## Bug
+
+`GET /user/admin/users` -> 500. `Spatie\Permission\Exceptions\PermissionDoesNotExist`: "There is no permission
+named `oauth-access-token.view.any` for guard `web`." Origine: `OauthAccessTokenPolicy::viewAny()` ->
+`$user->hasPermissionTo('oauth-access-token.view.any')`. Ambiente: 192.168.1.35:8000, PHP 8.4.25, Laravel 13.26.1.
+
+### `wiki/troubleshooting/git-merge-conflict-inventory.deprecated.md` — git-merge-conflict-inventory.deprecated
+
+
+> Questo file è stato rinominato in [git-merge-conflict-inventory-.deprecated.md](./git-merge-conflict-inventory.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+
+### `wiki/troubleshooting/git-merge-conflict-inventory.md` — Git — inventario conflitti merge (User)
+
+
+# Git — inventario conflitti merge (User)
+
+## Stato 2026-11-16
+
+- Marker PHP User risolti (bootstrap `UserServiceProvider` + BaseUser/BaseTenant/Socialite/UserForm):
+  [phpstan-conflict-markers-bootstrap](../../bmad/stories/phpstan-conflict-markers-bootstrap.story.md).
+- Scan marker su `*.php` / `*.blade.php` → **NONE**.
+- Aggiorna (non sostituisce) lo storico 2026-07; link da story BMAD e `git-conflicts-resolution.md`.
+
+## Stato 2026-07-08
+
+- **Rebase abortito** su `dev` (328 pick, 623 file `AA`) — causa: tentativo rebase sopra `laraxot/dev` con storico LFS corrotto.
+- Dopo `git rebase --abort`: **0** marker `<<<<<<<` nei `.md` tracciati (`git grep`).
+- Push risolto con squash → [git-push-lfs-missing-objects](./git-push-lfs-missing-objects.md).
+
+## Inventario storico (2026-04-28)
+
+File c
