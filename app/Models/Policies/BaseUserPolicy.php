@@ -24,7 +24,7 @@ class BaseUserPolicy extends XotBasePolicy
      *
      * @var list<string>
      */
-    public const array ADMIN_ROLES = ['admin', 'user::admin', 'restaurant::admin'];
+    public const array ADMIN_ROLES = ['admin', 'user::admin'];
 
     /**
      * Abilita' che non si esercitano mai sul proprio utente.
@@ -59,7 +59,7 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function view(UserContract $user, Model $model): bool
     {
-        return $this->isUserAdmin($user) || $this->isSelf($user, $model);
+        return $this->isSelf($user, $model) || ($this->isUserAdmin($user) && $this->inTenantScope($user, $model));
     }
 
     /**
@@ -75,7 +75,7 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function update(UserContract $user, Model $model): bool
     {
-        return ($this->isUserAdmin($user) || $this->isSelf($user, $model)) && ! $this->isSuperAdmin($model);
+        return ($this->isSelf($user, $model) || ($this->isUserAdmin($user) && $this->inTenantScope($user, $model))) && ! $this->isSuperAdmin($model);
     }
 
     /**
@@ -83,7 +83,7 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function delete(UserContract $user, Model $model): bool
     {
-        return $this->isUserAdmin($user) && ! $this->isSelf($user, $model) && ! $this->isSuperAdmin($model);
+        return $this->isUserAdmin($user) && $this->inTenantScope($user, $model) && ! $this->isSelf($user, $model) && ! $this->isSuperAdmin($model);
     }
 
     /**
@@ -149,6 +149,31 @@ class BaseUserPolicy extends XotBasePolicy
     protected function isUserAdmin(UserContract $user): bool
     {
         return $user->hasRole(self::ADMIN_ROLES);
+    }
+
+    /**
+     * Un admin senza gestori resta globale; con gestori può agire solo sull'intersezione.
+     */
+    protected function inTenantScope(UserContract $user, Model $model): bool
+    {
+        $userTenants = $this->tenantKeys($user);
+
+        return $userTenants === [] || array_intersect($userTenants, $this->tenantKeys($model)) !== [];
+    }
+
+    /**
+     * Chiave dei gestori associati all'utente. Sovrascrivibile per policy/applicazioni che forniscono lo scope.
+     *
+     * @return array<int|string>
+     */
+    protected function tenantKeys(UserContract $user): array
+    {
+        $relation = $user->tenants();
+
+        return array_map(
+            static fn (mixed $key): string => SafeStringCastAction::cast($key),
+            $relation->pluck($relation->getRelated()->getKeyName())->all(),
+        );
     }
 
     /**

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\User\Models;
 
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthentication;
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthenticationRecovery;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasName;
 use Filament\Models\Contracts\HasTenants;
@@ -22,6 +26,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
+use Modules\User\Actions\Activity\LogUserActivationChangeAction;
+use Modules\User\Actions\Auth\RevokeUserAccessAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\HasTeamsContract;
 use Modules\User\Contracts\UserNotificationsContract;
@@ -129,7 +135,7 @@ use Spatie\Permission\Models\Permission;
  *
  * @mixin \Eloquent
  */
-abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuthentications, HasMedia, HasName, HasTeamsContract, HasTenants, MustVerifyEmail, OAuthenticatable, UserContract, UserNotificationsContract
+abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, HasAuthentications, HasMedia, HasName, HasTeamsContract, HasTenants, MustVerifyEmail, OAuthenticatable, UserContract, UserNotificationsContract
 {
     use BaseUserMutators, BaseUserRelations, HasAuthenticationLogTrait, HasSpatiePermission, HasTeams, Notifiable {
         HasSpatiePermission::teams insteadof HasTeams;
@@ -147,6 +153,8 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
     use HasSocialite;
     use HasUuids;
     use HasXotFactory;
+    use InteractsWithAppAuthentication;
+    use InteractsWithAppAuthenticationRecovery;
     use InteractsWithMedia;
     use Traits\HasTenants;
     use XotTraits\RelationX;
@@ -285,6 +293,28 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         $this->assignRole($role);
     }
 
+    /**
+     * Ogni cambio di `is_active` finisce nell'audit; la disattivazione revoca anche token e cookie "ricordami".
+     * Le sessioni web aperte cadono da sole: il provider utenti non trova piu' l'utente inattivo
+     * (`BuildActiveUserProviderAction`). Non scatta sugli update di massa via query builder: non emettono eventi.
+     * Rif: module_quaeris_fila5#110.
+     */
+    protected static function booted(): void
+    {
+        static::updated(static function (self $user): void {
+            if (! $user->wasChanged('is_active')) {
+                return;
+            }
+
+            $isActive = (bool) $user->getAttribute('is_active');
+            app(LogUserActivationChangeAction::class)->execute($user, $isActive);
+
+            if (! $isActive) {
+                app(RevokeUserAccessAction::class)->execute($user);
+            }
+        });
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
         // P0: niente bypass cieco su panel `access`.
@@ -293,10 +323,20 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
             return false;
         }
 
-        // Admin e super admin entrano solo nel pannello di amministrazione del ristorante (`restaurant::admin`): il pannello principale `admin`
-        // li rimanderebbe alla home del sito. Comanda, cassa, cucina, banco e HACCP restano dei rispettivi ruoli.
-        if ($panel->getId() === 'restaurant::admin' && $this->hasAnyRole(['super-admin', 'admin'])) {
-            return true;
+        // P0: account disattivato dal gestore. `is_active` default true; il gestore può
+        // impostarlo a false per sospendere un utente senza eliminarlo. Le sessioni già
+        // aperte devono essere invalidate separatamente (logout da tutti i dispositivi).
+        // Rif: module_quaeris_fila5#110, REQ-01 gara Viveracqua.
+        $isActive = $this->getAttribute('is_active');
+        if ($isActive === false || $isActive === 0 || $isActive === '0') {
+            return false;
+        }
+
+        // Scadenza credenziali: una data valorizzata nel passato revoca l'accesso
+        // anche quando l'account resta attivo (REQ-01, module_quaeris_fila5#110).
+        $passwordExpiresAt = $this->getAttribute('password_expires_at');
+        if ($passwordExpiresAt instanceof \DateTimeInterface && now()->greaterThanOrEqualTo($passwordExpiresAt)) {
+            return false;
         }
 
         // Panel `access`: richiede almeno un ruolo applicativo (niente open-door).
@@ -320,7 +360,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
             return $this->hasRole(Str::contains($role, '::') ? [$role, $operatorRole] : $role);
         }
 
-        if ($this->hasAnyRole(['super-admin', 'admin', 'restaurant::admin'])) {
+        if ($this->hasAnyRole(['super-admin', 'admin'])) {
             return true;
         }
 

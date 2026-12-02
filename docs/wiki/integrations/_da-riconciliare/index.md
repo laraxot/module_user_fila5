@@ -5,7 +5,6 @@ type: integration
 tags: [integrations, modules, user]
 created: 2026-08-24
 updated: 2026-08-24
-qmd: "user integrations"
 ---
 
 # user — integrations
@@ -14,6 +13,7 @@ Documentation for `user` module categorized as **integrations**.
 
 ## Files
 
+- [`00-index.md`](./00-index.md)
 - [`00-index.md`](./00-index.md)
 - [`2fa-guide.md`](./2fa-guide.md)
 - [`2fa.md`](./2fa.md)
@@ -108,6 +108,9 @@ Documentation for `user` module categorized as **integrations**.
 - [`business-logic-analysis-5.md`](./business-logic-analysis-5.md)
 - [`business-logic-analysis.md`](./business-logic-analysis.md)
 - [`business-logic-deep-dive.md`](./business-logic-deep-dive.md)
+- [`business-logic-deep-dive.md`](./business-logic-deep-dive.md)
+- [`business-logic-deep-dive.md`](./business-logic-deep-dive.md)
+- [`business-logic-deep-dive.md`](./business-logic-deep-dive.md)
 - [`business-logic.md`](./business-logic.md)
 - [`business-logiceepive.md`](./business-logiceepive.md)
 - [`business_logic_analysis.md`](./business_logic_analysis.md)
@@ -132,6 +135,7 @@ Documentation for `user` module categorized as **integrations**.
 - [`code_quality_analysis.md`](./code_quality_analysis.md)
 - [`codebase-overview.md`](./codebase-overview.md)
 - [`codex-error-fix.md`](./codex-error-fix.md)
+- [`component-verification-rules.md`](./component-verification-rules.md)
 - [`component-verification-rules.md`](./component-verification-rules.md)
 - [`component-verification.md`](./component-verification.md)
 - [`component_verification_rules.md`](./component_verification_rules.md)
@@ -235,6 +239,7 @@ Documentation for `user` module categorized as **integrations**.
 - [`git-conflicts-resolution.md`](./git-conflicts-resolution.md)
 - [`git-conflicts-resolution-4.md`](./git-conflicts-resolution-4.md)
 - [`git-conflicts-resolution.md`](./git-conflicts-resolution.md)
+- [`git-conflicts-resolution.md`](./git-conflicts-resolution.md)
 - [`git-conflicts-resolution-conflict-06cb77.md`](./git-conflicts-resolution-conflict-06cb77.md)
 - [`git-conflicts-resolution-conflict.md`](./git-conflicts-resolution-conflict.md)
 - [`git-conflicts-resolution-local-swarm-backup.md`](./git-conflicts-resolution-local-swarm-backup.md)
@@ -294,6 +299,8 @@ Documentation for `user` module categorized as **integrations**.
 - [`livewire-form-statepath.md`](./livewire-form-statepath.md)
 - [`livewire-namespace.md`](./livewire-namespace.md)
 - [`livewire_namespace.md`](./livewire_namespace.md)
+- [`logging-performance.md`](./logging-performance.md)
+- [`logging-performance.md`](./logging-performance.md)
 - [`logging-performance.md`](./logging-performance.md)
 - [`logging_performance.md`](./logging_performance.md)
 - [`login-resolution.md`](./login-resolution.md)
@@ -366,6 +373,9 @@ Documentation for `user` module categorized as **integrations**.
 - [`merge-conflict-files-list.md`](./merge-conflict-files-list.md)
 - [`merge-conflicts-list.md`](./merge-conflicts-list.md)
 - [`metodi-duplicati-analisi.md`](./metodi-duplicati-analisi.md)
+- [`metodi-duplicati-analisi.md`](./metodi-duplicati-analisi.md)
+- [`metodi-duplicati-analisi.md`](./metodi-duplicati-analisi.md)
+- [`metodi-duplicati-analisi.md`](./metodi-duplicati-analisi.md)
 - [`metodi_duplicati_analisi.md`](./metodi_duplicati_analisi.md)
 - [`metodiuplicati-analisi.md`](./metodiuplicati-analisi.md)
 - [`metrics-dashboard.md`](./metrics-dashboard.md)
@@ -375,6 +385,9 @@ Documentation for `user` module categorized as **integrations**.
 - [`missing-features-analysis.md`](./missing-features-analysis.md)
 - [`missing-features.md`](./missing-features.md)
 - [`model-classification.md`](./model-classification.md)
+- [`model-inheritance-analysis.md`](./model-inheritance-analysis.md)
+- [`model-inheritance-analysis.md`](./model-inheritance-analysis.md)
+- [`model-inheritance-analysis.md`](./model-inheritance-analysis.md)
 - [`model-inheritance-analysis.md`](./model-inheritance-analysis.md)
 - [`model-inheritance-fixes.md`](./model-inheritance-fixes.md)
 - [`model-inheritance-fixes-4.md`](./model-inheritance-fixes-4.md)
@@ -511,6 +524,9 @@ Documentation for `user` module categorized as **integrations**.
 - [`quality-tools.md`](./quality-tools.md)
 - [`quality.md`](./quality.md)
 - [`query-optimization-analysis.md`](./query-optimization-analysis.md)
+- [`query-optimization-analysis.md`](./query-optimization-analysis.md)
+- [`query-optimization-analysis.md`](./query-optimization-analysis.md)
+- [`query-optimization-analysis.md`](./query-optimization-analysis.md)
 - [`query-optimization.md`](./query-optimization.md)
 - [`query_optimization_analysis.md`](./query_optimization_analysis.md)
 - [`r1-form-fields-self-validate.md`](./r1-form-fields-self-validate.md)
@@ -545,6 +561,7 @@ Documentation for `user` module categorized as **integrations**.
 - [`resources-corrections-summary.md`](./resources-corrections-summary.md)
 - [`resources-corrections.md`](./resources-corrections.md)
 - [`roles-permissions.md`](./roles-permissions.md)
+- [`roles-permissions.md`](./roles-permissions.md)
 - [`roles_permissions.md`](./roles_permissions.md)
 - [`root-file-policy.md`](./root-file-policy.md)
 - [`root-files-hygiene.md`](./root-files-hygiene.md)
@@ -573,7 +590,11 @@ Documentation for `user` module categorized as **integrations**.
 - [`spatie-models-verification.md`](./spatie-models-verification.md)
 - [`spatie-permission-philosophy.md`](./spatie-permission-philosophy.md)
 - [`spatie-permission-teams-laravel.md`](./spatie-permission-teams-laravel.md)
+- [`spatie-permission-teams-laravel.md`](./spatie-permission-teams-laravel.md)
 - [`spatie-permission.md`](./spatie-permission.md)
+- [`spatie-permissions-methods.md`](./spatie-permissions-methods.md)
+- [`spatie-permissions-methods.md`](./spatie-permissions-methods.md)
+- [`spatie-permissions-methods.md`](./spatie-permissions-methods.md)
 - [`spatie-permissions-methods.md`](./spatie-permissions-methods.md)
 - [`spatie-permissions.md`](./spatie-permissions.md)
 - [`spatie_permissions.md`](./spatie_permissions.md)
@@ -707,6 +728,9 @@ Documentation for `user` module categorized as **integrations**.
 - [`volt_logout_action.md`](./volt_logout_action.md)
 - [`volt_missing_directive.md`](./volt_missing_directive.md)
 - [`volts.md`](./volts.md)
+- [`widget-rendering-analysis.md`](./widget-rendering-analysis.md)
+- [`widget-rendering-analysis.md`](./widget-rendering-analysis.md)
+- [`widget-rendering-analysis.md`](./widget-rendering-analysis.md)
 - [`widget-rendering-analysis.md`](./widget-rendering-analysis.md)
 - [`widget-rendering.md`](./widget-rendering.md)
 - [`widget-translation-rules-3.md`](./widget-translation-rules-3.md)

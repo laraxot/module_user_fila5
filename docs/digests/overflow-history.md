@@ -1490,7 +1490,6 @@ visuale delle pagine; Gdpr possiede i dati di consenso; Notify possiede la conse
 ### `bmad/coverage-full.md` — 0 /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Foundation/Vit
 
 
-
    FAIL  Modules\User\tests\Feature\AuthComponentsTest
   ⨯ Auth Components Tests → auth components exist and work correctly     0.41s  
   ⨯ Auth Components Tests → auth layout components exist and work corre… 0.23s  
@@ -5013,7 +5012,6 @@ un autoloader dimezzato e non valgono.
 ### `coverage-full.md` — 0 /var/www/_bases/base_app_fila5_mono/laravel/vendor/laravel/framework/src/Illuminate/Foundation/Vit
 
 
-
    FAIL  Modules\User\tests\Feature\AuthComponentsTest
   ⨯ Auth Components Tests → auth components exist and work correctly     0.41s  
   ⨯ Auth Components Tests → auth layout components exist and work corre… 0.23s  
@@ -6812,7 +6810,6 @@ git config -f .gitmodules --get-regexp '^submodule\..*\.path$' |
         url=$(git config -f .gitmodules --get "$url_key")
         echo $path
         echo $url
-        
         
         
         git submodule add -f $url $path  
@@ -9420,7 +9417,6 @@ class Doctor extends User {
 ### `phpinsights-errors.md` — Contenuto fuso da `phpinsights-errors.md`
 
 
-
 [[DATE] 21:05:06] `Modules/User/app`
 
                                                                                                     
@@ -9976,7 +9972,6 @@ PHPStan ha regole specifiche per i template type delle relazioni Eloquent. Per r
 ```php
 
 ### `phpstan-report-initial.md` — phpstan-report-initial
-
 
 
  [OK] No errors        
@@ -17730,9 +17725,6 @@ Vedi [XOT-5.39](../../../stories/5.39.wiki-integrations-ownership.story.md).
 ### `wiki/integrations/_da-riconciliare/phpinsights-errors.md` — phpinsights-errors
 
 
-
-
-
 [[DATE] 21:05:06] `Modules/User/app`
 
                                                                                                     
@@ -19641,7 +19633,6 @@ _Fonte: `hasteams-currentteam-method-choice-2.md`_
 In the `HasTeams.php` trait, there are two definitions of the `currentTeam()` method. After analysis, the following decision was made:
 
 - **Chosen Method**: The second definition (lines 223-243) was retained as the active method. This version is more comprehensive, including logic for default team switching if no team is selected and handling edge cases like empty team lists. It also uses `TeamContract` for return type hinting, which aligns with the project's preference for abstraction via contracts/interfaces.
-
 
 
 ### `wiki/topics/hasteams-trait.md` — Topic hasteams-trait

@@ -1076,7 +1076,6 @@ See [CHANGELOG.md](./CHANGELOG.md) for full history.
 - Advanced audit reporting
 
 See [roadmap.md](./roadmap.md) for details.
-See [roadmap.md](./roadmap.md) for details.
 
 ---
 
