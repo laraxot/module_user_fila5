@@ -63,3 +63,6 @@ I duplicati di un canonico restano come alias `superseded`.
   `archive/historical/login-widget-translation-audit-2025.md` → `login-widget-translation-audit-historical.md`;
   `git-conflicts-resolution-2025-01-27.md` → `git-conflicts-resolution-.md`. Residui fuori perimetro `.md`:
   `password_translation_completion_2025.md.bak`, `roadmap/2025-q4-roadmap.md.bak`, `parcheggio/2024_03_27_*.wip`.
+- 2026-12-02 (Claude): gruppo conflitti git (13 doppioni `git-conflicts-resolution*`, `conflict*resolution*passwordresetwidget*`,
+  `conflict*resolution*report*`) rimosso con `git rm` invece che marcato superseded: per i `.md` di cronaca prevale
+  "git è lo storico"; il divieto di delete resta per le `.story.md`. Dettagli: `0175-docs-conflicts-consolidation.story.md`.

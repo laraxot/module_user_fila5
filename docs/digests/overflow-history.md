@@ -21783,7 +21783,7 @@ var calendar = new Calendar(calendarEl, {
 ### `git-conflicts-resolution.deprecated.md` — git-conflicts-resolution.deprecated
 
 
-> Questo file è stato rinominato in [git-conflicts-resolution-.deprecated.md](./git-conflicts-resolution.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [git-conflicts-resolution-.deprecated.md](../git-conflicts-resolution.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ### `git-push-lfs-issue-28.md` — User Module — Git Push & LFS Issue (2026-07-28)
 
