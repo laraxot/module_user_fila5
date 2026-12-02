@@ -29,6 +29,15 @@ return [
         'password_confirmation' => [
             'label' => 'password_confirmation',
         ],
+        'password' => [
+            'label' => 'password',
+        ],
+        'code' => [
+            'label' => 'code',
+        ],
+        'recoveryCode' => [
+            'label' => 'recoveryCode',
+        ],
     ],
     'actions' => [
         'updateProfileAction' => [
@@ -42,6 +51,24 @@ return [
         ],
         'logout' => [
             'label' => 'logout',
+        ],
+        'showPassword' => [
+            'label' => 'showPassword',
+        ],
+        'hidePassword' => [
+            'label' => 'hidePassword',
+        ],
+        'setUpAppAuthentication' => [
+            'label' => 'setUpAppAuthentication',
+        ],
+        'regenerateAppAuthenticationRecoveryCodes' => [
+            'label' => 'regenerateAppAuthenticationRecoveryCodes',
+        ],
+        'showNewRecoveryCodes' => [
+            'label' => 'showNewRecoveryCodes',
+        ],
+        'disableAppAuthentication' => [
+            'label' => 'disableAppAuthentication',
         ],
     ],
 ];
