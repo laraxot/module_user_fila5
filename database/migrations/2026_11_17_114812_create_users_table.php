@@ -136,11 +136,18 @@ return new class extends XotBaseMigration
                 $table->timestamp('two_factor_confirmed_at')->nullable()->after('two_factor_recovery_codes');
             }
 
-            // MFA nativa di Filament 5 (REQ-02), assorbita qui da
-            // 2026_12_01_000001_add_filament_app_authentication_to_users_table, che non si
-            // applicava: era una classe anonima senza `$model_class`, e XotBaseMigration ricava il
-            // modello dal nome solo per `create_*_table`, quindi moriva su
+            // MFA nativa di Filament 5 (REQ-02). Le colonne stanno QUI e non in una migrazione
+            // `add_*` a parte, per la regola «un modello = una migrazione» dichiarata in testa a
+            // questo file, e perche' quella forma non si applica: una classe anonima senza
+            // `$model_class` fa derivare il modello dal nome del file, e XotBaseMigration lo
+            // ricava solo per `create_*_table`, quindi muore su
             // «Expected an existing class name. Got: \Modules\User\Models\20261201000001AddFil...».
+            //
+            // `2026_12_01_000001_add_filament_app_authentication_to_users_table.php` e' stato
+            // rimosso due volte per questo motivo (#297 e #305): se qualcuno lo ricrea, lo
+            // conferma `php artisan xot:build-test-sqlite`, che segnala «User: parziale (1
+            // migration non applicate)». Le colonne qui sotto sono idempotenti, quindi quel file
+            // non aggiunge niente nemmeno quando funziona.
             //
             // Non sono le `two_factor_*` qui sopra: quelle sono di Fortify e nessun codice le
             // legge. Queste le leggono i trait `InteractsWithAppAuthentication` e

@@ -332,11 +332,18 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         // sessioni gia' aperte smettono di valere. `null` vale attivo: e' il default della
         // colonna (module_quaeris_fila5#110, REQ-01 della gara Viveracqua).
         //
-        // I tre confronti e non solo `=== false`: la colonna non e' sempre castata a
-        // booleano e i driver non concordano su cosa restituiscono per un falso. Senza
-        // `0` e `'0'` un utente sospeso rientrava a seconda della connessione.
+        // Si nega solo quando il valore DICE inattivo, non quando non dice niente. I tre
+        // confronti e non `=== false` perche' la colonna non e' sempre castata a booleano e i
+        // driver non concordano su cosa restituiscono per un falso: senza `0` e `'0'` un utente
+        // sospeso rientrava a seconda della connessione.
+        //
+        // `$isActive !== true` sembra la stessa cosa piu' corta e non lo e'. Misurato sul
+        // modello reale: con `null` e con l'attributo **assente** quella forma nega, mentre le
+        // altre due negano solo per `false`/`0`/`'0'`. L'assenza capita a ogni modello idratato
+        // da una query con `select` parziale, che non e' un utente sospeso; e `null` vale attivo
+        // per decisione documentata qui sopra. E' stata provata il 2026-12-03 e rimessa cosi'.
         $isActive = $this->getAttribute('is_active');
-        if ($isActive !== true) {
+        if ($isActive === false || $isActive === 0 || $isActive === '0') {
             return false;
         }
 
