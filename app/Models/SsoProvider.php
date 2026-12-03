@@ -108,9 +108,21 @@ class SsoProvider extends BaseModel
             return false;
         }
 
-        $domain = substr($atPos, 1);
+        $domain = mb_strtolower(substr($atPos, 1));
 
-        return in_array($domain, $this->domain_whitelist, true);
+        // Stesse due forme che legge GetDomainAllowListAction: lista di domini, oppure
+        // dominio => valore come la salva il KeyValue di Filament. Prima si guardavano solo i
+        // valori, e con la seconda forma nessun dominio risultava ammesso.
+        foreach ($this->domain_whitelist as $key => $value) {
+            if (is_string($key) && ! is_numeric($key) && mb_strtolower($key) === $domain) {
+                return true;
+            }
+            if (is_string($value) && mb_strtolower($value) === $domain) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -141,6 +153,9 @@ class SsoProvider extends BaseModel
     protected function casts(): array
     {
         return [
+            // Segreto OAuth/SAML cifrato a riposo: la tabella nasce il 2026-12-03, non ci sono
+            // valori in chiaro da migrare (module_quaeris_fila5#121, #112).
+            'client_secret' => 'encrypted',
             'settings' => 'array',
             'domain_whitelist' => 'array',
             'role_mapping' => 'array',

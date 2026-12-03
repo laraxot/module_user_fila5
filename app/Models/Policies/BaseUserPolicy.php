@@ -16,16 +16,11 @@ use Modules\Xot\Models\Policies\XotBasePolicy;
  * `super-admin` passa da `XotBasePolicy::before()`. Gli altri ruoli che amministrano gli utenti sono `admin` e `user::admin`
  * (il ruolo che apre il pannello del modulo User, vedi `BaseUser::canAccessPanel`). Chiunque altro vede e aggiorna solo se stesso.
  * Nessuno cancella se stesso, nemmeno il super-admin: la regola sta in `before()`, che per il super-admin altrimenti direbbe sempre si'.
- *
- * Scope per gestore (module_quaeris_fila5#110): perche' la chiave e' qualificata e senza global scope,
- * e come sono stati unificati i due lati del merge laraxot/dev.
- *
- * @see Modules/User/docs/bmad/stories/0001-merge-laraxot-dev-tenant-scope-policy.story.md
  */
 class BaseUserPolicy extends XotBasePolicy
 {
     /**
-     * Ruoli che amministrano gli utenti, oltre a `super-admin`.
+     * Ruoli User che amministrano gli utenti, oltre a `super-admin`.
      *
      * @var list<string>
      */

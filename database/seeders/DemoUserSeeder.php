@@ -43,9 +43,11 @@ class DemoUserSeeder extends Seeder
 
         $demoUsers = [
             [
-                'email' => 'marco.sottana@gmail.com',
-                'name' => 'Marco Sottana',
-                'password' => 'marco',
+                // Un indirizzo di esempio, non quello di una persona vera: i dati di test non
+                // contengono dati personali reali (REQ-38, module_quaeris_fila5#172).
+                'email' => 'admin@example.test',
+                'name' => 'Demo Admin',
+                'password' => 'password123',
                 'type' => 'master_admin',
                 'role' => 'super-admin',
             ],

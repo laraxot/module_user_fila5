@@ -36,6 +36,7 @@ use Modules\User\Models\Traits\BaseUserRelations;
 use Modules\User\Models\Traits\HasAuthenticationLogTrait;
 use Modules\User\Models\Traits\HasDevices;
 use Modules\User\Models\Traits\HasModules;
+use Modules\User\Models\Traits\HasPasswordExpiry;
 use Modules\User\Models\Traits\HasSocialite;
 use Modules\User\Models\Traits\HasSpatiePermission;
 use Modules\User\Models\Traits\HasTeams;
@@ -92,6 +93,7 @@ use Spatie\Permission\Models\Permission;
  * @property bool|null $is_otp
  * @property string|null $type
  * @property \DateTime|null $password_expires_at
+ * @property \DateTime|null $otp_expires_at
  * @property \DateTime|null $email_verified_at
  * @property string|null $remember_token
  * @property \DateTime|null $created_at
@@ -150,6 +152,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
     use HasChildren;
     use HasDevices;
     use HasModules;
+    use HasPasswordExpiry;
     use HasSocialite;
     use HasUuids;
     use HasXotFactory;
@@ -182,6 +185,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         'current_team_id',
         'is_active',
         'is_otp', // is One Time Password
+        'otp_expires_at',
         'password_expires_at',
         'email_verified_at',
         'type',
@@ -323,20 +327,34 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
             return false;
         }
 
-        // P0: account disattivato dal gestore. `is_active` default true; il gestore può
-        // impostarlo a false per sospendere un utente senza eliminarlo. Le sessioni già
-        // aperte devono essere invalidate separatamente (logout da tutti i dispositivi).
-        // Rif: module_quaeris_fila5#110, REQ-01 gara Viveracqua.
+        // Un utente disattivato non entra in nessun pannello. Filament rilegge
+        // canAccessPanel() a ogni richiesta (middleware Authenticate), quindi anche le
+        // sessioni gia' aperte smettono di valere. `null` vale attivo: e' il default della
+        // colonna (module_quaeris_fila5#110, REQ-01 della gara Viveracqua).
+        //
+        // I tre confronti e non solo `=== false`: la colonna non e' sempre castata a
+        // booleano e i driver non concordano su cosa restituiscono per un falso. Senza
+        // `0` e `'0'` un utente sospeso rientrava a seconda della connessione.
         $isActive = $this->getAttribute('is_active');
-        if ($isActive === false || $isActive === 0 || $isActive === '0') {
+        if ($isActive !== true) {
             return false;
         }
 
-        // Scadenza credenziali: una data valorizzata nel passato revoca l'accesso
-        // anche quando l'account resta attivo (REQ-01, module_quaeris_fila5#110).
-        $passwordExpiresAt = $this->getAttribute('password_expires_at');
-        if ($passwordExpiresAt instanceof \DateTimeInterface && now()->greaterThanOrEqualTo($passwordExpiresAt)) {
-            return false;
+        // Scadenza credenziali: NON e' un rifiuto. Una password scaduta (o un OTP da
+        // sostituire) obbliga al cambio: `PasswordExpiryMiddleware`, registrato su tutti i
+        // pannelli da XotBasePanelProvider, porta l'utente alla pagina `PasswordExpired`.
+        // Rifiutare qui chiudeva la porta senza nessuna pagina dove arrivare
+        // (module_quaeris_fila5#119, REQ-01 della gara Viveracqua).
+
+        // Admin e super admin entrano solo nel pannello di amministrazione del ristorante
+        // (`restaurant::admin`): il pannello principale `admin` li rimanderebbe alla home del
+        // sito. Comanda, cassa, cucina, banco e HACCP restano dei rispettivi ruoli.
+        //
+        // Sta DOPO le due guardie qui sopra, e non prima come nel ramo da cui arriva: e' una
+        // scorciatoia di instradamento, non un permesso, quindi un account sospeso o con le
+        // credenziali scadute non deve poterla usare per rientrare.
+        if ($panel->getId() === 'restaurant::admin' && $this->hasAnyRole(['super-admin', 'admin'])) {
+            return true;
         }
 
         // Panel `access`: richiede almeno un ruolo applicativo (niente open-door).
@@ -451,6 +469,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
             // ALTER TABLE model_has_role CHANGE COLUMN `id` `id` CHAR(37) NOT NULL DEFAULT uuid();
 
             'is_otp' => 'boolean',
+            'otp_expires_at' => 'datetime',
             'password_expires_at' => 'datetime',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',

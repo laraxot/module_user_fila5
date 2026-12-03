@@ -71,10 +71,13 @@ test('admin panel lets in module admins without global admin role', function ():
     Assert::assertTrue($user->canAccessPanel($panel));
 });
 
-test('expired password cannot access an admin panel', function (): void {
+test('un utente disattivato non entra in nessun pannello, nemmeno con il ruolo giusto', function (string $panelId): void {
+    // module_quaeris_fila5#110: is_active era scritto e mai letto.
     $user = new class extends BaseUser
     {
-        /** @param array<int, string>|Collection<int, string> $roles */
+        /**
+         * @param  array<int, string>|Collection<int, string>  $roles
+         */
         public function hasRole($roles, ?string $guard = null): bool
         {
             return true;
@@ -82,19 +85,27 @@ test('expired password cannot access an admin panel', function (): void {
 
         public function isModuleAdmin(): bool
         {
-            return false;
+            return true;
         }
     };
+    $panel = app(Panel::class)->id($panelId);
 
-    $user->password_expires_at = now()->subSecond();
+    $user->setAttribute('is_active', true);
+    Assert::assertTrue($user->canAccessPanel($panel));
 
-    Assert::assertFalse($user->canAccessPanel(app(Panel::class)->id('admin')));
-});
+    $user->setAttribute('is_active', false);
+    Assert::assertFalse($user->canAccessPanel($panel));
+
+    $user->setAttribute('is_active', null);
+    Assert::assertTrue($user->canAccessPanel($panel), 'null e\' il default della colonna: vale attivo');
+})->with(['admin', 'quaeris::admin']);
 
 test('deactivated account cannot access an admin panel even with an admin role', function (): void {
     $user = new class extends BaseUser
     {
-        /** @param array<int, string>|Collection<int, string> $roles */
+        /**
+         * @param  array<int, string>|Collection<int, string>  $roles
+         */
         public function hasRole($roles, ?string $guard = null): bool
         {
             return true;

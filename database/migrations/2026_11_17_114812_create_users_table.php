@@ -31,6 +31,8 @@ return new class extends XotBaseMigration
             $table->text('two_factor_secret')->nullable();
             $table->text('two_factor_recovery_codes')->nullable();
             $table->timestamp('two_factor_confirmed_at')->nullable();
+            $table->text('app_authentication_secret')->nullable();
+            $table->text('app_authentication_recovery_codes')->nullable();
             $table->rememberToken();
             $table->foreignId('current_team_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
@@ -132,6 +134,22 @@ return new class extends XotBaseMigration
             }
             if (! $this->hasColumn('two_factor_confirmed_at')) {
                 $table->timestamp('two_factor_confirmed_at')->nullable()->after('two_factor_recovery_codes');
+            }
+
+            // MFA nativa di Filament 5 (REQ-02), assorbita qui da
+            // 2026_12_01_000001_add_filament_app_authentication_to_users_table, che non si
+            // applicava: era una classe anonima senza `$model_class`, e XotBaseMigration ricava il
+            // modello dal nome solo per `create_*_table`, quindi moriva su
+            // «Expected an existing class name. Got: \Modules\User\Models\20261201000001AddFil...».
+            //
+            // Non sono le `two_factor_*` qui sopra: quelle sono di Fortify e nessun codice le
+            // legge. Queste le leggono i trait `InteractsWithAppAuthentication` e
+            // `InteractsWithAppAuthenticationRecovery` su `BaseUser`.
+            if (! $this->hasColumn('app_authentication_secret')) {
+                $table->text('app_authentication_secret')->nullable();
+            }
+            if (! $this->hasColumn('app_authentication_recovery_codes')) {
+                $table->text('app_authentication_recovery_codes')->nullable()->after('app_authentication_secret');
             }
 
             if (! $this->hasColumn('fiscal_code')) {

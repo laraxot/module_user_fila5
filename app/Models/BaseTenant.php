@@ -9,10 +9,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Modules\User\Contracts\TenantContract;
 use Modules\User\Models\Traits\BaseTenantRelationsTrait;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\XotData;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Sluggable\HasSlug;
@@ -93,6 +96,24 @@ abstract class BaseTenant extends BaseModel implements HasAvatar, HasMedia, Tena
         return SlugOptions::create()->generateSlugsFrom('name')->saveSlugsTo('slug');
     }
 
+    /**
+     * Ottiene tutti i profili associati al tenant.
+     *
+     * @return BelongsToMany<Model, $this, Pivot, 'pivot'>
+     */
+    public function profiles(): BelongsToMany
+    {
+        /** @var class-string<Model> $profileClass */
+        $profileClass = XotData::make()->getProfileClass();
+
+        return $this->belongsToManyX($profileClass);
+    }
+
+    /**
+     * Ottiene l'URL dell'avatar del tenant per Filament.
+     *
+     * @return string|null URL dell'avatar o null se non presente
+     */
     public function getFilamentAvatarUrl(): ?string
     {
         // Senza media getFirstMediaUrl() restituisce '': Filament si aspetta null per

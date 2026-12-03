@@ -11,9 +11,23 @@ use Modules\User\Filament\Resources\SsoProviderResource\RelationManagers\UsersRe
 use Modules\User\Models\SsoProvider;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
+/**
+ * Duplicato storico della Resource nel cluster Socialite.
+ *
+ * Non registrata in navigazione (module_quaeris_fila5#121): la UI operativa è
+ * `Modules\User\Filament\Clusters\Socialite\Resources\SsoProviderResource`.
+ * Le classi Pages restano per non spezzare route/test che le referenziano ancora.
+ */
 class SsoProviderResource extends XotBaseResource
 {
     protected static ?string $model = SsoProvider::class;
+
+    protected static bool $shouldRegisterNavigation = false;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
 
     /**
      * @return array<string, class-string<RelationManager>>
