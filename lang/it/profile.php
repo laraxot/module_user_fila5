@@ -141,6 +141,12 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'code' => [
+            'label' => 'code',
+        ],
+        'recoveryCode' => [
+            'label' => 'recoveryCode',
+        ],
     ],
     'actions' => [
         'edit' => [
@@ -163,9 +169,11 @@ return [
         ],
         'showPassword' => [
             'icon' => 'showPassword',
+            'label' => 'showPassword',
         ],
         'hidePassword' => [
             'icon' => 'hidePassword',
+            'label' => 'hidePassword',
         ],
         'attach' => [
             'icon' => 'attach',
@@ -178,9 +186,11 @@ return [
         ],
         'save' => [
             'icon' => 'save',
+            'label' => 'save',
         ],
         'back' => [
             'icon' => 'back',
+            'label' => 'back',
         ],
         'createAnother' => [
             'icon' => 'createAnother',
@@ -211,6 +221,24 @@ return [
         ],
         'cancel' => [
             'icon' => 'cancel',
+        ],
+        'setUpAppAuthentication' => [
+            'label' => 'setUpAppAuthentication',
+        ],
+        'regenerateAppAuthenticationRecoveryCodes' => [
+            'label' => 'regenerateAppAuthenticationRecoveryCodes',
+        ],
+        'showNewRecoveryCodes' => [
+            'label' => 'showNewRecoveryCodes',
+        ],
+        'disableAppAuthentication' => [
+            'label' => 'disableAppAuthentication',
+        ],
+        'profile' => [
+            'label' => 'profile',
+        ],
+        'logout' => [
+            'label' => 'logout',
         ],
     ],
     'messages' => [
