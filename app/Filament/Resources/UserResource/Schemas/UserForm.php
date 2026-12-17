@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources\UserResource\Schemas;
 
 use Carbon\CarbonInterface;
+use Closure;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Hidden;
@@ -14,7 +15,9 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component as SchemaComponent;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
@@ -84,13 +87,32 @@ class UserForm extends XotBaseResourceForm
                                 ->required(fn (LivewireComponent $livewire) => $livewire instanceof CreateUser)
                                 ->columnSpanFull(),
                         ]),
+                    // I ruoli li cambia solo chi amministra gli utenti: un admin di
+                    // gestore che modifica se stesso (update su se stesso e' concesso)
+                    // non deve potersi assegnare ruoli, super-admin compreso (#104).
                     'access' => Section::make('Access')
                         ->description('Roles decide which areas of the panel this user can open. Pick one or more.')
                         ->icon('heroicon-o-shield-check')
+                        ->visible(static fn (): bool => Role::mayManageRoles(Auth::user()))
                         ->schema([
                             CheckboxList::make('roles')
-                                ->relationship('roles', 'name')
+                                ->relationship(
+                                    'roles',
+                                    'name',
+                                    static fn (Builder $query): Builder => Role::restrictAssignableBy($query, Auth::user()),
+                                )
                                 ->getOptionLabelFromRecordUsing(static fn (Model $record): string => Role::displayName(SafeStringCastAction::cast($record->getAttribute('name'))))
+                                // Il form e' controllato dal client: gli id inviati si
+                                // rivalidano sul server, come in AttachRoleAction.
+                                ->rule(static fn (): Closure => static function (string $attribute, mixed $value, Closure $fail): void {
+                                    $ids = is_array($value) ? array_values(array_filter($value, static fn (mixed $id): bool => is_int($id) || is_string($id))) : [];
+                                    $assignable = Role::restrictAssignableBy(Role::query(), Auth::user())
+                                        ->whereKey($ids)
+                                        ->count();
+                                    if ($assignable !== count($ids)) {
+                                        $fail('One or more selected roles cannot be assigned by your account.');
+                                    }
+                                })
                                 ->columns(['default' => 1, 'sm' => 2])
                                 ->bulkToggleable(),
                         ]),

@@ -93,7 +93,7 @@ test('issue178: una sola query per-autenticabile sul registro degli accessi', fu
                 ->not->toContain('GetAuthenticationLogQueryAction')
                 ->not->toContain('GetAuthenticationLogQueryForAuthenticatableAction');
 
-            if (str_contains($source, "where('authenticatable_type', \$authenticatable->getMorphClass())")) {
+            if (str_contains($source, "whereIn('authenticatable_type', ScopeAuthenticationLogsToViewerAction::authenticatableTypes(\$authenticatable))")) {
                 $perAuthenticatableFiles[] = $relative;
             }
 
@@ -115,7 +115,9 @@ test('issue178: lo scope del viewer ha un unico corpo di restrizione', function 
         dirname(__DIR__, 4).'/app/Actions/Activity/ScopeAuthenticationLogsToViewerAction.php'
     ));
 
-    expect(substr_count($source, 'function restrictToViewer'))->toBe(1)
-        ->and(substr_count($source, "where('authenticatable_type', \$viewer->getMorphClass())"))->toBe(1)
-        ->and(substr_count($source, 'restrictToViewer($viewer,'))->toBe(2);
+    expect(substr_count($source, 'function restrict('))->toBe(1)
+        // D88 (#165): le forme dichiarate si confrontano in forma
+        // canonica equivalente, non piu' con whereIn esatto.
+        ->and(substr_count($source, 'self::authenticatableTypes($viewer)'))->toBe(1)
+        ->and(substr_count($source, '$this->restrict('))->toBe(2);
 })->group('ISSUE-178-AUTHLOG-SCOPE');

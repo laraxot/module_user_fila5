@@ -313,4 +313,19 @@ describe('Issue121 sso_providers table', function (): void {
         Assert::assertStringNotContainsString('dropColumn', $migration);
         Assert::assertStringNotContainsString('dropIfExists', $migration);
     })->group('ISSUE-121-SSO-TABLE-14');
+
+    test('D18: la config legacy email_domains da sola non assegna ruoli, vale il minimo', function () use ($getMockUser): void {
+        $user = UserFactory::new()->createOne();
+        RoleFactory::new()->createOne(['name' => 'user', 'guard_name' => 'web']);
+        RoleFactory::new()->createOne(['name' => 'admin', 'guard_name' => 'web']);
+        Config::set('socialite.default_role', 'user');
+        // Nessuna riga sso_providers: solo la chiave legacy popolata da un host.
+        Config::set('services.google.email_domains.first_party.tld', '@gestore.it');
+        Config::set('services.google.email_domains.first_party.role_names_search', ['admin']);
+
+        app(SetDefaultRolesBySocialiteUserAction::class)->execute('google', $user, $getMockUser('utente@gestore.it'));
+
+        Assert::assertTrue($user->hasRole('user'));
+        Assert::assertFalse($user->hasRole('admin'));
+    })->group('ISSUE-121-SSO-TABLE-15');
 });

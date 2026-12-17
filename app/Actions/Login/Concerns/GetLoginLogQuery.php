@@ -70,13 +70,28 @@ trait GetLoginLogQuery
         return $column;
     }
 
+    /**
+     * Il fuso in cui la colonna e' scritta e in cui «oggi» va letto.
+     *
+     * Le righe nascono con `now()`, cioe' naive nel fuso dell'applicazione:
+     * assumere UTC di difetto spostava «oggi» di una o due ore e fra
+     * mezzanotte e l'una locali gli accessi del giorno risultavano zero
+     * (quarto giro, module_quaeris_fila5#165). Una configurazione esplicita
+     * vale solo se e' un fuso vero; altrimenti si ricade sul fuso
+     * applicativo, e in ultima istanza su UTC.
+     */
     private function loginMonitoringTimezone(): string
     {
-        $timezone = config(
-            'user.login-monitoring.timezone',
-            'UTC',
-        );
+        foreach ([
+            config('user.login-monitoring.timezone'),
+            config('app.timezone'),
+        ] as $timezone) {
+            if (is_string($timezone) && $timezone !== ''
+                && \in_array($timezone, \DateTimeZone::listIdentifiers(), true)) {
+                return $timezone;
+            }
+        }
 
-        return is_string($timezone) && $timezone !== '' ? $timezone : 'UTC';
+        return 'UTC';
     }
 }

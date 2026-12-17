@@ -19,7 +19,10 @@ use Modules\Xot\Contracts\UserContract;
  * login_successful = false, in parita' con il backfill Pulse e con
  * GetLoginStatsAction ("tutto AuthenticationLog").
  *
- * I bucket sono calcolati sul timestamp UTC della colonna configurata.
+ * I bucket sono calcolati sul timestamp naive della colonna configurata,
+ * nel fuso di monitoraggio (di difetto quello applicativo, lo stesso con
+ * cui le righe sono scritte): assumere UTC tagliava fuori le prime ore
+ * del giorno locale (quarto giro, module_quaeris_fila5#165).
  * La serie e' ristretta al visualizzatore come ogni altra lettura del
  * registro (REQ-27, module_quaeris_fila5#165): senza utente autenticato
  * e' vuota, non globale.
@@ -49,17 +52,22 @@ final class GetLoginHistoryAction
         }
 
         $column = $this->loginLogColumn();
+        $timezone = $this->loginMonitoringTimezone();
 
         $query = $this->authenticationLogQuery($viewer);
 
         if ($since === null) {
-            $oldest = (clone $query)->min($column);
+            // Una data zero legacy non e' il primo accesso: da li'
+            // la serie chiedeva migliaia di bucket e lanciava
+            // invece di partire dal primo accesso credibile
+            // (quindicesimo giro #165).
+            $oldest = (clone $query)->where($column, '>=', '1000-01-01 00:00:00')->min($column);
 
             if (! is_string($oldest)) {
                 return ['labels' => [], 'data' => []];
             }
 
-            $since = CarbonImmutable::parse($oldest, 'UTC')
+            $since = CarbonImmutable::parse($oldest, $timezone)
                 ->startOfDay();
 
             if ($granularity === 'hour') {
@@ -67,7 +75,11 @@ final class GetLoginHistoryAction
             }
         }
 
-        $end = CarbonImmutable::now('UTC');
+        // Chi chiama puo' passare l'inizio in un altro fuso (il widget
+        // Pulse lo passa in UTC): si porta nella scala della colonna prima
+        // di confrontarlo come stringa naive.
+        $since = $since->setTimezone($timezone);
+        $end = CarbonImmutable::now($timezone);
 
         // ponytail: scansione in PHP; authentication_logs e' nell'ordine di
         // 10^3-10^5 righe. Se cresce, spostare l'aggregazione in SQL.

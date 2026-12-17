@@ -8,9 +8,12 @@ use Filament\Actions\Action;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use Modules\User\Actions\Activity\AuthenticationLogQueryAction;
 use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
+use Modules\User\Models\AuthenticationLog;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
@@ -87,6 +90,42 @@ class AuthenticationLogsRelationManager extends XotBaseRelationManager
         return [];
     }
 
+    /**
+     * I log del proprietario in tutte le forme del tipo (alias morph e
+     * FQCN legacy, tredicesimo giro module_quaeris_fila5#165): la query
+     * di default della tabella e' la relazione `authentications`, un
+     * morphMany che vincola `authenticatable_type` alla sola forma
+     * corrente, e le righe legacy restavano invisibili nella scheda
+     * anche a proprietario e colleghi, che lo scope del dodicesimo
+     * giro ammette nell'elenco. La restrizione a chi guarda resta:
+     * super-admin tutto il registro del proprietario, gli altri solo
+     * dentro il proprio scope (proprietario e colleghi), nessun
+     * principale nessuna riga.
+     *
+     * @return Builder<AuthenticationLog>
+     */
+    #[\Override]
+    protected function getTableQuery(): Builder
+    {
+        $owner = $this->getOwnerRecord();
+        $viewer = Auth::user();
+
+        if (! $viewer instanceof UserContract) {
+            // Nessun principale riconosciuto: lo scope restituisce
+            // nessuna riga, senza una query grezza sul registro qui.
+            return app(ScopeAuthenticationLogsToViewerAction::class)->execute();
+        }
+
+        if ($viewer->hasRole('super-admin')) {
+            return app(AuthenticationLogQueryAction::class)->execute($owner);
+        }
+
+        return app(ScopeAuthenticationLogsToViewerAction::class)
+            ->execute($viewer)
+            ->whereIn('authenticatable_type', ScopeAuthenticationLogsToViewerAction::authenticatableTypes($owner))
+            ->where('authenticatable_id', $owner->getKey());
+    }
+
     #[\Override]
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
@@ -107,8 +146,18 @@ class AuthenticationLogsRelationManager extends XotBaseRelationManager
         $viewerId = $viewer->getAuthIdentifier();
         $ownerId = $ownerRecord->getKey();
 
-        if ((is_int($viewerId) || is_string($viewerId))
+        // Proprietario solo stesso tipo morph e id utilizzabile: lo stesso
+        // id numerico su un altro tipo di autenticabile, o un id vuoto/zero
+        // da entrambe le parti, non apre la scheda di un altro
+        // (quarto giro, module_quaeris_fila5#165).
+        if (array_intersect(
+            ScopeAuthenticationLogsToViewerAction::authenticatableTypes($ownerRecord),
+            ScopeAuthenticationLogsToViewerAction::authenticatableTypes($viewer),
+        ) !== []
+            && (is_int($viewerId) || is_string($viewerId))
             && (is_int($ownerId) || is_string($ownerId))
+            && trim((string) $viewerId) !== ''
+            && trim((string) $viewerId) !== '0'
             && (string) $viewerId === (string) $ownerId) {
             return true;
         }
@@ -118,7 +167,7 @@ class AuthenticationLogsRelationManager extends XotBaseRelationManager
         // nascosta finche' non c'e' qualcosa che il visualizzatore puo' vedere.
         return app(ScopeAuthenticationLogsToViewerAction::class)
             ->execute($viewer)
-            ->where('authenticatable_type', $ownerRecord->getMorphClass())
+            ->whereIn('authenticatable_type', ScopeAuthenticationLogsToViewerAction::authenticatableTypes($ownerRecord))
             ->where('authenticatable_id', $ownerId)
             ->exists();
     }

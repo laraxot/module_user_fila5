@@ -43,6 +43,7 @@ use Modules\User\Models\Traits\HasTeams;
 use Modules\Xot\Actions\Model\ModelHasColumnAction;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Models\Traits as XotTraits;
 use Modules\Xot\Models\Traits\HasXotFactory;
 use Parental\HasChildren;
@@ -285,9 +286,16 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
                 return true;
             }
 
-            $operatorRole = Str::before($role, '::').'::operator';
+            $module = Str::before($role, '::');
 
-            return $this->hasRole(Str::contains($role, '::') ? [$role, $operatorRole] : $role);
+            // Supervisore e lettore del capitolato (decisione D14,
+            // module_quaeris_fila5#104) aprono il pannello del loro modulo a
+            // minimo privilegio: senza, i ruoli della matrice sarebbero
+            // seminati ma nessuno potrebbe entrare per usarli. Le policy e la
+            // matrice restano a decidere cosa vedono.
+            return $this->hasRole(Str::contains($role, '::')
+                ? [$role, $module.'::operator', $module.'::supervisor', $module.'::reader']
+                : $role);
         }
 
         if ($this->hasAnyRole(['super-admin', 'admin'])) {
@@ -347,6 +355,18 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
 
     public function validateForPassportPasswordGrant(string $password): bool
     {
+        // MFA vincolo (art. 6/8.1 Norme Tecniche, laraxot/module_quaeris_fila5#84):
+        // il password grant e' un login con la sola password che emette un token
+        // auth:api. Chi ha un fattore attivo, o sta in un dominio dove la MFA e'
+        // richiesta e non l'ha ancora configurata, non lo supera: stessa regola
+        // fail-closed del login API, finche' non esiste una challenge MFA via API.
+        // Il grant resta acceso per gli altri domini/utenti: non serve spegnerlo
+        // in blocco ne' verificare prima i client, il rifiuto e' per utente.
+        if (filled($this->getAppAuthenticationSecret())
+            || XotData::make()->multi_factor_authentication->isRequired()) {
+            return false;
+        }
+
         return Hash::check($password, (string) $this->password);
     }
 

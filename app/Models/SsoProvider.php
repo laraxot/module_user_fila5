@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Modules\User\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Carbon;
 use Modules\User\Models\Traits\SsoProviderRelationsTrait;
 use Modules\Xot\Contracts\ProfileContract;
 
 use function Safe\preg_match;
+use function Safe\preg_replace;
+use function Safe\preg_split;
 
 /**
  * Modules\User\Models\SsoProvider.
@@ -97,6 +100,162 @@ class SsoProvider extends BaseModel
     ];
 
     /**
+     * Chiave provider normalizzata: il callback arriva con la chiave
+     * Socialite minuscola (`microsoft`), una riga salvata come
+     * ` Microsoft ` deve agganciare lo stesso provider, altrimenti
+     * whitelist e role_mapping sono salvati e mai letti (#121).
+     */
+    public static function normalizeProviderName(string $name): string
+    {
+        // Ottavo giro #84: NBSP/fullwidth/caratteri di formato da
+        // copia/incolla sono lo stesso nome provider per chi lo scrive.
+        // Senza, una riga legacy `\u{00A0}microsoft` non agganciava il
+        // callback `microsoft`: whitelist e role_mapping salvati e mai
+        // letti, e col fail-closed opt-in spento il cancello si apriva a
+        // ogni dominio. La collation MySQL maschera alcune forme, il
+        // confronto non deve dipendere dal database.
+        return mb_strtolower(self::canonicalConfigText($name));
+    }
+
+    /**
+     * Testo di configurazione in forma canonica: NFKC (fullwidth =
+     * stessa parola), caratteri di formato rimossi, bordi Unicode
+     * ripuliti. Per chiavi e valori scritti a mano in tabella/config.
+     */
+    /**
+     * Bordi di soli spazi Unicode ripuliti, interno intatto: per identita'
+     * (email, provider_id) dove rimuovere caratteri di formato interni
+     * trasformerebbe un'identita' in un'altra. NBSP ai bordi invece e'
+     * lo stesso indirizzo che il cancello dominio gia' ammette: senza,
+     * lookup e salvataggio creavano un secondo account (#122, dodicesimo
+     * giro; il fix undicesimo ripuliva solo gli spazi ASCII).
+     */
+    public static function trimUnicodeBorders(string $value): string
+    {
+        // Quattordicesimo giro #122: anche i caratteri di formato ai
+        // bordi (BOM, ZWJ/ZWNJ, word joiner) non sono parte
+        // dell'identita': un provider_id di soli Cf passava come
+        // identita' e poteva fare login come la riga legacy con id
+        // invisibile, e un id con BOM ai bordi non ritrovava il
+        // collegamento salvato pulito. Interno intatto, come prima.
+        return preg_replace('/\A[\s\p{Z}\p{Cf}]+|[\s\p{Z}\p{Cf}]+\z/u', '', $value) ?? trim($value);
+    }
+
+    /**
+     * Email in forma di confronto/salvataggio: bordi Unicode, minuscolo e
+     * dominio nella stessa forma canonica del cancello (punto finale FQDN
+     * tolto, Unicode reso punycode). Senza, `utente@gestore.it.` o
+     * `utente@münchen.example` passavano il cancello ma il lookup di
+     * aggancio non ritrovava l'account salvato come `utente@gestore.it` /
+     * punycode e ne nasceva un secondo (#122, tredicesimo giro).
+     * Email malformata: solo bordi e minuscolo, nessuna forma inventata.
+     */
+    public static function normalizeEmail(string $email): string
+    {
+        $trimmed = self::trimUnicodeBorders($email);
+        $domain = self::emailDomain($trimmed);
+        if ($domain === null) {
+            return mb_strtolower($trimmed);
+        }
+        $atPos = strpos($trimmed, '@');
+
+        return mb_strtolower(substr($trimmed, 0, $atPos === false ? 0 : $atPos)).'@'.$domain;
+    }
+
+    /**
+     * Booleano di configurazione in qualunque serializzazione: una stringa
+     * `false`/`off`/`no` in config (JSON, pannello, host condiviso) con il
+     * cast `(bool)` valeva true e riapriva la registrazione SSO chiusa,
+     * aggancio per email compreso (#122, tredicesimo giro). Valore nullo
+     * e valore non riconosciuto hanno esiti dichiarati dal chiamante,
+     * che sceglie il lato sicuro per la sua chiave.
+     */
+    public static function booleanConfigValue(mixed $value, bool $nullValue, bool $unknownValue): bool
+    {
+        if ($value === null) {
+            return $nullValue;
+        }
+        if (is_bool($value)) {
+            return $value;
+        }
+        if (is_int($value) || is_float($value)) {
+            return $value != 0;
+        }
+        if (is_string($value)) {
+            // Quindicesimo giro DY (#84): `false.`, `non-attivo` e
+            // `disattivato/a` sono lo stesso spento scritto da un admin;
+            // prima cadevano in "sconosciuto" e il chiamante poteva
+            // riaprire la registrazione chiusa.
+            $normalized = trim(preg_replace(
+                '/\s+/u',
+                ' ',
+                str_replace(['-', '_', '/'], ' ', mb_strtolower(self::canonicalConfigText($value))),
+            ) ?? '', " \t\n\r\0\x0B.!;:");
+            if (in_array($normalized, ['true', '1', 'yes', 'on', 'enabled', 'attivo', 'attiva', 'abilitato', 'abilitata', 'si', 'sì'], true)) {
+                return true;
+            }
+            if (in_array($normalized, ['false', '0', '00', '0.0', 'no', 'off', 'off line', 'disabled', 'inactive', 'deactivated', 'blocked', 'closed', 'not enabled', 'not active', 'turned off', 'switched off', 'disabilitato', 'disabilitata', 'disabilitato a', 'disattivato', 'disattivata', 'disattivato a', 'non attivo', 'non attiva', 'non abilitato', 'non abilitata', 'spento', 'spenta', 'chiuso', 'chiusa', 'bloccato', 'bloccata', ''], true)
+                || self::isZeroNumericText($normalized)) {
+                return false;
+            }
+        }
+
+        return $unknownValue;
+    }
+
+    public static function canonicalConfigText(string $value): string
+    {
+        if (mb_check_encoding($value, 'UTF-8') && class_exists(\Normalizer::class)) {
+            $normalized = \Normalizer::normalize($value, \Normalizer::FORM_KC);
+            if (is_string($normalized)) {
+                $value = $normalized;
+            }
+        }
+        $value = preg_replace('/\p{Cf}+/u', '', $value) ?? $value;
+
+        return preg_replace('/\A[\s\p{Z}]+|[\s\p{Z}]+\z/u', '', $value) ?? trim($value);
+    }
+
+    /**
+     * Provider attivi per chiave Socialite, confronto in PHP sulla forma
+     * canonica: `LOWER(TRIM(name))` in SQL non vede NBSP/fullwidth e
+     * dipende dalla collation. Provider null/vuoto = tutti gli attivi.
+     *
+     * @param  list<string>  $columns
+     * @return EloquentCollection<int, static>
+     */
+    public static function activeForProvider(?string $provider, array $columns = ['*']): EloquentCollection
+    {
+        $providers = self::query()->where('is_active', true)->get($columns);
+        if ($provider === null || $provider === '') {
+            return $providers;
+        }
+        $wanted = self::normalizeProviderName($provider);
+        if ($wanted === '') {
+            // Undicesimo giro #84: provider di soli spazi/invisibili non
+            // e' "tutti" ne' la riga legacy con nome vuoto: nessuna riga.
+            return new EloquentCollection;
+        }
+
+        return $providers->filter(
+            static fn (self $row): bool => self::normalizeProviderName((string) $row->name) === $wanted
+        )->values();
+    }
+
+    /**
+     * `name` e' la chiave del provider, non un'etichetta (display_name):
+     * si salva gia' normalizzato, cosi' unique e lookup coincidono.
+     *
+     * @return Attribute<string, string>
+     */
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            set: static fn (mixed $value): string => self::normalizeProviderName(is_string($value) ? $value : ''),
+        );
+    }
+
+    /**
      * Dominio normalizzato di un'email, o null se l'email e' malformata.
      *
      * Unica normalizzazione per cancello e ruoli (#121, secondo giro): trim,
@@ -107,13 +266,41 @@ class SsoProvider extends BaseModel
      */
     public static function emailDomain(string $email): ?string
     {
+        // Solo bordi ASCII da copia/incolla; NBSP ai bordi e invisibili
+        // interni sono identita ambigua da IdP, rifiuto (unione AX/AU).
         $email = trim($email);
-        $atPos = strrpos($email, '@');
-        if ($atPos === false || $atPos === 0 || preg_match('/\s/', $email) === 1) {
+        // Esattamente una `@` e nessun controllo/spazio: `a@b@gestore.it`
+        // estraeva comunque il dominio buono e passava il cancello, e un
+        // NUL nel dominio sopravviveva alla normalizzazione (#121, QA
+        // avversaria). La forma quotata RFC non e' un'email da IdP: rifiuto.
+        // Dodicesimo giro #84: NBSP ai bordi, ZWSP nel locale e override
+        // bidi erano la stessa identita' a video di un'altra: un'email da
+        // IdP non contiene spazi Unicode, formati o controlli C1.
+        if (! mb_check_encoding($email, 'UTF-8')
+            || substr_count($email, '@') !== 1
+            || preg_match('/[\x00-\x20\x7F]/', $email) === 1
+            || preg_match('/[\p{C}\p{Z}\x{2028}\x{2029}]/u', $email) === 1) {
+            return null;
+        }
+        $atPos = strpos($email, '@');
+        if ($atPos === false || $atPos === 0) {
+            return null;
+        }
+        // Tredicesimo giro #84: il locale deve essere un dot-atom RFC
+        // (atext separato da punti singoli, max 64 ottetti): punti ai
+        // bordi/doppi e caratteri speciali non quotati sono identita'
+        // ambigue che nessun IdP emette, ma passavano il cancello.
+        $local = substr($email, 0, $atPos);
+        if (strlen($local) > 64
+            || preg_match("/^[A-Za-z0-9!#$%&'*+\-\/=?^_`{|}~]+(?:\.[A-Za-z0-9!#$%&'*+\-\/=?^_`{|}~]+)*$/", $local) !== 1) {
             return null;
         }
 
-        return self::normalizeDomain(substr($email, $atPos + 1));
+        $domain = self::normalizeDomain(substr($email, $atPos + 1));
+
+        // `*` e' la voce di whitelist «tutti i domini», non il dominio di
+        // un'email: `utente@*` non e' un'identita' ammessa (#121, sesto giro).
+        return $domain === '*' ? null : $domain;
     }
 
     /**
@@ -123,14 +310,180 @@ class SsoProvider extends BaseModel
      */
     public static function normalizeDomain(string $domain): ?string
     {
-        $domain = mb_strtolower(trim($domain));
-        $domain = ltrim($domain, '@');
-        $domain = rtrim($domain, '.');
-        if ($domain === '' || preg_match('/[\s@\/]/', $domain) === 1) {
+        // Undicesimo giro #84: bordi NBSP/invisibili da copia/incolla
+        // come nel nome provider, altrimenti la voce whitelist scritta
+        // non aggancia mai e il cancello decide su un elenco vuoto.
+        $domain = mb_strtolower(self::canonicalConfigText($domain));
+        // Quindicesimo giro DY (#84): `*.`/`@*.` ripuliti dal punto
+        // finale diventavano `*`, la voce «tutti i domini»: un wildcard
+        // di sottodominio malformato apriva il cancello a ogni gestore.
+        // `*` vale solo scritto esatto (o `@*`).
+        if (! in_array($domain, ['*', '@*'], true) && in_array(rtrim(ltrim($domain, '@'), '.'), ['*'], true)) {
             return null;
+        }
+        // Dodicesimo giro #84: `@@gestore.it` e `gestore.it..` venivano
+        // ripuliti in silenzio nel dominio buono: una sola `@` iniziale
+        // (forma `@dominio` della whitelist) e un solo punto finale FQDN.
+        if (str_starts_with($domain, '@')) {
+            $domain = substr($domain, 1);
+        }
+        if (str_ends_with($domain, '.')) {
+            $domain = substr($domain, 0, -1);
+        }
+        if ($domain === '' || strlen($domain) > 253
+            || preg_match('/[\x00-\x20\x7F@\/]/', $domain) === 1
+            || str_starts_with($domain, '.') || str_ends_with($domain, '.')
+            || str_contains($domain, '..')) {
+            return null;
+        }
+        if ($domain === '*') {
+            return $domain;
+        }
+        // Unicode e punycode sono lo stesso dominio DNS: senza, una
+        // whitelist scritta `münchen.example` rifiutava l'email
+        // `xn--mnchen-3ya.example` dello stesso gestore (e viceversa).
+        // L'omografo resta un dominio diverso: punycode diverso.
+        if (preg_match('/[^\x00-\x7F]/', $domain) === 1 && \function_exists('idn_to_ascii')) {
+            $ascii = idn_to_ascii($domain, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+            if (! is_string($ascii) || $ascii === '') {
+                return null;
+            }
+            $domain = mb_strtolower($ascii);
+        }
+        // Etichette DNS vere: `*.gestore.it` (documentato come voce che non
+        // ammette niente) ammetteva l'email letterale con quel dominio, e
+        // `gestore.it:443`/`gestore_it.example` combaciavano con email
+        // altrettanto malformate (#121, sesto giro).
+        $labels = explode('.', $domain);
+        // Quattordicesimo giro CM (#84): un dominio a etichetta singola
+        // (localhost, gestore) o con TLD numerico/di una lettera non e'
+        // un'identita' che un IdP emette: ammetterlo apriva il cancello
+        // a indirizzi interni travestiti da gestore. `*` resta la sola
+        // voce senza etichette, `default` lo gestisce roleNamesForEmail.
+        $tld = (string) end($labels);
+        if (\count($labels) < 2
+            || preg_match('/\A(?:[a-z]{2,}|xn--[a-z0-9-]{2,})\z/', $tld) !== 1) {
+            return null;
+        }
+        foreach ($labels as $label) {
+            // Etichetta DNS: massimo 63 ottetti, altrimenti non e' un
+            // dominio che un IdP possa emettere (dodicesimo giro #84).
+            if (strlen($label) > 63
+                || preg_match('/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/', $label) !== 1) {
+                return null;
+            }
         }
 
         return $domain;
+    }
+
+    /**
+     * Domini di una whitelist salvata, normalizzati.
+     *
+     * Due forme: elenco di domini, oppure KeyValue Filament
+     * `dominio => valore`. Nella seconda il dominio e' la chiave e il
+     * valore non e' un dominio: prima `['gestore.it' => 'true']` ammetteva
+     * anche `utente@true`, e una voce disattivata `=> false` ammetteva
+     * comunque. Valore falso (`false`, `'false'`, `0`, `'0'`, `''`) =
+     * voce spenta.
+     *
+     * @param  array<array-key, mixed>|null  $whitelist
+     * @return list<string>
+     */
+    public static function whitelistDomains(?array $whitelist): array
+    {
+        $on = [];
+        $off = [];
+        foreach ($whitelist ?? [] as $key => $value) {
+            $isOff = false;
+            if (is_string($key) && ! is_numeric($key)) {
+                $isOff = self::whitelistEntryIsOff($value);
+                $entry = $key;
+            } else {
+                $entry = $value;
+            }
+            if (is_string($entry) && ! is_numeric($entry)) {
+                $normalized = self::normalizeDomain($entry);
+                if ($normalized !== null) {
+                    if ($isOff) {
+                        $off[$normalized] = true;
+                    } else {
+                        $on[$normalized] = true;
+                    }
+                }
+            }
+        }
+
+        // Dodicesimo giro #84: stessa voce canonica accesa e spenta
+        // (`gestore.it => false` piu' `@GESTORE.IT. => true`) ammetteva
+        // comunque: configurazione ambigua, la voce chiude finche' non
+        // torna una sola, come il provider ambiguo dell'undicesimo giro.
+        return array_values(array_diff(array_keys($on), array_keys($off)));
+    }
+
+    /**
+     * Zero numerico in qualunque grafia (D72 #84): `0.00`, `00.0`,
+     * `0e0`, `+0.00` sono lo stesso spento di `0`/`00`/`0.0`; prima
+     * restavano accesi e la voce whitelist disattivata ammetteva
+     * ancora. Il segno meno ASCII e' gia' diventato spazio nella
+     * normalizzazione dei chiamanti. D86 #84: anche la virgola
+     * italiana (`0,00`), il punto iniziale (`.0`) e il meno Unicode
+     * da copia/incolla sono lo stesso spento.
+     */
+    private static function isZeroNumericText(string $value): bool
+    {
+        return preg_match(
+            '/\A[+\-\x{2212}]?(?:0+(?:[.,]0*)?|[.,]0+)(?:e[+\-\x{2212}]?\d+)?\z/u',
+            trim($value)
+        ) === 1;
+    }
+
+    /**
+     * Voce KeyValue spenta, in qualunque serializzazione: `false`, `null`
+     * (valore cancellato), `0`/`0.0`, stringa falsa o lista di sole forme
+     * spente. Prima `null`/`'00'`/`['off']` ammettevano ancora (#121, sesto
+     * giro). Una lista con una forma accesa non spegne la voce.
+     */
+    private static function whitelistEntryIsOff(mixed $value): bool
+    {
+        if (is_array($value)) {
+            return array_all($value, static fn (mixed $item): bool => self::whitelistEntryIsOff($item));
+        }
+
+        // Quattordicesimo giro CM (#84): spazi interni multipli e
+        // punteggiatura in coda (`non  attivo`, `disattivato.`, `off!`)
+        // sono la stessa voce spenta scritta da un admin.
+        $normalizedValue = is_string($value)
+            ? trim(preg_replace(
+                '/\s+/u',
+                ' ',
+                // Quindicesimo giro DY (#84): `non-attivo`,
+                // `disattivato/a`, `off-line` sono lo stesso spento.
+                str_replace(['-', '_', '/'], ' ', mb_strtolower(self::canonicalConfigText($value))),
+            ) ?? '', " \t\n\r\0\x0B.!;:")
+            : null;
+
+        return $value === false || $value === null || $value === 0 || $value === 0.0 || $value === ''
+            || ($normalizedValue !== null && self::isZeroNumericText($normalizedValue))
+            || ($normalizedValue !== null && in_array(
+                $normalizedValue,
+                // Dodicesimo giro #121: un admin italiano scrive
+                // `disabilitato`/`non attivo`, non solo `disabled`.
+                ['false', '0', '00', '0.0', 'off', 'no', 'disabled', 'inactive', 'suspended', 'revoked',
+                    'disabilitato', 'disabilitata', 'non attivo', 'non attiva', 'inattivo', 'inattiva',
+                    'sospeso', 'sospesa', 'revocato', 'revocata',
+                    // Tredicesimo giro #84: un admin italiano scrive anche
+                    // disattivato/spento/chiuso/bloccato/non abilitato, e
+                    // -0/+0 sono lo zero spento: prima ammettevano ancora.
+                    'disattivato', 'disattivata', 'spento', 'spenta', 'chiuso', 'chiusa',
+                    'bloccato', 'bloccata', 'non abilitato', 'non abilitata', '-0', '+0',
+                    // Quattordicesimo giro CM (#84): le stesse voci in
+                    // inglese, come le scrive chi copia da un IdP.
+                    'deactivated', 'blocked', 'closed', 'not enabled',
+                    'not active', 'turned off', 'switched off', 'off line',
+                    'disattivato a', 'disabilitato a', 'non abilitato a'],
+                true
+            ));
     }
 
     /**
@@ -147,26 +500,38 @@ class SsoProvider extends BaseModel
             return false;
         }
 
-        if (empty($this->domain_whitelist)) {
+        if (! is_array($this->domain_whitelist) || $this->domain_whitelist === []) {
+            // Whitelist scritta ma non leggibile come elenco (scalare JSON
+            // in colonna, import malformato): e' un filtro, non l'assenza
+            // di filtro. Ammettere tutti riaprirebbe il cancello (#121,
+            // quinto giro), come la whitelist tutta spenta del quarto.
+            return ! $this->hasConfiguredWhitelist();
+        }
+
+        // Stessa lettura di GetDomainAllowListAction (whitelistDomains):
+        // cancello e ruoli non devono decidere in modo opposto.
+        $domains = self::whitelistDomains($this->domain_whitelist);
+
+        return in_array('*', $domains, true) || in_array($domain, $domains, true);
+    }
+
+    /**
+     * C'e' una whitelist scritta, anche se il cast non la legge come
+     * elenco? `[]`/`null`/assente = filtro mai scritto; qualunque altro
+     * valore grezzo in colonna (scalare JSON, oggetto) e' una whitelist
+     * configurata e illeggibile, che chiude invece di aprire (#121).
+     */
+    public function hasConfiguredWhitelist(): bool
+    {
+        if (is_array($this->domain_whitelist) && $this->domain_whitelist !== []) {
             return true;
         }
-
-        // Stesse due forme che legge GetDomainAllowListAction: lista di domini, oppure
-        // dominio => valore come la salva il KeyValue di Filament. Prima si guardavano solo i
-        // valori, e con la seconda forma nessun dominio risultava ammesso.
-        foreach ($this->domain_whitelist as $key => $value) {
-            foreach ([$key, $value] as $entry) {
-                if (! is_string($entry) || is_numeric($entry)) {
-                    continue;
-                }
-                $normalized = self::normalizeDomain($entry);
-                if ($normalized === '*' || $normalized === $domain) {
-                    return true;
-                }
-            }
+        $raw = $this->attributes['domain_whitelist'] ?? null;
+        if (is_array($raw)) {
+            return $raw !== [];
         }
 
-        return false;
+        return is_string($raw) && ! in_array(trim($raw), ['', '[]', 'null'], true);
     }
 
     /**
@@ -181,18 +546,57 @@ class SsoProvider extends BaseModel
      */
     public function roleNamesForEmail(string $email): array
     {
-        $mapping = array_change_key_case($this->role_mapping ?? [], CASE_LOWER);
+        $rawMapping = $this->role_mapping ?? [];
+        // Chiavi dominio normalizzate come la whitelist (`@GESTORE.IT.` =
+        // `gestore.it`): prima decidevano in modo diverso sullo stesso
+        // gestore. `*`/`default` restano, le chiavi gruppo le legge
+        // mapRoles() con confronto esatto.
+        $mapping = [];
+        $ambiguous = [];
+        foreach ($rawMapping as $key => $value) {
+            if (! is_string($key)) {
+                continue;
+            }
+            // Quindicesimo giro #121: anche `default` scritto fullwidth
+            // o con bordi Unicode e' la chiave per tutti, come `*` (che
+            // normalizeDomain gia' rendeva canonico): con trim() ASCII e
+            // confronto grezzo la mappa per tutti veniva scartata e
+            // l'utente ricadeva sul ruolo minimo.
+            // Quindicesimo giro DY (#84): `default` con NBSP/fullwidth
+            // da copia/incolla e' la stessa chiave, come il dominio.
+            $canonicalKey = mb_strtolower(self::canonicalConfigText($key));
+            $normalizedKey = in_array($canonicalKey, ['*', 'default'], true)
+                ? $canonicalKey
+                : self::normalizeDomain($key);
+            if ($normalizedKey === null) {
+                continue;
+            }
+            if (! isset($mapping[$normalizedKey])) {
+                $mapping[$normalizedKey] = $value;
+            } elseif (self::roleSetsDiffer($mapping[$normalizedKey], $value)) {
+                // Dodicesimo giro #84: `gestore.it => operator` e
+                // `@GESTORE.IT. => admin` sono la stessa chiave canonica
+                // con ruoli diversi: vinceva la prima in ordine JSON.
+                // Chiave ambigua = nessun ruolo da quella chiave.
+                $ambiguous[$normalizedKey] = true;
+            }
+        }
+        foreach (array_keys($ambiguous) as $ambiguousKey) {
+            unset($mapping[$ambiguousKey]);
+        }
         $domain = self::emailDomain($email);
-        if ($domain === null || $mapping === []) {
+        if ($domain === null || $rawMapping === []) {
             return [];
         }
-        $names = array_filter(
-            [$mapping[$domain] ?? null, $mapping['*'] ?? null, $mapping['default'] ?? null],
-            static fn (mixed $name): bool => is_string($name) && $name !== ''
-        );
+        $names = [];
+        foreach ([$mapping[$domain] ?? null, $mapping['*'] ?? null, $mapping['default'] ?? null] as $value) {
+            $names = [...$names, ...self::roleNamesFromMappingValue($value)];
+        }
 
-        if ($names === [] && array_is_list($mapping)) {
-            $names = array_filter($mapping, static fn (mixed $name): bool => is_string($name) && $name !== '');
+        if ($names === [] && array_is_list($rawMapping)) {
+            foreach ($rawMapping as $value) {
+                $names = [...$names, ...self::roleNamesFromMappingValue($value)];
+            }
         }
 
         return array_values(array_unique($names));
@@ -209,16 +613,85 @@ class SsoProvider extends BaseModel
         $mapping = $this->role_mapping ?? [];
         $roles = [];
 
+        // Chiavi gruppo in forma canonica ai bordi (NBSP/invisibili da
+        // copia/incolla), confronto sempre esatto e case-sensitive sul
+        // nome: un gruppo simile non eredita ruoli (#84).
+        $byGroup = [];
+        $ambiguous = [];
+        foreach ($mapping as $key => $value) {
+            if (! is_string($key)) {
+                continue;
+            }
+            $groupKey = self::canonicalConfigText($key);
+            if (! isset($byGroup[$groupKey])) {
+                $byGroup[$groupKey] = $value;
+            } elseif (self::roleSetsDiffer($byGroup[$groupKey], $value)) {
+                // Stessa chiave gruppo canonica, ruoli in conflitto:
+                // nessun ruolo, non la prima riga (dodicesimo giro #84).
+                $ambiguous[$groupKey] = true;
+            }
+        }
+        foreach (array_keys($ambiguous) as $ambiguousKey) {
+            unset($byGroup[$ambiguousKey]);
+        }
         foreach ($samlRoles as $samlRole) {
-            // Confronto esatto sul nome del gruppo IdP (mai LIKE, mai
-            // sottostringhe): un gruppo simile non eredita ruoli (#84).
-            $group = is_string($samlRole) ? trim($samlRole) : '';
-            if ($group !== '' && isset($mapping[$group]) && is_string($mapping[$group]) && $mapping[$group] !== '') {
-                $roles[] = $mapping[$group];
+            $group = is_string($samlRole) ? self::canonicalConfigText($samlRole) : '';
+            if ($group !== '' && isset($byGroup[$group])) {
+                $roles = [...$roles, ...self::roleNamesFromMappingValue($byGroup[$group])];
             }
         }
 
         return array_values(array_unique($roles));
+    }
+
+    /** Due valori di mappa assegnano insiemi di ruoli diversi? */
+    private static function roleSetsDiffer(mixed $first, mixed $second): bool
+    {
+        $a = self::roleNamesFromMappingValue($first);
+        $b = self::roleNamesFromMappingValue($second);
+        sort($a);
+        sort($b);
+
+        return $a !== $b;
+    }
+
+    /**
+     * Ruoli da un valore di `role_mapping`: stringa singola, elenco
+     * separato da virgola/punto e virgola/pipe/a-capo (come lo scrive un admin nel
+     * KeyValue) o lista JSON. Undicesimo giro #84: "operator, editor"
+     * era un unico nome di ruolo inesistente e la mappa ricadeva in
+     * silenzio sul ruolo minimo.
+     *
+     * @return list<string>
+     */
+    private static function roleNamesFromMappingValue(mixed $value): array
+    {
+        if (is_array($value)) {
+            $names = [];
+            foreach ($value as $item) {
+                $names = [...$names, ...self::roleNamesFromMappingValue($item)];
+            }
+
+            return $names;
+        }
+        if (! is_string($value)) {
+            return [];
+        }
+        $names = [];
+        // Quindicesimo giro #121: tab e separatori fullwidth (virgola,
+        // punto e virgola, pipe da copia/incolla) separano i ruoli come
+        // quelli ASCII: prima "operator\teditor" era un unico nome di
+        // ruolo inesistente e la mappa ricadeva sul ruolo minimo.
+        /** @var list<string> $parts */
+        $parts = preg_split('/[,;|\t\v\f\r\n]+/u', self::canonicalConfigText($value));
+        foreach ($parts as $part) {
+            $name = self::canonicalConfigText($part);
+            if ($name !== '') {
+                $names[] = $name;
+            }
+        }
+
+        return $names;
     }
 
     /**

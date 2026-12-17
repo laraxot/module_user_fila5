@@ -1,4 +1,5 @@
 ---
+created: 2026-11-04
 title: "User: cosa manca per completare"
 type: status
 module: User
@@ -47,7 +48,7 @@ Problemi trasversali (valgono per tutto il progetto): vedi `project-completion-s
 | review | [STORY: Assert::isInstanceOf contro Model concreto invece di UserContract, audit repo-wide](stories/assert-isinstanceof-usercontract-audit.story.md) |
 | review | [Flusso di accesso FO: redirect dopo login, reset password, ritorno alla pagina](stories/auth-flow-redirects-reset-token.story.md) |
 | review | [[STORY] ForgotPasswordWidget e ResetPasswordWidget dichiaravano una vista che non esiste](stories/auth-password-widgets-view-not-found.story.md) |
-| ready-for-dev | [User: baseline BMAD e analisi completa](bmad/stories/module-bmad-audit.story.md) |
+| ready-for-dev | [User: baseline BMAD e analisi completa](stories/0247-module-bmad-audit.story.md) |
 | ready-for-dev | [Resource User con navigazione tradotta](bmad/stories/xot-base-resource-navigation-icon-translation.story.md) |
 | ready-for-dev | [User: contratti applicativi PHPStan](stories/7.1.phpstan-application-contracts.story.md) |
 | ready-for-dev | [USER-7.4: PHPStan: dichiarare i param type mancanti (gate typeCoverage 99 % full-tree)](stories/7.4.phpstan-paramtype-coverage.story.md) |

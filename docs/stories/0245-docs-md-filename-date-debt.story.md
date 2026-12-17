@@ -1,4 +1,5 @@
 ---
+created: 2026-12-01
 document_type: story
 updated: 2026-12-16
 title: "Docs md filename date debt — User module wave"
@@ -21,7 +22,7 @@ acceptance_criteria:
 1. **Does not supersede an existing User doc**: nessun `docs-md-filename-date-debt*.md` sotto `User/docs` (Glob 0). Companion diary della story Xot canonica `Modules/Xot/docs/stories/0252-docs-md-filename-date-debt.story.md`, non duplicato di contenuto business.
 2. **Linked from**: story Xot (diario wave User) + istruzione parent swarm docs-guardian.
 3. **Why new file**: l'utente richiede esplicitamente diary/story sotto `User/docs/bmad/stories/` (cartella già esistente); non esiste ancora file omonimo da editare.
-4. **User instruction (verbatim excerpt)**: «Also write/append diary in laravel/Modules/User/docs/bmad/stories/ if docs/bmad/stories exists, else create 0184-docs-md-filename-date-debt.story.md under User docs/bmad/stories (only if docs/ already exists — never create docs/ folder).»
+4. **User instruction (verbatim excerpt)**: «Also write/append diary in laravel/Modules/User/docs/bmad/stories/ if docs/bmad/stories exists, else create 0245-docs-md-filename-date-debt.story.md under User docs/bmad/stories (only if docs/ already exists — never create docs/ folder).»
 
 ## Scopo
 
@@ -67,4 +68,4 @@ I duplicati di un canonico restano come alias `superseded`.
   `password_translation_completion_2025.md.bak`, `roadmap/2025-q4-roadmap.md.bak`, `parcheggio/2024_03_27_*.wip`.
 - 2026-12-02 (Claude): gruppo conflitti git (13 doppioni `git-conflicts-resolution*`, `conflict*resolution*passwordresetwidget*`,
   `conflict*resolution*report*`) rimosso con `git rm` invece che marcato superseded: per i `.md` di cronaca prevale
-  "git è lo storico"; il divieto di delete resta per le `.story.md`. Dettagli: `0175-docs-conflicts-consolidation.story.md`.
+  "git è lo storico"; il divieto di delete resta per le `.story.md`. Dettagli: `0237-docs-conflicts-consolidation.story.md`.

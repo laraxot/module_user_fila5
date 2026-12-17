@@ -188,3 +188,27 @@ test('global reads by the super-admin are traced', function (): void {
         expect(codeWithoutComments($path))->toContain('LogAuthenticationLogAccessAction');
     }
 });
+
+test('access log listeners never log raw exception messages', function (): void {
+    // Il messaggio di una QueryException contiene i bindings interpolati:
+    // scriverlo nel log applicativo copia IP e user agent fuori dal registro
+    // ristretto per gestore e fuori dalla sua retention (module_quaeris_fila5#165,
+    // mascheramento #49). Nei log va la classe dell'eccezione, non il messaggio.
+    $offenders = [];
+    foreach ([
+        'app/Listeners/LoginListener.php',
+        'app/Listeners/FailedLoginListener.php',
+        'app/Listeners/LogoutListener.php',
+        'app/Listeners/OtherDeviceLogoutListener.php',
+        'app/Actions/Auth/RecordAuthenticationLogAction.php',
+    ] as $path) {
+        $code = codeWithoutComments($path);
+        foreach (['->getMessage()', '->getTraceAsString()'] as $raw) {
+            if (str_contains($code, $raw)) {
+                $offenders[] = $path.' → '.$raw;
+            }
+        }
+    }
+
+    expect($offenders)->toBe([], 'loggano messaggi grezzi: '.implode(', ', $offenders));
+});

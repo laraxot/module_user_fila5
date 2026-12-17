@@ -15,7 +15,7 @@ Questo README e' l'**unico indice** della cartella `docs/` del modulo (i vecchi 
 
 | Area | Dove |
 |------|------|
-| Story BMAD del modulo | [stories/](./stories/) · [bmad/stories/](./bmad/stories/) |
+| Story BMAD del modulo | [stories/](./stories/) |
 | Audit qualita' corrente | [stories/audit-qualita.story.md](./stories/audit-qualita.story.md) |
 | Wiki (concetti, decisioni, troubleshooting) | [wiki/](./wiki/) |
 | Roadmap | [roadmap.md](./roadmap.md) |

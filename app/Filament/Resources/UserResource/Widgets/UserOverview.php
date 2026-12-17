@@ -7,6 +7,7 @@ namespace Modules\User\Filament\Resources\UserResource\Widgets;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Carbon;
 use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Widgets\XotBaseStatsOverviewWidget;
 
@@ -27,9 +28,14 @@ class UserOverview extends XotBaseStatsOverviewWidget
     {
         $userClass = XotData::make()->getUserClass();
 
-        $total = $userClass::query()->count();
-        $active = $userClass::query()->where('is_active', true)->count();
-        $verified = $userClass::query()->whereNotNull('email_verified_at')->count();
+        // Conteggio ristretto a chi guarda, come la lista sotto il widget:
+        // il totale nudo sommava gli utenti di ogni gestore
+        // (laraxot/module_quaeris_fila5#163, #72).
+        $visibleUsers = static fn () => app(ScopeRecordsToViewerAction::class)
+            ->execute($userClass::query(), userIdColumns: ['id']);
+        $total = $visibleUsers()->count();
+        $active = $visibleUsers()->where('is_active', true)->count();
+        $verified = $visibleUsers()->whereNotNull('email_verified_at')->count();
         $verifiedPercent = $total > 0 ? (int) round(($verified / $total) * 100) : 0;
         // Dalla query ristretta a chi guarda, non da `AuthenticationLog::query()` nuda: quella
         // contava gli accessi riusciti di **tutti** i gestori nelle ultime 24 ore, cioe' il

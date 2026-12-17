@@ -1,4 +1,5 @@
 ---
+created: 2026-12-16
 document_type: story
 updated: 2026-12-16
 title: "Docs md filename date debt — User module wave"
@@ -21,7 +22,7 @@ acceptance_criteria:
 1. **Does not supersede an existing User doc**: nessun `docs-md-filename-date-debt*.md` sotto `User/docs` (Glob 0). Companion diary della story Xot canonica `Modules/Xot/docs/stories/0431-docs-md-filename-date-debt.story.md`, non duplicato di contenuto business.
 2. **Linked from**: story Xot (diario wave User) + istruzione parent swarm docs-guardian.
 3. **Why new file**: l'utente richiede esplicitamente diary/story sotto `User/docs/bmad/stories/` (cartella già esistente); non esiste ancora file omonimo da editare.
-4. **User instruction (verbatim excerpt)**: «Also write/append diary in laravel/Modules/User/docs/bmad/stories/ if docs/bmad/stories exists, else create docs-md-filename-date-debt.story.md under User docs/bmad/stories (only if docs/ already exists — never create docs/ folder).»
+4. **User instruction (verbatim excerpt)**: «Also write/append diary in laravel/Modules/User/docs/bmad/stories/ if docs/bmad/stories exists, else create 0245-docs-md-filename-date-debt.story.md under User docs/bmad/stories (only if docs/ already exists — never create docs/ folder).»
 
 ## Scopo
 

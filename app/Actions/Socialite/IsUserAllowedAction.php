@@ -37,15 +37,25 @@ class IsUserAllowedAction
             return false;
         }
 
-        $domains = app(GetDomainAllowListAction::class)->execute($provider);
+        $allowList = app(GetDomainAllowListAction::class);
+        $domains = $allowList->execute($provider);
 
         if (\count($domains) < 1) {
+            // Allowlist scritta ma senza un dominio valido/attivo
+            // (whitelist tutta disattivata, voci illeggibili): e' un
+            // filtro, non l'assenza di filtro. Chiude sempre, anche
+            // col fail-closed opt-in spento, come isAllowedDomain()
+            // sullo stesso provider (#121, quarto giro).
+            if ($allowList->hasConfiguredAllowList($provider)) {
+                return false;
+            }
+
             // Contratto storico del modulo condiviso: lista vuota = filtro
             // spento. L'host che ha concordato i domini col gestore (REQ-03)
             // accende `socialite.require_domain_allowlist` e la stessa lista
             // vuota diventa fail-closed, anche se la tabella e' irraggiungibile
             // (GetDomainAllowListAction ingoia l'errore e torna []).
-            return ! (bool) config('socialite.require_domain_allowlist', false);
+            return ! SsoProvider::booleanConfigValue(config('socialite.require_domain_allowlist'), false, true);
         }
 
         return \in_array('*', $domains, true) || \in_array($emailDomain, $domains, true);

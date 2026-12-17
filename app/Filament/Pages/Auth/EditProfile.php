@@ -11,6 +11,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\Width;
+use Illuminate\Auth\Events\PasswordReset;
 use Modules\User\Datas\PasswordData;
 use Modules\Xot\Filament\Pages\Auth\XotBaseEditProfile;
 
@@ -28,6 +29,9 @@ use Modules\Xot\Filament\Pages\Auth\XotBaseEditProfile;
  */
 class EditProfile extends XotBaseEditProfile
 {
+    /** La password cambia in questo salvataggio: a salvataggio riuscito si emette `PasswordReset`. */
+    private bool $passwordChangedInSave = false;
+
     /**
      * Una scheda "Account" con titolo a fianco: Filament lascia i campi sciolti, larghi tutto lo
      * schermo. La password attuale resta nella stessa scheda perche' compare anche cambiando email.
@@ -134,8 +138,29 @@ class EditProfile extends XotBaseEditProfile
         if (filled($data['password'] ?? null)) {
             $data['is_otp'] = false;
             $data['otp_expires_at'] = null;
+            $this->passwordChangedInSave = true;
         }
 
         return $data;
+    }
+
+    /**
+     * Cambio password dal profilo = recovery (sesto giro #84/#76): come
+     * gli altri flussi di reset emette `PasswordReset`, cosi' il listener
+     * revoca token Passport e sessioni degli altri dispositivi. Senza,
+     * questa superficie cambiava la credenziale lasciando vivi gli
+     * accessi gia' concessi. La sessione corrente resta.
+     */
+    protected function afterSave(): void
+    {
+        if (! $this->passwordChangedInSave) {
+            return;
+        }
+        $this->passwordChangedInSave = false;
+
+        $user = Filament::auth()->user();
+        if ($user !== null) {
+            event(new PasswordReset($user));
+        }
     }
 }

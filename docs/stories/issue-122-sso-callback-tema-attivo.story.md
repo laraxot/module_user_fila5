@@ -107,3 +107,35 @@ Resta esterno: prova end-to-end con tenant Microsoft Entra ID reale
 (credenziali/tenant fuori repo) e decisione SAML (adeguabilita' su richiesta
 scritta del gestore, come da #84). Completamento stimato: **85%** (codice del
 ritorno completo e provato con IdP simulato; manca la prova su IdP reale).
+
+## Aggiornamento 2026-12-16 sera — QA avversaria e verifica proposta 100%
+
+Verifica della proposta di chiusura al 100% (giro 5): pagina Folio nel tema
+`Zero`, nessun controller, provider allineati e fail-safe confermati sul
+codice. Il criterio che mancava — eseguire `OauthCallbackFolioPageTest`
+(risoluzione `route('oauth.callback')` nelle lingue del tenant e 302 senza
+`code`) — e' stato eseguito davvero: verde. La decisione SAML su richiesta
+scritta e' nell'ADR 0020 del modulo User. La prova end-to-end con tenant
+Entra reale resta fuori dal codice: la proposta la diceva tracciata su #106,
+ma nel repo modulo #106 non esiste; il tracciamento reale e' #84 (aperto,
+"provarlo con un tenant di prova"). Quindi: criteri di pagina/codice di
+questa issue al 100%, issue nel complesso **90%** finche' la prova su IdP
+reale non e' evidenza; chiudibile solo se il coordinatore accetta che quel
+residuo viva su #84.
+
+QA avversaria (open redirect / session fixation), rosso poi verde:
+
+- `LoginUserAction` seguiva `url.intended` di sessione senza validarlo al
+  consumo: un valore avvelenato (`https://evil.example`, `//evil.example`,
+  `/\evil.example`, userinfo, tab) diventava open redirect dopo il login
+  SSO. Ora vale solo percorso interno o stesso host http(s) senza userinfo,
+  backslash o controlli; il resto torna a `/`.
+- Id di sessione rigenerato esplicitamente al login SSO (fixation): test
+  che lo blocca, anche se il guard gia' migrava la sessione.
+- Test nuovi `OauthCallbackAdversarialTest` (7): 5 intended avvelenati
+  rifiutati, intended interno ancora seguito, id sessione cambiato.
+  Rosso iniziale del giro (con #193): 10 failed, 2 passed. Verde mirato
+  complessivo 33 passed; PHPStan e Pint puliti sui file toccati. Cartella
+  Socialite + AuthFlowRedirects: 79 passed, 7 failed identici in baseline
+  pulita via stash (de/es e alert login preesistenti, 4 AuthFlow da DB di
+  test locale incompleto), 8 skipped.

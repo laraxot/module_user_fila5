@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\User\Actions\Socialite;
 
-use Illuminate\Support\Str;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 use Modules\User\Datas\SocialiteEmailDomainAnalysisData;
+use Modules\User\Models\SsoProvider;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -45,9 +45,11 @@ final class AnalyzeSocialiteEmailDomainAction
             return false;
         }
 
-        $emailDomain = Str::of($email)->after('@')->toString();
-        $configDomain = Str::of($configuredDomain)->after('@')->toString();
+        // Stessa normalizzazione del cancello (#121): un'email senza `@`
+        // uguale al dominio configurato non combacia, maiuscole e punto
+        // finale non decidono diversamente da whitelist e ruoli.
+        $emailDomain = SsoProvider::emailDomain($email);
 
-        return $emailDomain === $configDomain;
+        return $emailDomain !== null && $emailDomain === SsoProvider::normalizeDomain($configuredDomain);
     }
 }
