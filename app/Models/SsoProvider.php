@@ -203,6 +203,12 @@ class SsoProvider extends BaseModel
             // D168 #84: fuori linea/in collaudo/in attesa di
             // approvazione/not yet active e sinonimi idem, stessa
             // lista in entrambe le letture.
+            // D194 #84: genere slash (non attivo/a), indisponibile/
+            // in bozza/maintenance/manutenzione/non rilasciato/
+            // pre-lancio/collaudo/test/dev/qa/uat/annullato/nullo/
+            // nascosto/temporaneo/locked, leet 0ff/fa1se e omoglifo
+            // armeno/lisu/small-caps idem; l'acceso resta senza
+            // ripiegamento, fail-closed.
             // D183 #84: falso/in beta/sperimentale/pilota/sandbox/
             // staging/pre-produzione/non in produzione/not live/
             // deprecato/dismesso/non operativo/tba/to be announced/
@@ -224,7 +230,7 @@ class SsoProvider extends BaseModel
                 'mancante', 'vuoto', 'empty', 'blank', 'undefined',
                 'non definito', 'in aggiornamento', 'in migrazione',
                 'migrating', 'in transizione', 'temporaneamente chiuso',
-                'temporarily closed', 'temporarily unavailable', ''], true)
+                'temporarily closed', 'temporarily unavailable', 'non attivo a', 'inattivo a', 'sospeso a', 'revocato a', 'chiuso a', 'bloccato a', 'spento a', 'archiviato a', 'scaduto a', 'rimosso a', 'escluso a', 'vietato a', 'deprecato a', 'non operativo a', 'indisponibile', 'irraggiungibile', 'inaccessibile', 'non accessibile', 'not accessible', 'scollegato', 'in bozza', 'draft mode', 'modalità bozza', 'modalita bozza', 'maintenance', 'maintenance mode', 'modalità manutenzione', 'modalita manutenzione', 'manutenzione', 'in riparazione', 'under repair', 'fuori uso', 'out of order', 'inutilizzabile', 'unusable', 'non rilasciato', 'unreleased', 'not released', 'in attesa di rilascio', 'awaiting release', 'pending release', 'non pubblicato', 'unpublished', 'not published', 'pre lancio', 'prelancio', 'prelaunch', 'soft launch', 'dark launch', 'collaudo', 'test', 'prova', 'sviluppo', 'in sviluppo', 'in development', 'development', 'dev', 'qa', 'uat', 'alpha', 'alfa', 'beta testing', 'versione beta', 'beta version', 'annullato', 'cancelled', 'canceled', 'invalidato', 'non valido', 'not valid', 'nullo', 'inesistente', 'assente', 'absent', 'rifiutato', 'rejected', 'nascosto', 'hidden', 'invisibile', 'invisible', 'non visibile', 'not visible', 'temporaneo', 'temporary', 'provvisorio', 'provisional', 'locked', 'in scadenza', 'expiring', '??', '****', '###', 'n.a', 't.b.a', ''], true)
                 || self::isZeroNumericText($normalized)) {
                 return false;
             }
@@ -271,7 +277,41 @@ class SsoProvider extends BaseModel
                 "\u{16CF}" => 't', "\u{16D2}" => 'b', "\u{16D6}" => 'e',
                 "\u{16D7}" => 'm', "\u{16DA}" => 'l', "\u{16DC}" => 'ng',
                 "\u{16DE}" => 'd', "\u{16DF}" => 'o',
+                // D194 #84: omoglifi armeni, lisu e small caps dello
+                // spento, stessa lettura fail-closed.
+                "\u{0561}" => 'a', "\u{0565}" => 'e', "\u{0566}" => 'z',
+                "\u{0569}" => 't', "\u{056B}" => 'i', "\u{056C}" => 'l',
+                "\u{056D}" => 'x', "\u{056E}" => 'c', "\u{056F}" => 'k',
+                "\u{0570}" => 'h', "\u{0574}" => 'm', "\u{0576}" => 'n',
+                "\u{057A}" => 'p', "\u{057D}" => 's', "\u{057E}" => 'v',
+                "\u{057F}" => 't', "\u{0580}" => 'r', "\u{0585}" => 'o',
+                "\u{0586}" => 'f',
+                "\u{A4D0}" => 'b', "\u{A4D1}" => 'p', "\u{A4D3}" => 'd',
+                "\u{A4D4}" => 't', "\u{A4D6}" => 'g', "\u{A4D7}" => 'k',
+                "\u{A4D9}" => 'j', "\u{A4DA}" => 'c', "\u{A4DF}" => 'm',
+                "\u{A4E0}" => 'n', "\u{A4E1}" => 'l', "\u{A4E2}" => 's',
+                "\u{A4E4}" => 'z', "\u{A4E6}" => 'h', "\u{A4E7}" => 'x',
+                "\u{A4E9}" => 'f', "\u{A4EA}" => 'w', "\u{A4EC}" => 'y',
+                "\u{A4EE}" => 'a', "\u{A4F0}" => 'e', "\u{A4F2}" => 'i',
+                "\u{A4F3}" => 'o', "\u{A4F4}" => 'u',
+                "\u{1D00}" => 'a', "\u{0299}" => 'b', "\u{1D04}" => 'c',
+                "\u{1D05}" => 'd', "\u{1D07}" => 'e', "\u{A730}" => 'f',
+                "\u{0262}" => 'g', "\u{029C}" => 'h', "\u{026A}" => 'i',
+                "\u{1D0A}" => 'j', "\u{1D0B}" => 'k', "\u{029F}" => 'l',
+                "\u{1D0D}" => 'm', "\u{0274}" => 'n', "\u{1D0F}" => 'o',
+                "\u{1D18}" => 'p', "\u{A7AF}" => 'q', "\u{0280}" => 'r',
+                "\u{A731}" => 's', "\u{1D1B}" => 't', "\u{1D1C}" => 'u',
+                "\u{1D20}" => 'v', "\u{1D21}" => 'w', "\u{028F}" => 'y',
+                "\u{1D22}" => 'z',
             ]);
+            // D194 #84: leet dello spento (`0ff`, `fa1se`, `fals3`)
+            // solo se c'e' una lettera: lo zero nudo resta zero e
+            // `0n` resta sconosciuto, mai acceso per ripiegamento.
+            // Un numero resta un numero: `0e0` ha una lettera ma e' lo zero
+            // spento di D72, e col leet diventava `oeo` e riaccendeva il dominio.
+            if (preg_match('/\p{L}/u', $normalized) === 1 && ! is_numeric($normalized)) {
+                $normalized = strtr($normalized, ['0' => 'o', '1' => 'l', '3' => 'e', '4' => 'a', '5' => 's', '7' => 't', '8' => 'b']);
+            }
         }
 
         return trim(preg_replace(
@@ -584,7 +624,7 @@ class SsoProvider extends BaseModel
                     'mancante', 'vuoto', 'empty', 'blank', 'undefined',
                     'non definito', 'in aggiornamento', 'in migrazione',
                     'migrating', 'in transizione', 'temporaneamente chiuso',
-                    'temporarily closed', 'temporarily unavailable', ''],
+                    'temporarily closed', 'temporarily unavailable', 'non attivo a', 'inattivo a', 'sospeso a', 'revocato a', 'chiuso a', 'bloccato a', 'spento a', 'archiviato a', 'scaduto a', 'rimosso a', 'escluso a', 'vietato a', 'deprecato a', 'non operativo a', 'indisponibile', 'irraggiungibile', 'inaccessibile', 'non accessibile', 'not accessible', 'scollegato', 'in bozza', 'draft mode', 'modalità bozza', 'modalita bozza', 'maintenance', 'maintenance mode', 'modalità manutenzione', 'modalita manutenzione', 'manutenzione', 'in riparazione', 'under repair', 'fuori uso', 'out of order', 'inutilizzabile', 'unusable', 'non rilasciato', 'unreleased', 'not released', 'in attesa di rilascio', 'awaiting release', 'pending release', 'non pubblicato', 'unpublished', 'not published', 'pre lancio', 'prelancio', 'prelaunch', 'soft launch', 'dark launch', 'collaudo', 'test', 'prova', 'sviluppo', 'in sviluppo', 'in development', 'development', 'dev', 'qa', 'uat', 'alpha', 'alfa', 'beta testing', 'versione beta', 'beta version', 'annullato', 'cancelled', 'canceled', 'invalidato', 'non valido', 'not valid', 'nullo', 'inesistente', 'assente', 'absent', 'rifiutato', 'rejected', 'nascosto', 'hidden', 'invisibile', 'invisible', 'non visibile', 'not visible', 'temporaneo', 'temporary', 'provvisorio', 'provisional', 'locked', 'in scadenza', 'expiring', '??', '****', '###', 'n.a', 't.b.a', ''],
                 true
             ));
     }
