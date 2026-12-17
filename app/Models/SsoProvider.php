@@ -194,7 +194,10 @@ class SsoProvider extends BaseModel
             if (in_array($normalized, ['true', '1', 'yes', 'on', 'enabled', 'attivo', 'attiva', 'abilitato', 'abilitata', 'si', 'sì'], true)) {
                 return true;
             }
-            if (in_array($normalized, ['false', '0', '00', '0.0', 'no', 'off', 'off line', 'disabled', 'inactive', 'deactivated', 'blocked', 'closed', 'not enabled', 'not active', 'turned off', 'switched off', 'disabilitato', 'disabilitata', 'disabilitato a', 'disattivato', 'disattivata', 'disattivato a', 'non attivo', 'non attiva', 'non abilitato', 'non abilitata', 'spento', 'spenta', 'chiuso', 'chiusa', 'bloccato', 'bloccata', ''], true)
+            // D99 #84: zero a parole e segnaposto (zero/null/none/
+            // nessuno, n/a, 0%) sono lo stesso spento: prima cadevano
+            // in "sconosciuto" e il chiamante poteva riaprire.
+            if (in_array($normalized, ['false', '0', '00', '0.0', 'no', 'off', 'off line', 'disabled', 'inactive', 'deactivated', 'blocked', 'closed', 'not enabled', 'not active', 'turned off', 'switched off', 'disabilitato', 'disabilitata', 'disabilitato a', 'disattivato', 'disattivata', 'disattivato a', 'non attivo', 'non attiva', 'non abilitato', 'non abilitata', 'spento', 'spenta', 'chiuso', 'chiusa', 'bloccato', 'bloccata', 'zero', 'null', 'none', 'nessuno', 'n a', '0%', ''], true)
                 || self::isZeroNumericText($normalized)) {
                 return false;
             }
@@ -481,7 +484,11 @@ class SsoProvider extends BaseModel
                     // inglese, come le scrive chi copia da un IdP.
                     'deactivated', 'blocked', 'closed', 'not enabled',
                     'not active', 'turned off', 'switched off', 'off line',
-                    'disattivato a', 'disabilitato a', 'non abilitato a'],
+                    'disattivato a', 'disabilitato a', 'non abilitato a',
+                    // D99 #84: zero a parole e segnaposto (-, ...,
+                    // normalizzati a vuoto) sono la voce spenta: prima
+                    // la voce disattivata ammetteva ancora.
+                    'zero', 'null', 'none', 'nessuno', 'n a', '0%', ''],
                 true
             ));
     }
