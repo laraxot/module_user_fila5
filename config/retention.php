@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Safe\preg_match;
 use function Safe\preg_replace;
 
 /*
