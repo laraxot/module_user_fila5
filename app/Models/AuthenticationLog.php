@@ -159,7 +159,12 @@ class AuthenticationLog extends BaseModel
         // pavimento credibile una riga recente con login zero-date
         // veniva cancellata dal prune (quindicesimo giro #165); con
         // la riga vecchia vale `created_at`, come per il nullo.
-        $credibleFrom = '1000-01-01 00:00:00';
+        // Pavimento dentro l'intervallo di TIMESTAMP (dal 1970): con
+        // '1000-01-01' MySQL 8, nel WHERE, converte la costante fuori
+        // intervallo nella data zero, e `login_at >= ?` diventa vero
+        // proprio per la data zero (nel SELECT invece no). Un accesso
+        // prima del 1970 non e' credibile comunque.
+        $credibleFrom = '1970-01-02 00:00:00';
 
         return static::query()
             ->whereRaw(

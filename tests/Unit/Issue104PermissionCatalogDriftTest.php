@@ -94,8 +94,12 @@ function issue104LiteralPermissionNames(string $code, string $method): array
     // Nome concatenato ('vero'.'.view') non e' un letterale: estratto
     // come 'vero' passava il confronto col catalogo (tredicesimo #104).
     if (preg_match_all('/->'.$method.'\\(\\s*(?:\'([^\']+)\'|"([^"]+)")(?!\\s*\\.)/', $code, $matches, PREG_SET_ORDER) > 0) {
-        foreach ($matches as $match) {
-            $names[] = ($match[1] ?? '') !== '' ? $match[1] : ($match[2] ?? '');
+        // Safe\preg_match_all non porta la forma di $matches: gruppo 1 = apici singoli,
+        // gruppo 2 = apici doppi (assente o vuoto quando ha trovato l'altro).
+        foreach ($matches ?? [] as $match) {
+            $single = is_array($match) && isset($match[1]) && is_string($match[1]) ? $match[1] : '';
+            $double = is_array($match) && isset($match[2]) && is_string($match[2]) ? $match[2] : '';
+            $names[] = $single !== '' ? $single : $double;
         }
     }
 

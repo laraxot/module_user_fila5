@@ -28,6 +28,7 @@ use PHPUnit\Framework\Assert;
  */
 uses(TestCase::class);
 
+/** @param  array<mixed>  $raw  claim grezzi del provider, come arrivano */
 function swarm11aeOauthUser(string $email, array $raw = [], string $id = 'provider-user-ae'): SocialiteTwoUser
 {
     $oauthUser = new SocialiteTwoUser;
@@ -72,8 +73,10 @@ test('provider duplicati canonici: ambiguo fail-closed, nessun accesso ne ruoli 
     $user = UserFactory::new()->createOne(['email' => 'utente@gestore.it']);
     app(SetDefaultRolesBySocialiteUserAction::class)->execute('microsoft', $user, $oauthUser);
 
-    Assert::assertFalse($user->fresh()->hasRole('operator'));
-    Assert::assertFalse($user->fresh()->hasRole('user'));
+    $fresh = $user->fresh();
+    Assert::assertInstanceOf(User::class, $fresh);
+    Assert::assertFalse($fresh->hasRole('operator'));
+    Assert::assertFalse($fresh->hasRole('user'));
 });
 
 test('role_mapping con bordi Unicode su chiave gruppo e valore ruolo viene letto (#121)', function (): void {

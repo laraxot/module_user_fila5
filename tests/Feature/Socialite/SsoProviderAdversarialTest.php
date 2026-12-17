@@ -28,6 +28,7 @@ use PHPUnit\Framework\Assert;
  */
 uses(TestCase::class);
 
+/** @param  array<mixed>  $raw  claim grezzi del provider, come arrivano */
 function adversarialOauthUser(string $email, array $raw = []): SocialiteTwoUser
 {
     $oauthUser = new SocialiteTwoUser;
@@ -310,7 +311,7 @@ test('whitelist scalare JSON in colonna chiude, non ammette tutti (quinto giro)'
     $provider->getConnection()->table('sso_providers')->where('id', $provider->getKey())->update(['domain_whitelist' => '"gestore.it"']);
 
     Assert::assertFalse(app(IsUserAllowedAction::class)->execute(adversarialOauthUser('utente@qualsiasi.example'), 'google'));
-    Assert::assertFalse(SsoProvider::query()->findOrFail($provider->getKey())->isAllowedDomain('utente@qualsiasi.example'));
+    Assert::assertFalse(SsoProvider::query()->findOrFail($provider->id)->isAllowedDomain('utente@qualsiasi.example'));
 });
 
 /*

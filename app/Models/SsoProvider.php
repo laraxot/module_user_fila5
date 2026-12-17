@@ -191,13 +191,23 @@ class SsoProvider extends BaseModel
                 ' ',
                 str_replace(['-', '_', '/'], ' ', mb_strtolower(self::canonicalConfigText($value))),
             ) ?? '', " \t\n\r\0\x0B.!;:");
-            if (in_array($normalized, ['true', '1', 'yes', 'on', 'enabled', 'attivo', 'attiva', 'abilitato', 'abilitata', 'si', 'sì'], true)) {
+            if (in_array($normalized, ['true', '1', 'yes', 'on', 'online', 'enabled', 'attivo', 'attiva', 'abilitato', 'abilitata', 'si', 'sì'], true)) {
                 return true;
             }
             // D99 #84: zero a parole e segnaposto (zero/null/none/
             // nessuno, n/a, 0%) sono lo stesso spento: prima cadevano
             // in "sconosciuto" e il chiamante poteva riaprire.
-            if (in_array($normalized, ['false', '0', '00', '0.0', 'no', 'off', 'off line', 'disabled', 'inactive', 'deactivated', 'blocked', 'closed', 'not enabled', 'not active', 'turned off', 'switched off', 'disabilitato', 'disabilitata', 'disabilitato a', 'disattivato', 'disattivata', 'disattivato a', 'non attivo', 'non attiva', 'non abilitato', 'non abilitata', 'spento', 'spenta', 'chiuso', 'chiusa', 'bloccato', 'bloccata', 'zero', 'null', 'none', 'nessuno', 'n a', '0%', ''], true)
+            // D120 #84: mai/vietato/non ancora attivo e segnaposto
+            // tbd/?/— idem; sospeso/revocato/inattivo erano spenti
+            // solo in whitelist, le due letture coincidono.
+            // D136 #84: pending/in attesa/bozza/archiviato/in pausa/
+            // non disponibile/fuori servizio idem, stessa lista.
+            // D152 #84: offline/standby/on hold/in revisione/non
+            // confermato e sinonimi idem; online e' l'acceso.
+            // D168 #84: fuori linea/in collaudo/in attesa di
+            // approvazione/not yet active e sinonimi idem, stessa
+            // lista in entrambe le letture.
+            if (in_array($normalized, ['false', '0', '00', '0.0', 'no', 'off', 'off line', 'disabled', 'inactive', 'deactivated', 'blocked', 'closed', 'not enabled', 'not active', 'turned off', 'switched off', 'disabilitato', 'disabilitata', 'disabilitato a', 'disattivato', 'disattivata', 'disattivato a', 'non attivo', 'non attiva', 'non abilitato', 'non abilitata', 'spento', 'spenta', 'chiuso', 'chiusa', 'bloccato', 'bloccata', 'zero', 'null', 'none', 'nessuno', 'n a', '0%', 'mai', 'never', 'vietato', 'vietata', 'proibito', 'proibita', 'negato', 'negata', 'denied', 'forbidden', 'not allowed', 'non ammesso', 'non ammessa', 'escluso', 'esclusa', 'excluded', 'rimosso', 'rimossa', 'removed', 'cancellato', 'cancellata', 'deleted', 'scaduto', 'scaduta', 'expired', 'non ancora attivo', 'non ancora attiva', 'non ancora abilitato', 'non ancora abilitata', 'da attivare', 'tbd', 't.b.d', 'da definire', 'da confermare', '?', '—', '–', 'n.d', 'nd', 'na', '***', 'pending', 'in attesa', 'da approvare', 'in approvazione', 'bozza', 'draft', 'archiviato', 'archiviata', 'archived', 'in pausa', 'paused', 'in sospeso', 'congelato', 'frozen', 'non disponibile', 'unavailable', 'fuori servizio', 'out of service', 'in manutenzione', 'under maintenance', 'non ancora', 'not yet', 'temporaneamente disattivato', 'offline', 'standby', 'stand by', 'in standby', 'in stand by', 'on hold', 'in hold', 'awaiting approval', 'in review', 'under review', 'in revisione', 'da verificare', 'non confermato', 'non confermata', 'unconfirmed', 'not confirmed', 'in lavorazione', 'work in progress', 'wip', 'coming soon', 'prossimamente', 'non pronto', 'non pronta', 'not ready', 'incompleto', 'incompleta', 'incomplete', 'in preparazione', 'todo', 'da fare', 'fuori linea', 'non in linea', 'down', 'disconnected', 'disconnesso', 'disconnessa', 'unreachable', 'non raggiungibile', 'in collaudo', 'in test', 'testing', 'in costruzione', 'under construction', 'awaiting activation', 'awaiting confirmation', 'pending activation', 'pending approval', 'pending review', 'in attesa di approvazione', 'in attesa di attivazione', 'in attesa di conferma', 'not yet active', 'not yet enabled', 'not yet activated', 'da abilitare', 'in attivazione', 'temporaneamente sospeso', 'temporaneamente sospesa', 'temporarily disabled', 'temporarily suspended', 'interrotto', 'interrotta', 'off.line', 'non.attivo', 'non.attiva', 'in.revisione', 'suspended', 'revoked', 'inattivo', 'inattiva', 'sospeso', 'sospesa', 'revocato', 'revocata', ''], true)
                 || self::isZeroNumericText($normalized)) {
                 return false;
             }
@@ -488,7 +498,11 @@ class SsoProvider extends BaseModel
                     // D99 #84: zero a parole e segnaposto (-, ...,
                     // normalizzati a vuoto) sono la voce spenta: prima
                     // la voce disattivata ammetteva ancora.
-                    'zero', 'null', 'none', 'nessuno', 'n a', '0%', ''],
+                    // D120 #84: mai/vietato/non ancora attivo e
+                    // segnaposto tbd/?/— sono la stessa voce spenta.
+                    // D136 #84: pending/in attesa/bozza e sinonimi
+                    // idem, come in booleanConfigValue.
+                    'zero', 'null', 'none', 'nessuno', 'n a', '0%', 'mai', 'never', 'vietato', 'vietata', 'proibito', 'proibita', 'negato', 'negata', 'denied', 'forbidden', 'not allowed', 'non ammesso', 'non ammessa', 'escluso', 'esclusa', 'excluded', 'rimosso', 'rimossa', 'removed', 'cancellato', 'cancellata', 'deleted', 'scaduto', 'scaduta', 'expired', 'non ancora attivo', 'non ancora attiva', 'non ancora abilitato', 'non ancora abilitata', 'da attivare', 'tbd', 't.b.d', 'da definire', 'da confermare', '?', '—', '–', 'n.d', 'nd', 'na', '***', 'pending', 'in attesa', 'da approvare', 'in approvazione', 'bozza', 'draft', 'archiviato', 'archiviata', 'archived', 'in pausa', 'paused', 'in sospeso', 'congelato', 'frozen', 'non disponibile', 'unavailable', 'fuori servizio', 'out of service', 'in manutenzione', 'under maintenance', 'non ancora', 'not yet', 'temporaneamente disattivato', 'offline', 'standby', 'stand by', 'in standby', 'in stand by', 'on hold', 'in hold', 'awaiting approval', 'in review', 'under review', 'in revisione', 'da verificare', 'non confermato', 'non confermata', 'unconfirmed', 'not confirmed', 'in lavorazione', 'work in progress', 'wip', 'coming soon', 'prossimamente', 'non pronto', 'non pronta', 'not ready', 'incompleto', 'incompleta', 'incomplete', 'in preparazione', 'todo', 'da fare', 'fuori linea', 'non in linea', 'down', 'disconnected', 'disconnesso', 'disconnessa', 'unreachable', 'non raggiungibile', 'in collaudo', 'in test', 'testing', 'in costruzione', 'under construction', 'awaiting activation', 'awaiting confirmation', 'pending activation', 'pending approval', 'pending review', 'in attesa di approvazione', 'in attesa di attivazione', 'in attesa di conferma', 'not yet active', 'not yet enabled', 'not yet activated', 'da abilitare', 'in attivazione', 'temporaneamente sospeso', 'temporaneamente sospesa', 'temporarily disabled', 'temporarily suspended', 'interrotto', 'interrotta', 'off.line', 'non.attivo', 'non.attiva', 'in.revisione', ''],
                 true
             ));
     }

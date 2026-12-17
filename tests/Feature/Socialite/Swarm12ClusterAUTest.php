@@ -29,6 +29,9 @@ use PHPUnit\Framework\Assert;
  */
 uses(TestCase::class);
 
+/**
+ * @param  array<mixed>  $raw  claim grezzi dell'IdP (anche da dataset)
+ */
 function swarm12auOauthUser(string $email, array $raw = [], string $id = 'provider-user-au'): SocialiteTwoUser
 {
     $oauthUser = new SocialiteTwoUser;
@@ -59,7 +62,7 @@ beforeEach(function (): void {
 
 test('email IdP con NBSP ai bordi rifiutata, nessun duplicato (#122/#84 unione AX)', function (): void {
     config(['socialite.domain_allowlist' => ['example.com'], 'socialite.registration' => true]);
-    $existing = UserFactory::new()->createOne(['email' => 'vittima-au@example.com']);
+    UserFactory::new()->createOne(['email' => 'vittima-au@example.com']);
     $oauthUser = swarm12auOauthUser("\u{00A0}Vittima-AU@Example.COM\u{00A0}", ['email_verified' => true]);
 
     swarm12auCallback($oauthUser);
@@ -150,7 +153,9 @@ test('ruolo minimo con bordi Unicode in config viene assegnato (#121)', function
         swarm12auOauthUser('minimo-au@gestore.it'),
     );
 
-    Assert::assertTrue($user->fresh()->hasRole('user'));
+    $fresh = $user->fresh();
+    Assert::assertNotNull($fresh);
+    Assert::assertTrue($fresh->hasRole('user'));
 });
 
 test('claim gruppi WS-Fed con bordi Unicode interroga role_mapping (#121)', function (): void {
@@ -170,5 +175,7 @@ test('claim gruppi WS-Fed con bordi Unicode interroga role_mapping (#121)', func
 
     app(SetDefaultRolesBySocialiteUserAction::class)->execute('microsoft', $user, $oauthUser);
 
-    Assert::assertTrue($user->fresh()->hasRole('operator'));
+    $fresh = $user->fresh();
+    Assert::assertNotNull($fresh);
+    Assert::assertTrue($fresh->hasRole('operator'));
 });

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Laravel\Socialite\Two\User as SocialiteTwoUser;
+use Modules\User\Actions\Socialite\RetrieveOauthUserAction;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\SocialiteUser;
 use Modules\User\Models\User;
@@ -20,6 +21,9 @@ use Modules\User\Tests\TestCase;
  */
 uses(TestCase::class);
 
+/**
+ * @param  array<mixed>  $raw  claim grezzi dell'IdP (anche da dataset)
+ */
 function swarm14cgOauthUser(string $email, array $raw = [], string $id = 'provider-user-cg'): SocialiteTwoUser
 {
     $oauthUser = new SocialiteTwoUser;
@@ -31,9 +35,9 @@ function swarm14cgOauthUser(string $email, array $raw = [], string $id = 'provid
 
 function swarm14cgCallback(SocialiteTwoUser $oauthUser): void
 {
-    $retrieve = Mockery::mock(Modules\User\Actions\Socialite\RetrieveOauthUserAction::class);
+    $retrieve = Mockery::mock(RetrieveOauthUserAction::class);
     $retrieve->shouldReceive('execute')->andReturn($oauthUser);
-    app()->instance(Modules\User\Actions\Socialite\RetrieveOauthUserAction::class, $retrieve);
+    app()->instance(RetrieveOauthUserAction::class, $retrieve);
 
     Pest\Laravel\get('/it/auth/login/google/callback?code=abc');
 }

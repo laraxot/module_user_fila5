@@ -15,6 +15,9 @@ use Modules\User\Events\InvalidState;
 use Modules\User\Models\SocialiteUser;
 use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
+use Webmozart\Assert\Assert;
+
+use function Safe\parse_url;
 
 /*
  * QA avversaria #122: open redirect e session fixation sul ritorno SSO.
@@ -166,6 +169,7 @@ test('state OAuth non valido o riusato torna null ed evento, mai utente', functi
     Socialite::shouldReceive('driver')->with('microsoft')->andReturn($driver);
 
     $dispatcher = Mockery::mock(Dispatcher::class);
+    Assert::isInstanceOf($dispatcher, Dispatcher::class);
     $dispatcher->shouldReceive('dispatch')->twice()
         ->with(Mockery::type(InvalidState::class));
 

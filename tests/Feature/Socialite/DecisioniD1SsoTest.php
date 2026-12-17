@@ -27,6 +27,7 @@ use PHPUnit\Framework\Assert;
  */
 uses(TestCase::class);
 
+/** @param  array<mixed>  $raw  claim grezzi dell'IdP */
 function d1OauthUser(string $email, array $raw = [], string $id = 'id-d1'): SocialiteTwoUser
 {
     $oauthUser = new SocialiteTwoUser;

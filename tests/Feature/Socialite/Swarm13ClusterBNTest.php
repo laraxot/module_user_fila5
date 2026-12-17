@@ -29,6 +29,9 @@ use PHPUnit\Framework\Assert;
  */
 uses(TestCase::class);
 
+/**
+ * @param  array<string, mixed>  $raw
+ */
 function swarm13bnOauthUser(string $email, array $raw = [], string $id = 'provider-user-bn'): SocialiteTwoUser
 {
     $oauthUser = new SocialiteTwoUser;
@@ -92,7 +95,9 @@ test('claim gruppi WS-Fed con slash finale interroga role_mapping (#121)', funct
 
     app(SetDefaultRolesBySocialiteUserAction::class)->execute('microsoft', $user, $oauthUser);
 
-    Assert::assertTrue($user->fresh()->hasRole('operator'));
+    $fresh = $user->fresh();
+    Assert::assertNotNull($fresh);
+    Assert::assertTrue($fresh->hasRole('operator'));
 });
 
 test('provider legacy in forma canonica ritrova il collegamento a registrazione chiusa (#122)', function (): void {

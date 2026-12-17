@@ -16,6 +16,7 @@ use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
 use Spatie\QueueableAction\QueueableAction;
 
+use function Safe\preg_match;
 use function Safe\preg_replace;
 
 /**
@@ -235,18 +236,49 @@ final class ProcessCallbackAction
                     // o suffisso dell'intera chiave con namespace.
                     $canonicalKey = self::foldClaimText(SsoProvider::canonicalConfigText($key));
                     $last = (string) substr(strrchr('/'.trim($canonicalKey, '/'), '/') ?: '', 1);
+                    // D128 (#122): chiave simbolo-leet (`em@il_ver!fied`)
+                    // e' lo stesso claim: i simboli che valgono una
+                    // lettera si ripiegano prima di compattare.
                     $compact = static fn (string $claim): string => preg_replace(
-                        '/[^a-z0-9]+/', '', mb_strtolower($claim)
+                        '/[^a-z0-9]+/', '', strtr(mb_strtolower($claim), ['@' => 'a', '$' => 's', '!' => '1', '|' => '1', '+' => 't'])
                     ) ?? '';
-                    $claims = ['emailverified', 'verifiedemail', 'isemailverified', 'emailisverified', 'xmsedov'];
-                    $compactLast = $compact($last);
-                    $compactFull = $compact($canonicalKey);
-                    $isClaim = in_array($compactLast, $claims, true);
-                    if (! $isClaim) {
+                    // D112 (#122): claim con suffisso flag/status/
+                    // state/value/result (`email_verified_flag`,
+                    // `emailVerifiedStatus`, `xms_edov_flag`), forma
+                    // verified_email_address e chiave leet
+                    // (`email_ver1fied`, `emai1_verified`) non
+                    // chiudevano. `email_verified_at` resta fuori:
+                    // il suo nullo e' legittimo, non una non-verifica.
+                    // D128 (#122): sinonimi confirmed/validated/
+                    // verification e suffissi bool/check/confirmation/
+                    // indicator dichiarano la stessa verifica.
+                    // D144 (#122): sinonimi verify/mail-confirmed dichiarano
+                    // la stessa verifica.
+                    // D160 (#122): sinonimi mail-is-verified/address e
+                    // suffissi code/type/level/claim dichiarano la
+                    // stessa verifica.
+                    $claims = ['emailverified', 'verifiedemail', 'isemailverified', 'emailisverified', 'verifiedemailaddress', 'emailaddressverified', 'xmsedov', 'emailconfirmed', 'emailconfirmation', 'emailvalidated', 'emailvalidation', 'emailverification', 'isverifiedemail', 'mailverified', 'verifiedmail', 'emailverify', 'verifyemail', 'mailconfirmed', 'mailvalidated', 'emailaddressconfirmed', 'ismailverified', 'mailisverified', 'verifiedmailaddress', 'mailaddressverified', 'emailaddressisverified'];
+                    $suffixes = ['', 'flag', 'status', 'state', 'value', 'result', 'bool', 'boolean', 'check', 'checked', 'confirmation', 'indicator', 'outcome', 'verdict', 'answer', 'response', 'decision', 'code', 'type', 'kind', 'mode', 'level', 'score', 'text', 'label', 'name', 'claim', 'assertion', 'attestation', 'proof', 'evidence', 'signal', 'marker', 'tag', 'field', 'property', 'attribute', 'info', 'data', 'detail', 'details', 'summary', 'report', 'record', 'entry', 'item', 'object', 'payload'];
+                    $isClaim = false;
+                    foreach (self::leetCompactVariants($compact($last)) as $variant) {
                         foreach ($claims as $claim) {
-                            if (str_ends_with($compactFull, $claim)) {
-                                $isClaim = true;
-                                break;
+                            foreach ($suffixes as $suffix) {
+                                if ($variant === $claim.$suffix) {
+                                    $isClaim = true;
+                                    break 3;
+                                }
+                            }
+                        }
+                    }
+                    if (! $isClaim) {
+                        foreach (self::leetCompactVariants($compact($canonicalKey)) as $variant) {
+                            foreach ($claims as $claim) {
+                                foreach ($suffixes as $suffix) {
+                                    if (str_ends_with($variant, $claim.$suffix)) {
+                                        $isClaim = true;
+                                        break 3;
+                                    }
+                                }
                             }
                         }
                     }
@@ -285,6 +317,102 @@ final class ProcessCallbackAction
             "\u{0274}" => 'n', "\u{1D0F}" => 'o', "\u{1D18}" => 'p', "\u{0280}" => 'r',
             "\u{1D1B}" => 't', "\u{1D1C}" => 'u', "\u{1D20}" => 'v', "\u{028F}" => 'y',
             "\u{1D22}" => 'z',
+            // D128 (#122): omoglifi restanti della stessa parola.
+            "\u{0455}" => 's', "\u{0458}" => 'j', "\u{04BB}" => 'h',
+            "\u{03BD}" => 'v', "\u{03C5}" => 'u',
+            // D144 (#122): omoglifi pieni georgiani/armeni/Cherokee/
+            // copti, stessa mappa di CanonicalSurveyCodeAction:
+            // chiave e valore (`f`+georgiano+`lse`) in quella forma
+            // non chiudevano.
+            "\u{13A0}" => 'd', "\u{13A1}" => 'r', "\u{13A2}" => 's', "\u{13A5}" => 'i',
+            "\u{13A6}" => 'u', "\u{13A9}" => 'y', "\u{13AA}" => 'g', "\u{13AC}" => 'e',
+            "\u{13AE}" => 'g', "\u{13B3}" => 'w', "\u{13B7}" => 'm', "\u{13BB}" => 'h',
+            "\u{13BE}" => 'o', "\u{13C0}" => 'g', "\u{13C2}" => 'h', "\u{13C3}" => 'l',
+            "\u{13C5}" => 's', "\u{13C6}" => 'd', "\u{13C7}" => 'z', "\u{13C9}" => 'v',
+            "\u{13CA}" => 'j', "\u{13CB}" => 'r', "\u{13CC}" => 'b', "\u{13CE}" => 'l',
+            "\u{13CF}" => 'l', "\u{13D2}" => 'r', "\u{13D4}" => 't', "\u{13D5}" => 'a',
+            "\u{13D9}" => 'v', "\u{13DA}" => 's', "\u{13DC}" => 'l', "\u{13DE}" => 'l',
+            "\u{13DF}" => 'c', "\u{13E0}" => 'g', "\u{13E6}" => 'k', "\u{13EB}" => 'l',
+            "\u{13EC}" => 'e', "\u{13EE}" => 'g', "\u{13F3}" => 'w', "\u{13F4}" => 'y',
+            "\u{AB70}" => 'd', "\u{AB71}" => 'r', "\u{AB72}" => 's', "\u{AB75}" => 'i',
+            "\u{AB76}" => 'u', "\u{AB79}" => 'y', "\u{AB7A}" => 'g', "\u{AB7C}" => 'e',
+            "\u{AB7E}" => 'g', "\u{AB83}" => 'w', "\u{AB87}" => 'm', "\u{AB8B}" => 'h',
+            "\u{AB8E}" => 'o', "\u{AB90}" => 'g', "\u{AB92}" => 'h', "\u{AB93}" => 'l',
+            "\u{AB95}" => 's', "\u{AB96}" => 'd', "\u{AB97}" => 'z', "\u{AB99}" => 'v',
+            "\u{AB9A}" => 'j', "\u{AB9B}" => 'r', "\u{AB9C}" => 'b', "\u{AB9E}" => 'l',
+            "\u{AB9F}" => 'l', "\u{ABA2}" => 'r', "\u{ABA4}" => 't', "\u{ABA5}" => 'a',
+            "\u{ABA9}" => 'v', "\u{ABAA}" => 's', "\u{ABAC}" => 'l', "\u{ABAE}" => 'l',
+            "\u{ABAF}" => 'c', "\u{ABB0}" => 'g', "\u{ABB6}" => 'k', "\u{ABBB}" => 'l',
+            "\u{ABBC}" => 'e', "\u{ABBE}" => 'g', "\u{ABC3}" => 'w', "\u{ABC4}" => 'y',
+            "\u{0561}" => 'a', "\u{0565}" => 'e', "\u{0566}" => 'z', "\u{0569}" => 't',
+            "\u{056B}" => 'i', "\u{056C}" => 'l', "\u{056D}" => 'x', "\u{056E}" => 'c',
+            "\u{056F}" => 'k', "\u{0570}" => 'h', "\u{0574}" => 'm', "\u{0576}" => 'n',
+            "\u{0578}" => 'n', "\u{057A}" => 'p', "\u{057D}" => 's', "\u{057E}" => 'v',
+            "\u{057F}" => 't', "\u{0580}" => 'r', "\u{0585}" => 'o', "\u{0586}" => 'f',
+            "\u{10D0}" => 'a', "\u{10D1}" => 'b', "\u{10D2}" => 'g', "\u{10D3}" => 'd',
+            "\u{10D4}" => 'e', "\u{10D5}" => 'v', "\u{10D6}" => 'z', "\u{10D7}" => 't',
+            "\u{10D8}" => 'i', "\u{10D9}" => 'k', "\u{10DA}" => 'l', "\u{10DB}" => 'm',
+            "\u{10DC}" => 'n', "\u{10DD}" => 'o', "\u{10DE}" => 'p', "\u{10E0}" => 'r',
+            "\u{10E1}" => 's', "\u{10E2}" => 't', "\u{10E3}" => 'u', "\u{10E4}" => 'p',
+            "\u{10E5}" => 'k', "\u{10E8}" => 'sh', "\u{10EA}" => 'c', "\u{10EC}" => 'ts',
+            "\u{10EE}" => 'x', "\u{10EF}" => 'j', "\u{10F0}" => 'h', "\u{10A0}" => 'a',
+            "\u{10A1}" => 'b', "\u{10A2}" => 'g', "\u{10A3}" => 'd', "\u{10A4}" => 'e',
+            "\u{10A5}" => 'v', "\u{10A6}" => 'z', "\u{10A7}" => 't', "\u{10A8}" => 'i',
+            "\u{10A9}" => 'k', "\u{10AA}" => 'l', "\u{10AB}" => 'm', "\u{10AC}" => 'n',
+            "\u{10AD}" => 'o', "\u{10AE}" => 'p', "\u{10B0}" => 'r', "\u{10B1}" => 's',
+            "\u{10B2}" => 't', "\u{10B3}" => 'u', "\u{10B4}" => 'p', "\u{10B5}" => 'k',
+            "\u{10B8}" => 'sh', "\u{10BA}" => 'c', "\u{10BC}" => 'ts', "\u{10BE}" => 'x',
+            "\u{10BF}" => 'j', "\u{10C0}" => 'h', "\u{1C90}" => 'a', "\u{1C91}" => 'b',
+            "\u{1C92}" => 'g', "\u{1C93}" => 'd', "\u{1C94}" => 'e', "\u{1C95}" => 'v',
+            "\u{1C96}" => 'z', "\u{1C97}" => 't', "\u{1C98}" => 'i', "\u{1C99}" => 'k',
+            "\u{1C9A}" => 'l', "\u{1C9B}" => 'm', "\u{1C9C}" => 'n', "\u{1C9D}" => 'o',
+            "\u{1C9E}" => 'p', "\u{1CA0}" => 'r', "\u{1CA1}" => 's', "\u{1CA2}" => 't',
+            "\u{1CA3}" => 'u', "\u{1CA4}" => 'p', "\u{1CA5}" => 'k', "\u{1CA8}" => 'sh',
+            "\u{1CAA}" => 'c', "\u{1CAC}" => 'ts', "\u{1CAE}" => 'x', "\u{1CAF}" => 'j',
+            "\u{1CB0}" => 'h', "\u{2C81}" => 'a', "\u{2C83}" => 'b', "\u{2C89}" => 'e',
+            "\u{2C8F}" => 'h', "\u{2C93}" => 'i', "\u{2C95}" => 'k', "\u{2C99}" => 'm',
+            "\u{2C9B}" => 'n', "\u{2C9F}" => 'o', "\u{2CA3}" => 'p', "\u{2CA5}" => 'c',
+            "\u{2CA7}" => 't', "\u{2CA9}" => 'u', "\u{2CAD}" => 'x', "\u{2CB1}" => 'w',
+            "\u{0251}" => 'a',
+            "\u{0531}" => 'a', "\u{0535}" => 'e', "\u{0536}" => 'z', "\u{0539}" => 't',
+            "\u{053B}" => 'i', "\u{053C}" => 'l', "\u{053D}" => 'x', "\u{053E}" => 'c',
+            "\u{053F}" => 'k', "\u{0540}" => 'h', "\u{0544}" => 'm', "\u{0546}" => 'n',
+            "\u{0548}" => 'n', "\u{054A}" => 'p', "\u{054D}" => 's', "\u{054E}" => 'v',
+            "\u{054F}" => 't', "\u{0550}" => 'r', "\u{0555}" => 'o', "\u{0556}" => 'f',
+            "\u{2C80}" => 'a', "\u{2C82}" => 'b', "\u{2C88}" => 'e', "\u{2C8E}" => 'h',
+            "\u{2C92}" => 'i', "\u{2C94}" => 'k', "\u{2C98}" => 'm', "\u{2C9A}" => 'n',
+            "\u{2C9E}" => 'o', "\u{2CA2}" => 'p', "\u{2CA4}" => 'c', "\u{2CA6}" => 't',
+            "\u{2CA8}" => 'u', "\u{2CAC}" => 'x', "\u{2CB0}" => 'w',
+            // D160 (#122): omoglifi IPA e latini con tratto: chiave
+            // (`email_v`+epsilon+`rified`) e valore (`fals`+epsilon,
+            // `n`+omega) in quella forma non chiudevano.
+            "\u{025B}" => 'e', "\u{0254}" => 'o', "\u{0259}" => 'e', "\u{0258}" => 'e', "\u{0275}" => 'o',
+            "\u{026A}" => 'i', "\u{028A}" => 'u', "\u{028F}" => 'y', "\u{028C}" => 'v', "\u{0263}" => 'y',
+            "\u{029D}" => 'j', "\u{0269}" => 'i', "\u{026B}" => 'l', "\u{0271}" => 'm', "\u{0273}" => 'n',
+            "\u{0279}" => 'r', "\u{0282}" => 's', "\u{0283}" => 's', "\u{0288}" => 't', "\u{0289}" => 'u',
+            "\u{028D}" => 'w', "\u{0292}" => 'z', "\u{0250}" => 'a', "\u{0252}" => 'a', "\u{0253}" => 'b',
+            "\u{0255}" => 'c', "\u{0256}" => 'd', "\u{0257}" => 'd', "\u{025A}" => 'e', "\u{025C}" => 'e',
+            "\u{025D}" => 'e', "\u{025E}" => 'e', "\u{025F}" => 'j', "\u{0260}" => 'g', "\u{0261}" => 'g',
+            "\u{0264}" => 'o', "\u{0265}" => 'h', "\u{0266}" => 'h', "\u{0267}" => 'h', "\u{0268}" => 'i',
+            "\u{026C}" => 'l', "\u{026D}" => 'l', "\u{026E}" => 'l', "\u{026F}" => 'u', "\u{0270}" => 'm',
+            "\u{0272}" => 'n', "\u{0274}" => 'n', "\u{0277}" => 'o', "\u{0278}" => 'p', "\u{027A}" => 'r',
+            "\u{027B}" => 'r', "\u{027C}" => 'r', "\u{027D}" => 'r', "\u{027E}" => 'r', "\u{027F}" => 'r',
+            "\u{0280}" => 'r', "\u{0281}" => 'r', "\u{0284}" => 'j', "\u{0285}" => 'l', "\u{0286}" => 's',
+            "\u{0287}" => 't', "\u{028B}" => 'v', "\u{028E}" => 'y', "\u{0290}" => 'z', "\u{0291}" => 'z',
+            "\u{0293}" => 'z', "\u{0297}" => 'c', "\u{0298}" => 'o', "\u{0299}" => 'b', "\u{029A}" => 'e',
+            "\u{029B}" => 'g', "\u{029C}" => 'h', "\u{029E}" => 'k', "\u{029F}" => 'l', "\u{02A0}" => 'q',
+            "\u{00F8}" => 'o', "\u{00D8}" => 'o', "\u{0142}" => 'l', "\u{0141}" => 'l', "\u{0111}" => 'd',
+            "\u{0110}" => 'd', "\u{0127}" => 'h', "\u{0126}" => 'h', "\u{0167}" => 't', "\u{0166}" => 't',
+            "\u{014B}" => 'n', "\u{014A}" => 'n', "\u{0192}" => 'f', "\u{00E6}" => 'ae', "\u{00C6}" => 'ae',
+            "\u{0153}" => 'oe', "\u{0152}" => 'oe', "\u{00DF}" => 'ss', "\u{00F0}" => 'd', "\u{00D0}" => 'd',
+            "\u{00FE}" => 'p', "\u{00DE}" => 'p', "\u{024D}" => 'r', "\u{0180}" => 'b', "\u{0188}" => 'c',
+            "\u{018C}" => 'd', "\u{0197}" => 'i', "\u{019A}" => 'l', "\u{019E}" => 'n', "\u{019F}" => 'o',
+            "\u{01A5}" => 'p', "\u{01A6}" => 'r', "\u{01A8}" => 's', "\u{01AB}" => 't', "\u{01AD}" => 't',
+            "\u{01AE}" => 't', "\u{01B2}" => 'v', "\u{01B4}" => 'y', "\u{01B6}" => 'z', "\u{01B7}" => 'z',
+            "\u{01B9}" => 'z', "\u{01BA}" => 'z', "\u{01BD}" => 's', "\u{01BE}" => 's', "\u{01BF}" => 'w',
+            "\u{0240}" => 'z', "\u{0183}" => 'b', "\u{0184}" => 'u', "\u{0185}" => 'v', "\u{0186}" => 'e',
+            "\u{0187}" => 'e', "\u{0189}" => 'j', "\u{018A}" => 'q', "\u{018B}" => 'q', "\u{024E}" => 'y',
+            "\u{024F}" => 'y', "\u{00A2}" => 'c', "\u{20AC}" => 'e',
         ]);
 
         // NFKC compone l'accento sulla lettera: si decompone prima
@@ -297,6 +425,22 @@ final class ProcessCallbackAction
         return preg_replace('/\p{Mn}+/u', '', $value) ?? $value;
     }
 
+    /**
+     * Varianti leet di una chiave claim compatta (D112 #122): cifre
+     * inequivocabili ripiegate a lettera, l'1 sia i sia l.
+     *
+     * @return list<string>
+     */
+    private static function leetCompactVariants(string $compact): array
+    {
+        $folded = strtr($compact, ['0' => 'o', '3' => 'e', '4' => 'a', '5' => 's', '7' => 't', '8' => 'b']);
+        if (! str_contains($folded, '1')) {
+            return [$folded];
+        }
+
+        return [str_replace('1', 'i', $folded), str_replace('1', 'l', $folded)];
+    }
+
     /** Un claim di verifica dichiara falso, in qualunque serializzazione. */
     private static function claimDeclaresUnverified(mixed $verified): bool
     {
@@ -307,19 +451,27 @@ final class ProcessCallbackAction
             return true;
         }
         if ($verified instanceof \Traversable) {
+            // D112 (#122): contenitore vuoto esplicito non e' claim
+            // assente, come il null di D89: nessuna verifica dichiarata.
+            $seen = false;
             foreach ($verified as $item) {
+                $seen = true;
                 if (self::claimDeclaresUnverified($item)) {
                     return true;
                 }
             }
 
-            return false;
+            return ! $seen;
         }
         if (is_array($verified) || is_object($verified)) {
             if ($verified instanceof \Stringable) {
                 $verified = (string) $verified;
             } else {
-                foreach (is_object($verified) ? get_object_vars($verified) : $verified as $item) {
+                $items = is_object($verified) ? get_object_vars($verified) : $verified;
+                if ($items === []) {
+                    return true;
+                }
+                foreach ($items as $item) {
                     if (self::claimDeclaresUnverified($item)) {
                         return true;
                     }
@@ -340,19 +492,75 @@ final class ProcessCallbackAction
         // D89 (#122): anche quotato o in parentesi (`"false"`,
         // `(false)`, `(0)`), zero con piu' o esponente non nullo
         // (`+0`, `0e5`) e separatori ripetuti (`non__verificata`).
-        $lower = trim(
+        // D112 (#122): virgolette tipografiche e virgola finale
+        // (`"false"` con virgolette curve, `false,`) e valore vuoto
+        // o di soli spazi esplicito dichiarano la stessa non-verifica.
+        // Trim Unicode, non a byte: trim() con virgolette curve in
+        // charlist mangiava i byte condivisi di altri simboli (la
+        // croce U+2717 diventava un byte solo e non si riconosceva).
+        $lower = preg_replace(
+            '/\A[\s.!;:,.\x22\x27()\[\]{}<>\x{00AB}\x{00BB}\x{201C}\x{201D}\x{2018}\x{2019}?*_`~|\/\\\\+=#$\x{2013}\x{2014}\x{2026}-]+|[\s.!;:,.\x22\x27()\[\]{}<>\x{00AB}\x{00BB}\x{201C}\x{201D}\x{2018}\x{2019}?*_`~|\/\\\\+=#$\x{2013}\x{2014}\x{2026}-]+\z/u',
+            '',
             mb_strtolower(self::foldClaimText(SsoProvider::canonicalConfigText($verified))),
-            " \t\n\r.!;:\"'()[]{}<>"
-        );
-        if (preg_match('/\A[+-]?(?:0+(?:[.,]0*)?|[.,]0+)(?:e[+-]?\d+)?\z/', $lower) === 1) {
+        ) ?? '';
+        if ($lower === '') {
             return true;
         }
+        if (preg_match('/\A[+-]?(?:0+(?:[.,]0*)?|[.,]0+)(?:e[+-]?\d+)?\s*%?\z/', $lower) === 1
+            // D128 (#122): zero esadecimale/binario/ottale (`0x0`).
+            || preg_match('/\A[+-]?0[xb o]0+\z/', str_replace(' ', '', $lower)) === 1) {
+            return true;
+        }
+        if (in_array($lower, ["\u{2717}", "\u{2718}", "\u{274C}", "\u{26D4}", "\u{2715}", "\u{00D7}", "\u{2716}", "\u{1F6AB}", "\u{1F44E}", 'x'], true)) {
+            return true;
+        }
+        // Forma leet del falso (`fals3`, `fa1se`, `n0` gia' zero/no).
+        $lower = strtr($lower, ['0' => 'o', '1' => 'l', '3' => 'e', '4' => 'a', '5' => 's', '7' => 't', '8' => 'b', '@' => 'a']);
         $normalized = preg_replace('/[-_\/\s]+/', '_', $lower) ?? $lower;
-
-        return in_array($normalized, [
+        if (in_array($normalized, [
             'false', 'falso', 'falsa', 'no', 'off', 'disabled', 'unverified',
             'not_verified', 'un_verified', 'non_verificata', 'non_verificato',
             'zero', 'null', 'none', 'nil', 'undefined', 'unknown', 'pending',
+            'f', 'n',
+            // D128 (#122): stessa non-verifica con altre parole o
+            // segnaposto esplicito (`n/a`, `-` gia' vuoto sopra).
+            'unconfirmed', 'not_confirmed', 'not_yet_verified',
+            'pending_verification', 'awaiting_verification', 'invalid',
+            'not_valid', 'rejected', 'denied', 'failed', 'missing',
+            'absent', 'unavailable', 'not_available', 'never', 'na', 'n_a',
+            // D144 (#122): stessa non-verifica in attesa di verifica.
+            'da_verificare', 'to_be_verified', 'verification_pending',
+            'confirmation_pending', 'awaiting_confirmation',
+            'unvalidated', 'not_validated', 'in_attesa', 'nope',
+            'negative', 'da_confermare', 'to_be_confirmed',
+            // D160 (#122): stessa non-verifica in attesa/richiesta/
+            // scaduta/incompleta, in italiano e inglese.
+            'awaiting', 'waiting', 'waiting_verification',
+            'verification_waiting', 'verification_required',
+            'confirmation_required', 'in_verifica',
+            'verifica_in_corso', 'verification_in_progress',
+            'in_progress', 'expired', 'revoked', 'suspended',
+            'blocked', 'locked', 'inactive', 'deactivated',
+            'unactivated', 'not_activated', 'activation_pending',
+            'incomplete', 'partial', 'partially_verified', 'nah',
+        ], true)) {
+            return true;
+        }
+        // D112 (#122): non verificata incollata senza separatore
+        // (`notverified`, `nonverificata`) e' la stessa dichiarazione.
+        $glued = preg_replace('/[^a-z0-9]+/', '', $normalized) ?? '';
+
+        return in_array($glued, [
+            'notverified', 'nonverificata', 'nonverificato',
+            'unverifiedemail', 'emailunverified', 'isfalse', 'nottrue',
+            'notyetverified', 'pendingverification',
+            'awaitingverification', 'emailnotverified', 'notconfirmed',
+            'daverificare', 'tobeverified', 'verificationpending',
+            // D160 (#122): stessa attesa incollata senza separatore.
+            'confirmationpending', 'awaitingconfirmation',
+            'pendingconfirmation', 'verificationrequired',
+            'confirmationrequired', 'inattesa', 'daconfermare',
+            'tobeconfirmed', 'notvalidated',
         ], true);
     }
 }
