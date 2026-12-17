@@ -6,7 +6,6 @@ namespace Modules\User\Actions\Socialite;
 
 use Illuminate\Database\Eloquent\Collection;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
-use Modules\User\Actions\Socialite\Utils\EmailDomainAnalyzer;
 use Modules\User\Models\Role;
 use Modules\User\Models\SsoProvider;
 use Modules\Xot\Contracts\UserContract;
@@ -27,16 +26,11 @@ class SetDefaultRolesBySocialiteUserAction
 
     public function execute(string $provider, UserContract $userModel, SocialiteUserContract $oauthUser): void
     {
-        $domainAnalyzer = app(EmailDomainAnalyzer::class, [
-            'ssoProvider' => $provider,
-        ]);
         /** @var Guard $permissionGuard */
         $permissionGuard = app(Guard::class);
         $xotData = XotData::make();
 
         $defaultUserGuard = $permissionGuard->getDefaultName($xotData->getUserClass());
-
-        $domainAnalyzer->setUser($oauthUser);
 
         // Identita' malformata: nessun ruolo, nemmeno il minimo. Il cancello
         // (IsUserAllowedAction) la rifiuta gia', ma questa Action e' chiamata
@@ -47,11 +41,13 @@ class SetDefaultRolesBySocialiteUserAction
             return;
         }
 
-        // Fail-closed opt-in coerente col cancello: se l'host richiede una
-        // allowlist e non ce n'e' nessuna (config e tabella vuote o tabella
-        // irraggiungibile), nessun ruolo invece del minimo.
-        if ((bool) config('socialite.require_domain_allowlist', false)
-            && app(GetDomainAllowListAction::class)->execute($provider) === []) {
+        // Fail-closed coerente col cancello: allowlist richiesta e assente
+        // (opt-in), oppure scritta ma senza domini validi/attivi, =
+        // nessun ruolo invece del minimo (#121, quarto giro).
+        $allowList = app(GetDomainAllowListAction::class);
+        if ($allowList->execute($provider) === []
+            && (SsoProvider::booleanConfigValue(config('socialite.require_domain_allowlist'), false, true)
+                || $allowList->hasConfiguredAllowList($provider))) {
             return;
         }
 
@@ -60,19 +56,17 @@ class SetDefaultRolesBySocialiteUserAction
             return;
         }
 
-        // Tabella sso_providers prima della config legacy (module_quaeris_fila5#121): la
-        // configurazione per gestore sta in tabella (REQ-03), `services.<provider>.email_domains`
-        // e' solo un ripiego per gli host che la popolano ancora e non deve scavalcare la mappa
-        // del gestore. `null` = provider in tabella con whitelist esplicita che esclude il
-        // dominio: nessun ruolo, nemmeno il minimo, altrimenti la whitelist deciderebbe chi
-        // entra ma il ripiego darebbe comunque accesso ai pannelli.
+        // Decisione D18 (module_quaeris_fila5#121, delega Marco): la tabella
+        // sso_providers e' l'UNICA fonte per-gestore (REQ-03); la chiave
+        // legacy dei domini email in config/services e' rimossa dal flusso
+        // ruoli, non riempita: due fonti per la stessa mappa divergono.
+        // Chi la popolava migra whitelist/mappa in tabella; senza riga vale
+        // il ruolo minimo sotto, mai ruoli da config. `null` = provider in
+        // tabella con whitelist esplicita che esclude il dominio: nessun
+        // ruolo, nemmeno il minimo.
         $defaultRoleNames = $this->roleNamesFromSsoProviderTable($provider, $oauthUser);
         if ($defaultRoleNames === null) {
             return;
-        }
-
-        if ($defaultRoleNames === []) {
-            $defaultRoleNames = $this->roleNamesFromLegacyConfig($provider, $domainAnalyzer);
         }
 
         // Ruolo minimo documentato invece di zero ruoli (senza ruoli `canAccessPanel()` rifiuta).
@@ -82,6 +76,10 @@ class SetDefaultRolesBySocialiteUserAction
         // esistere: il namespace `user.` di Xot e' `user.<file>.<chiave>`, e `permission.php`
         // e' quello di spatie. Il ripiego era la stringa nel terzo argomento, non configurabile.
         $fallback = config('socialite.default_role');
+        // Bordi Unicode da copia/incolla in config: ` user ` con NBSP
+        // non e' un nome ruolo e l'utente restava con zero ruoli
+        // (#121, dodicesimo giro), come gia' per role_mapping.
+        $fallback = is_string($fallback) ? SsoProvider::canonicalConfigText($fallback) : $fallback;
         $fallbackRoleNames = is_string($fallback) && $fallback !== '' ? [$fallback] : [];
 
         if ($defaultRoleNames === []) {
@@ -107,13 +105,11 @@ class SetDefaultRolesBySocialiteUserAction
             // resta il ruolo minimo, non zero ruoli. La whitelist esplicita che esclude
             // il dominio e' gia' uscita sopra, quindi qui il ripiego non scavalca niente.
             $fallback = config('socialite.default_role');
+            $fallback = is_string($fallback) ? SsoProvider::canonicalConfigText($fallback) : $fallback;
             if (! is_string($fallback) || $fallback === '' || in_array($fallback, $defaultRoleNames, true)) {
                 return;
             }
-            $rolesToSet = Role::query()
-                ->where('name', $fallback)
-                ->where('guard_name', '=', $defaultUserGuard)
-                ->get();
+            $rolesToSet = $this->existingRoles([$fallback], $defaultUserGuard);
             if ($rolesToSet->isEmpty()) {
                 return;
             }
@@ -123,10 +119,62 @@ class SetDefaultRolesBySocialiteUserAction
     }
 
     /**
+     * I nomi di claim che portano gruppi o ruoli dell'IdP, confrontati
+     * sull'ultimo segmento della chiave e in minuscolo, cosi' valgono sia la
+     * forma nuda (`groups`, OIDC) sia quella con namespace
+     * (`https://host/groups` di Auth0, `http://schemas.microsoft.com/...` di
+     * Entra ID e ADFS).
+     *
+     * `role` al singolare non e' un sinonimo di comodo: e' il claim SAML di
+     * Microsoft Entra ID,
+     * `http://schemas.microsoft.com/ws/2008/06/identity/claims/role`
+     * (SAML token claims reference), ed e' **dove finiscono i gruppi** quando
+     * il gestore spunta «Emit groups as role claims» nella configurazione SSO
+     * dell'applicazione. Senza questa voce i gruppi di un tenant Entra
+     * configurato cosi' non venivano letti affatto: `role_mapping` non veniva
+     * mai interrogato sui gruppi e ogni utente del dominio ricadeva sulla
+     * mappa per dominio o sul ruolo minimo, cioe' lo stesso esito che #121
+     * aveva chiuso per la tabella (#84, #121).
+     *
+     * @var list<string>
+     */
+    private const array GROUP_CLAIM_NAMES = ['groups', 'roles', 'role'];
+
+    /**
+     * Gruppi dai claim grezzi dell'IdP: le chiavi di `GROUP_CLAIM_NAMES`
+     * (OIDC/SAML via Socialite), nude o con namespace. Valore lista oppure
+     * stringa separata da virgola/spazio. Claim assente o di tipo inatteso =
+     * nessun gruppo, senza eccezioni nel callback.
+     *
+     * Nota sul tetto dei gruppi di Entra ID: oltre il limite il claim `groups`
+     * non viene emesso e al suo posto arriva l'indicatore di overage
+     * `http://schemas.microsoft.com/claims/groups.link`, il cui ultimo segmento
+     * (`groups.link`) **non** e' fra i nomi sopra, quindi un URL non diventa mai
+     * un nome di gruppo. In quel caso i gruppi qui risultano assenti e si
+     * ricade sulla mappa per dominio: il tetto va evitato in configurazione
+     * (gruppi assegnati all'applicazione), non indovinato qui.
+
+     * Claim gruppi in forma URI che l'ultimo segmento non copre: Entra ID
+     * con «Emit groups as role claims» emette i gruppi nel claim SAML
+     * `.../identity/claims/role` (singolare), e il claim gruppi WS-Fed e'
+     * `http://schemas.xmlsoap.org/claims/Group`. Senza, role_mapping non
+     * veniva mai interrogato sui gruppi di quel gestore (#121).
+     *
+     * @var list<string>
+     */
+    private const array GROUP_CLAIM_URIS = [
+        'http://schemas.microsoft.com/ws/2008/06/identity/claims/role',
+        'http://schemas.xmlsoap.org/claims/group',
+    ];
+
+    /**
      * Gruppi dai claim grezzi dell'IdP: `groups`/`roles` (OIDC/SAML via
-     * Socialite) e varianti con namespace Auth0 (`https://host/groups`).
-     * Valore lista oppure stringa separata da virgola/spazio. Claim assente
-     * o di tipo inatteso = nessun gruppo, senza eccezioni nel callback.
+     * Socialite), varianti con namespace Auth0 (`https://host/groups`) e
+     * gli URI Entra/WS-Fed sopra. Valore lista oppure stringa separata da
+     * virgola/punto e virgola: lo spazio no, un nome di gruppo puo'
+     * contenerlo e spezzarlo potrebbe far combaciare un gruppo mappato
+     * dentro un nome piu' lungo. Claim assente o di tipo inatteso (array
+     * annidati, numeri, booleani) = nessun gruppo, senza eccezioni.
      *
      * @return list<string>
      */
@@ -145,14 +193,30 @@ class SetDefaultRolesBySocialiteUserAction
             if (! is_string($key)) {
                 continue;
             }
-            $claim = mb_strtolower((string) substr(strrchr('/'.$key, '/') ?: '', 1));
-            if (! in_array($claim, ['groups', 'roles'], true)) {
+            // Chiave spaziata o con slash finale: stesso claim, come per
+            // `email_verified` (#121/#122, sesto giro). Bordi Unicode e
+            // forma fullwidth compresi (undicesimo giro).
+            $claim = mb_strtolower(SsoProvider::canonicalConfigText(
+                (string) substr(strrchr('/'.trim(SsoProvider::canonicalConfigText($key), '/'), '/') ?: '', 1)
+            ));
+            // Tre vie, e servono tutte e tre. L'ultimo segmento prende `groups`/`roles` nudi e con
+            // qualunque prefisso (Auth0, `https://host/groups`). Il singolare `role` sta li' accanto
+            // perche' Entra ID emette `.../identity/claims/role` con «Emit groups as role claims» e
+            // ogni IdP usa il proprio prefisso: un elenco di URI copre solo quelli gia' visti. Gli
+            // URI espliciti restano per le forme che l'ultimo segmento non prende, come
+            // `http://schemas.xmlsoap.org/claims/group`, singolare e senza plurale corrispondente.
+            // URI con slash finale (`.../claims/group/`): stesso claim
+            // WS-Fed, l'ultimo segmento da solo non lo copre e i gruppi
+            // non interrogavano role_mapping (#121, tredicesimo giro).
+            $claimUri = rtrim(mb_strtolower(SsoProvider::canonicalConfigText($key)), '/');
+            if (! in_array($claim, self::GROUP_CLAIM_NAMES, true)
+                && ! in_array($claimUri, self::GROUP_CLAIM_URIS, true)) {
                 continue;
             }
-            $items = is_array($value) ? $value : (is_string($value) ? preg_split('/[\s,]+/', $value) : []);
+            $items = is_array($value) ? $value : (is_string($value) ? preg_split('/[,;]+/', $value) : []);
             foreach ($items ?: [] as $item) {
-                if (is_string($item) && trim($item) !== '') {
-                    $groups[] = trim($item);
+                if (is_string($item) && SsoProvider::canonicalConfigText($item) !== '') {
+                    $groups[] = SsoProvider::canonicalConfigText($item);
                 }
             }
         }
@@ -161,12 +225,15 @@ class SetDefaultRolesBySocialiteUserAction
     }
 
     /**
+     * L'unica porta dei ruoli assegnati al login. Mai `super-admin`, acceso o spento: la mappa la scrive
+     * anche chi amministra gli utenti, e il super-admin lo assegna solo un super-admin (#104).
+     *
      * @param  list<string>  $roleNames
      * @return Collection<int, Role>
      */
     private function existingRoles(array $roleNames, string $guard): Collection
     {
-        return Role::query()
+        return Role::restrictAssignableBy(Role::query(), null)
             // Role names are identifiers, not LIKE patterns: configuration must not broaden access.
             ->whereIn('name', array_values(array_filter(
                 $roleNames,
@@ -174,29 +241,6 @@ class SetDefaultRolesBySocialiteUserAction
             )))
             ->where('guard_name', '=', $guard)
             ->get();
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function roleNamesFromLegacyConfig(string $provider, EmailDomainAnalyzer $domainAnalyzer): array
-    {
-        if ($domainAnalyzer->hasUnrecognizedDomain()) {
-            return [];
-        }
-
-        $raw = $domainAnalyzer->hasFirstPartyDomain()
-            ? config(sprintf('services.%s.email_domains.first_party.role_names_search', $provider))
-            : config(sprintf('services.%s.email_domains.client.role_names_search', $provider));
-
-        if (! is_array($raw)) {
-            return [];
-        }
-
-        return array_values(array_filter(
-            $raw,
-            static fn (mixed $n): bool => is_string($n) && $n !== ''
-        ));
     }
 
     /**
@@ -212,15 +256,20 @@ class SetDefaultRolesBySocialiteUserAction
     private function roleNamesFromSsoProviderTable(string $provider, SocialiteUserContract $oauthUser): ?array
     {
         try {
-            $sso = SsoProvider::query()
-                ->where('is_active', true)
-                ->where('name', $provider)
-                ->first();
+            // Lookup canonico in PHP come il cancello (ottavo giro #84):
+            // la stessa riga legacy deve dare whitelist e ruoli insieme.
+            $providers = SsoProvider::activeForProvider($provider);
+            if ($providers->count() > 1) {
+                // Provider ambiguo (undicesimo giro #84): mai i ruoli
+                // della prima riga in ordine indefinito, nemmeno il
+                // minimo. Stesso fail-closed del cancello.
+                return null;
+            }
         } catch (\Throwable) {
             return [];
         }
 
-        if (! $sso instanceof SsoProvider) {
+        if ($providers->isEmpty()) {
             return [];
         }
 
@@ -229,7 +278,15 @@ class SetDefaultRolesBySocialiteUserAction
             return [];
         }
 
-        if (! $sso->isAllowedDomain($email)) {
+        // Righe duplicate a meno di forma canonica del nome (legacy con
+        // NBSP/fullwidth, unique DB non le vede uguali): il cancello unisce
+        // le whitelist, i ruoli devono venire dalla riga che ammette il
+        // dominio, non dalla prima in ordine di tabella, altrimenti un
+        // utente ammesso restava senza ruoli (#121, undicesimo giro).
+        $sso = $providers->first(
+            static fn (SsoProvider $row): bool => $row->isAllowedDomain($email)
+        );
+        if (! $sso instanceof SsoProvider) {
             return null;
         }
 

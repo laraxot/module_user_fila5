@@ -19,7 +19,7 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
  * Resource sparisce da navigazione e ricerca globale, e non c'e' una seconda schermata che si
  * discosta dalla prima. Le classi restano nel modulo perche' sono superficie condivisa (ADR
  * `Quaeris/docs/adr/module-shared-surface-no-orphan-delete.md`): la cancellazione e' una story
- * a parte, dopo il periodo di grazia. Vedi `docs/bmad/stories/180-sso-mapping-per-dominio-e-resource-duplicata.story.md`.
+ * a parte, dopo il periodo di grazia. Vedi `docs/stories/0335-sso-mapping-per-dominio-e-resource-duplicata.story.md`.
  *
  * @deprecated usare `Modules\User\Filament\Clusters\Socialite\Resources\SsoProviderResource`
  */

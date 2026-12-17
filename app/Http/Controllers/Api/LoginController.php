@@ -7,10 +7,12 @@ declare(strict_types=1);
 
 namespace Modules\User\Http\Controllers\Api;
 
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Http\Controllers\XotBaseController;
 use Webmozart\Assert\Assert;
 
@@ -32,6 +34,19 @@ class LoginController extends XotBaseController
             Assert::notNull($user = Auth::user(), '['.__LINE__.']['.class_basename($this).']');
 
             Assert::isInstanceOf($user, UserContract::class, '['.__LINE__.']['.class_basename($this).']');
+
+            // MFA obbligatoria (art. 6/8.1 Norme Tecniche, laraxot/module_quaeris_fila5#84):
+            // la sola password non emette token. Chi ha un fattore attivo, o sta in un dominio
+            // dove la MFA e' richiesta e non l'ha ancora configurata, passa dalla challenge
+            // del pannello: un token personale qui salterebbe il secondo fattore e aprirebbe
+            // le rotte auth:api. Fail-closed finche' non esiste una challenge MFA via API.
+            $mfaEnrolled = $user instanceof HasAppAuthentication
+                && filled($user->getAppAuthenticationSecret());
+            if ($mfaEnrolled || XotData::make()->multi_factor_authentication->isRequired()) {
+                Auth::logout();
+
+                return $this->sendError('Multi-factor authentication required.', ['error' => 'mfa_required'], 403);
+            }
 
             $success = [];
             $success['token'] = $user->createToken('MyApp')->accessToken;

@@ -52,10 +52,13 @@ final class GetLoginStatsAction
         $last30 = $today->subDays(29);
 
         /*
-         * Convert local date boundaries to UTC.
-         * Assumes database timestamps are stored in UTC.
+         * I confini si confrontano nella stessa scala naive della colonna:
+         * i timestamp sono scritti con `now()` nel fuso di monitoraggio
+         * (di difetto quello applicativo), quindi convertirli in UTC li
+         * spostava rispetto alle righe e «oggi» perdeva le prime ore del
+         * giorno locale (quarto giro, module_quaeris_fila5#165).
          */
-        $utc = static fn (CarbonImmutable $date): string => $date->utc()->format('Y-m-d H:i:s');
+        $boundary = static fn (CarbonImmutable $date): string => $date->format('Y-m-d H:i:s');
 
         /*
          * Keep Eloquent global scopes, including tenant scopes.
@@ -67,10 +70,10 @@ final class GetLoginStatsAction
         $countBetween = static function (
             CarbonImmutable $start,
             CarbonImmutable $end
-        ) use ($query, $column, $utc): int {
+        ) use ($query, $column, $boundary): int {
             return (clone $query)
-                ->where($column, '>=', $utc($start))
-                ->where($column, '<', $utc($end))
+                ->where($column, '>=', $boundary($start))
+                ->where($column, '<', $boundary($end))
                 ->count();
         };
 

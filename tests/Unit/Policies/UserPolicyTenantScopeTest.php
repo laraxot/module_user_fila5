@@ -49,15 +49,14 @@ function tenantScopePolicy(array $tenantsByUser): UserPolicy
     return new class($tenantsByUser) extends UserPolicy
     {
         /** @param array<int, list<int>> $tenantsByUser */
-        public function __construct(private array $tenantsByUser)
-        {
-        }
+        public function __construct(private array $tenantsByUser) {}
 
         protected function tenantKeys(UserContract $user): array
         {
             $id = $user->getAuthIdentifier();
 
-            return is_int($id) ? ($this->tenantsByUser[$id] ?? []) : [];
+            // BaseUser casta id a stringa: la mappa e' indicizzata per int.
+            return is_numeric($id) ? ($this->tenantsByUser[(int) $id] ?? []) : [];
         }
     };
 }

@@ -37,6 +37,16 @@ class PasswordExpired extends XotBasePage
     protected static bool $shouldRegisterNavigation = false;
 
     /**
+     * Label di navigazione dal file lang (module_quaeris_fila5#15): senza,
+     * Filament la derivava dal nome classe («Password Expired») in ogni
+     * lingua, anche con `navigation.label` tradotta.
+     */
+    public static function getNavigationLabel(): string
+    {
+        return static::trans('navigation.label');
+    }
+
+    /**
      * @return array<int, TextInput>
      */
     public function getFormSchema(): array

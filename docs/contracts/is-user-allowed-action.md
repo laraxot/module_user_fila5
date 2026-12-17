@@ -27,7 +27,7 @@ Punto di autorizzazione: decide quali account del provider possono entrare.
 
 | ID | Regola | Group Pest |
 |---|---|---|
-| SOCIALITE-ALLOWED-INV-1 | Con allowlist vuota ritorna `true` (filtro spento, contratto modulo condiviso), salvo `socialite.require_domain_allowlist=true` che la rende fail-closed; email nulla/malformata ritorna sempre `false` (#121 secondo giro). | `ISSUE-121-SSO-TABLE-9/11` |
+| SOCIALITE-ALLOWED-INV-1 | Con allowlist mai configurata ritorna `true` (filtro spento, contratto modulo condiviso), salvo `socialite.require_domain_allowlist=true` che la rende fail-closed; allowlist scritta ma senza domini validi/attivi (whitelist tutta disattivata o voci illeggibili) ritorna `false` sempre; email nulla/malformata ritorna sempre `false` (#121, quarto giro). | `SsoProviderAdversarialTest` |
 | SOCIALITE-ALLOWED-INV-2 | Con allowlist non vuota vale solo il dominio dopo l'ultima `@`, in minuscolo, uguale a una voce della lista; nessun altro valore dell'email conta (righe 38-44). | — (non dimostrato) |
 | SOCIALITE-ALLOWED-INV-3 | Email nulla/malformata (niente `@`, parte locale/dominio vuoti, spazi) ritorna `false`, mai eccezione e mai match con una voce di allowlist uguale all'intera stringa. | `ISSUE-121-SSO-TABLE-9` |
 

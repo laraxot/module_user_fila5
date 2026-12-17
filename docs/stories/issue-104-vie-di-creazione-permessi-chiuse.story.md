@@ -1,12 +1,12 @@
 ---
 document_type: story
-updated: 2026-12-16
+updated: 2026-12-17
 title: "Issue 104: vie di creazione dei permessi chiuse, catalogo deterministico"
 issue: https://github.com/laraxot/module_quaeris_fila5/issues/104
 status: in-progress
 date: 2026-12-16
 module: User
-completion: 78%
+completion: 93%
 ---
 
 # #104 — Minimo privilegio: catalogo permessi deterministico (2026-12-16)
@@ -125,3 +125,90 @@ Completamento **78%**: vie di creazione/concessione fuori matrice chiuse anche
 in UI/policy. Residui invariati: decisione ruoli capitolato (#120, matrice
 15/16), produzione (seed + matrice CSV + censimento bypass), catalogo delle
 ~668 policy generate da decidere.
+
+
+## Terzo giro (2026-12-16, worktree swarm-120c, base `laraxot/dev` ff7f3022b6)
+
+Chiusura sistematica delle policy vuote e della via di auto-assegnazione
+ruoli, rossi provati prima del fix (`EmptyPoliciesFailClosedTest` 4 test,
+guardie Job/Notify 2 test):
+
+1. **11 policy vuote User chiuse** (`Authentication`, `Device`,
+   `Notification`, `OauthClient`, `PasswordReset`, `Profile`,
+   `ProfileTeam`, `SocialiteUser`, `TeamInvitation`, `TeamUser`,
+   `TenantUser`): CRUD negati espliciti, passano solo super-admin e
+   `user::admin` via `before()`. `RolePolicy`/`TeamPolicy` completate con
+   `restore`/`forceDelete` negati. Guardia sulla forma: ogni policy
+   concreta User dichiara le abilita' che Filament interroga.
+2. **Stesso buco chiuso in Job e Notify**: 8 policy vuote Job, 10 Notify,
+   `JobBasePolicy` con deny di massa/export, `restore`/`forceDelete` sulle
+   policy Job non vuote. Ora nessuna policy concreta del monorepo manca di
+   un metodo CRUD (misurato per riflessione su `Modules/*/app/Models/Policies`).
+3. **Auto-assegnazione ruoli dal form utente**: il `CheckboxList roles` di
+   `UserForm` non aveva guardia; un `quaeris::admin` che modifica se stesso
+   (`update` su se stesso e' concesso, pannello admin aperto agli admin di
+   modulo) poteva assegnarsi `super-admin`, aggirando
+   `Role::mayAssignSuperAdmin` gia' applicata ad `AttachRoleAction`.
+   Ora sezione ruoli visibile solo a chi amministra gli utenti
+   (`Role::mayManageRoles`: `admin`/`user::admin`/super-admin), opzioni
+   filtrate con `Role::restrictAssignableBy` e id rivalidati sul server.
+4. Verificati senza buchi nuovi: wildcard permessi spenti
+   (`enable_wildcard_permission=false`), assegnazioni ruolo in codice
+   gia' guardate (toggle super-admin, Socialite, creazione utente gestore
+   con whitelist), cache permessi Spatie con flush sulle vie di
+   assegnazione del package.
+
+Verifica: Pest mirati User 48 passati + 1 rosso preesistente non toccato
+(`UserActionsAuthorizationTest` pretende `throw new AuthorizationException()`
+nel sorgente, che ha `throw new AuthorizationException;`); guardie
+Job/Notify verdi; Pint e PHPStan puliti sui file toccati.
+
+Completamento **88%** (da 78%). Residui: produzione (seed catalogo,
+matrice CSV, censimento bypass e permessi reali), decisione ruoli
+capitolato con #120, e le abilita' di massa/export mancanti nelle policy
+generate di 9 moduli (946 metodi mancanti misurati: Limesurvey 594, Geo
+121, Cms 66, Gdpr 44, Lang/Media 33, Chart/Setting 22, Tenant 11) — li'
+`deleteAny` e simili restano consentite da Filament a chi ha `viewAny`;
+chiuderle richiede la decisione sul catalogo generato, non un altro deny
+meccanico. Issue non chiudibile finche' produzione e catalogo generato
+non sono decisi/verificati.
+
+
+## Quarto giro (2026-12-17, worktree swarm-120d, base `laraxot/dev` 77b1bfbf3f)
+
+Chiusi i due residui codice dichiarati nel terzo giro, rossi provati prima
+del fix (`PoliciesFailClosedGuardTest`, 3 test):
+
+1. **Abilita' di massa/export delle policy generate**: misurate su dev
+   86 policy concrete in nove moduli (Chart, Cms, Gdpr, Geo, Lang,
+   Limesurvey, Media, Setting, Tenant) senza i 13 metodi che Filament
+   interroga (946 di massa/relazioni + 172 di export): chi aveva `viewAny`
+   poteva eliminare in blocco, collegare relazioni ed esportare senza
+   guardia. Le nove policy base ora usano
+   `DeniesUndeclaredFilamentAbilities` e negano `xlsExport`/`graduatoriaPdf`
+   come `XotBasePolicy`/`QuaerisBasePolicy`/`JobBasePolicy`. Nessun accesso
+   nuovo: il bypass `before()` esistente (super-admin ovunque, admin del
+   modulo dove gia' dichiarato) resta; dove l'admin del modulo non aveva
+   bypass dichiarato (Chart, Limesurvey, Setting) le abilita' mai dichiarate
+   ora sono negate anche a lui — minimo privilegio, non una concessione da
+   decidere. Guardia sulla forma estesa a **ogni policy concreta del
+   monorepo**, cosi' una policy nuova incompleta fa fallire il test.
+2. **Escalation indiretta via `negate-super-admin`**:
+   `Role::restrictAssignableBy()` escludeva solo `super-admin`, ma chi
+   amministra gli utenti (`admin`/`user::admin`) poteva assegnarsi
+   `negate-super-admin` dal form utente o da AttachRole e invertirlo in
+   `super-admin` con `toggleSuperAdmin()`, aggirando `mayAssignSuperAdmin()`.
+   Ora entrambi i ruoli sono fuori dalle opzioni e dalla rivalidazione
+   server per chi non e' super-admin (`Role::NEGATE_SUPER_ADMIN`).
+
+Verifica: Pest Authorization Quaeris + Policies User + drift #104 + Job
+93 passati, 0 rossi; Pint e PHPStan puliti sui file toccati. Nessuna leva
+di produzione accesa, nessun seed eseguito.
+
+Completamento **93%** (da 88%). Residui: produzione (seed catalogo,
+matrice CSV, censimento bypass e permessi reali), decisione ruoli
+capitolato con #120, e decisione sul catalogo dei permessi controllati
+dalle policy generate (nomi `hasPermissionTo` fuori catalogo: negano
+fail-closed, seminarli in blocco resta una decisione). Issue non
+chiudibile finche' produzione e catalogo generato non sono
+decisi/verificati.

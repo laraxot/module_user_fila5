@@ -7,6 +7,7 @@ namespace Modules\User\Actions\Socialite;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 use Modules\User\Actions\Socialite\Utils\UserNameFieldsResolver;
 use Modules\User\Datas\SocialiteUserAttributesData;
+use Modules\User\Models\SsoProvider;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -45,7 +46,10 @@ class GetUserModelAttributesFromSocialiteAction
             name: $nameFieldsResolver->name,
             firstName: $nameFieldsResolver->name,
             lastName: $nameFieldsResolver->lastName,
-            email: $email,
+            // Identita' normalizzata come nel lookup di aggancio: maiuscole
+            // e spazi ai bordi dell'IdP non creano un secondo account (#122,
+            // undicesimo giro).
+            email: SsoProvider::normalizeEmail($email),
             provider: $provider,
         );
     }

@@ -1,4 +1,5 @@
 ---
+created: 2026-11-30
 updated: 2026-12-16
 title: "Overflow history (ceiling 100)"
 type: digest
@@ -2305,7 +2306,7 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 Scelta: **implementare**, perché i driver sopra.
 
 
-### `bmad/stories/0012-module-bmad-audit.story.md` — Story — User: baseline BMAD
+### `stories/0059-module-bmad-audit.story.md` — Story — User: baseline BMAD
 
 # Story — User: baseline BMAD
 
@@ -6272,7 +6273,7 @@ composer require filament/filament:"^5.0"
 - In Blade del widget leggere i valori con `data_get($this->pageFilters, 'startDate')` e `data_get($this->pageFilters, 'endDate')`.
 - Evitare `HasFiltersSchema` in questo caso (serve ai chart widget), e niente `->label()` / `->helperText()`.
 - Table filter (`BaseFilter`): su Filament tables ≥ 5.11.2 usare `->form([...])`, non `->schema([...])`
-  (vedi story `docs/bmad/stories/phpstan-filter-form-schema.story.md` e nota Xot
+  (vedi story `docs/stories/0246-phpstan-filter-form-schema.story.md` e nota Xot
   `filament-filter-sch
 
 ### `filament-nesting-opportunities.md` — Filament 5.x Nested Resources - Opportunità di Applicazione
@@ -21484,7 +21485,7 @@ Canon epic modulo: [epics.md](./epics.md) (Epic 9 SuperAdmin + Epic 10 restante)
 lettere A–D; non esiste Epic 11.
 Canon piattaforma: [Xot/docs/bmad/livewire-widget-epics.md](livewire-widget-epics.md).
 
-### `bmad/stories/phpstan-l10-user-lang-fix.story.md` — PHPStan L10 User + Lang Modules Fix
+### `stories/0241-phpstan-l10-user-lang-fix.story.md` — PHPStan L10 User + Lang Modules Fix
 
 
 # PHPStan L10 User + Lang Modules Fix
@@ -21507,7 +21508,7 @@ Confirmation that 77 offsetAccess errors from Story 8.1 remain resolved:
 
 ### Lang Module (Story 8.10/8.11)
 
-### `bmad/stories/phpstan-l10-user-phase2.story.md` — PHPStan L10 User Module — Phase 2
+### `stories/0244-phpstan-l10-user-phase2.story.md` — PHPStan L10 User Module — Phase 2
 
 
 # PHPStan L10 User Module — Phase 2

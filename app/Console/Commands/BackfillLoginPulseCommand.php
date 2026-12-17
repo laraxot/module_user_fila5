@@ -62,8 +62,12 @@ final class BackfillLoginPulseCommand extends Command
             : (is_string($defaultConnection) ? $defaultConnection : 'mysql');
         $pulseDb = DB::connection($pulseConnection);
 
-        // authentication_logs.login_at è assunto in UTC: adeguare se usa un altro fuso.
-        $now = CarbonImmutable::now('UTC');
+        // authentication_logs.login_at e' naive nel fuso applicativo, come
+        // lo scrive `now()`: assumerlo UTC spostava gli aggregati Pulse di
+        // una o due ore rispetto alla storia letta dal registro (quarto
+        // giro, module_quaeris_fila5#165). I confini di query restano nella
+        // scala della colonna; il timestamp Pulse e' l'istante vero.
+        $now = CarbonImmutable::now();
         $requestedSince = $now->subDays($days);
         $effectiveSince = $requestedSince->greaterThan($now->subDays(7))
             ? $requestedSince : $now->subDays(7);
@@ -93,8 +97,8 @@ final class BackfillLoginPulseCommand extends Command
                 ['Metrica', self::TYPE],
                 ['Chiave', self::METRIC_KEY],
                 ['Giorni richiesti', (string) $days],
-                ['Da (UTC)', $effectiveSince->toDateTimeString()],
-                ['A (UTC)', $now->toDateTimeString()],
+                ['Da (fuso applicativo)', $effectiveSince->toDateTimeString()],
+                ['A (fuso applicativo)', $now->toDateTimeString()],
                 ['Login nel periodo richiesto', (string) $requestedCount],
                 ['Login importabili (massimo 7 giorni)', (string) $eligibleCount],
             ]);
@@ -142,7 +146,7 @@ final class BackfillLoginPulseCommand extends Command
                                 continue;
                             }
 
-                            $timestamp = CarbonImmutable::parse($loginAt, 'UTC')->getTimestamp();
+                            $timestamp = CarbonImmutable::parse($loginAt)->getTimestamp();
                             $entries->push(
                                 (new Entry($timestamp, self::TYPE, self::METRIC_KEY))
                                     ->count()

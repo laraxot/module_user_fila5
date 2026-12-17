@@ -49,6 +49,9 @@ return [
         // dell'avanzamento, che espone solo conteggi di invio.
         'quaeris-results-read' => 'Read aggregated results of the owner\'s Quaeris surveys',
         'quaeris-surveys-activate' => 'Activate Quaeris surveys from a preconfigured template',
+        // Eventi d'intervista multicanale (module_quaeris_fila5#199): scope a se', cosi' un fornitore CATI
+        // registra eventi senza poter scrivere contatti, e i client esistenti non lo ricevono.
+        'quaeris-interview-events-write' => 'Record interview events in the owner\'s Quaeris surveys',
     ],
 
     /*

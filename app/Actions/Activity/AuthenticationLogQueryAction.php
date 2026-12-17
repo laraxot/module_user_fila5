@@ -34,8 +34,25 @@ final class AuthenticationLogQueryAction
     /** @phpstan-return Builder<AuthenticationLog> */
     public function execute(Model $authenticatable): Builder
     {
+        $key = $authenticatable->getKey();
+
+        // Un autenticabile mai salvato ha chiave nulla, e `where(col, null)`
+        // diventa `whereNull(col)`: leggeva e aggiornava le righe orfane del
+        // suo tipo. Stessa regola dello scope per gestore: identificativo
+        // inutilizzabile (nullo, vuoto, zero, negativo) = nessuna riga
+        // (module_quaeris_fila5#165).
+        if (! is_int($key) && ! is_string($key)) {
+            return AuthenticationLog::query()->whereRaw('1 = 0');
+        }
+        $key = is_string($key) ? trim($key) : $key;
+        if ($key === '' || $key === 0 || $key === '0' || (is_numeric($key) && (int) $key <= 0)) {
+            return AuthenticationLog::query()->whereRaw('1 = 0');
+        }
+
+        // Tutte le forme del tipo (alias e FQCN legacy, dodicesimo giro
+        // #165): la stessa lista dello scope per chi guarda.
         return AuthenticationLog::query()
-            ->where('authenticatable_type', $authenticatable->getMorphClass())
-            ->where('authenticatable_id', $authenticatable->getKey());
+            ->whereIn('authenticatable_type', ScopeAuthenticationLogsToViewerAction::authenticatableTypes($authenticatable))
+            ->where('authenticatable_id', $key);
     }
 }

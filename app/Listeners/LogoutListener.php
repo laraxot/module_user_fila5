@@ -60,8 +60,12 @@ class LogoutListener
                     ]);
                     $pivot->update(['logout_at' => now()]);
                 } catch (\Exception $e) {
+                    // Nei log va la classe, mai il messaggio: quello di una
+                    // QueryException contiene i bindings interpolati (IP, user
+                    // agent) e li copierebbe fuori dal registro ristretto per
+                    // gestore e fuori dalla sua retention (#165, #49).
                     Log::error('Errore durante l\'aggiornamento del pivot device-user', [
-                        'error' => $e->getMessage(),
+                        'exception' => $e::class,
                         'user_id' => $event->user->getAuthIdentifier(),
                         'device_id' => $device->id,
                     ]);
@@ -81,7 +85,7 @@ class LogoutListener
                         ]);
                 } catch (\Exception $e) {
                     Log::error('Errore durante la creazione del log di autenticazione', [
-                        'error' => $e->getMessage(),
+                        'exception' => $e::class,
                         'user_id' => $event->user->getAuthIdentifier(),
                     ]);
                 }
@@ -95,8 +99,7 @@ class LogoutListener
             ]);
         } catch (\Exception $e) {
             Log::error('Errore durante il logout', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
+                'exception' => $e::class,
                 'user_id' => $event->user->getAuthIdentifier(),
             ]);
         }
@@ -116,7 +119,7 @@ class LogoutListener
                     ]);
             } catch (\Exception $e) {
                 Log::error('Errore durante la rimozione dei remember tokens', [
-                    'error' => $e->getMessage(),
+                    'exception' => $e::class,
                     'user_id' => $event->user->getAuthIdentifier(),
                 ]);
             }

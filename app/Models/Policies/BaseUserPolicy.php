@@ -6,6 +6,7 @@ namespace Modules\User\Models\Policies;
 
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use Modules\User\Models\BaseUser as Model;
+use Modules\User\Models\Role;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Models\Policies\XotBasePolicy;
@@ -77,7 +78,12 @@ class BaseUserPolicy extends XotBasePolicy
     {
         $isAdminOfTarget = $this->isUserAdmin($user) && $this->inSameTenantScope($user, $model);
 
-        return ($isAdminOfTarget || $this->isSelf($user, $model)) && ! $this->isSuperAdmin($model);
+        // Chi ha spento il proprio super-admin continua a modificare il proprio profilo.
+        if ($this->isSelf($user, $model)) {
+            return ! $model->hasRole(Role::SUPER_ADMIN);
+        }
+
+        return $isAdminOfTarget && ! $this->isSuperAdmin($model);
     }
 
     /**
@@ -174,11 +180,11 @@ class BaseUserPolicy extends XotBasePolicy
     }
 
     /**
-     * Un amministratore di modulo non modifica ne' cancella un super-admin: altrimenti cambiandone la password lo diventa.
+     * Un amministratore di modulo non modifica ne' cancella un super-admin, anche spento: altrimenti cambiandone la password lo diventa.
      */
     protected function isSuperAdmin(Model $model): bool
     {
-        return $model->hasRole('super-admin');
+        return $model->hasRole(Role::SUPER_ADMIN_NAMES);
     }
 
     /**

@@ -71,12 +71,19 @@ return [
     'exceptions' => [
         'column_not_found' => 'Either the column \\":column_name\\" or the password column \\":password_column_name\\" was not found in the \\":table_name\\" table. Please publish migrations and run them, if the error still persists, publish the config file and update the table_name, column_name, and password_column_name values.',
     ],
+    // Panel navigation (module_quaeris_fila5#15): real values, not the
+    // «Missing Group» placeholder the whole-panel census resolved.
     'navigation' => [
-        'label' => 'Missing Navigation Label',
-        'plural_label' => 'Missing Navigation Plural Label',
-        'group' => 'Missing Group',
-        'icon' => 'heroicon-o-puzzle-piece',
-        'sort' => 100,
+        'name' => 'Password expired',
+        'plural' => 'Password expired',
+        'label' => 'Password expired',
+        'plural_label' => 'Password expired',
+        'group' => [
+            'name' => 'Account',
+            'description' => 'Account',
+        ],
+        'icon' => 'heroicon-o-key',
+        'sort' => 99,
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

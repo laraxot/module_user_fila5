@@ -13,13 +13,28 @@ test('authentication log scope action preserves the tenant boundary contract', f
         dirname(__DIR__, 4).'/app/Actions/Activity/ScopeAuthenticationLogsToViewerAction.php'
     );
 
+    // La regola su chi vede chi sta in GetUserIdsVisibleToViewerAction (Xot),
+    // condivisa col pannello Gdpr e coi widget Trend (#163, #72): qui resta
+    // solo la traduzione sulle colonne del registro, senza una seconda copia.
     expect($source)
-        ->toContain('Auth::user()')
-        ->toContain("hasRole('super-admin')")
-        ->toContain("tenants()->with('users')->get()")
-        ->toContain('where(\'authenticatable_type\', $viewer->getMorphClass())')
+        ->toContain('GetUserIdsVisibleToViewerAction::class')
+        ->not->toContain("tenants()->with('users')->get()")
+        // Tutte le forme del tipo (alias e FQCN legacy, dodicesimo giro
+        // #165), in forma canonica equivalente (D88 #165: maiuscole,
+        // bordi tab/NBSP, invisibili, doppio backslash).
+        ->toContain('self::authenticatableTypes($viewer)')
+        ->toContain("'authenticatable_type'")
         ->toContain("whereIn('authenticatable_id'")
         ->toContain("whereRaw('1 = 0')");
+
+    $rule = file_get_contents(
+        dirname(__DIR__, 5).'/Xot/app/Actions/User/GetUserIdsVisibleToViewerAction.php'
+    );
+
+    expect($rule)
+        ->toContain('Auth::user()')
+        ->toContain("hasRole('super-admin')")
+        ->toContain("tenants()->with('users')->get()");
 })->group('USER-AUTHLOG-SCOPE-1');
 
 test('authentication log resource and recent logins widget share the same scope action', function (): void {

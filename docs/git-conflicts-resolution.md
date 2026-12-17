@@ -19,7 +19,7 @@ Pagina unica sui conflitti git del modulo User. La cronaca dei singoli merge
 Le 13 copie storiche di questa pagina (suffissi `-`, `-27`, data, `-conflict*`,
 `-local-swarm-backup`, `.deprecated`, `conflict*resolution*passwordresetwidget*`,
 `conflict*resolution*report*`) sono state rimosse: vedi story
-`bmad/stories/0175-docs-conflicts-consolidation.story.md`.
+`stories/0237-docs-conflicts-consolidation.story.md`.
 
 ## Come si risolve un conflitto qui
 

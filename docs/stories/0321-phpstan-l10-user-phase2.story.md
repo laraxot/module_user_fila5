@@ -3,7 +3,7 @@ document_type: story
 title: "PHPStan L10 User Module — Phase 2 (Resource constraints)"
 status: in_progress
 epic: code-quality
-parent_story: "phpstan-l10-user-lang-fix.story.md"
+parent_story: "0241-phpstan-l10-user-lang-fix.story.md"
 created: 2026-10-06T14:30Z
 updated: 2026-12-16
 acceptance_criteria:

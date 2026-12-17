@@ -19,7 +19,7 @@ use Modules\Xot\Actions\Cast\SafeStringCastAction;
  * Non scrive niente. Dei ruoli che saltano la matrice (`super-admin` e `{modulo}::admin`,
  * vedi `XotBasePolicy::before()`) dice quanti utenti li hanno, non chi.
  *
- * @see docs/bmad/stories/0174-gara-registro-accessi-append-only-e-matrice-permessi.story.md
+ * @see docs/stories/0236-gara-registro-accessi-append-only-e-matrice-permessi.story.md
  */
 class PermissionMatrixCommand extends Command
 {

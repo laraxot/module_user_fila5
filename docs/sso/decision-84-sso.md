@@ -1,6 +1,6 @@
 # SSO — decisione #84 (REQ-03): cosa c'e', cosa manca, cosa va deciso col gestore
 
-Issue: module_quaeris_fila5#84. Owner: modulo User. Stato: **decision-needed**.
+Issue: module_quaeris_fila5#84. Owner: modulo User. Stato: **decision-needed** (aggiornato D49, 2026-12-17: punti 1 e 5 sotto chiusi in codice).
 
 ## Verificato in codice (2026-12-11)
 
@@ -32,12 +32,18 @@ Presente e funzionante staticamente:
   `tests/Unit/Actions/LoginUserSingleTenantTest.php`. Chi lo accende: il super-admin,
   dopo aver verificato che nessun utente SSO legittimo abbia zero o piu' gestori —
   un utente nuovo registrato via SSO (zero gestori) non entra finche' non e' associato.
+  Per la verifica (2026-12-17): `php artisan user:sso-single-tenant-census`, sola lettura,
+  stampa quanti utenti SSO hanno zero o piu' gestori (solo id) ed esce con 1 se ce n'e'
+  almeno uno. Stessa regola del login (`IsOutsideSingleTenantAction`).
 
 ## Mancante / da decidere (discussione #106)
 
-1. **Claim di gruppo IdP**: oggi la mappa ruoli si applica per dominio email. Se il
-   gestore usa Microsoft Entra ID con gruppi, serve leggere il claim (`groups`/`roles`)
-   dall'utente Socialite — nome claim e formato da concordare, non da indovinare.
+1. **Claim di gruppo IdP** *(chiuso in codice)*: `groupClaims()` legge
+   `groups`/`roles`/`role` (anche con namespace Entra/WS-Fed) e
+   `role_mapping` si applica ai gruppi prima che al dominio; resta da
+   concordare col gestore quali gruppi emette il suo IdP. Il censimento
+   pre-accensione e' affidabile anche con duplicati contraddittori e id
+   vuoti (D49): non dichiara pulito chi non lo e'.
 2. **Protocollo per gestore**: OIDC c'e' in teoria (Socialite Microsoft); va provato con
    un tenant di prova prima di dichiararlo. SAML: nessun pacchetto in composer — si
    aggiunge solo se un gestore lo richiede (clausola REQ-03 condizionata).

@@ -11,24 +11,55 @@ use function Safe\file_get_contents;
  * "1 giorno" come faceva `max(1, (int) ...)`: un refuso in `.env` non deve svuotare il registro al primo prune.
  */
 
-test('the application config reads one variable and falls back to the declared retention when invalid', function (): void {
-    $laravel = dirname(__DIR__, 5);
+test('the application config reads one variable and falls back to the declared retention when invalid', function (string $file): void {
+    $path = dirname(__DIR__, 5).$file;
+    $source = file_get_contents($path);
 
-    foreach (['/config/activitylog.php', '/config/localhost/activitylog.php'] as $file) {
-        $config = file_get_contents($laravel.$file);
+    // Una sola variabile, e mai il vecchio `max(1, (int) ...)` che portava un refuso a 1 giorno.
+    expect(substr_count($source, "env('LOG_RETENTION_DAYS', 365)"))->toBe(1, $file)
+        ->and(str_contains($source, 'max(1, (int)'))->toBeFalse($file);
 
-        // toContain(a, b) cerca entrambi gli aghi: il messaggio va fuori.
-        expect(str_contains($config, "filter_var(env('LOG_RETENTION_DAYS', 365), FILTER_VALIDATE_INT"))
-            ->toBeTrue($file)
-            ->and(str_contains($config, 'max(1, (int)'))
-            ->toBeFalse($file);
+    // Il comportamento, non la forma del sorgente: dal D88/D111 la config dell'applicazione canonizza
+    // la variabile prima di validarla e la stringa `filter_var(env(...` cercata qui non c'era piu'.
+    // Tetto tecnico 36500: un intero enorme darebbe una soglia con anno negativo che il database non
+    // confronta (retention infinita in silenzio), quindi ricade sui 365 come gli altri valori invalidi.
+    $previous = [array_key_exists('LOG_RETENTION_DAYS', $_ENV), $_ENV['LOG_RETENTION_DAYS'] ?? null];
+    try {
+        foreach ([
+            '730' => 730,
+            '1' => 1,
+            '36500' => 36500,
+            '36501' => 365,
+            '0' => 365,
+            '-5' => 365,
+            'abc' => 365,
+        ] as $raw => $expected) {
+            $_ENV['LOG_RETENTION_DAYS'] = (string) $raw;
+            $config = require $path;
+            expect(data_get($config, 'delete_records_older_than_days'))->toBe($expected, $file.' con '.$raw);
+        }
+    } finally {
+        if ($previous[0]) {
+            $_ENV['LOG_RETENTION_DAYS'] = $previous[1];
+        } else {
+            unset($_ENV['LOG_RETENTION_DAYS']);
+        }
     }
-});
+})->with([
+    'config dell\'applicazione' => ['/config/activitylog.php'],
+    'config del tenant localhost' => ['/config/localhost/activitylog.php'],
+]);
 
 test('the access log retention is taken from the activity log value, not from a second variable', function (): void {
     $config = file_get_contents(dirname(__DIR__, 5).'/Modules/User/config/retention.php');
 
-    expect($config)->toContain("config()->integer('activitylog.delete_records_older_than_days', 365)")
-        ->and($config)->toContain('$authenticationLogDays >= 1 ? $authenticationLogDays : 365')
-        ->and($config)->not->toContain('env(');
+    // Valore grezzo validato: `config()->integer()` lancia su stringa/float
+    // mentre la configurazione si carica, cioe' l'applicazione non parte.
+    expect($config)->toContain("config('activitylog.delete_records_older_than_days', 365)")
+        ->and($config)->not->toContain('= config()->integer(')
+        ->and($config)->toContain('\\is_int($authenticationLogDays)')
+        ->and($config)->toContain('$authenticationLogDays <= 36500')
+        // D17: la sola env ammessa qui e' la visibilita' super-admin, non una seconda retention.
+        ->and($config)->not->toContain("[\'LOG_RETENTION")
+        ->and($config)->toContain('LOG_SUPER_ADMIN_SEES_ALL_LOGS');
 });
