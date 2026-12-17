@@ -203,6 +203,7 @@ class SsoProvider extends BaseModel
             // D168 #84: fuori linea/in collaudo/in attesa di
             // approvazione/not yet active e sinonimi idem, stessa
             // lista in entrambe le letture.
+<<<<<<< .merge_file_3sjeBX
             // D215 #84: dead/morto/deceased/lifeless/inert/
             // immobile/unresponsive/timeout/failing/failed/
             // crash/stuck/hung/kaput/malfunzionante/difettoso/
@@ -231,6 +232,8 @@ class SsoProvider extends BaseModel
             // parentesi/pipe/backslash, leet disab1ed/0ffline e
             // omoglifo Deseret idem; l'acceso resta senza
             // ripiegamento, fail-closed.
+=======
+>>>>>>> .merge_file_TRSKFi
             // D194 #84: genere slash (non attivo/a), indisponibile/
             // in bozza/maintenance/manutenzione/non rilasciato/
             // pre-lancio/collaudo/test/dev/qa/uat/annullato/nullo/
@@ -258,7 +261,11 @@ class SsoProvider extends BaseModel
                 'mancante', 'vuoto', 'empty', 'blank', 'undefined',
                 'non definito', 'in aggiornamento', 'in migrazione',
                 'migrating', 'in transizione', 'temporaneamente chiuso',
+<<<<<<< .merge_file_3sjeBX
                 'temporarily closed', 'temporarily unavailable', 'non attivo a', 'inattivo a', 'sospeso a', 'revocato a', 'chiuso a', 'bloccato a', 'spento a', 'archiviato a', 'scaduto a', 'rimosso a', 'escluso a', 'vietato a', 'deprecato a', 'non operativo a', 'indisponibile', 'irraggiungibile', 'inaccessibile', 'non accessibile', 'not accessible', 'scollegato', 'in bozza', 'draft mode', 'modalità bozza', 'modalita bozza', 'maintenance', 'maintenance mode', 'modalità manutenzione', 'modalita manutenzione', 'manutenzione', 'in riparazione', 'under repair', 'fuori uso', 'out of order', 'inutilizzabile', 'unusable', 'non rilasciato', 'unreleased', 'not released', 'in attesa di rilascio', 'awaiting release', 'pending release', 'non pubblicato', 'unpublished', 'not published', 'pre lancio', 'prelancio', 'prelaunch', 'soft launch', 'dark launch', 'collaudo', 'test', 'prova', 'sviluppo', 'in sviluppo', 'in development', 'development', 'dev', 'qa', 'uat', 'alpha', 'alfa', 'beta testing', 'versione beta', 'beta version', 'annullato', 'cancelled', 'canceled', 'invalidato', 'non valido', 'not valid', 'nullo', 'inesistente', 'assente', 'absent', 'rifiutato', 'rejected', 'nascosto', 'hidden', 'invisibile', 'invisible', 'non visibile', 'not visible', 'temporaneo', 'temporary', 'provvisorio', 'provisional', 'locked', 'in scadenza', 'expiring', '??', '****', '###', 'n.a', 't.b.a', 'non abilitato a', 'non ammesso a', 'non confermato a', 'non pronto a', 'non valido a', 'non definito a', 'non assegnato a', 'non approvato a', 'in progress', 'under development', 'end of life', 'sunset', 'sunsetting', 'obsoleto', 'obsoleta', 'obsolete', 'non supportato', 'non supportata', 'unsupported', 'in verifica', 'in rilascio', 'in pubblicazione', 'in dismissione', 'in chiusura', 'in sospensione', 'oos', 'eol', 'awaiting verification', 'pending verification', 'not verified', 'non verificato', 'non verificata', 'unverified', 'not approved', 'non approvato', 'non approvata', 'unapproved', 'awaiting publication', 'pending publication', 'early access', 'accesso anticipato', 'invite only', 'su invito', 'closed beta', 'private beta', 'public beta', 'demo mode', 'modalità demo', 'modalita demo', 'test mode', 'debug', 'debug mode', 'modalità debug', 'modalita debug', 'outage', 'blackout', 'degraded', 'degradato', 'degradata', 'disservizio', 'malfunzionamento', 'interruzione', 'scheduled maintenance', 'manutenzione programmata', 'planned maintenance', 'maintenance window', 'finestra di manutenzione', 'limited release', 'rilascio limitato', 'pilot phase', 'fase pilota', 'trial period', 'periodo di prova', 'free trial', 'prova gratuita', 'non ancora approvato', 'non ancora approvata', 'not yet approved', 'not yet verified', 'non ancora verificato', 'non ancora verificata', 'in attesa di verifica', 'in attesa di pubblicazione', 'shutdown', 'powered off', 'stopped', 'halted', 'crashed', 'faulty', 'inaccessible', 'defunct', 'dormant', 'idle', 'awaiting', 'fermo', 'ferma', 'guasta', 'rotto', 'rotta', 'arrestato', 'arrestata', 'disattivo', 'disattiva', 'non operativa', 'demo', 'trial', 'preview', 'anteprima', 'prerelease', 'pre release', 'release candidate', 'lavori in corso', 'da completare', 'awaiting review', 'non attiva o', 'dlsabled', 'offllne', 'dead', 'morto', 'morta', 'deceased', 'lifeless', 'inert', 'inerte', 'immobile', 'unresponsive', 'timeout', 'timed out', 'failing', 'failed', 'failure', 'crash', 'stuck', 'hung', 'jammed', 'kaput', 'malfunzionante', 'difettoso', 'difettosa', 'avariato', 'avariata', 'non funzionante', 'inagibile', 'shut down', 'powered down', 'power off', 'broken down', 'incastrato', 'inchiodato', 'piantato', 'passivo', 'passiva', 'quiescente', 'latente', 'da assegnare', 'to be assigned', 'awaiting assignment', 'pending assignment', 'not assigned', 'da identificare', 'to be identified', ''], true)
+=======
+                'temporarily closed', 'temporarily unavailable', 'non attivo a', 'inattivo a', 'sospeso a', 'revocato a', 'chiuso a', 'bloccato a', 'spento a', 'archiviato a', 'scaduto a', 'rimosso a', 'escluso a', 'vietato a', 'deprecato a', 'non operativo a', 'indisponibile', 'irraggiungibile', 'inaccessibile', 'non accessibile', 'not accessible', 'scollegato', 'in bozza', 'draft mode', 'modalità bozza', 'modalita bozza', 'maintenance', 'maintenance mode', 'modalità manutenzione', 'modalita manutenzione', 'manutenzione', 'in riparazione', 'under repair', 'fuori uso', 'out of order', 'inutilizzabile', 'unusable', 'non rilasciato', 'unreleased', 'not released', 'in attesa di rilascio', 'awaiting release', 'pending release', 'non pubblicato', 'unpublished', 'not published', 'pre lancio', 'prelancio', 'prelaunch', 'soft launch', 'dark launch', 'collaudo', 'test', 'prova', 'sviluppo', 'in sviluppo', 'in development', 'development', 'dev', 'qa', 'uat', 'alpha', 'alfa', 'beta testing', 'versione beta', 'beta version', 'annullato', 'cancelled', 'canceled', 'invalidato', 'non valido', 'not valid', 'nullo', 'inesistente', 'assente', 'absent', 'rifiutato', 'rejected', 'nascosto', 'hidden', 'invisibile', 'invisible', 'non visibile', 'not visible', 'temporaneo', 'temporary', 'provvisorio', 'provisional', 'locked', 'in scadenza', 'expiring', '??', '****', '###', 'n.a', 't.b.a', ''], true)
+>>>>>>> .merge_file_TRSKFi
                 || self::isZeroNumericText($normalized)) {
                 return false;
             }
@@ -331,6 +338,7 @@ class SsoProvider extends BaseModel
                 "\u{A731}" => 's', "\u{1D1B}" => 't', "\u{1D1C}" => 'u',
                 "\u{1D20}" => 'v', "\u{1D21}" => 'w', "\u{028F}" => 'y',
                 "\u{1D22}" => 'z',
+<<<<<<< .merge_file_3sjeBX
                 // D199 #84: omoglifi Deseret dello spento, stessa
                 // lettura fail-closed.
                 "\u{10428}" => 'i', "\u{10429}" => 'e', "\u{1042A}" => 'a',
@@ -362,6 +370,8 @@ class SsoProvider extends BaseModel
                 "\u{10343}" => 's', "\u{10344}" => 't', "\u{10345}" => 'w',
                 "\u{10346}" => 'f', "\u{10347}" => 'x', "\u{10348}" => 'hw',
                 "\u{10349}" => 'o',
+=======
+>>>>>>> .merge_file_TRSKFi
             ]);
             // D194 #84: leet dello spento (`0ff`, `fa1se`, `fals3`)
             // solo se c'e' una lettera: lo zero nudo resta zero e
@@ -376,7 +386,11 @@ class SsoProvider extends BaseModel
         return trim(preg_replace(
             '/\s+/u',
             ' ',
+<<<<<<< .merge_file_3sjeBX
             str_replace(['-', '_', '/', '\\', '|', '(', ')', '[', ']', '{', '}', '<', '>', "\u{00B7}", "\u{2022}", "\u{30FB}"], ' ', $normalized),
+=======
+            str_replace(['-', '_', '/'], ' ', $normalized),
+>>>>>>> .merge_file_TRSKFi
         ) ?? '', " \t\n\r\0\x0B.!;:,()[]{}\"'");
     }
 
@@ -683,7 +697,11 @@ class SsoProvider extends BaseModel
                     'mancante', 'vuoto', 'empty', 'blank', 'undefined',
                     'non definito', 'in aggiornamento', 'in migrazione',
                     'migrating', 'in transizione', 'temporaneamente chiuso',
+<<<<<<< .merge_file_3sjeBX
                     'temporarily closed', 'temporarily unavailable', 'non attivo a', 'inattivo a', 'sospeso a', 'revocato a', 'chiuso a', 'bloccato a', 'spento a', 'archiviato a', 'scaduto a', 'rimosso a', 'escluso a', 'vietato a', 'deprecato a', 'non operativo a', 'indisponibile', 'irraggiungibile', 'inaccessibile', 'non accessibile', 'not accessible', 'scollegato', 'in bozza', 'draft mode', 'modalità bozza', 'modalita bozza', 'maintenance', 'maintenance mode', 'modalità manutenzione', 'modalita manutenzione', 'manutenzione', 'in riparazione', 'under repair', 'fuori uso', 'out of order', 'inutilizzabile', 'unusable', 'non rilasciato', 'unreleased', 'not released', 'in attesa di rilascio', 'awaiting release', 'pending release', 'non pubblicato', 'unpublished', 'not published', 'pre lancio', 'prelancio', 'prelaunch', 'soft launch', 'dark launch', 'collaudo', 'test', 'prova', 'sviluppo', 'in sviluppo', 'in development', 'development', 'dev', 'qa', 'uat', 'alpha', 'alfa', 'beta testing', 'versione beta', 'beta version', 'annullato', 'cancelled', 'canceled', 'invalidato', 'non valido', 'not valid', 'nullo', 'inesistente', 'assente', 'absent', 'rifiutato', 'rejected', 'nascosto', 'hidden', 'invisibile', 'invisible', 'non visibile', 'not visible', 'temporaneo', 'temporary', 'provvisorio', 'provisional', 'locked', 'in scadenza', 'expiring', '??', '****', '###', 'n.a', 't.b.a', 'non ammesso a', 'non confermato a', 'non pronto a', 'non valido a', 'non definito a', 'non assegnato a', 'non approvato a', 'in progress', 'under development', 'end of life', 'sunset', 'sunsetting', 'obsoleto', 'obsoleta', 'obsolete', 'non supportato', 'non supportata', 'unsupported', 'in verifica', 'in rilascio', 'in pubblicazione', 'in dismissione', 'in chiusura', 'in sospensione', 'oos', 'eol', 'awaiting verification', 'pending verification', 'not verified', 'non verificato', 'non verificata', 'unverified', 'not approved', 'non approvato', 'non approvata', 'unapproved', 'awaiting publication', 'pending publication', 'early access', 'accesso anticipato', 'invite only', 'su invito', 'closed beta', 'private beta', 'public beta', 'demo mode', 'modalità demo', 'modalita demo', 'test mode', 'debug', 'debug mode', 'modalità debug', 'modalita debug', 'outage', 'blackout', 'degraded', 'degradato', 'degradata', 'disservizio', 'malfunzionamento', 'interruzione', 'scheduled maintenance', 'manutenzione programmata', 'planned maintenance', 'maintenance window', 'finestra di manutenzione', 'limited release', 'rilascio limitato', 'pilot phase', 'fase pilota', 'trial period', 'periodo di prova', 'free trial', 'prova gratuita', 'non ancora approvato', 'non ancora approvata', 'not yet approved', 'not yet verified', 'non ancora verificato', 'non ancora verificata', 'in attesa di verifica', 'in attesa di pubblicazione', 'shutdown', 'powered off', 'stopped', 'halted', 'crashed', 'faulty', 'inaccessible', 'defunct', 'dormant', 'idle', 'awaiting', 'fermo', 'ferma', 'guasta', 'rotto', 'rotta', 'arrestato', 'arrestata', 'disattivo', 'disattiva', 'non operativa', 'demo', 'trial', 'preview', 'anteprima', 'prerelease', 'pre release', 'release candidate', 'lavori in corso', 'da completare', 'awaiting review', 'non attiva o', 'dlsabled', 'offllne', 'dead', 'morto', 'morta', 'deceased', 'lifeless', 'inert', 'inerte', 'immobile', 'unresponsive', 'timeout', 'timed out', 'failing', 'failed', 'failure', 'crash', 'stuck', 'hung', 'jammed', 'kaput', 'malfunzionante', 'difettoso', 'difettosa', 'avariato', 'avariata', 'non funzionante', 'inagibile', 'shut down', 'powered down', 'power off', 'broken down', 'incastrato', 'inchiodato', 'piantato', 'passivo', 'passiva', 'quiescente', 'latente', 'da assegnare', 'to be assigned', 'awaiting assignment', 'pending assignment', 'not assigned', 'da identificare', 'to be identified', ''],
+=======
+                    'temporarily closed', 'temporarily unavailable', 'non attivo a', 'inattivo a', 'sospeso a', 'revocato a', 'chiuso a', 'bloccato a', 'spento a', 'archiviato a', 'scaduto a', 'rimosso a', 'escluso a', 'vietato a', 'deprecato a', 'non operativo a', 'indisponibile', 'irraggiungibile', 'inaccessibile', 'non accessibile', 'not accessible', 'scollegato', 'in bozza', 'draft mode', 'modalità bozza', 'modalita bozza', 'maintenance', 'maintenance mode', 'modalità manutenzione', 'modalita manutenzione', 'manutenzione', 'in riparazione', 'under repair', 'fuori uso', 'out of order', 'inutilizzabile', 'unusable', 'non rilasciato', 'unreleased', 'not released', 'in attesa di rilascio', 'awaiting release', 'pending release', 'non pubblicato', 'unpublished', 'not published', 'pre lancio', 'prelancio', 'prelaunch', 'soft launch', 'dark launch', 'collaudo', 'test', 'prova', 'sviluppo', 'in sviluppo', 'in development', 'development', 'dev', 'qa', 'uat', 'alpha', 'alfa', 'beta testing', 'versione beta', 'beta version', 'annullato', 'cancelled', 'canceled', 'invalidato', 'non valido', 'not valid', 'nullo', 'inesistente', 'assente', 'absent', 'rifiutato', 'rejected', 'nascosto', 'hidden', 'invisibile', 'invisible', 'non visibile', 'not visible', 'temporaneo', 'temporary', 'provvisorio', 'provisional', 'locked', 'in scadenza', 'expiring', '??', '****', '###', 'n.a', 't.b.a', ''],
+>>>>>>> .merge_file_TRSKFi
                 true
             ));
     }

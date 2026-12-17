@@ -5,6 +5,10 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Laravel\Socialite\Two\User as SocialiteTwoUser;
+<<<<<<< .merge_file_nOFuru
+=======
+use Mockery;
+>>>>>>> .merge_file_dCNi0f
 use Modules\User\Actions\Socialite\IsUserAllowedAction;
 use Modules\User\Actions\Socialite\RetrieveOauthUserAction;
 use Modules\User\Actions\Socialite\SetDefaultRolesBySocialiteUserAction;
