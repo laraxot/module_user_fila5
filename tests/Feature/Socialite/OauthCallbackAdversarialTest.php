@@ -7,10 +7,6 @@ use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\InvalidStateException;
 use Laravel\Socialite\Two\User as SocialiteTwoUser;
-<<<<<<< .merge_file_ByYoLb
-=======
-use Mockery;
->>>>>>> .merge_file_6FXadp
 use Modules\User\Actions\Socialite\LoginUserAction;
 use Modules\User\Actions\Socialite\RetrieveOauthUserAction;
 use Modules\User\Database\Factories\UserFactory;
