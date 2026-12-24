@@ -303,10 +303,10 @@ La risoluzione dei conflitti Git ha migliorato significativamente la stabilità 
 - **Tipizzazione**: PHPDoc rigorosi per conformità PHPStan
 
 ### **Documentazione Aggiornata:**
-- [widgets_structure.md](./widgets_structure.md) - Regole per widget structure
-- [widget-translation-rules.md](./widget-translation-rules.md) - Pattern traduzioni
-- [path_conventions.md](./path_conventions.md) - Convenzioni percorsi
-- [volt_blade_implementation.md](./volt_blade_implementation.md) - View patterns
+- [widgets_structure.md](wiki/reference/raccolta-interfaccia.md#widgets-structure-1894ed184b) - Regole per widget structure
+- [widget-translation-rules.md](wiki/reference/raccolta-interfaccia.md#widget-translation-rules-b811beb475) - Pattern traduzioni
+- [path_conventions.md](wiki/reference/raccolta-funzionalita.md#path-conventions-a032c62c0f) - Convenzioni percorsi
+- [volt_blade_implementation.md](wiki/reference/raccolta-interfaccia.md#volt-blade-implementation-c3552b9dcc) - View patterns
 
 ### **Post-Risoluzione TODO:**
 - [ ] Verificare funzionamento widget in contesto Filament panel

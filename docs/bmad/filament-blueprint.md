@@ -9,7 +9,7 @@ tags: [bmad, filament, blueprint, user]
 qmd: "filament blueprint user xotbase resource widget"
 related:
   - ../bmad-planning.md
-  - ../bmad-brainstorming.md
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#bmad-brainstorming-e796c49dcf
 ---
 
 # Scopo

@@ -1,4 +1,4 @@
-- [Filament 4 Migration Guide](../../Xot/docs/filament-4-migration-guide.md)
+- [Filament 4 Migration Guide](../../Xot/docs/wiki/reference/raccolta-interfaccia.md#filament-4-migration-guide-db720242b6)
 - [Type Safety Best Practices](../../Xot/docs/type-safety-best-practices.md)
 
 ---

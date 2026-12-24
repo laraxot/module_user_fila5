@@ -1452,8 +1452,8 @@ public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bo
 <!-- Contenuto unito da phpstan-fixes-gennaio-2025.md (rimozione date dai nomi file, issue #64) -->
 
 - [README.md Modulo User](./README.md)
-- [Authentication Guide](./authentication.md)
-- [Best Practices](./best-practices.md)
+- [Authentication Guide](wiki/reference/raccolta-strumenti.md#authentication-f89a2e8f1e)
+- [Best Practices](wiki/reference/raccolta-conoscenza.md#best-practices-85c42c903f)
 
 ### **Risorse Esterne**
 - [Laravel Authentication](https://laravel.com/docs/authentication)

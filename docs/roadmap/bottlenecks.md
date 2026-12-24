@@ -168,7 +168,7 @@ related:
 * [bottlenecks.md](../../../User/docs/roadmap/bottlenecks.md)
 * [bottlenecks.md](../../../ui/docs/roadmap/bottlenecks.md)
 * [bottlenecks.md](../../../Lang/docs/performance/bottlenecks.md)
-* [bottlenecks.md](../../../Job/docs/performance/bottlenecks.md)
+* [bottlenecks.md](../../../Job/docs/wiki/reference/raccolta-interfaccia.md#bottlenecks-47e430327f)
 * [bottlenecks.md](../../../Media/docs/performance/bottlenecks.md)
 * [bottlenecks.md](../../../patient/docs/roadmap/bottlenecks.md)
 * [bottlenecks.md](../../../gdpr/project_docs/performance/bottlenecks.md)

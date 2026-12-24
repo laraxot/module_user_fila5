@@ -1,10 +1,10 @@
 ---
-title: "user — integrations"
+title: "User — Integrations"
 module: user
 type: integration
 tags: [integrations, modules, user]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-24
 ---
 
 # user — integrations
@@ -15,7 +15,7 @@ Documentation for `user` module categorized as **integrations**.
 
 - [`index.md`](./index.md)
 - [`PROJECT-STRUCTURE.md`](./project-structure.md)
-- [`project-structure.md`](./project-structure.md)
+- [`TESTING.md`](./TESTING.md)
 - [`project-structure.md`](./project-structure.md)
 
 ---

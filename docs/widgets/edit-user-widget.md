@@ -141,10 +141,10 @@ All widget text follows the expanded translation structure:
 * Translation system integration
 * File upload and image processing capabilities
 ## Related Documentation
-* [User Module Widget Structure](../widgets-structure-user.md)
-* [Widget Translation Guidelines](./translation-guidelines.md)
-* [Filament Widget Conventions](../best-practices/filament-widgets.md)
-* [Filament Widget Conventions](../best-practices/filament-widgets.md)
-* [Filament Widget Conventions](../best-practices/filament-widgets.md)
+* [User Module Widget Structure](../wiki/reference/raccolta-interfaccia.md#widgets-structure-user-89c7df06b3)
+* [Widget Translation Guidelines](../wiki/reference/raccolta-interfaccia.md#translation-guidelines-8a2fcf2f31)
+* [Filament Widget Conventions](../wiki/reference/raccolta-interfaccia.md#filament-widgets-a550806325)
+* [Filament Widget Conventions](../wiki/reference/raccolta-interfaccia.md#filament-widgets-a550806325)
+* [Filament Widget Conventions](../wiki/reference/raccolta-interfaccia.md#filament-widgets-a550806325)
 * [Translation System Overview](../../xot/docs/translations.md)
 * [Translation System Overview](../../xot/project_docs/translations.md)

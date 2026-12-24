@@ -2,17 +2,18 @@
 title: "BMAD + Second Brain: Fix Log"
 type: note
 status: draft
-updated: 2026-10-18
+updated: 2026-12-24
 tags: [docs, user]
 qmd: "bmad + second brain   fix log user"
 ---
+
 # BMAD + Second Brain: Fix Log
 
 ## Diagnosi
 - `main_module=''` → `XotData::getProfileClass()` falliva (`InvalidArgumentException`)
 - `IsProfileTrait.php`: duplicato `use UserContract`
 - `BaseProfile.php`: `id` UUID mancante (`PDOException` 1364)
-- PHPStan: 309 `class.notFound` (mancanti `User`/`Profile` nei test, Riferimenti `<nome progetto>`)
+- PHPStan: 309 `class.notFound` (mancanti `User`/`Profile` nei test, Riferimenti `Quaeris`)
 
 ## Fix applicati (SSoT)
 - `Modules\Xot\Contracts\UserContract` / `ProfileContract`
@@ -70,7 +71,7 @@ Un consumer non deve riconoscere l'utente con `instanceof BaseUser`: la classe
 è astratta e rappresenta un'implementazione interna. Il controllo corretto è
 `instanceof UserContract`; per capability opzionali si usa il contratto
 specifico o una guardia capability. La spiegazione completa è in
-[`wiki/concepts/usercontract-boundary.md`](wiki/concepts/usercontract-boundary.md)
+[`wiki/concepts/usercontract-boundary.md`](wiki/reference/raccolta-strumenti.md#usercontract-boundary-17f576fd0c)
 e nella decisione del tema Sixteen.
 
 ### Applicazione Auth audit (stesso turno)
@@ -89,7 +90,7 @@ può abortire l'analisi intero modulo. Fix nei test (`PHPUnit\Framework\Assert`
 nei BusinessLogic), **mai** `excludePaths` su `tests/`.
 
 SSoT pattern: [Notify wiki](../../Notify/docs/wiki/memories/phpstan-pest-patterns-modulo-notify.md).
-Confine utente (stesso ciclo BMAD): [`usercontract-boundary.md`](wiki/concepts/usercontract-boundary.md).
+Confine utente (stesso ciclo BMAD): [`usercontract-boundary.md`](wiki/reference/raccolta-strumenti.md#usercontract-boundary-17f576fd0c).
 
 ## Autorizzazione Spatie e confine `fixcity_user`: 2026-10-18
 
@@ -123,7 +124,7 @@ php artisan tinker --execute='foreach (["permissions", "roles", "model_has_permi
 ## Fix permissions ownership: 2026-10-18
 
 - Sintomo: `Table 'fixcity_data.permissions' doesn't exist` su `/it/tickets/1`.
-- Canonico: [bmad/permissions-connection-ownership.md](bmad/permissions-connection-ownership.md).
+- Canonico: [bmad/permissions-connection-ownership.md](wiki/reference/raccolta-storie-e-requisiti.md#permissions-connection-ownership-6d2e20097e).
 - Deploy: `DB_DATABASE_USER=fixcity_user` + `config:clear` + migrate delle
   migration canoniche `create_*` sul modulo User.
 - Soft-guard: `BuildTicketTimelineAction` non chiama Spatie se manca la tabella.

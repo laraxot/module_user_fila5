@@ -3,7 +3,7 @@ title: "Indice operativo dei contratti — User"
 type: index
 module: User
 status: active
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 # Indice operativo dei contratti — User
@@ -157,6 +157,6 @@ esiste davvero in `tests/` del modulo (conteggio del 2026-11-27). Comandi da `la
 
 ## Note
 
-- L'inventario machine-readable e' [INDEX.md](INDEX.md); il formato e' descritto in [README.md](README.md) e il template in [_template.md](_template.md).
+- L'inventario machine-readable e' questa pagina; il formato e' descritto in [README.md](README.md) e il template in [_template.md](_template.md).
 - `hasteamsandusercontract.md` e `teamcontract.md` sono `type: concept` (note sulle interfacce), non contratti di Action: non sono elencati qui.
 - Le decisioni dietro i contratti stanno in [../adr/](../adr/index.md).

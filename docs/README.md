@@ -3,7 +3,7 @@ title: "User — documentazione"
 type: documentation
 tags: [module, documentation]
 created: 2026-06-05
-updated: 2026-11-19
+updated: 2026-12-24
 status: active
 qmd: "user module documentation authentication authorization roles teams tenants documentazione completa indice overview funzionalità principali autenticazione autorizzazione modelli trait disponibili created updated hasteams hasroles hastenants"
 ---
@@ -99,7 +99,7 @@ Modules\User\Models\Tenant
 ## Collegamenti
 
 - [Documentazione Root](../../../docs/USER_MODULE.md)
-- [Regole Trait](./traits.md)
+- [Regole Trait](wiki/reference/raccolta-funzionalita.md#traits-5c162db3bb)
 - [Filament Resources](./filament/)
 
 ## Backlinks
@@ -135,7 +135,7 @@ Per evitare crash dei parallel workers su analisi massive, usare sempre:
 **Owner schema = WorkOrder** (`main_module`), non User:
 
 - [profile-schema-ownership.md](../WorkOrder/docs/profile-schema-ownership.md)
-- [wiki/concepts/profile-migration-uuid-contract.md](./wiki/concepts/profile-migration-uuid-contract.md)
+- [wiki/concepts/profile-migration-uuid-contract.md](wiki/reference/raccolta-strumenti.md#profile-migration-uuid-contract-4a71bfbb9e)
 - Migrazione canonica: `WorkOrder/database/migrations/2026_07_27_111500_create_profiles_table.php`
 - Duplicati User archiviati in `database/migrations/_bak/*.merged`
 
@@ -143,13 +143,13 @@ Per evitare crash dei parallel workers su analisi massive, usare sempre:
 
 - `laravel/config/permission.php` → nomi pivot **singolari** (`model_has_role`, …)
 - Vietato modificare `table_names` o hardcodare nomi tabella in migrazioni/modelli
-- [wiki/concepts/spatie-permission-table-names.md](./wiki/concepts/spatie-permission-table-names.md)
-- [wiki/concepts/spatie-permission-migration-no-table-name.md](./wiki/concepts/spatie-permission-migration-no-table-name.md)
+- [wiki/concepts/spatie-permission-table-names.md](wiki/reference/raccolta-strumenti.md#spatie-permission-table-names-a02c9602e8)
+- [wiki/concepts/spatie-permission-migration-no-table-name.md](wiki/reference/raccolta-strumenti.md#spatie-permission-migration-no-table-name-fac53ace7a)
 
 ### No Log calls in production code
 `Log::info()`, `Log::debug()`, `Log::error()` are forbidden in Actions, Models, Services, and Widgets.
 Found and removed from `RegisterWidget`. Laravel logs unhandled exceptions automatically.
-See: [no-log-in-production.md](./no-log-in-production.md)
+See: [no-log-in-production.md](wiki/reference/raccolta-funzionalita.md#no-log-in-production-9e5a94612e)
 
 ### Git merge conflicts in migrations
 46 migration files in `database/migrations/` had unresolved conflict markers .
@@ -173,8 +173,8 @@ Rule: never commit files with conflict markers. Fix immediately when found.
 ## Documentation
 
 - [On-Demand Pattern](wiki/integrations/on-demand-pattern.md) — Pattern per caricamento efficiente
-- [QMD Setup](./qmd-setup.md) — Configurazione ricerca locale
-- [Performance](./performance-optimization.md) — Metriche e best practice
+- [QMD Setup](wiki/reference/raccolta-strumenti.md#qmd-setup-aae4857211) — Configurazione ricerca locale
+- [Performance](wiki/reference/raccolta-interfaccia.md#performance-optimization-8c37e64ed5) — Metriche e best practice
 - [Project Structure](wiki/integrations/_da-riconciliare/project-structure.md) — Directory layout
 
 ---
@@ -1220,7 +1220,7 @@ test('user can switch teams', function () {
 
 ### Troubleshooting
 - [Common Issues](./troubleshooting/common-issues.md) - Frequently encountered problems
-- [Login Component Troubleshooting](./troubleshooting-login-component.md) - Login widget issues
+- [Login Component Troubleshooting](wiki/reference/raccolta-interfaccia.md#troubleshooting-login-component-2e6b8aa32d) - Login widget issues
 - [FAQ](./troubleshooting/faq.md) - Frequently asked questions
 
 ---
@@ -1239,7 +1239,7 @@ test('user can switch teams', function () {
 - **Fixed**: File locking pattern implementation
 - **Improved**: Security alert widgets
 
-See [CHANGELOG.md](./CHANGELOG.md) for full history.
+See [CHANGELOG.md](wiki/reference/raccolta-funzionalita.md#changelog-06572a96a5) for full history.
 
 ---
 

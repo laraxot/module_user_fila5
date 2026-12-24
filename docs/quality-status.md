@@ -40,7 +40,7 @@ cd laravel
 
 ## Git workflow modulo
 
-Regola: [wiki/rules/module-commit-push-after-change.md](wiki/rules/module-commit-push-after-change.md)
+Regola: [wiki/rules/module-commit-push-after-change.md](wiki/reference/raccolta-conoscenza.md#module-commit-push-after-change-a7b5931953)
 
 ```bash
 cd laravel/Modules/User

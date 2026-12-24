@@ -22,12 +22,12 @@ status: draft
 # Analisi dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth-pages-implementation.md)
-- [Implementazione Logout](logout-blade-implementation-posizione-corretta.md)
-- [Analisi Logout](logout-blade-analysis-panoramica.md)
-- [Conclusioni Logout](logout-blade-conclusions-sintesi-dell.md)
+- [Implementazione Logout](wiki/reference/raccolta-interfaccia.md#logout-blade-implementation-posizione-corretta-7d4c3f3086)
+- [Analisi Logout](wiki/reference/raccolta-interfaccia.md#logout-blade-analysis-panoramica-40863c8b04)
+- [Conclusioni Logout](wiki/reference/raccolta-interfaccia.md#logout-blade-conclusions-sintesi-dell-5d56ffafcc)
 - [Documentazione Auth Tema One](/laravel/themes/one/docs/auth.md)
 
 ## Errore Identificato

@@ -33,7 +33,7 @@ status: draft
 
 - **Rebase abortito** su `dev` (328 pick, 623 file `AA`) — causa: tentativo rebase sopra `laraxot/dev` con storico LFS corrotto.
 - Dopo `git rebase --abort`: **0** marcatori di inizio conflitto nei `.md` tracciati (`git grep`).
-- Push risolto con squash → [git-push-lfs-missing-objects](./git-push-lfs-missing-objects.md).
+- Push risolto con squash → [git-push-lfs-missing-objects](../reference/raccolta-strumenti.md#git-push-lfs-missing-objects-0ef55ad319).
 
 ## Inventario storico (2026-04-28)
 

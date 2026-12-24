@@ -31,3 +31,21 @@ test('Quaeris keeps public registration closed by default', function (): void {
 
     $this->get('/it/auth/register')->assertNotFound();
 });
+
+test('the public home only links to registration when the switch allows it', function (?bool $enabled): void {
+    config(['auth.registration_enabled' => $enabled]);
+
+    $response = $this->get('/it/home')->assertOk();
+    $response->assertSee('href="'.url('/it/auth/login').'"', false);
+    $registerLink = 'href="'.url('/it/auth/register').'"';
+
+    if ($enabled === false) {
+        $response->assertDontSee($registerLink, false);
+    } else {
+        $response->assertSee($registerLink, false);
+    }
+})->with([
+    'disabled' => [false],
+    'enabled' => [true],
+    'missing' => [null],
+]);

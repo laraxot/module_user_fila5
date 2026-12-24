@@ -308,7 +308,7 @@ public function run(): void
 ### User Module
 - [User Factory Integration](./user-factory-integration-2.md)
 - [Traits Complete Guide](./traits-complete-guide-2.md)
-- [BaseUser Architecture](./parental-inheritance.md)
+- [BaseUser Architecture](wiki/reference/raccolta-funzionalita.md#parental-inheritance-1b7818fa54)
 
 ### Root Documentation  
 - [UserFactory Quaeris Integration](../../../../../docs/userfactory_Quaeris_integration.md)

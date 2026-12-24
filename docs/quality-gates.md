@@ -2,7 +2,7 @@
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 qmd: "quality gates 2026 07 28"
 issues: []
 discussions: []
@@ -238,4 +238,3 @@ dealerdirect/phpcodesniffer-composer-installer is blocked by allow-plugins confi
 <!-- recovery from broken basename `quality-gates-.md` after docs-guardian mass rename -->
 
 Stub: il contenuto utile resta nei path datati ripristinati da HEAD. Questo file evita nomi `*-.md`.
-

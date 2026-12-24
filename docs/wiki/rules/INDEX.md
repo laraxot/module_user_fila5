@@ -42,7 +42,7 @@ Le Rules progettuali vivono qui, nel wiki del Module **User**, e vengono caricat
 
 | Rule | Scopo |
 |------|-------|
-| [module-commit-push-after-change](module-commit-push-after-change.md) | Commit e push dal repo modulo dopo ogni modifica |
+| [module-commit-push-after-change](../reference/raccolta-conoscenza.md#module-commit-push-after-change-a7b5931953) | Commit e push dal repo modulo dopo ogni modifica |
 
 ## Aggiungere una Nuova RULES
 

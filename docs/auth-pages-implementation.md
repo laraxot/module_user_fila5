@@ -24,10 +24,10 @@ related:
 - [Documentazione centrale](../../../../docs/README.md)
 - [Collegamenti documentazione](../../../../docs/collegamenti-documentazione.md)
 - [README modulo User](./README.md)
-- [Convenzioni Path](./path-conventions-user.md)
-- [Volt Errors](./volt-errors.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620)
+- [Volt Errors](wiki/reference/raccolta-strumenti.md#volt-errors-2662fdc495)
 - [Volt Folio Logout](./volt-folio-logout-2.md)
-- [Volt Logout Action](./volt-logout-action.md)
+- [Volt Logout Action](wiki/reference/raccolta-strumenti.md#volt-logout-action-deec598202)
 
 ## Introduzione
 
@@ -487,10 +487,10 @@ Utilizzare sempre la funzione `__()` per le stringhe visualizzate all'utente:
 - [Documentazione centrale](../../../../docs/README.md)
 - [Collegamenti documentazione](../../../../docs/collegamenti-documentazione.md)
 - [README modulo User](./README.md)
-- [Convenzioni Path](./path-conventions-user.md)
-- [Volt Errors](./volt-errors.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620)
+- [Volt Errors](wiki/reference/raccolta-strumenti.md#volt-errors-2662fdc495)
 - [Volt Folio Logout](./volt-folio-logout-2.md)
-- [Volt Logout Action](./volt-logout-action.md)
+- [Volt Logout Action](wiki/reference/raccolta-strumenti.md#volt-logout-action-deec598202)
 
 ## Introduzione
 

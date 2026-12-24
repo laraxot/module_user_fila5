@@ -10059,7 +10059,7 @@ protected function registerObservers(): void
 
 - 📚 [Analisi Completa](../../../../docs/analisi-metodi-duplicati.md)
 - 📖 [Modulo Xot - Classi Base](../../xot/docs/analisi-metodi-duplicati.md)
-- 📖 [Architettura User](./core/architecture.md)
+- 📖 [Architettura User](../../core/architecture.md)
 - 📖 [Regole Business Logic](raccolta-funzionalita.md#business-logic-deep-dive-47ca852993)
 
 ---
@@ -10247,7 +10247,7 @@ protected function registerObservers(): void
 
 - 📚 [Analisi Completa](../../../../docs/analisi-metodi-duplicati.md)
 - 📖 [Modulo Xot - Classi Base](../../xot/docs/analisi-metodi-duplicati.md)
-- 📖 [Architettura User](./core/architecture.md)
+- 📖 [Architettura User](../../core/architecture.md)
 - 📖 [Regole Business Logic](raccolta-funzionalita.md#business-logic-deep-dive-47ca852993)
 
 ---
@@ -16552,7 +16552,7 @@ grep -r "extends Model" laravel/Modules/*/app/Models/*.php | grep -v "BaseModel\
 ## Risorse
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
-- [Architecture Guide](../core/architecture.md)
+- [Architecture Guide](../../core/architecture.md)
 - [XotBasePivot Migration](raccolta-strumenti.md#xotbasepivot-migration-158f170e2d)
 - [PHPStan Guide](../development/phpstan-guide.md)
 
@@ -20943,7 +20943,7 @@ convivono due verita' diverse, e non si sa quale sia quella viva. Vanno letti e
 riconciliati a mano, mai cancellati a colpo d'occhio.
 
 ```
-Modules/User/tests/Feature/Database/migrations/UserMigrationSyntaxTest.php
+Modules/User/tests/Feature/Database/Migrations/UserMigrationSyntaxTest.php
 Modules/User/tests/Feature/Database/Migrations/UserMigrationSyntaxTest.php
 ```
 
@@ -27703,7 +27703,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-[date].md)
-- [Architecture](./core/architecture.md)
+- [Architecture](../../core/architecture.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_[date].md)
 
 ---
@@ -27857,7 +27857,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
-- [Architecture](./core/architecture.md)
+- [Architecture](../../core/architecture.md)
 - [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
 
 ---
@@ -28015,19 +28015,19 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
-- [Architecture](./core/architecture.md)
+- [Architecture](../../core/architecture.md)
 - [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_2025-10-15.md)
 - [Base Classes Corrections](./fixes/base-classes-corrections-2025-10-15.md)
 - [Base Classes Corrections](./fixes/base-classes-corrections-correzione-estensioni-classi-modulo.md)
-- [Architecture](./core/architecture.md)
+- [Architecture](../../core/architecture.md)
 - [DRY/KISS Global](../../docs/dry_kiss_analysis_2025-10-15.md)
 
 ---
 
 **Conclusione:** Modulo User ha architettura solida, DRY eccellente, e complessità giustificata.
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
-- [Architecture](./core/architecture.md)
+- [Architecture](../../core/architecture.md)
 - [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_2025-10-15.md)
 
@@ -28186,7 +28186,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
-- [Architecture](./core/architecture.md)
+- [Architecture](../../core/architecture.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_2025-10-15.md)
 
 ---
@@ -28727,7 +28727,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
-- [Architecture](./core/architecture.md)
+- [Architecture](../../core/architecture.md)
 - [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_2025-10-15.md)
 
@@ -29071,7 +29071,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
-- [Architecture](./core/architecture.md)
+- [Architecture](../../core/architecture.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_2025-10-15.md)
 
 ---
@@ -35274,7 +35274,7 @@ grep -r "extends Model" laravel/Modules/*/app/Models/*.php | grep -v "BaseModel\
 ## Risorse
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
-- [Architecture Guide](../core/architecture.md)
+- [Architecture Guide](../../core/architecture.md)
 - [XotBasePivot Migration](raccolta-strumenti.md#xotbasepivot-migration-158f170e2d)
 - [PHPStan Guide](../development/phpstan-guide.md)
 
@@ -35633,7 +35633,7 @@ grep -r "extends Model" laravel/Modules/*/app/Models/*.php | grep -v "BaseModel\
 ## Risorse
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
-- [Architecture Guide](../core/architecture.md)
+- [Architecture Guide](../../core/architecture.md)
 - [XotBasePivot Migration](raccolta-strumenti.md#xotbasepivot-migration-158f170e2d)
 - [PHPStan Guide](../development/phpstan-guide.md)
 
@@ -36087,7 +36087,7 @@ grep -r "extends Model" laravel/Modules/*/app/Models/*.php | grep -v "BaseModel\
 ## Risorse
 
 - [Base Classes Hierarchy](raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
-- [Architecture Guide](../core/architecture.md)
+- [Architecture Guide](../../core/architecture.md)
 - [XotBasePivot Migration](raccolta-strumenti.md#xotbasepivot-migration-158f170e2d)
 - [PHPStan Guide](../development/phpstan-guide.md)
 
@@ -65727,7 +65727,7 @@ class User extends Model
 ## 🔗 Collegamenti
 
 - [Documentazione Core](../../../../docs/core/)
-- [Documentazione Core](core)
+- [Documentazione Core](../../core)
 - [Best Practices Filament](../../../../docs/core/filament-best-practices.md)
 - [Convenzioni Sistema](../../../../docs/core/conventions.md)
 - [Template Modulo](../../../../docs/templates/module-template.md)
@@ -78872,7 +78872,7 @@ See roadmap.md for details.
 ### Project Documentation
 - [CLAUDE.md](../../../../../CLAUDE.md) - Project architecture
 - [Security Guidelines](../../../../docs/security.md)
-- [CLAUDE.md](../../../claude.md) - Project architecture
+- [CLAUDE.md](../../../../../claude.md) - Project architecture
 - [Security Guidelines](../../../../docs/SECURITY.md)
 
 ### External Resources
@@ -87500,31 +87500,31 @@ tests_old
 - [Report PHPStan](/docs/phpstan/)
 ## Collegamenti tra versioni di structure.md
 * [structure.md](bashscripts/docs/structure.md)
-* [structure.md](../../Gdpr/docs/structure.md)
-* [structure.md](../../Notify/docs/structure.md)
-* [structure.md](../../Gdpr/docs/structure.md)
-* [structure.md](../../Notify/docs/structure.md)
-* [structure.md](../../Xot/docs/structure.md)
+* [structure.md](../../../../Gdpr/docs/wiki/reference/raccolta-funzionalita-parte-c.md#structure-762facfb81)
+* [structure.md](../../../../Notify/docs/wiki/reference/raccolta-funzionalita.md#structure-762facfb81)
+* [structure.md](../../../../Gdpr/docs/wiki/reference/raccolta-funzionalita-parte-c.md#structure-762facfb81)
+* [structure.md](../../../../Notify/docs/wiki/reference/raccolta-funzionalita.md#structure-762facfb81)
+* [structure.md](../../../../Xot/docs/wiki/reference/raccolta-funzionalita.md#structure-762facfb81)
 * [structure.md](../../../xot/docs/base/structure.md)
-* [structure.md](../../Xot/docs/config/structure.md)
+* [structure.md](../../../../Xot/docs/wiki/reference/raccolta-strumenti.md#structure-9779617b16)
 * [structure.md](../../../user/docs/structure.md)
-* [structure.md](../../UI/docs/structure.md)
-* [structure.md](../../Lang/docs/structure.md)
-* [structure.md](../../Job/docs/structure.md)
-* [structure.md](../../Media/docs/structure.md)
+* [structure.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-c.md#structure-762facfb81)
+* [structure.md](../../../../Lang/docs/structure.md)
+* [structure.md](../../../../Job/docs/wiki/reference/raccolta-funzionalita-parte-c.md#structure-762facfb81)
+* [structure.md](../../../../Media/docs/structure.md)
 * [structure.md](../../Tenant/docs/structure.md)
-* [structure.md](../../Activity/docs/structure.md)
+* [structure.md](../../../../Activity/docs/structure.md)
 * [structure.md](../../../cms/docs/structure.md)
-* [structure.md](../../Cms/docs/themes/structure.md)
-* [structure.md](../../Cms/docs/components/structure.md)
-* [structure.md](../../Lang/docs/structure.md)
-* [structure.md](../../Job/docs/structure.md)
-* [structure.md](../../Media/docs/structure.md)
+* [structure.md](../../../../Cms/docs/themes/structure.md)
+* [structure.md](../../../../Cms/docs/components/structure.md)
+* [structure.md](../../../../Lang/docs/structure.md)
+* [structure.md](../../../../Job/docs/wiki/reference/raccolta-funzionalita-parte-c.md#structure-762facfb81)
+* [structure.md](../../../../Media/docs/structure.md)
 * [structure.md](../../Tenant/docs/structure.md)
-* [structure.md](../../Activity/docs/structure.md)
+* [structure.md](../../../../Activity/docs/structure.md)
 * [structure.md](../../../cms/docs/structure.md)
-* [structure.md](../../Cms/docs/themes/structure.md)
-* [structure.md](../../Cms/docs/components/structure.md)
+* [structure.md](../../../../Cms/docs/themes/structure.md)
+* [structure.md](../../../../Cms/docs/components/structure.md)
 - [Analisi strutturale complessiva](/project_docs/phpstan/modules_structure_analysis.md)
 - [Report PHPStan](/project_docs/phpstan/)
 * [structure.md](bashscripts/project_docs/structure.md)

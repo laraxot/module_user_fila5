@@ -554,7 +554,7 @@ public function getTableColumns(): array
 
 - [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](raccolta-interfaccia.md#authentication-performance-optimization-74354f9f9d)
 - [optimization-analysis.md](raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
-- [phpstan-compliance.md](./phpstan-compliance.md)
+- [phpstan-compliance.md](../../phpstan-compliance.md)
 
 This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
 
@@ -581,7 +581,7 @@ qmd: "CODE_QUALITY_ANALYSIS alias superseded"
 
 Documento identico al canonico: [CODE-QUALITY-ANALYSIS.md](raccolta-verifiche.md#code-quality-analysis-5861c39565).
 
-Canonico: `laravel/Modules/User/docs/CODE-QUALITY-ANALYSIS.md`. Qui non ci sono istruzioni: seguire il file collegato.
+Canonico: `laravel/Modules/User/docs/code-quality-analysis.md`. Qui non ci sono istruzioni: seguire il file collegato.
 
 
 <a id="perfection-audit-591fdd34b0"></a>
@@ -3524,7 +3524,7 @@ public function getTableColumns(): array
 
 - [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](raccolta-interfaccia.md#authentication-performance-optimization-74354f9f9d)
 - [optimization-analysis.md](raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
-- [phpstan-compliance.md](./phpstan-compliance.md)
+- [phpstan-compliance.md](../../phpstan-compliance.md)
 
 This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
 
@@ -4402,7 +4402,7 @@ public function getTableColumns(): array
 
 - [authentication-performance-optimization-2.md](raccolta-interfaccia.md#authentication-performance-optimization-9f845ddcd8)
 - [optimization-analysis.md](raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
-- [phpstan-compliance.md](./phpstan-compliance.md)
+- [phpstan-compliance.md](../../phpstan-compliance.md)
 
 This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
 
@@ -4858,7 +4858,7 @@ public function getTableColumns(): array
 
 - [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](raccolta-interfaccia.md#authentication-performance-optimization-74354f9f9d)
 - [optimization-analysis.md](raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
-- [phpstan-compliance.md](./phpstan-compliance.md)
+- [phpstan-compliance.md](../../phpstan-compliance.md)
 
 This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
 
@@ -20813,10 +20813,10 @@ Ogni modulo corretto è un traguardo.
 
 ## 📚 Riferimenti
 
-- [PHPStan Errors Philosophy](./phpstan-errors-philosophy.md)
+- [PHPStan Errors Philosophy](../../phpstan-errors-philosophy.md)
 - [Filament 4 Actions Namespace](raccolta-interfaccia.md#filament-4-actions-namespace-e746b14a6f)
 - [PHPStan Corrections Summary](./phpstan-corrections-summary.md)
-- [DRY/KISS Principles](../../../../docs/architecture/dry-kiss-principles.md)
+- [DRY/KISS Principles](../../../../../../docs/architecture/dry-kiss-principles.md)
 
 ---
 

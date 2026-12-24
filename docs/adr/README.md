@@ -85,7 +85,7 @@ Copie con path senza numero (verificato il 2026-12-08: tutte con `status: accept
 I file stale `.deprecated.md.old` sono stati eliminati nella bonifica docs del 2026-11-26 (la storia resta in git). Restano in `docs/wiki/decisions/`:
 
 - [contracts-and-lang-backup-archival](../wiki/decisions/contracts-and-lang-backup-archival.md)
-- [contracts-and-lang-backup-archival.deprecated](../wiki/decisions/contracts-and-lang-backup-archival.deprecated.md)
+- [contracts-and-lang-backup-archival.deprecated](../wiki/reference/raccolta-strumenti.md#contracts-and-lang-backup-archival-deprecated-40b63ede45)
 - [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-30.md)
 - [archiviazione orfani (ponytail audit)](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
 

@@ -22,11 +22,11 @@ related:
 
 ## Collegamenti correlati
 - [README modulo User](./README.md)
-- [Convenzioni Path](./path-conventions-user.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620)
 - [Best Practices Chiavi di Traduzione](/laravel/Modules/Lang/docs/translation_keys_best_practices.md)
 - [Implementazione Header](/laravel/modules/user/docs/header_language_avatar-implementation.md)
 - [README modulo User](./README.md)
-- [Convenzioni Path](./path-conventions.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-d8d1cf82c2)
 - [Best Practices Chiavi di Traduzione](/laravel/Modules/Lang/docs/translation_keys_best_practices.md)
 - [Implementazione Header](/laravel/Modules/User/docs/header_language_avatar_implementation.md)
 - [Collegamenti Documentazione](/docs/collegamenti-documentazione.md)

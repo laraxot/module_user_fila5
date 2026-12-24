@@ -24318,7 +24318,7 @@ superseded_by: index.divergenza.md
 Questo file veniva da `docs/wiki/integrations/modules/user/INDEX.md`, cancellato dal working tree senza migrazione. Il modulo ha gia' un file con lo stesso nome, ma con **corpo diverso**:
 
 - versione del modulo: `laravel/Modules/User/docs/archive/INDEX.md`
-- versione recuperata: `laravel/Modules/User/docs/wiki/integrations/_da-riconciliare/INDEX.md`
+- versione recuperata: `laravel/Modules/User/docs/wiki/integrations/_da-riconciliare/index.md`
 
 Vanno confrontate e fuse a mano. Quando la fusione e' fatta, questo file e la nota vanno rimossi.
 
@@ -24351,7 +24351,7 @@ qmd: "divergenza: `index.md` user"
 Questo file veniva da `docs/wiki/integrations/modules/user/INDEX.md`, cancellato dal working tree senza migrazione. Il modulo ha gia' un file con lo stesso nome, ma con **corpo diverso**:
 
 - versione del modulo: `laravel/Modules/User/docs/archive/INDEX.md`
-- versione recuperata: `laravel/Modules/User/docs/wiki/integrations/_da-riconciliare/INDEX.md`
+- versione recuperata: `laravel/Modules/User/docs/wiki/integrations/_da-riconciliare/index.md`
 
 Vanno confrontate e fuse a mano. Quando la fusione e' fatta, questo file e la nota vanno rimossi.
 
@@ -51329,7 +51329,7 @@ related:
 # Analisi Approfondita dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth-pages-implementation.md)
 - [Implementazione Logout](logout-blade-implementation.md)
@@ -51444,7 +51444,7 @@ Questi errori evidenziano l'importanza di:
 # Analisi Approfondita dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth-pages-implementation.md)
 - [Implementazione Logout](logout-blade-implementation.md)
@@ -51613,7 +51613,7 @@ related:
 # Analisi dell'Errore negli Eventi di Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth-pages-implementation.md)
 - [Implementazione Logout](logout-blade-implementation.md)
@@ -51768,7 +51768,7 @@ Questa modifica risolverà l'errore `Call to a member function getAuthIdentifier
 # Analisi dell'Errore negli Eventi di Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth-pages-implementation.md)
 - [Implementazione Logout](logout-blade-implementation.md)
@@ -52002,7 +52002,7 @@ related:
 # Analisi dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth-pages-implementation.md)
 - [Implementazione Logout](logout-blade-implementation.md)
@@ -87815,10 +87815,10 @@ class LogoutPage
 ### Link Correlati
 - [Documentazione Volt](https://livewire.laravel.com/docs/volt)
 - [Best Practices Filament](../filament_best_practices.md)
-- [Routing Best Practices](../../routing_best_practices.md)
-- [Routing Best Practices](../../routing-best-practices.md)
-- [Routing Best Practices](../../routing_best_practices.md)
-- [Routing Best Practices](../../routing-best-practices-architettura-volt-folio-filament.md)
+- [Routing Best Practices](raccolta-funzionalita.md#routing-best-practices-df094f1a2a)
+- [Routing Best Practices](#routing-best-practices-febb78cf9a)
+- [Routing Best Practices](raccolta-funzionalita.md#routing-best-practices-df094f1a2a)
+- [Routing Best Practices](raccolta-interfaccia.md#routing-best-practices-architettura-volt-folio-filament-fb7850d1a6)
 ---
 
 ## volt-folio-error
@@ -89383,8 +89383,8 @@ class LogoutPage
 ### Link Correlati
 - [Documentazione Volt](https://livewire.laravel.com/docs/volt)
 - [Best Practices Filament](../filament_best_practices.md)
-- [Routing Best Practices](../../routing_best_practices.md)
-- [Routing Best Practices](../../routing_best_practices.md)
+- [Routing Best Practices](raccolta-funzionalita.md#routing-best-practices-df094f1a2a)
+- [Routing Best Practices](raccolta-funzionalita.md#routing-best-practices-df094f1a2a)
 
 ---
 

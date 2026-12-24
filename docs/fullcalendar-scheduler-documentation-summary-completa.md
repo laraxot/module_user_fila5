@@ -29,7 +29,7 @@ Questa documentazione fornisce una guida completa per la gestione delle licenze 
 
 ### 📚 Documentazione Principale
 
-#### 1. [FullCalendar Scheduler Troubleshooting](./fullcalendar-scheduler-license-troubleshooting.md)
+#### 1. [FullCalendar Scheduler Troubleshooting](wiki/reference/raccolta-strumenti.md#fullcalendar-scheduler-license-troubleshooting-92f4186541)
 **Documento principale** - Guida completa e dettagliata che copre:
 - Tipi di licenza disponibili (Commerciale, Non-Profit, GPLv3)
 - Problemi comuni e soluzioni dettagliate
@@ -38,7 +38,7 @@ Questa documentazione fornisce una guida completa per la gestione delle licenze 
 - Testing e debugging avanzato
 - Sicurezza e gestione ambienti
 
-#### 2. [FullCalendar Quick Reference](./fullcalendar-scheduler-quick-reference.md)
+#### 2. [FullCalendar Quick Reference](wiki/reference/raccolta-conoscenza.md#fullcalendar-scheduler-quick-reference-4d0e168917)
 **Riferimento rapido** - Soluzioni immediate per:
 - Errori più comuni con fix immediati
 - Checklist di verifica
@@ -47,13 +47,13 @@ Questa documentazione fornisce una guida completa per la gestione delle licenze 
 
 ### 📖 Documentazione Esistente (Aggiornata)
 
-#### 3. [FullCalendar Scheduler License](./fullcalendar-scheduler-license.md)
+#### 3. [FullCalendar Scheduler License](wiki/reference/raccolta-funzionalita.md#fullcalendar-scheduler-license-fcc09284ca)
 Documentazione base esistente per:
 - Panoramica generale licenze
 - Configurazione di base in <nome progetto>
 - Problemi comuni basilari
 
-#### 4. [Scheduler License Key](./scheduler-license-key-fullcalendar.md)
+#### 4. [Scheduler License Key](wiki/reference/raccolta-funzionalita.md#scheduler-license-key-fullcalendar-aaffe02b41)
 Guida rapida esistente per:
 - Uso base delle chiavi licenza
 - Problemi di formato chiavi
@@ -120,8 +120,8 @@ La documentazione copre tutti i livelli:
 
 ### 🚀 Per Sviluppatori
 
-1. **Primo setup**: Leggere [Quick Reference](./fullcalendar-scheduler-quick-reference.md)
-2. **Problemi specifici**: Consultare [Troubleshooting](./fullcalendar-scheduler-license-troubleshooting.md)
+1. **Primo setup**: Leggere [Quick Reference](wiki/reference/raccolta-conoscenza.md#fullcalendar-scheduler-quick-reference-4d0e168917)
+2. **Problemi specifici**: Consultare [Troubleshooting](wiki/reference/raccolta-strumenti.md#fullcalendar-scheduler-license-troubleshooting-92f4186541)
 3. **Configurazione avanzata**: Seguire esempi completi nel troubleshooting
 
 ### 🔧 Per Troubleshooting

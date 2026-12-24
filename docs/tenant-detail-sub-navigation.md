@@ -7,7 +7,7 @@ updated: 2026-09-10
 qmd: "tenant detail sub navigation relation manager TenantResource ManageTenantUsers ManageTenantProfiles"
 related:
   - "./filament-relation-managers.md"
-  - "./filament-nesting-opportunities.md"
+  - "wiki/reference/raccolta-interfaccia.md#filament-nesting-opportunities-237c999233"
   - "../../Quaeris/docs/customers/tenant-detail.md"
 ---
 

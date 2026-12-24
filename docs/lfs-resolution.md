@@ -2,7 +2,7 @@
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 qmd: "lfs resolution 2026 07 28"
 issues: []
 discussions: []
@@ -97,4 +97,3 @@ ls docs/img/      # ✅ Images preserved locally, untracked
 <!-- recovery from broken basename `lfs-resolution-.md` after docs-guardian mass rename -->
 
 Stub: il contenuto utile resta nei path datati ripristinati da HEAD. Questo file evita nomi `*-.md`.
-

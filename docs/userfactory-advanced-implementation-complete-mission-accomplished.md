@@ -309,7 +309,7 @@ $gdprTests = [
 
 ### Primary Documentation
 - [<nome progetto> Factory Implementation](../laravel/modules/<nome progetto>/docs/factories/userfactory-implementation-final.md)
-- [User Module Integration](user-factory-advanced-integration-module.md)
+- [User Module Integration](wiki/reference/raccolta-funzionalita.md#user-factory-advanced-integration-module-8e339ad8f7)
 - [Advanced Analysis](../laravel/modules/<nome progetto>/docs/factories/userfactory-advanced-improvements-analysis.md)
 
 ### Technical References

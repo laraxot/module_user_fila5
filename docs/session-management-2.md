@@ -99,7 +99,7 @@ Questo documento fornisce linee guida per la gestione delle sessioni utente all'
 - [Modello BaseUser](./baseuser.md)
 - [Implementazione delle Pagine di Autenticazione](./auth-pages-implementation.md)
 - [Gestione del Profilo](./profile-management.md)
-- [Best Practices per il Routing](./routing-best-practices.md)
+- [Best Practices per il Routing](wiki/reference/raccolta-conoscenza.md#routing-best-practices-febb78cf9a)
 - [Best Practices di Sicurezza](./SECURITY_BEST_PRACTICES.md)
 - [Documentazione Volt](./volt-blade-implementation.md)
 - [Tema One Documentation](../../Themes/One/docs/README.md) 

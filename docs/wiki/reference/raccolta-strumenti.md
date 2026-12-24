@@ -6728,7 +6728,7 @@ status: draft
 # Implementazione Corretta della Pagina di Login
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Regole Traduzioni](/laravel/modules/lang/docs/translation-keys-rules.md)
 - [Implementazione Auth Pages](/laravel/modules/user/docs/auth-pages-implementation.md)
@@ -31360,7 +31360,7 @@ Related:
 
 ## Related Documentation
 
-- [Project Wiki Integration](../README.md)
+- [Project Wiki Integration](../../README.md)
 - [Project Wiki Agent Instructions](raccolta-strumenti.md#agents-254792b8f5)
 - [Module Documentation](../../README.md)
 
@@ -31506,7 +31506,7 @@ Related:
 
 ## Related Documentation
 
-- [Project Wiki Integration](../README.md)
+- [Project Wiki Integration](../../README.md)
 - [Project Wiki Agent Instructions](raccolta-strumenti.md#agents-34947056f5)
 - [Module Documentation](../../README.md)
 
@@ -31674,7 +31674,7 @@ Related:
 
 ## Related Documentation
 
-- [Project Wiki Integration](../README.md)
+- [Project Wiki Integration](../../README.md)
 - [Project Wiki Agent Instructions](raccolta-strumenti.md#agents-254792b8f5)
 - [Module Documentation](../../README.md)
 
@@ -31820,7 +31820,7 @@ Related:
 
 ## Related Documentation
 
-- [Project Wiki Integration](../README.md)
+- [Project Wiki Integration](../../README.md)
 - [Project Wiki Agent Instructions](raccolta-strumenti.md#agents-34947056f5)
 - [Module Documentation](../../README.md)
 
@@ -32872,7 +32872,7 @@ Questa modifica risolverà l'errore `Call to a member function getAuthIdentifier
 # Analisi dell'Errore negli Eventi di Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-8746aec8e1)
@@ -33067,7 +33067,7 @@ status: draft
 # Analisi dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-posizione-corretta-7d4c3f3086)
@@ -33171,7 +33171,7 @@ status: draft
 # Analisi dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-posizione-corretta-7d4c3f3086)
@@ -43762,8 +43762,8 @@ La connection `user` gestisce queste tabelle principali:
 - [DRY-KISS Analysis](../../../xot/docs/models/dry-kiss-analysis.md) - Analisi duplicazioni
 - [XotBaseModel](../../../../Xot/app/Models/XotBaseModel.php) - Base class livello 1
 - [BaseModel](../../../app/Models/BaseModel.php) - Base class User module
-- [CLAUDE.md](../../../../../CLAUDE.md) - Convenzioni progetto
-- [CLAUDE.md](../../../../../CLAUDE.md) - Convenzioni progetto
+- [CLAUDE.md](../../../../../../CLAUDE.md) - Convenzioni progetto
+- [CLAUDE.md](../../../../../../CLAUDE.md) - Convenzioni progetto
 
 ## Changelog
 
@@ -44175,7 +44175,7 @@ Quando crei un nuovo modello nel modulo User:
 
 ## Risorse
 
-- [Architettura Core](../core/architecture.md)
+- [Architettura Core](../../core/architecture.md)
 - [XotBasePivot Migration Guide](raccolta-strumenti.md#xotbasepivot-migration-158f170e2d)
 - [Best Practices](../best-practices/models.md)
 - [Best Practices](../../models.md)
@@ -56869,11 +56869,11 @@ Dopo il rename va ricompilata la pagina vera (il sorgente deve essere più
 nuovo della view compilata) così il fragment torna al vestito corretto.
 
 ### Link Correlati
-- [Login Design Comuni](./wiki/concepts/login-page-design-comuni.md)
+- [Login Design Comuni](raccolta-interfaccia.md#login-page-design-comuni-c358febc8a)
 - [Documentazione Volt](https://livewire.laravel.com/docs/volt)
 - [Best Practices Filament](../filament_best_practices.md)
 - [Routing Best Practices](../ROUTING_BEST_PRACTICES.md)
-- [Routing Best Practices](routing-best-practices-architettura-volt-folio-filament.md)
+- [Routing Best Practices](raccolta-interfaccia.md#routing-best-practices-architettura-volt-folio-filament-fb7850d1a6)
 
 ```
 

@@ -498,7 +498,7 @@ superseded_by: bmad-session.md
 ## Verify
 - `Profile::firstOrCreate()` → `id` UUID generato (len=36) ✅
 - PHPStan: `class.notFound` ridotti (test `User` importato)
-- DOC: `Modules/User/docs/BMAD-SECOND-BRAIN.md` creato
+- DOC: `Modules/User/docs/bmad-second-brain.md` creato
 
 ## Learn
 - Non estendere `Filament` diretto → `XotBase` / `LangBase`
@@ -10688,7 +10688,7 @@ L'epic nasce dalle duplicazioni elencate in [../brainstorming.md](raccolta-stori
 3. **Creazione utente unica**: `app/Actions/User/CreateUserAction.php` è il SSoT; le varianti root e Socialite delegano con dati espliciti. Copertura: `tests/Unit/Actions/User/CreateUserActionTest.php` e `tests/Feature/Actions/Socialite/RegisterOauthUserActionTest.php`.
 4. **Permessi**: una sola `GetPermissionModelAction`; `tests/Unit/SpatiePermissionTeamConfigTest.php` e `tests/Unit/Actions/AdditionalActionsTest.php` verdi.
 5. **Passport**: ogni Resource del cluster `Passport` invoca una Action in `app/Actions/Passport/`, senza logica inline. Copertura: `tests/Feature/Filament/Clusters/Passport/Resources/OauthAccessTokenResourceTest.php`, `tests/Feature/Filament/Clusters/Passport/Pages/PassportDashboardNewCredentialsTest.php`, `tests/Unit/Actions/Passport/*`.
-6. **Migrazioni uniche**: una sola directory sorgente per i tipi del modulo; `_bak` e `_legacy` non vengono applicate. Copertura: `tests/Feature/MigrateDbTest.php`, `tests/Feature/Database/migrations/UserMigrationSyntaxTest.php`.
+6. **Migrazioni uniche**: una sola directory sorgente per i tipi del modulo; `_bak` e `_legacy` non vengono applicate. Copertura: `tests/Feature/MigrateDbTest.php`, `tests/Feature/Database/Migrations/UserMigrationSyntaxTest.php`.
 7. **Traduzioni**: le schermate auth modificate hanno chiavi presenti in tutte e 6 le lingue, senza stringhe hardcoded.
 8. **Qualità**: `./vendor/bin/pint` pulito, PHPStan su `Modules/User` senza regressioni, Pest verde in ambiente non produzione (host `10.100.200.15` escluso).
 9. **Documentazione allineata**: [../architecture.md](raccolta-storie-e-requisiti.md#architecture-93fb08bfac) e [../brainstorming.md](raccolta-storie-e-requisiti.md#brainstorming-7630b6d385) aggiornati; esito in `docs/sprint-status.yaml`.
@@ -18257,7 +18257,7 @@ See [ROADMAP.md](./roadmap.md) for details.
 - [Tenant Module](../../../../Tenant/docs/README.md) - Enhanced tenancy
 
 ### Project Documentation
-- [CLAUDE.md](../../../../../CLAUDE.md) - Project architecture
+- [CLAUDE.md](../../../../../../CLAUDE.md) - Project architecture
 - [Security Guidelines](../../../../../docs/security.md)
 
 ### External Resources
@@ -19975,7 +19975,7 @@ Only `laravel/Modules/User`. Files touched:
 | `database/seeders/RolesSeeder.php` | Creates the system roles and prints the result table | `getConsoleCommand()` returns `Command`, matching Laravel's Seeder contract |
 | `database/seeders/UserMassSeeder.php` | Mass-creates test users and logs progress | `info()`/`error()` use the injected `Command` |
 | `database/seeders/UserSeeder.php` | Seeds system roles, permissions and teams | Console output uses the framework-injected command |
-| `tests/Feature/Database/migrations/UserMigrationSyntaxTest.php` | Guards user migrations | Asserts there are no merge conflict markers (the read was never asserted) |
+| `tests/Feature/Database/Migrations/UserMigrationSyntaxTest.php` | Guards user migrations | Asserts there are no merge conflict markers (the read was never asserted) |
 | `tests/Unit/Actions/GetCurrentDeviceActionTest.php` | Covers device detection | `public mixed $action` with `@var GetCurrentDeviceAction`, matching the parent `XotBaseTestCase::$action` |
 | `tests/Unit/Database/OauthFactoriesDefinitionTest.php` | Checks OAuth factory definitions | Asserts the expected definition keys |
 | `tests/Unit/NoCommentModuleDependencyTest.php` | Guard: app code must not import Comment | Iterates `Finder` results, throws on a non-`SplFileInfo` entry |
@@ -22055,7 +22055,7 @@ qmd: "bmad + second brain   session summary (2026-09-04) user"
 ## Verify
 - `Profile::firstOrCreate()` → `id` UUID generato (len=36) ✅
 - PHPStan: `class.notFound` ridotti (test `User` importato)
-- DOC: `Modules/User/docs/BMAD-SECOND-BRAIN.md` creato
+- DOC: `Modules/User/docs/bmad-second-brain.md` creato
 
 ## Learn
 - Non estendere `Filament` diretto → `XotBase` / `LangBase`

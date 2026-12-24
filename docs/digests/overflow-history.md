@@ -1539,7 +1539,7 @@ qmd: "decision log   superadmin livewire → filament widget user"
 
 ## Hub (solo link)
 
-- Standing PHPStan: [phpstan-modules-zero-standing-order](../../../Xot/docs/wiki/memories/phpstan-modules-zero-standing-order.md)
+- Standing PHPStan: [phpstan-modules-zero-standing-order](../../../Xot/docs/wiki/reference/raccolta-verifiche.md#phpstan-modules-zero-standing-order-470eb105ab)
 - `graphify-out/`: [graphify-out-gitignore](../../../Xot/docs/bmad/graphify-out-gitignore.md)
 - UI admin/FO auth: [filament-blueprint.md](../bmad/filament-blueprint.md)
 
@@ -6140,7 +6140,7 @@ Il widget `EditUserWidget` è progettato per essere **completamente generico e r
 # Widget Responsivi per Form di Registrazione
 
 > **NOTA IMPORTANTE**: Questo documento è un riferimento specifico per il modulo User.
-> La documentazione principale e completa si trova nel [modulo UI](../../../UI/docs/blocks/filament-component-integration.md#layout-responsivo-dei-widget-filament).
+> La documentazione principale e completa si trova nel [modulo UI](../../../UI/docs/wiki/reference/raccolta-interfaccia.md#filament-component-integration-56c2f05316).
 > La documentazione principale e completa si trova nel [modulo UI](../../../UI/project_docs/blocks/filament-component-integration.md#layout-responsivo-dei-widget-filament).
 ## Problema
 Il form di registrazione alla rotta `/it/auth/patient/register` appare troppo stretto orizzontalmente, con un'esperienza utente non ottimale sui dispositivi desktop e altri schermi ampi.
@@ -6859,7 +6859,7 @@ Documentazione della risoluzione dei conflitti Git nel modulo User, inclusi i fi
 - [Filament Widgets Structure](/laravel/modules/user/docs/widgets-structure-2.md)
 - [BaseUser Documentation](/laravel/modules/user/docs/baseuser.md)
 - [Indice documentazione User](/laravel/Modules/User/docs/index.md)
-- [README User](/laravel/Modules/User/docs/readme.md)
+- [README User](/laravel/Modules/User/docs/README.md)
 - [Auth Components Best Practices](/laravel/M
 
 ### `glossary.md` — Glossario di dominio User
@@ -10354,7 +10354,7 @@ Tutte le policy del modulo User in `app/Models/Policies/`:
 ### `ponytail-audit.deprecated.md` — ponytail-audit.deprecated
 
 
-> Questo file è stato rinominato in [ponytail-audit-.deprecated.md](../ponytail-audit.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [ponytail-audit-.deprecated.md](../wiki/reference/raccolta-verifiche.md#ponytail-audit-deprecated-fa5a94d9ee). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ### `prd.md` — PRD: User Module
 
@@ -10798,7 +10798,7 @@ Questa documentazione è stata creata per risolvere i problemi comuni relativi a
 ### `redundancy-audit.deprecated.md` — redundancy-audit.deprecated
 
 
-> Questo file è stato rinominato in [redundancy-audit-.deprecated.md](../redundancy-audit.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [redundancy-audit-.deprecated.md](../wiki/reference/raccolta-verifiche.md#redundancy-audit-deprecated-e3ffab5a3a). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ### `redundancy-fixes-january.md` — Correzioni Ridondanze - Gennaio 2026
 
@@ -21444,7 +21444,7 @@ public function hasRole(...): bool
 ### `baseuser-refactoring-completed.deprecated.md` — baseuser-refactoring-completed.deprecated
 
 
-> Questo file è stato rinominato in [baseuser-refactoring-completed-.deprecated.md](../baseuser-refactoring-completed.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [baseuser-refactoring-completed-.deprecated.md](../wiki/reference/raccolta-funzionalita.md#baseuser-refactoring-completed-deprecated-58fbe780e7). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ### `best-practices/component-verification-rules.md` — Regole per la Verifica dei Componenti Blade
 
@@ -21474,7 +21474,7 @@ public function hasRole(...): bool
 
 Canon modulo: [livewire-inventory.md](../bmad/livewire-inventory.md) (audit per classe + cluster).
 Mappa hook provider: [livewire-widget-admin-panel-provider.md](./livewire-widget-admin-panel-provider.md).
-Canon piattaforma: [Xot/docs/bmad/livewire-widget-conversion.md](../bmad/livewire-widget-conversion.md).
+Canon piattaforma: [Xot/docs/bmad/livewire-widget-conversion.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-conversion-0245a07aa2).
 
 Stato 2026-09-21: chrome convertito (3 hook FQCN); residui Cluster C (10.4) e cache `_components.json`.
 
@@ -21483,7 +21483,7 @@ Stato 2026-09-21: chrome convertito (3 hook FQCN); residui Cluster C (10.4) e ca
 
 Canon epic modulo: [epics.md](./epics.md) (Epic 9 SuperAdmin + Epic 10 restante). Non usare le
 lettere A–D; non esiste Epic 11.
-Canon piattaforma: [Xot/docs/bmad/livewire-widget-epics.md](../bmad/livewire-widget-epics.md).
+Canon piattaforma: [Xot/docs/bmad/livewire-widget-epics.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-epics-84ca95e082).
 
 ### `stories/0241-phpstan-l10-user-lang-fix.story.md` — PHPStan L10 User + Lang Modules Fix
 
@@ -21538,7 +21538,7 @@ Confirmation that 77 offsetAccess errors from Story 8.1 remain resolved:
 ### `bug-fixes/parse-error-orphan-methods.deprecated.md` — parse-error-orphan-methods.deprecated
 
 
-> Questo file è stato rinominato in [parse-error-orphan-methods-.deprecated.md](../bug-fixes/parse-error-orphan-methods.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [parse-error-orphan-methods-.deprecated.md](../wiki/reference/raccolta-strumenti.md#parse-error-orphan-methods-deprecated-ab879deb52). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ### `business-logic-analysis-2.md` — User Module - Business Logic Analysis
 
@@ -22942,7 +22942,7 @@ Sono stati identificati e corretti tutti i file di traduzione non italiani conte
 ### `translation-city-field-refactor.deprecated.md` — translation-city-field-refactor.deprecated
 
 
-> Questo file è stato rinominato in [translation-city-field-refactor-.deprecated.md](../translation-city-field-refactor.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [translation-city-field-refactor-.deprecated.md](../wiki/reference/raccolta-funzionalita.md#translation-city-field-refactor-deprecated-9bce7922af). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ### `user-factory-advanced-integration-2.md` — UserFactory Advanced Integration - Modulo User & Quaeris
 
@@ -23130,7 +23130,7 @@ named `oauth-access-token.view.any` for guard `web`." Origine: `OauthAccessToken
 ### `wiki/troubleshooting/git-merge-conflict-inventory.deprecated.md` — git-merge-conflict-inventory.deprecated
 
 
-> Questo file è stato rinominato in [git-merge-conflict-inventory-.deprecated.md](../wiki/troubleshooting/git-merge-conflict-inventory.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [git-merge-conflict-inventory-.deprecated.md](../wiki/reference/raccolta-strumenti.md#git-merge-conflict-inventory-deprecated-3fa97c3041). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ### `wiki/troubleshooting/git-merge-conflict-inventory.md` — Git — inventario conflitti merge (User)
 

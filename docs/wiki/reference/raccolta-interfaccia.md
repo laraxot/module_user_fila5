@@ -1190,10 +1190,10 @@ I componenti possono essere utilizzati nei template Blade con il prefisso del na
     <!-- Contenuto del dropdown -->
 </x-user::profile.dropdown>
 ## Collegamenti
-- [Documentazione principale sulla registrazione dei componenti](../../../UI/docs/architecture/component-registration.md)
-- [Implementazione di UserServiceProvider](../../app/Providers/UserServiceProvider.php)
-- [Implementazione di UserServiceProvider](../../app/Providers/UserServiceProvider.php)
-- [Documentazione principale sulla registrazione dei componenti](../../../UI/docs/architecture/component-registration.md)
+- [Documentazione principale sulla registrazione dei componenti](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#component-registration-1cce033f7f)
+- [Implementazione di UserServiceProvider](../../../app/Providers/UserServiceProvider.php)
+- [Implementazione di UserServiceProvider](../../../app/Providers/UserServiceProvider.php)
+- [Documentazione principale sulla registrazione dei componenti](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#component-registration-1cce033f7f)
 - [Implementazione di UserServiceProvider](Modules/User/app/Providers/UserServiceProvider.php)
 - [Documentazione principale sulla registrazione dei componenti](modules/ui/project_docs/architecture/component-registration.md)
 
@@ -5442,7 +5442,7 @@ public function testWidgetRendering()
 - Utilizzare accesso sicuro ai filtri della pagina
 - Implementare fallback appropriati quando i filtri non sono disponibili
 - Verificare sempre l'esistenza di `$this->filters` prima dell'accesso
-- Vedere: [Dashboard Filters Integration](../filament/widgets/dashboard-filters-integration.md)
+- Vedere: [Dashboard Filters Integration](#dashboard-filters-integration-bfe7d09a2e)
 ## Checklist di Verifica
 1. [ ] I dati sono validati prima dell'uso
 2. [ ] Gli stati null sono gestiti appropriatamente
@@ -5472,18 +5472,18 @@ use Filament\Widgets\Concerns\CanPoll;
         return User::where('last_active_at', '>', now()->subMinutes(5))->count();
 ## Collegamenti Bidirezionali
 ### Modulo Xot (Core)
-- [README.md](../../../Xot/docs/README.md) - Indice principale della documentazione
+- [README.md](../../../../Xot/docs/README.md) - Indice principale della documentazione
 - [Widget Filament](../../../xot/docs/filament/widgets/xot-base-widget.md) - Documentazione su XotBaseWidget
 - [Polling nei Widget](../../../xot/docs/filament/widgets/filament_widgets_polling.md) - Implementazione del polling
 ### Moduli Correlati
-- [Cms - Convenzioni Namespace Filament](../../../Cms/docs/convenzioni-namespace-filament.md) - Convenzioni per i namespace Filament
-- [Lang - Filament Translations](../../../Lang/docs/filament-translations.md) - Traduzioni in Filament
-- [README.md](../../../Xot/docs/README.md) - Indice principale della documentazione
+- [Cms - Convenzioni Namespace Filament](../../../../Cms/docs/convenzioni-namespace-filament.md) - Convenzioni per i namespace Filament
+- [Lang - Filament Translations](../../../../Lang/docs/wiki/reference/raccolta-interfaccia.md#filament-translations-75ae805fd0) - Traduzioni in Filament
+- [README.md](../../../../Xot/docs/README.md) - Indice principale della documentazione
 - [Widget Filament](../../../xot/docs/filament/widgets/xot-base-widget.md) - Documentazione su XotBaseWidget
 - [Polling nei Widget](../../../xot/docs/filament/widgets/filament_widgets_polling.md) - Implementazione del polling
 ### Moduli Correlati
-- [Cms - Convenzioni Namespace Filament](../../../Cms/docs/convenzioni-namespace-filament.md) - Convenzioni per i namespace Filament
-- [Lang - Filament Translations](../../../Lang/docs/filament-translations.md) - Traduzioni in Filament
+- [Cms - Convenzioni Namespace Filament](../../../../Cms/docs/convenzioni-namespace-filament.md) - Convenzioni per i namespace Filament
+- [Lang - Filament Translations](../../../../Lang/docs/wiki/reference/raccolta-interfaccia.md#filament-translations-75ae805fd0) - Traduzioni in Filament
 - [UI - Form Filament Widgets](../../../ui/docs/form_filament_widgets.md) - Widget per form Filament
 - [README.md](../../../xot/project_docs/readme.md) - Indice principale della documentazione
 - [Widget Filament](../../../xot/project_docs/filament/widgets/xot-base-widget.md) - Documentazione su XotBaseWidget
@@ -5492,7 +5492,7 @@ use Filament\Widgets\Concerns\CanPoll;
 - [Lang - Filament Translations](../../../lang/project_docs/filament-translations.md) - Traduzioni in Filament
 - [UI - Form Filament Widgets](../../../ui/project_docs/form_filament_widgets.md) - Widget per form Filament
 ### Documentazione Interna
-- [README del modulo User](../README.md) - Indice principale del modulo User
+- [README del modulo User](../../README.md) - Indice principale del modulo User
 - [Filament Best Practices](../filament_best_practices.md) - Best practices generali per Filament
 ## Risorse Utili
 - [Documentazione Filament](https://filamentphp.com/docs)
@@ -10426,8 +10426,8 @@ In questo caso, la soluzione è implementare il metodo concreto nella classe der
 }
 abstract public function getListTableColumns(): array;
 ## Riferimenti
-- [Documentazione principale sui metodi statici/di istanza](../../../../UI/docs/filament/errors/static-instance-method-incompatibility.md)
-- [Regole per le etichette dei componenti Filament](../../../../UI/docs/filament/label-translation-system.md)
+- [Documentazione principale sui metodi statici/di istanza](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-b.md#static-instance-method-incompatibility-a1f0f3bdcf)
+- [Regole per le etichette dei componenti Filament](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-c.md#label-translation-system-61919fb3df)
 - [Documentazione principale sui metodi statici/di istanza](../../../ui/project_docs/filament/errors/static-instance-method-incompatibility.md)
 - [Regole per le etichette dei componenti Filament](../../../ui/project_docs/filament/label-translation-system.md)
 
@@ -12217,7 +12217,7 @@ grep -r "Filament\\\\Actions" laravel/Modules/*/app/
 ## 📚 Riferimenti
 
 - [Filament 4 Migration Guide](../../../../Xot/docs/wiki/reference/raccolta-interfaccia.md#filament-4-migration-guide-db720242b6)
-- [PHPStan Errors Philosophy](./phpstan-errors-philosophy.md)
+- [PHPStan Errors Philosophy](../../phpstan-errors-philosophy.md)
 - [Filament 4 Documentation](https://filamentphp.com/docs/4.x)
 
 ---
@@ -24707,7 +24707,7 @@ status: draft
 # Analisi Approfondita dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-posizione-corretta-7d4c3f3086)
@@ -26096,7 +26096,7 @@ status: draft
 # Analisi Approfondita dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-8746aec8e1)
@@ -26211,7 +26211,7 @@ Questi errori evidenziano l'importanza di:
 # Analisi Approfondita dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-8746aec8e1)
@@ -26359,7 +26359,7 @@ status: draft
 # Implementazione Corretta del Logout con Widget Filament
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-posizione-corretta-7d4c3f3086)
@@ -26949,7 +26949,7 @@ status: draft
 # Implementazione del Logout con Widget Filament
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-posizione-corretta-7d4c3f3086)
@@ -27491,7 +27491,7 @@ status: draft
 # Implementazione del Logout con Widget Filament
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-8746aec8e1)
@@ -27729,7 +27729,7 @@ L'implementazione del logout con un widget Filament offre un approccio flessibil
 # Implementazione del Logout con Widget Filament
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../auth-pages-implementation.md)
 - [Implementazione Logout](raccolta-interfaccia.md#logout-blade-implementation-8746aec8e1)
@@ -42247,7 +42247,7 @@ Niente `mixed` aggiunto. Censimento storico: [formschema-widget-hierarchy-regres
 
 ## Riferimenti
 
-- [Pattern getFormSchema / getFormSchemaOld](../../../../docs/wiki/filament/xotbaseresource-formschema-old-pattern.md)
+- [Pattern getFormSchema / getFormSchemaOld](../../../../../../docs/wiki/filament/xotbaseresource-formschema-old-pattern.md)
 - [Story 5.7: PHPStan Modules green](../../Xot/docs/stories/5.7.phpstan-modules-green.story.md)
 
 
@@ -45008,13 +45008,13 @@ The User module's LangServiceProvider automatically loads and manages widget tra
 3. Test changes across all supported locales
 4. Document any breaking changes
 ## Related Documentation
-- [User Module Widget Structure](../widgets-structure.md)
-- [User Module Widget Structure](../widgets-structure-user.md)
+- [User Module Widget Structure](#widgets-structure-78b9da3533)
+- [User Module Widget Structure](#widgets-structure-user-89c7df06b3)
 - [Filament Widget Conventions](../../xot/docs/filament-widgets.md)
-- [Translation System Overview](../../../Xot/docs/translations.md)
+- [Translation System Overview](../../../../Xot/docs/wiki/reference/raccolta-funzionalita.md#translations-103e91a802)
 - [Filament Widget Conventions](../../xot/project_docs/filament-widgets.md)
 - [Translation System Overview](../../xot/project_docs/translations.md)
-- [EditUserWidget Documentation](./edit-user-widget.md)
+- [EditUserWidget Documentation](../../widgets/edit-user-widget.md)
 
 ```
 
@@ -45193,13 +45193,13 @@ The User module's LangServiceProvider automatically loads and manages widget tra
 3. Test changes across all supported locales
 4. Document any breaking changes
 ## Related Documentation
-- [User Module Widget Structure](../widgets-structure.md)
-- [User Module Widget Structure](../widgets-structure-user.md)
+- [User Module Widget Structure](#widgets-structure-78b9da3533)
+- [User Module Widget Structure](#widgets-structure-user-89c7df06b3)
 - [Filament Widget Conventions](../../xot/docs/filament-widgets.md)
-- [Translation System Overview](../../../Xot/docs/translations.md)
+- [Translation System Overview](../../../../Xot/docs/wiki/reference/raccolta-funzionalita.md#translations-103e91a802)
 - [Filament Widget Conventions](../../xot/project_docs/filament-widgets.md)
 - [Translation System Overview](../../xot/project_docs/translations.md)
-- [EditUserWidget Documentation](./edit-user-widget.md)
+- [EditUserWidget Documentation](../../widgets/edit-user-widget.md)
 
 ```
 

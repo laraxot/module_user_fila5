@@ -92,5 +92,5 @@ This document outlines the best practices for managing user profiles within a La
 - [User Module Index](./README.md)
 - [BaseUser Model](./baseuser.md)
 - [Authentication Pages Implementation](./auth-pages-implementation.md)
-- [Routing Best Practices](./routing-best-practices.md)
+- [Routing Best Practices](wiki/reference/raccolta-conoscenza.md#routing-best-practices-febb78cf9a)
 - [Session Management](./session-management.md)
