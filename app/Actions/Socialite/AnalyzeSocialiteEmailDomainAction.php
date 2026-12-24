@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\User\Actions\Socialite;
+
+use Laravel\Socialite\Contracts\User as SocialiteUserContract;
+use Modules\User\Datas\SocialiteEmailDomainAnalysisData;
+use Modules\User\Models\SsoProvider;
+use Spatie\QueueableAction\QueueableAction;
+
+/**
+ * @see docs/contracts/analyze-socialite-email-domain-action.md
+ *
+ * @contract docs/contracts/analyze-socialite-email-domain-action.md
+ */
+final class AnalyzeSocialiteEmailDomainAction
+{
+    use QueueableAction;
+
+    public function execute(SocialiteUserContract $oauthUser, string $provider): SocialiteEmailDomainAnalysisData
+    {
+        if ($provider === '') {
+            throw new \InvalidArgumentException('Il provider SSO non può essere vuoto');
+        }
+
+        return new SocialiteEmailDomainAnalysisData(
+            hasFirstPartyDomain: $this->matchesConfiguredDomain($oauthUser, $provider, 'first_party'),
+            hasClientDomain: $this->matchesConfiguredDomain($oauthUser, $provider, 'client'),
+        );
+    }
+
+    private function matchesConfiguredDomain(
+        SocialiteUserContract $oauthUser,
+        string $provider,
+        string $domainKind,
+    ): bool {
+        $email = $oauthUser->getEmail();
+        if (! is_string($email) || $email === '') {
+            return false;
+        }
+
+        $configuredDomain = config(sprintf('services.%s.email_domains.%s.tld', $provider, $domainKind));
+        if (! is_string($configuredDomain) || $configuredDomain === '') {
+            return false;
+        }
+
+        // Stessa normalizzazione del cancello (#121): un'email senza `@`
+        // uguale al dominio configurato non combacia, maiuscole e punto
+        // finale non decidono diversamente da whitelist e ruoli.
+        $emailDomain = SsoProvider::emailDomain($email);
+
+        return $emailDomain !== null && $emailDomain === SsoProvider::normalizeDomain($configuredDomain);
+    }
+}
