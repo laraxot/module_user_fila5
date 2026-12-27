@@ -22,6 +22,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -53,7 +54,9 @@ use Modules\Xot\Models\Traits\HasXotFactory;
 use Parental\HasChildren;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\PermissionRegistrar;
 
 use function Safe\json_decode;
 
@@ -97,11 +100,11 @@ use function Safe\json_decode;
  * @property string|null $type
  * @property \DateTime|null $password_expires_at
  * @property \DateTime|null $otp_expires_at
- * @property \DateTime|null $email_verified_at
+ * @property Carbon|null $email_verified_at
  * @property string|null $remember_token
- * @property \DateTime|null $created_at
- * @property \DateTime|null $updated_at
- * @property \DateTime|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property string|null $created_by
  * @property string|null $updated_by
  * @property string|null $deleted_by
@@ -321,7 +324,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
     {
         try {
             return $this->spatieHasPermissionTo($permission, $guardName);
-        } catch (\Spatie\Permission\Exceptions\PermissionDoesNotExist) {
+        } catch (PermissionDoesNotExist) {
             return false;
         }
     }
@@ -333,7 +336,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         // lo garantisce (Authenticate gira prima degli altri).
         if (config('permission.teams') === true) {
             $teamId = $this->getAttribute('current_team_id');
-            app(\Spatie\Permission\PermissionRegistrar::class)->setPermissionsTeamId(
+            app(PermissionRegistrar::class)->setPermissionsTeamId(
                 is_numeric($teamId) && (int) $teamId > 0 ? (int) $teamId : null
             );
         }
