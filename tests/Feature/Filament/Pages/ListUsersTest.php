@@ -44,14 +44,14 @@ test('list users page has correct table columns', function (): void {
 });
 
 test('list users page has correct table filters', function (): void {
-    // Nessun filtro definito: UsersTable usa il default di HasXotTable.
-    expect(usersTable()->getTableFilters())->toBe([]);
+    // Un solo filtro, l'MFA nativo di Filament (BaseUsersTable::getTableFilters, colonna app_authentication_secret).
+    expect(array_keys(usersTable()->getTableFilters()))->toBe(['two_factor']);
 });
 
 test('list users page has correct table actions', function (): void {
     // Sulla riga la matita, il resto nel menu "⋮" (Modules/User/docs/admin-panel-navigation.md).
     expect(array_keys(usersTable()->getTableActions()))->toBe(['edit', 'more']);
-    $actions = collect(usersTable()->getTableActions()['more']->getActions())->keyBy(static fn ($action): string => $action->getName())->all();
+    $actions = usersTableMenuActions();
 
     expect($actions)->toHaveKeys(['changePassword', 'deactivate'])
         ->and($actions['changePassword'])->toBeInstanceOf(ChangePasswordAction::class);

@@ -617,3 +617,26 @@ if (! function_exists('skipUnlessView')) {
         }
     }
 }
+
+if (! function_exists('usersTableMenuActions')) {
+    /**
+     * Azioni del menu "⋮" delle righe della tabella utenti, per nome (Modules/User/docs/admin-panel-navigation.md).
+     * Un solo posto che apre il gruppo `more` di UsersTable::getTableActions(), invece di quattro copie nei test.
+     *
+     * @return array<string, Action>
+     */
+    function usersTableMenuActions(): array
+    {
+        $menu = app(\Modules\User\Filament\Resources\UserResource\Tables\UsersTable::class)->getTableActions()['more'] ?? null;
+        Assert::assertInstanceOf(ActionGroup::class, $menu);
+
+        $actions = [];
+        foreach ($menu->getActions() as $action) {
+            if ($action instanceof Action && is_string($action->getName())) {
+                $actions[$action->getName()] = $action;
+            }
+        }
+
+        return $actions;
+    }
+}

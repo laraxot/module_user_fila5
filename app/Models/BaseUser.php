@@ -317,7 +317,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
      *
      * @param  string|int|\Spatie\Permission\Contracts\Permission  $permission
      */
-    public function hasPermissionTo($permission, $guardName = null): bool
+    public function hasPermissionTo($permission, ?string $guardName = null): bool
     {
         try {
             return $this->spatieHasPermissionTo($permission, $guardName);

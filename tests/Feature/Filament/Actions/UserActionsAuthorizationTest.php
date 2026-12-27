@@ -56,7 +56,7 @@ test('verify_email chiede update sul record', function (): void {
 
 test('deactivate chiede delete sul record e una conferma', function (): void {
     // Nel menu "⋮" delle azioni di riga (Modules/User/docs/admin-panel-navigation.md).
-    $deactivate = collect(app(UsersTable::class)->getTableActions()['more']->getActions())->keyBy(static fn ($action): string => $action->getName())->all()['deactivate'];
+    $deactivate = usersTableMenuActions()['deactivate'] ?? null;
 
     Assert::assertInstanceOf(Action::class, $deactivate);
     expect(userActionsAuthorizationOf($deactivate))->toMatchArray(['type' => 'all', 'abilities' => ['delete']])
@@ -91,7 +91,8 @@ test('attachRole limita le opzioni ruolo: senza operatore autenticato esclude il
     /** @var MockInterface&Builder<Role> $query */
     $query = Mockery::mock(Builder::class);
     $query->shouldReceive('qualifyColumn')->with('name')->andReturn('roles.name');
-    $query->shouldReceive('where')->once()->with('roles.name', '!=', Role::SUPER_ADMIN)->andReturnSelf();
+    // Esclusi super-admin e negate-super-admin (Role::SUPER_ADMIN_NAMES, #104).
+    $query->shouldReceive('whereNotIn')->once()->with('roles.name', Role::SUPER_ADMIN_NAMES)->andReturnSelf();
 
     expect($modify($query))->toBe($query);
 });

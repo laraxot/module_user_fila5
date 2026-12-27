@@ -10,6 +10,7 @@ use Modules\User\Filament\Resources\RoleResource;
 use Modules\User\Filament\Resources\UserResource;
 use Modules\User\Filament\Resources\UserResource\Tables\UsersTable;
 use Modules\User\Tests\TestCase;
+use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 
@@ -30,9 +31,8 @@ it('keeps only the edit action on the user row and groups the others', function 
     expect(array_keys($actions))->toBe(['edit', 'more'])
         ->and($actions['more'])->toBeInstanceOf(ActionGroup::class);
 
-    $deactivate = collect($actions['more']->getActions())
-        ->first(static fn (mixed $action): bool => $action instanceof Action && $action->getName() === 'deactivate');
+    $deactivate = usersTableMenuActions()['deactivate'] ?? null;
 
-    expect($deactivate)->toBeInstanceOf(Action::class)
-        ->and($deactivate->getIcon())->toBe('heroicon-o-no-symbol');
+    Assert::assertInstanceOf(Action::class, $deactivate);
+    expect($deactivate->getIcon())->toBe('heroicon-o-no-symbol');
 });
