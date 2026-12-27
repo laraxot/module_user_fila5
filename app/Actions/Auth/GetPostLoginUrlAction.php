@@ -18,7 +18,12 @@ use Spatie\QueueableAction\QueueableAction;
  * Each tenant can choose its own landing page with `auth.post_login_path` (config del tenant, es. `config/local/<tenant>/auth.php`) (e.g. LaravelPizza uses `/events/my`,
  * because it has no `area-personale` page); without it the default stays `/area-personale`.
  *
+ * After a registration (`forRegistration()`) a tenant can pick another page with `auth.post_register_path`
+ * (LaravelPizza: `/profile/edit`, because its short sign-up form asks only email and password and the name is
+ * completed in the profile); without it registration lands where login does.
+ *
  * @see docs/contracts/get-post-login-url-action.md
+ * @see Modules/User/docs/wiki/contracts-01.md
  *
  * @contract docs/contracts/get-post-login-url-action.md
  */
@@ -26,19 +31,37 @@ final class GetPostLoginUrlAction
 {
     use QueueableAction;
 
+    /** @see Modules/User/docs/wiki/contracts-01.md */
     public function execute(): string
     {
-        // Livewire submits to `/livewire-*`, where the locale middleware may not run: keep the locale explicit.
-        $locale = trim(app()->getLocale(), '/');
-        if (! in_array($locale, LaravelLocalization::getSupportedLanguagesKeys(), true)) {
-            $locale = Config::string('app.locale', 'it');
-        }
-
         // Pagina d'arrivo configurabile per sito (`auth.post_login_path` nella config del tenant):
         // `/area-personale` esiste solo nel tema Sixteen; su Predict dava 404 dopo ogni accesso.
         $path = Config::get('auth.post_login_path');
         if (! is_string($path) || trim($path) === '') {
             $path = '/area-personale';
+        }
+
+        return $this->localized($path);
+    }
+
+    /**
+     * Dopo una registrazione: `auth.post_register_path` se il tenant la imposta, altrimenti la pagina del login.
+     *
+     * @see Modules/User/docs/wiki/contracts-01.md
+     */
+    public function forRegistration(): string
+    {
+        $path = Config::get('auth.post_register_path');
+
+        return is_string($path) && trim($path, '/ ') !== '' ? $this->localized($path) : $this->execute();
+    }
+
+    private function localized(string $path): string
+    {
+        // Livewire submits to `/livewire-*`, where the locale middleware may not run: keep the locale explicit.
+        $locale = trim(app()->getLocale(), '/');
+        if (! in_array($locale, LaravelLocalization::getSupportedLanguagesKeys(), true)) {
+            $locale = Config::string('app.locale', 'it');
         }
 
         return LaravelLocalization::localizeURL('/'.ltrim($path, '/'), $locale);

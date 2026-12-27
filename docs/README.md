@@ -19,6 +19,10 @@ Regola: `docs/` ha al massimo 100 file `.md` ricorsivi e 10 sottocartelle ricors
 
 - [admin-panel-navigation.md](admin-panel-navigation.md): gruppi del menu (`UserNavigationGroup`), azioni per riga nel menu "⋮", colonne della tabella utenti, badge
 
+## Passport
+
+- [passport-password-grant.md](passport-password-grant.md): password grant acceso o spento per tenant (`passport_enable_password_grant`), perche' spegnerlo dove non serve, verifica fatta su LaravelPizza
+
 ## Wiki consolidata (lossless, con provenienza)
 
 - [wiki/architecture-01.md](wiki/architecture-01.md) (12 fonti)

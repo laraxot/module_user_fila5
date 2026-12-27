@@ -3966,6 +3966,7 @@ Restituisce la pagina d'arrivo dopo login e registrazione quando nessuna pagina 
 |---|---|---|---|
 | `POST-LOGIN-INV-1` | Se la lingua corrente non è tra quelle supportate si usa `app.locale` (default `it`). | righe 28-31 | `tests/Feature/Auth/AuthFlowRedirectsTest.php` e `tests/Unit/Filament/Widgets/Auth/LoginWidgetLocalizationTest.php` (riferimento alla classe) |
 | `POST-LOGIN-INV-2` | Il percorso è letto da `auth.post_login_path`, con default `/area-pers
+| `POST-LOGIN-INV-3` | `forRegistration()`: vale `auth.post_register_path` se è una stringa non vuota, altrimenti la pagina di `execute()`. | `forRegistration()` | `tests/Feature/Auth/PostRegisterUrlTest.php` |
 
 ### `contracts/get-shield-authentication-configuration-action.md` — GetShieldAuthenticationConfigurationAction
 
