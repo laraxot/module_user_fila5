@@ -114,6 +114,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
 {
     use BaseUserMutators, BaseUserRelations, HasAuthenticationLogTrait, HasSpatiePermission, HasTeams, Notifiable {
         HasSpatiePermission::teams insteadof HasTeams;
+        HasSpatiePermission::hasPermissionTo as spatieHasPermissionTo;
         HasTeams::teams as membershipTeams;
         BaseUserRelations::notifications insteadof Notifiable;
         BaseUserRelations::unreadNotifications insteadof Notifiable;
@@ -308,8 +309,35 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         });
     }
 
+    /**
+     * Permesso non seminato = negato, non eccezione: le policy
+     * dei moduli chiamano hasPermissionTo() e un permesso assente
+     * (modulo non ancora seedato per la ditta) non deve dare 500
+     * in sidebar/pannello.
+     *
+     * @param  string|int|\Spatie\Permission\Contracts\Permission  $permission
+     */
+    public function hasPermissionTo($permission, $guardName = null): bool
+    {
+        try {
+            return $this->spatieHasPermissionTo($permission, $guardName);
+        } catch (\Spatie\Permission\Exceptions\PermissionDoesNotExist) {
+            return false;
+        }
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
+        // Ruoli Spatie per ditta: il contesto team va impostato
+        // prima di hasRole(), e l'ordine middleware Filament non
+        // lo garantisce (Authenticate gira prima degli altri).
+        if (config('permission.teams') === true) {
+            $teamId = $this->getAttribute('current_team_id');
+            app(\Spatie\Permission\PermissionRegistrar::class)->setPermissionsTeamId(
+                is_numeric($teamId) && (int) $teamId > 0 ? (int) $teamId : null
+            );
+        }
+
         $deletedAt = $this->getAttribute('deleted_at');
         if (is_string($deletedAt) || $deletedAt instanceof \DateTimeInterface) {
             return false;
@@ -353,6 +381,14 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         }
 
         if ($this->hasAnyRole(['super-admin', 'admin'])) {
+            return true;
+        }
+
+        // Ruoli applicativi dichiarati dalla base (es. Fabrino
+        // owner/team_lead/worker): aprono il pannello, le policy
+        // e le feature decidono cosa vedono. Vuoto = nessuno.
+        $panelRoles = config('permission.panel_admin_roles', []);
+        if (is_array($panelRoles) && $panelRoles !== [] && $this->hasAnyRole($panelRoles)) {
             return true;
         }
 
