@@ -35,7 +35,7 @@ new class extends Component {
     :title="__('user::auth_pages.sections.password_confirm.title')"
     :meta-description="__('user::auth_pages.sections.password_confirm.description')"
 >
-    @volt('auth.password.confirm')
+    @volt('user.auth.password.confirm')
         <div class="page-content content" data-dc data-slug="auth.password.confirm" data-side="content">
             @includeFirst(['pub_theme::components.pages.auth.password-confirm', 'user::partials.auth.password-confirm'])
         </div>

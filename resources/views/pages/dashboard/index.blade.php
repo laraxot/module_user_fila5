@@ -19,7 +19,7 @@ new class extends Component {};
         </h2>
     </x-slot>
 
-    @volt('dashboard')
+    @volt('user.dashboard')
         <div class="flex flex-col flex-1 items-stretch h-100">
             <div class="flex flex-col items-stretch flex-1 pb-5 mx-auto h-100 min-h-[500px] w-full">
                 <div class="relative flex-1 w-full h-100">

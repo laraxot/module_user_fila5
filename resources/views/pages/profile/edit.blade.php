@@ -535,7 +535,7 @@ $component = new class extends Component {
         </h2>
     </x-slot>
 
-    @volt('profile.edit')
+    @volt('user.profile.edit')
         <div class="pb-5">
             <div class="mx-auto space-y-6">
 
