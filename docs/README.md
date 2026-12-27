@@ -17,6 +17,7 @@ Regola: `docs/` ha al massimo 100 file `.md` ricorsivi e 10 sottocartelle ricors
 
 ## Pannello Utenti
 
+- [panel-access-and-display-name.md](panel-access-and-display-name.md): chi entra nel pannello `/admin` (`canAccessPanel`) e quale nome mostra Filament (`getFilamentName`)
 - [admin-panel-navigation.md](admin-panel-navigation.md): gruppi del menu (`UserNavigationGroup`), azioni per riga nel menu "⋮", colonne della tabella utenti, badge
 
 ## Passport
