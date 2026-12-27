@@ -6,12 +6,21 @@ namespace Modules\User\Filament\Resources;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Modules\User\Enums\UserNavigationGroup;
 use Modules\User\Models\Device;
 use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
 class DeviceResource extends XotBaseResource
 {
+    /**
+     * @see Modules/User/docs/admin-panel-navigation.md
+     */
+    public static function getNavigationGroup(): UserNavigationGroup
+    {
+        return UserNavigationGroup::Access;
+    }
+
     protected static ?string $model = Device::class;
 
     /**

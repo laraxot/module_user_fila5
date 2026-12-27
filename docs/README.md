@@ -15,6 +15,10 @@ Regola: `docs/` ha al massimo 100 file `.md` ricorsivi e 10 sottocartelle ricors
 - [manuals/superadmin.md](manuals/superadmin.md)
 - [manuals/user.md](manuals/user.md)
 
+## Pannello Utenti
+
+- [admin-panel-navigation.md](admin-panel-navigation.md): gruppi del menu (`UserNavigationGroup`), azioni per riga nel menu "⋮", colonne della tabella utenti, badge
+
 ## Wiki consolidata (lossless, con provenienza)
 
 - [wiki/architecture-01.md](wiki/architecture-01.md) (12 fonti)
