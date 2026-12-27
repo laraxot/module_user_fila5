@@ -1824,6 +1824,7 @@ Restituisce la pagina d'arrivo dopo login e registrazione quando nessuna pagina 
 |---|---|---|
 | POST-LOGIN-INV-1 | Se la lingua corrente non è tra quelle supportate si usa `app.locale` (default `it`). Prova nel codice: righe 28-31. Test esistente senza group: `tests/Feature/Auth/AuthFlowRedirectsTest.php` e `tests/Unit/Filament/Widgets/Auth/LoginWidgetLocalizationTest.php` (riferimento alla classe). | — (non dimostrato) |
 | POST-LOGIN-INV-2 | Il percorso è letto da `auth.post_login_path`, con default `/area-personale`. Prova nel codice: righe 35-37. Test esistente senza group: come sopra. | — (non dimostrato) |
+| POST-LOGIN-INV-3 | `forRegistration()`: vale `auth.post_register_path` se è una stringa non vuota (es. LaravelPizza `/profile/edit`, il profilo da completare dopo la registrazione corta del modulo Gdpr); altrimenti la stessa pagina di `execute()`. | `tests/Feature/Auth/PostRegisterUrlTest.php` |
 
 ## Effetti collaterali
 
