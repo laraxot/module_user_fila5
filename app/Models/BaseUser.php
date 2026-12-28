@@ -183,7 +183,15 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
     protected $appends = [];
 
     /** @var array<string, class-string> */
-    protected $childTypes = [];
+    /** @var array<string, class-string> */
+    protected $childTypes = [
+        'master_admin' => User::class,
+        'backoffice_user' => User::class,
+        'customer_user' => User::class,
+        'system' => User::class,
+        'technician' => User::class,
+        'waiter_user' => User::class,
+    ];
 
     protected $attributes = [
         'is_active' => true,
