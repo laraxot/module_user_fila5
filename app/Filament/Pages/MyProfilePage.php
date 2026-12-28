@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Pages;
 
+use Exception;
 use Filament\Actions\Action;
 use Filament\Auth\MultiFactor\Contracts\MultiFactorAuthenticationProvider;
 use Filament\Facades\Filament;
@@ -60,11 +61,13 @@ class MyProfilePage extends XotBasePage implements HasSchemas
     {
         return $schema
             ->components([
-                Section::make('Profile Information')
+                Section::make(__('user::my_profile_page.sections.profile.heading'))
                     ->aside()
-                    ->description('Update your account\'s profile information and email address.')
+                    ->description(__('user::my_profile_page.sections.profile.description'))
                     ->schema([
-                        TextInput::make('name')->required(),
+                        TextInput::make('name')
+                            ->label(__('user::my_profile_page.fields.name.label'))
+                            ->required(),
                         TextInput::make('email')
                             ->email()
                             ->required()
@@ -112,16 +115,17 @@ class MyProfilePage extends XotBasePage implements HasSchemas
     {
         return $schema
             ->components([
-                Section::make('Update Password')
+                Section::make(__('user::my_profile_page.sections.password.heading'))
                     ->aside()
-                    ->description('Ensure your account is using long, random password to stay secure.')
+                    ->description(__('user::my_profile_page.sections.password.description'))
                     ->schema([
                         TextInput::make('current_password')
                             ->password()
                             ->required()
                             ->currentPassword()
+                            ->label(__('user::my_profile_page.fields.current_password.label'))
                             ->validationMessages([
-                                'current_password' => 'current_password',
+                                'current_password' => __('user::my_profile_page.fields.current_password.wrong'),
                             ]),
                         PasswordData::make()
                             ->getPasswordFormComponent('new_password')
@@ -139,6 +143,7 @@ class MyProfilePage extends XotBasePage implements HasSchemas
                          * ->same('password_confirmation'),
                          */
                         TextInput::make('password_confirmation')
+                            ->label(__('user::my_profile_page.fields.password_confirmation.label'))
                             ->password()
                             ->required()
                             ->dehydrated(false)
@@ -154,7 +159,7 @@ class MyProfilePage extends XotBasePage implements HasSchemas
         $user = Filament::auth()->user();
 
         if (! $user instanceof Model) {
-            throw new \Exception('The authenticated user object must be an Eloquent model to allow the profile page to update it.');
+            throw new Exception('The authenticated user object must be an Eloquent model to allow the profile page to update it.');
         }
 
         return $user;
@@ -297,7 +302,7 @@ class MyProfilePage extends XotBasePage implements HasSchemas
     protected function getUpdateProfileFormActions(): array
     {
         return [
-            Action::make('updateProfileAction')->submit('editProfileForm'),
+            Action::make('updateProfileAction')->label(__('user::my_profile_page.actions.save.label'))->submit('editProfileForm'),
         ];
     }
 
@@ -307,7 +312,7 @@ class MyProfilePage extends XotBasePage implements HasSchemas
     protected function getUpdatePasswordFormActions(): array
     {
         return [
-            Action::make('updatePasswordAction')->submit('editPasswordForm'),
+            Action::make('updatePasswordAction')->label(__('user::my_profile_page.actions.change_password.label'))->submit('editPasswordForm'),
         ];
     }
 
@@ -327,7 +332,7 @@ class MyProfilePage extends XotBasePage implements HasSchemas
     {
         Notification::make()
             ->success()
-            ->title(__('filament-panels::pages/auth/edit-profile.notifications.saved.title'))
+            ->title(__('filament-panels::auth/pages/edit-profile.notifications.saved.title'))
             ->send();
     }
 }
