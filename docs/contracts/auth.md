@@ -5,7 +5,7 @@ module: User
 owner: User
 status: accepted
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-29
 qmd: "User Contratti: auth contratto invarianti"
 ---
 
@@ -211,7 +211,7 @@ action: "Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction"
 module: User
 status: accepted
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-12-29
 tags: [contract, action, rate-limit, sicurezza, throttle, registrazione, recupero-password, sec-012]
 ~~~
 
@@ -221,12 +221,15 @@ Regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`. Perché è f
 Sorgente: `app/Actions/Auth/ConsumeAuthSubmissionSlotAction.php`, costanti in `app/Enums/AuthThrottleScope.php`.
 Chiamanti: `RegisterWidget::submit()` (`app/Filament/Widgets/Auth/RegisterWidget.php:78`) e `ForgotPasswordWidget::sendResetLink()`
 (`app/Filament/Widgets/Auth/ForgotPasswordWidget.php:51`). Protegge due moduli aperti agli anonimi: uno crea utenti, l'altro manda email.
-Altri chiamanti, con lo stesso scope `VerifyEmail`: `resend()` di `pages/auth/verify.blade.php` e il cambio di indirizzo in `pages/profile/edit.blade.php`.
+Altri chiamanti: `resend()` di `pages/auth/verify.blade.php` (scope `VerifyEmail`) e `ChangeOwnEmailAction` (scope `ChangeEmail`), usata dalla pagina di verifica e da `pages/profile/edit.blade.php`.
+`ChangeEmail` conta l'identificativo dell'utente, non l'indirizzo scritto: altrimenti chiunque, scrivendo l'indirizzo di un altro, gli bloccherebbe il reinvio del link.
+`ForgotPasswordWidget` dopo il freno accoda `SendPasswordResetLinkAction`: stesso lavoro per ogni indirizzo, la durata della risposta non rivela gli account (#1310).
+Vale solo se la coda predefinita ha un worker (`database`, `redis`): con `QUEUE_CONNECTION=sync` il lavoro gira dentro la richiesta e la durata torna a rivelarli. In produzione lo segnala come avviso su `/health` `QueueConnectionConfigurationCheck` (modulo Xot); lo staging usa `sync` per scelta e non ha questa protezione.
 
 ### Input
 
-- `AuthThrottleScope $scope`: `Register` (5 invii per email) o `ForgotPassword` e `VerifyEmail` (3 invii per email); `MAX_PER_IP` = 10 per tutti.
-- `string $email`: come digitata (anche vuota o non valida).
+- `AuthThrottleScope $scope`: `Register` (5 invii per email) o `ForgotPassword` e `VerifyEmail` (3 invii per email) o `ChangeEmail` (5 per utente); `MAX_PER_IP` = 10 per tutti.
+- `string $email`: come digitata (anche vuota o non valida); con `ChangeEmail` l'identificativo dell'utente.
 - `?string $ip`: IP del chiamante; `null` vale `unknown`.
 
 ### Output

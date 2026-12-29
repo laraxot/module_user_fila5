@@ -2,8 +2,12 @@
 
 declare(strict_types=1);
 
+use Illuminate\Contracts\Notifications\Dispatcher;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Volt\Volt;
 use Modules\User\Database\Factories\UserFactory;
+use Modules\User\Enums\AuthThrottleScope;
 use Modules\User\Models\BaseUser;
 use Modules\User\Tests\TestCase;
 
@@ -66,6 +70,45 @@ test('the address of another account is refused', function (): void {
     $form->assertHasErrors('email');
 });
 
+test('trying addresses of other accounts is limited, so the profile cannot list who has one', function (): void {
+    Notification::fake();
+    profileUser();
+    $form = Volt::test('profile.edit');
+    $form->set('first_name', 'Ada');
+    $form->set('last_name', 'Prova');
+    foreach (range(1, AuthThrottleScope::ChangeEmail->maxPerEmail()) as $attempt) {
+        $form->set('email', UserFactory::new()->createOne(['email' => 'presa-'.$attempt.'-'.uniqid().'@example.test'])->email);
+        $form->set('email_password', 'Attuale-Sintetica-1!');
+        $form->call('updateProfile');
+        $form->assertHasErrors(['email' => 'unique']);
+    }
+    // Un indirizzo libero ora non passa: i tentativi su quelli presi hanno consumato il freno.
+    $form->set('email', 'libera-'.uniqid().'@example.test');
+    $form->set('email_password', 'Attuale-Sintetica-1!');
+    $form->call('updateProfile');
+
+    $form->assertHasErrors('email');
+    Notification::assertNothingSent();
+});
+
+test('when the confirmation mail fails the profile says the address is saved', function (): void {
+    Exceptions::fake();
+    $user = profileUser();
+    $email = 'cambiata-'.uniqid().'@example.test';
+    $this->mock(Dispatcher::class)->shouldReceive('send')->andThrow(new RuntimeException('smtp'));
+    $form = Volt::test('profile.edit');
+    $form->set('first_name', 'Ada');
+    $form->set('last_name', 'Prova');
+    $form->set('email', $email);
+    $form->set('email_password', 'Attuale-Sintetica-1!');
+    $form->call('updateProfile');
+
+    $form->assertHasNoErrors();
+    $form->assertSee(__('user::profile_edit.outcomes.email_changed_send_failed'));
+    expect($user->refresh()->email)->toBe($email)->and($user->first_name)->toBe('Ada');
+    Exceptions::assertReported(RuntimeException::class);
+});
+
 test('moving the account back and forth cannot flood somebody else with confirmation emails', function (): void {
     $user = profileUser();
     $victim = 'altrui-'.uniqid().'@example.test';
@@ -73,12 +116,14 @@ test('moving the account back and forth cannot flood somebody else with confirma
     $form = Volt::test('profile.edit');
     $form->set('first_name', 'Ada');
     $form->set('last_name', 'Prova');
-    foreach ([$victim, $own, $victim, $own, $victim, $own] as $email) {
+    foreach ([$victim, $own, $victim, $own] as $email) {
         $form->set('email', $email)->set('email_password', 'Attuale-Sintetica-1!')->call('updateProfile')->assertHasNoErrors();
     }
+    // Il quinto cambio e' l'ultimo consentito nella finestra.
+    $form->set('email', $own.'.it')->set('email_password', 'Attuale-Sintetica-1!')->call('updateProfile')->assertHasNoErrors();
     $form->set('email', $victim)->set('email_password', 'Attuale-Sintetica-1!')->call('updateProfile')->assertHasErrors('email');
 
-    expect($user->refresh()->email)->toBe($own);
+    expect($user->refresh()->email)->toBe($own.'.it');
 });
 
 test('a wrong password neither changes the password nor deletes the account', function (): void {

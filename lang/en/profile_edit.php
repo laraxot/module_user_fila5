@@ -56,6 +56,7 @@ return [
     'outcomes' => [
         'profile_updated' => 'Profile updated.',
         'email_changed' => 'Profile updated. We wrote to your new address: open the link to confirm it.',
+        'email_changed_send_failed' => 'Profile updated with the new address, but we could not send the link to confirm it. In a few minutes, request another one from the verification page.',
         'password_updated' => 'Password updated.',
     ],
 ];

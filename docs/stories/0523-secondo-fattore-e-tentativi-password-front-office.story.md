@@ -1,6 +1,6 @@
 ---
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-29
 title: "Il secondo fattore e il limite ai tentativi valgono su ogni pagina del front office"
 type: story
 status: review
@@ -83,8 +83,6 @@ I 2 saltati chiedono il tema pubblico, che il dominio di prova non registra: van
 
 ## Residui
 
-- La risposta di «password dimenticata» puo' durare di piu' per gli indirizzi registrati: la mail va messa in coda.
-- Chi scrive male il nuovo indirizzo resta sulla pagina di verifica e non puo' correggerlo da solo.
 - Gli utenti SPID/CIE non hanno una password: non possono cambiare indirizzo ne' chiudere l'account dal profilo.
 - Nel codice non c'e' `trustProxies`: dietro un proxy i limiti per indirizzo IP sarebbero comuni a tutti.
 
@@ -94,3 +92,15 @@ Il freno del login era controllato solo leggendo i sorgenti, e quel test era rim
 Ora `tests/Feature/Auth/LoginThrottleTest.php` prova cinque password sbagliate, il blocco di un minuto anche con quella giusta, l'azzeramento dopo un
 accesso riuscito e il blocco dell'intero IP dopo venti tentativi su indirizzi diversi. `LoginSessionAndPasswordPolicyIsPinnedTest` (Quaeris) legge i
 limiti dall'enum, e `politiche-sessione-e-password.md` elenca anche i freni aggiunti da questa story.
+
+## Seguito del 29/12: recupero password, indirizzo sbagliato e profilo del pannello
+
+- **Recupero password.** `ForgotPasswordWidget` mette in coda la richiesta intera (`SendPasswordResetLinkAction`), per ogni
+  indirizzo, registrato o no: token e mail nascono nel worker, nella lingua della pagina. In coda va l'indirizzo, mai il
+  token. Serve il worker della coda `default` (`docs/architettura/engineering/worker-coda.md`).
+- **Indirizzo sbagliato.** `auth/verify` permette di correggerlo con la password attuale (`ChangeOwnEmailAction`): password,
+  poi freno, poi «gia' in uso». La pagina ora segue anche la regola del secondo fattore.
+- **Profilo del pannello.** `Auth\EditProfile` controlla la password attuale con `ConfirmCurrentPasswordAction`, prima degli
+  altri campi: contatore comune, e nessuna indicazione sugli indirizzi gia' in uso.
+- **Test.** `MyProfilePage` e' solo un rinvio: i casi del pannello provano `Auth\EditProfile`, compresa la revoca di token e
+  altre sessioni. I test montano il componente (`user.auth.verify`), non la pagina, che ora e' un documento intero.

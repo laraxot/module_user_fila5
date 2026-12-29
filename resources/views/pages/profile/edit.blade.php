@@ -2,18 +2,15 @@
 
 declare(strict_types=1);
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Livewire\Volt\Component;
 use Modules\Gdpr\Actions\Account\DeleteAccountAction;
+use Modules\User\Actions\Auth\ChangeOwnEmailAction;
 use Modules\User\Actions\Auth\ChangeOwnPasswordAction;
 use Modules\User\Actions\Auth\ConfirmCurrentPasswordAction;
-use Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction;
-use Modules\User\Enums\AuthThrottleScope;
 use Modules\User\Http\Livewire\Concerns\RequiresMultiFactorChallenge;
 use Modules\User\Http\Middleware\EnsureVerifiedIdentity;
 use Modules\User\Models\BaseUser;
@@ -72,34 +69,18 @@ new class extends Component {
         ]);
 
         // Senza distinguere le maiuscole: gli indirizzi gia' salvati possono averne e non sono un indirizzo nuovo.
-        $emailChanged = Str::lower((string) $user->email) !== $validated['email'];
-        if ($emailChanged) {
-            // Chi cambia l'indirizzo puo' poi reimpostare la password: da una sessione lasciata aperta sarebbe un furto dell'account.
-            app(ConfirmCurrentPasswordAction::class)->execute($user, $this->email_password, 'email_password');
-            // Solo dopo la password: altrimenti il profilo direbbe a chiunque quali indirizzi hanno un account (#1310).
-            // La classe, non la tabella: gli utenti stanno su una connessione propria.
-            $this->validate(['email' => [Rule::unique($user::class)->ignore($user->getKey())]]);
-            // Lo stesso freno del reinvio: alternando due indirizzi si manderebbero mail a caselle altrui senza limite.
-            $secondsToWait = app(ConsumeAuthSubmissionSlotAction::class)->execute(AuthThrottleScope::VerifyEmail, $validated['email'], request()->ip());
-            if ($secondsToWait > 0) {
-                $this->addError('email', __('user::throttle.auth_form.retry.message', ['seconds' => $secondsToWait]));
-
-                return;
-            }
+        $outcome = 'profile_updated';
+        if (Str::lower((string) $user->email) !== $validated['email']) {
+            // Password, freno e unicita' in quest'ordine: stessa regola della pagina di verifica (#1310).
+            $sent = app(ChangeOwnEmailAction::class)->execute($user, $validated['email'], $this->email_password, 'email', 'email_password', request()->ip());
+            $outcome = $sent ? 'email_changed' : 'email_changed_send_failed';
         }
 
-        $user->fill($validated);
-        if ($emailChanged) {
-            $user->email_verified_at = null;
-        }
-        $user->save();
-
-        if ($emailChanged && $user instanceof MustVerifyEmail) {
-            $user->sendEmailVerificationNotification();
-        }
+        // Anche l'email: la sola differenza di maiuscole non passa dall'azione e non toglie la verifica.
+        $user->fill($validated)->save();
 
         $this->reset('email_password');
-        $this->outcome = __('user::profile_edit.outcomes.'.($emailChanged ? 'email_changed' : 'profile_updated'));
+        $this->outcome = __('user::profile_edit.outcomes.'.$outcome);
     }
 
     public function updatePassword(): void

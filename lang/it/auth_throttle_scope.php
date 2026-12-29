@@ -19,5 +19,10 @@ return [
             'color' => 'info',
             'icon' => 'heroicon-o-envelope',
         ],
+        'change-email' => [
+            'label' => 'Cambio indirizzo email',
+            'color' => 'info',
+            'icon' => 'heroicon-o-at-symbol',
+        ],
     ],
 ];

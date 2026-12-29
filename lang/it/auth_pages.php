@@ -35,6 +35,20 @@ return [
         ],
     ],
     'verify' => [
+        'change_email' => [
+            'title' => 'Hai scritto male l’indirizzo?',
+            'description' => 'L’indirizzo del tuo account è :email. Se è sbagliato, scrivi quello giusto: ti manderemo lì il link di verifica.',
+            'new_email' => [
+                'label' => 'Indirizzo email corretto',
+            ],
+            'submit' => [
+                'label' => 'Correggi l’indirizzo e invia il link',
+            ],
+            'done' => 'Indirizzo corretto. Ti abbiamo mandato lì il link di verifica: aprilo per confermare.',
+            'same_address' => 'È già l’indirizzo del tuo account. Per ricevere di nuovo il link, richiedine un altro.',
+            'already_verified' => 'La verifica dell’indirizzo del tuo account è appena riuscita: non è stato cambiato. Ricarica la pagina per continuare.',
+            'send_failed' => 'Indirizzo corretto, ma non siamo riusciti a inviare il link di verifica. Tra qualche minuto richiedine un altro da questa pagina.',
+        ],
         'sign_out' => [
             'label' => 'Esci',
         ],

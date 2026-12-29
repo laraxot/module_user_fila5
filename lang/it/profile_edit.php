@@ -56,6 +56,7 @@ return [
     'outcomes' => [
         'profile_updated' => 'Profilo aggiornato.',
         'email_changed' => 'Profilo aggiornato. Ti abbiamo scritto al nuovo indirizzo: apri il link per confermarlo.',
+        'email_changed_send_failed' => 'Profilo aggiornato con il nuovo indirizzo, ma non siamo riusciti a inviare il link per confermarlo. Tra qualche minuto richiedine un altro dalla pagina di verifica.',
         'password_updated' => 'Password aggiornata.',
     ],
 ];

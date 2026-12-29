@@ -35,6 +35,20 @@ return [
         ],
     ],
     'verify' => [
+        'change_email' => [
+            'title' => 'Is the address wrong?',
+            'description' => 'The address on your account is :email. If it is wrong, enter the right one: we will send the verification link there.',
+            'new_email' => [
+                'label' => 'Correct email address',
+            ],
+            'submit' => [
+                'label' => 'Correct the address and send the link',
+            ],
+            'done' => 'Address corrected. We have sent the verification link there: open it to confirm.',
+            'same_address' => 'This is already the address on your account. To receive the link again, request another one.',
+            'already_verified' => 'The address on your account has just been verified, so it was not changed. Reload the page to continue.',
+            'send_failed' => 'Address corrected, but we could not send the verification link. In a few minutes, request another one from this page.',
+        ],
         'sign_out' => [
             'label' => 'sign out',
         ],

@@ -77,6 +77,23 @@ test('a link with the wrong hash does not verify', function (): void {
     Assert::assertFalse((bool) $user->fresh()?->hasVerifiedEmail());
 });
 
+test('the link of the old address does not verify an address changed in the meantime', function (): void {
+    /** @var TestCase $this */
+    Event::fake([Verified::class]);
+    $user = UserFactory::new()->unverified()->createOne();
+    $url = URL::temporarySignedRoute('verification.verify', now()->addMinutes(60), [
+        'id' => $user->getKey(),
+        'hash' => sha1((string) $user->email),
+    ]);
+    // Un'altra richiesta cambia l'indirizzo dopo che questa ha caricato l'utente.
+    $user->newModelQuery()->whereKey($user->getKey())->update(['email' => 'nuovo-'.uniqid().'@example.test']);
+
+    $this->actingAs($user)->get($url)->assertForbidden();
+
+    Assert::assertFalse((bool) $user->fresh()?->hasVerifiedEmail());
+    Event::assertNotDispatched(Verified::class);
+});
+
 test('a link for another user does not verify', function (): void {
     /** @var TestCase $this */
     $owner = UserFactory::new()->unverified()->createOne();

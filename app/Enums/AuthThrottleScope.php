@@ -14,6 +14,7 @@ use Modules\Xot\Traits\EnumTrait;
  *
  * Il login ha il suo freno (`LoginWidget`, conta solo i tentativi errati); qui ci sono i moduli che si limitano a ogni invio,
  * valido o no: registrazione (crea utenti), recupero password e reinvio della verifica (mandano email).
+ * Il cambio di indirizzo ha un caso suo e conta l'utente, non l'indirizzo scritto: altrimenti bloccherebbe il reinvio altrui.
  */
 enum AuthThrottleScope: string implements HasColor, HasIcon, HasLabel
 {
@@ -28,16 +29,17 @@ enum AuthThrottleScope: string implements HasColor, HasIcon, HasLabel
     case Register = 'register';
     case ForgotPassword = 'forgot-password';
     case VerifyEmail = 'verify-email';
+    case ChangeEmail = 'change-email';
 
     /**
-     * Invii consentiti per indirizzo email nella finestra: frena chi riempie una casella altrui da molti IP.
+     * Invii consentiti per indirizzo email (per utente, in `ChangeEmail`) nella finestra: frena chi riempie una casella altrui da molti IP.
      *
      * @see Modules/User/docs/README.md
      */
     public function maxPerEmail(): int
     {
         return match ($this) {
-            self::Register => 5,
+            self::Register, self::ChangeEmail => 5,
             self::ForgotPassword, self::VerifyEmail => 3,
         };
     }

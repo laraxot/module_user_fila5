@@ -45,6 +45,20 @@ return [
         ],
     ],
     'verify' => [
+        'change_email' => [
+            'title' => 'Ist die Adresse falsch?',
+            'description' => 'Die Adresse Ihres Kontos ist :email. Wenn sie falsch ist, geben Sie die richtige ein: Wir senden den Bestätigungslink dorthin.',
+            'new_email' => [
+                'label' => 'Richtige E-Mail-Adresse',
+            ],
+            'submit' => [
+                'label' => 'Adresse korrigieren und Link senden',
+            ],
+            'done' => 'Adresse korrigiert. Wir haben den Bestätigungslink dorthin gesendet: Öffnen Sie ihn zur Bestätigung.',
+            'same_address' => 'Das ist bereits die Adresse Ihres Kontos. Um den Link erneut zu erhalten, fordern Sie einen neuen an.',
+            'already_verified' => 'Die Adresse Ihres Kontos wurde gerade bestätigt und daher nicht geändert. Laden Sie die Seite neu, um fortzufahren.',
+            'send_failed' => 'Adresse korrigiert, aber wir konnten den Bestätigungslink nicht senden. Fordern Sie in einigen Minuten auf dieser Seite einen neuen an.',
+        ],
         'sign_out' => [
             'label' => 'abmelden',
         ],

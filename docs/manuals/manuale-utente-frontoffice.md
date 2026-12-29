@@ -1,6 +1,6 @@
 ---
 created: 2026-11-30
-updated: 2026-12-25
+updated: 2026-12-29
 title: "Manuale utente frontoffice — User"
 type: user-manual
 status: active
@@ -21,7 +21,7 @@ Le pagine Folio di User sono montate da Cms con prefisso lingua. Le rotte web or
 | `/{lang}/auth/register` | ospite, registrazione abilitata | Creazione account; consensi dove il tema li integra |
 | `/{lang}/auth/password/reset` | nessun middleware specifico dichiarato dalla pagina Folio | Richiesta link di recupero |
 | `/{lang}/auth/password/{token}` | nessun middleware specifico dichiarato dalla pagina Folio; token valido per il reset | Impostazione della nuova password |
-| `/{lang}/auth/verify` | autenticato | Avviso verifica, reinvio soggetto a limitazione |
+| `/{lang}/auth/verify` | autenticato | Avviso verifica, reinvio soggetto a limitazione, correzione dell'indirizzo con la password attuale |
 | `GET /email/verify/{id}/{hash}` | autenticato, firma valida, throttle 6/1 min | Verifica link email; senza prefisso lingua |
 | `/{lang}/auth/password/confirm` | autenticato | Conferma password attuale, registra timestamp in sessione |
 | `POST /logout` | autenticato, token CSRF | Esce dalla sessione; non usare un link GET |
@@ -36,6 +36,7 @@ I nomi delle route OAuth non garantiscono la disponibilità di un provider: dipe
 - Apri la pagina di registrazione solo se abilitata; altrimenti richiedi l'account al responsabile del servizio. Segui i consensi effettivamente mostrati.
 - Accedi con il tuo account ed eventuale MFA richiesta; verifica l'indirizzo quando il servizio lo richiede.
 - Per recuperare la password, richiedi un link dalla pagina di recupero. Il link è generato sulla base dell'URL configurato, non dell'header Host. Segui il link ricevuto per impostare la nuova password. Non condividere né catturare token, indirizzi reali o email di reset.
+- Se hai scritto male l'indirizzo, correggilo nella pagina di verifica con la password attuale: il link arriva al nuovo indirizzo.
 - Per verificare l'email, usa il link firmato quando sei autenticato. Per una conferma password, inserisci la password attuale nella pagina dedicata: non è un semplice redirect.
 
 ## Profilo

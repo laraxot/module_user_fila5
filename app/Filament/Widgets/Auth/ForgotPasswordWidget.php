@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Widgets\Auth;
 
 use Filament\Schemas\Schema;
-use Illuminate\Support\Facades\Password;
 use Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction;
+use Modules\User\Actions\Auth\SendPasswordResetLinkAction;
 use Modules\User\Enums\AuthThrottleScope;
 use Modules\User\Filament\Resources\UserResource\Schemas\UserForm;
 use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
@@ -25,7 +25,8 @@ class ForgotPasswordWidget extends XotBaseSchemaWidget
 
     /**
      * Risposta identica per indirizzo registrato, sconosciuto o richiesta frenata dal broker: chi non e' loggato non deve poter
-     * scoprire quali email hanno un account (DCP-290, FO-3-01). L'esito di `Password::sendResetLink` non si mostra mai.
+     * scoprire quali email hanno un account (DCP-290, FO-3-01). Nemmeno il tempo di risposta deve dirlo: la
+     * richiesta va in coda per ogni indirizzo, registrato o no (#1310), e l'esito non si mostra mai.
      */
     public function sendResetLink(): void
     {
@@ -43,7 +44,7 @@ class ForgotPasswordWidget extends XotBaseSchemaWidget
         $data = $this->form->getState();
         $email = is_string($data['email'] ?? null) ? $data['email'] : '';
 
-        Password::sendResetLink(['email' => $email]);
+        app(SendPasswordResetLinkAction::class)->onQueue()->execute($email, app()->getLocale());
 
         $this->sent = true;
         $this->form->fill();

@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
+use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 use Livewire\Volt\Volt;
 use Modules\User\Actions\Auth\ConfirmCurrentPasswordAction;
@@ -18,6 +20,8 @@ use Modules\User\Enums\AuthThrottleScope;
 use Modules\User\Filament\Pages\Auth\EditProfile;
 use Modules\User\Filament\Widgets\PasswordExpiredWidget;
 use Modules\User\Models\BaseUser;
+use Modules\User\Models\OauthToken;
+use Modules\User\Tests\Support\DatabaseSessionRevocationFixture;
 use Modules\User\Tests\TestCase;
 use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Enums\MultiFactorAuthenticationModeEnum;
@@ -250,13 +254,23 @@ test('a repeated email parameter does not break the reset page', function (): vo
     $this->withoutVite()->get('/it/auth/password/un-token?email[]=1')->assertOk();
 });
 
+/**
+ * Il profilo dei pannelli (`Auth\EditProfile`): `MyProfilePage` rimanda li' e non ha piu' moduli suoi.
+ *
+ * @return Testable<EditProfile>
+ */
+function panelProfile(): Testable
+{
+    Filament::setCurrentPanel(Filament::getPanel('user::admin'));
+
+    return Livewire::test(EditProfile::class);
+}
+
 test('in the panel a new address asks for the current password and must be confirmed again', function (): void {
     Notification::fake();
     $user = signedInUser();
     $email = 'pannello-'.uniqid().'@example.test';
-    Filament::setCurrentPanel('admin');
-    $page = Livewire::test(EditProfile::class);
-    $page->set('data.name', 'Ada');
+    $page = panelProfile();
     $page->set('data.email', $email);
     $page->call('save')->assertHasErrors('data.currentPassword');
     $page->set('data.currentPassword', 'errata');
@@ -270,22 +284,86 @@ test('in the panel a new address asks for the current password and must be confi
     expect($user->email)->toBe($email)->and($user->email_verified_at)->toBeNull();
 });
 
-test('in the panel a new password asks for the current one and closes the other accesses', function (): void {
+test('in the panel a new password asks for the current one', function (string $current): void {
     $user = signedInUser();
-    Event::fake([PasswordReset::class]);
-    Filament::setCurrentPanel('admin');
-    $page = Livewire::test(EditProfile::class);
+    $page = panelProfile();
     $page->set('data.password', PASSWORD_NUOVA);
     $page->set('data.passwordConfirmation', PASSWORD_NUOVA);
+    $page->set('data.currentPassword', $current);
     $page->call('save')->assertHasErrors('data.currentPassword');
-    Event::assertNotDispatched(PasswordReset::class);
 
+    expect(Hash::check(PASSWORD_ATTUALE, (string) $user->refresh()->password))->toBeTrue();
+})->with(['missing' => '', 'wrong' => 'errata']);
+
+test('in the panel a new password closes the other accesses', function (): void {
+    $user = signedInUser();
+    $other = UserFactory::new()->createOne();
+    $tokenId = Str::random(80);
+    OauthToken::query()->forceCreate([
+        'id' => $tokenId,
+        'user_id' => $user->getKey(),
+        'client_id' => (string) Str::uuid(),
+        'name' => 'test',
+        'scopes' => [],
+        'revoked' => false,
+        'expires_at' => now()->addDay(),
+    ]);
+    $page = panelProfile();
+    $page->set('data.password', PASSWORD_NUOVA);
+    $page->set('data.passwordConfirmation', PASSWORD_NUOVA);
     $page->set('data.currentPassword', PASSWORD_ATTUALE);
+
+    // Resta la sessione di chi ha cambiato la password, cade l'altra sua; quelle degli altri non si toccano.
+    DatabaseSessionRevocationFixture::assertRemainingAfter(
+        $user,
+        $other,
+        static function () use ($page): void {
+            $page->call('save')->assertHasNoErrors();
+        },
+        [
+            DatabaseSessionRevocationFixture::CURRENT,
+            DatabaseSessionRevocationFixture::OTHER,
+            DatabaseSessionRevocationFixture::ANONYMOUS,
+        ],
+    );
+
+    expect(Hash::check(PASSWORD_NUOVA, (string) $user->refresh()->password))->toBeTrue()
+        ->and((bool) OauthToken::query()->findOrFail($tokenId)->revoked)->toBeTrue();
+});
+
+test('attempts used up on the front office are used up in the panel too', function (): void {
+    $user = signedInUser();
+    $confirm = Volt::test('user.auth.password.confirm');
+    foreach (range(1, ConfirmCurrentPasswordAction::MAX_ATTEMPTS) as $attempt) {
+        $confirm->set('password', 'errata-'.$attempt)->call('confirm');
+    }
+
+    $page = panelProfile();
+    $page->set('data.password', PASSWORD_NUOVA);
+    $page->set('data.passwordConfirmation', PASSWORD_NUOVA);
+    $page->set('data.currentPassword', PASSWORD_ATTUALE);
+    $page->call('save')->assertHasErrors('data.currentPassword');
+
+    expect(Hash::check(PASSWORD_ATTUALE, (string) $user->refresh()->password))->toBeTrue();
+});
+
+test('the panel profile does not reveal which addresses have an account before the password', function (): void {
+    $other = UserFactory::new()->createOne();
+    signedInUser();
+    $page = panelProfile();
+    $page->set('data.email', $other->email);
+    $page->set('data.currentPassword', 'errata');
     $page->call('save');
 
-    $page->assertHasNoErrors();
-    expect(Hash::check(PASSWORD_NUOVA, (string) $user->refresh()->password))->toBeTrue();
-    Event::assertDispatched(PasswordReset::class);
+    $page->assertHasErrors('data.currentPassword');
+    $page->assertHasNoErrors('data.email');
+});
+
+test('in the panel the name changes without the password', function (): void {
+    $user = signedInUser();
+    panelProfile()->set('data.name', 'Ada Prova')->call('save')->assertHasNoErrors();
+
+    expect($user->refresh()->name)->toBe('Ada Prova');
 });
 
 test('the panel counts the wrong attempts made on the other pages', function (): void {

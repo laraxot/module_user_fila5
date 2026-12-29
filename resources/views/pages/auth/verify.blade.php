@@ -3,12 +3,16 @@
 declare(strict_types=1);
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Livewire\Volt\Component;
+use Modules\User\Actions\Auth\ChangeOwnEmailAction;
 use Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction;
 use Modules\User\Actions\Auth\GetPostLoginUrlAction;
 use Modules\User\Actions\Auth\ResendEmailVerificationAction;
 use Modules\User\Enums\AuthThrottleScope;
+use Modules\User\Http\Livewire\Concerns\RequiresMultiFactorChallenge;
+use Modules\Xot\Contracts\UserContract;
 
 use function Laravel\Folio\middleware;
 use function Laravel\Folio\name;
@@ -19,6 +23,41 @@ middleware('auth');
 name('verification.notice');
 
 new class extends Component {
+    // Da qui si cambia l'indirizzo, quindi vale la regola del profilo: niente con la sola password se c'e' un secondo fattore.
+    use RequiresMultiFactorChallenge;
+
+    public string $new_email = '';
+
+    public string $email_password = '';
+
+    /** Vero dopo un cambio riuscito: la vista lo annuncia in `role="status"`. */
+    public bool $emailChanged = false;
+
+    /** Vero se l'indirizzo e' cambiato ma la mail non e' partita. */
+    public bool $sendFailed = false;
+
+    /** Chi ha scritto male l'indirizzo non riceve la mail e non puo' aprire il profilo: lo corregge qui (#1310). */
+    public function changeEmail(): ?RedirectResponse
+    {
+        $this->reset(['emailChanged', 'sendFailed']);
+        $user = auth()->user();
+        abort_unless($user instanceof UserContract && $user instanceof Model, 403);
+
+        if ($user->hasVerifiedEmail()) {
+            return redirect(app(GetPostLoginUrlAction::class)->execute());
+        }
+
+        // Senza, l'errore del tentativo precedente resta a schermo anche dopo la correzione.
+        $this->resetErrorBag();
+        $sent = app(ChangeOwnEmailAction::class)->execute($user, $this->new_email, $this->email_password, 'new_email', 'email_password', request()->ip());
+
+        $this->reset(['new_email', 'email_password']);
+        $this->emailChanged = $sent;
+        $this->sendFailed = ! $sent;
+
+        return null;
+    }
+
     public function resend(): ?RedirectResponse
     {
         $user = auth()->user();

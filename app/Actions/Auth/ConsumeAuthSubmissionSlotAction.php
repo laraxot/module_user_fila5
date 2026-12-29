@@ -21,6 +21,7 @@ use Modules\User\Enums\AuthThrottleScope;
 final class ConsumeAuthSubmissionSlotAction
 {
     /**
+     * @param  string  $email  email digitata; con `ChangeEmail` l'identificativo dell'utente
      * @return int secondi da attendere; 0 = invio consentito (e conteggiato)
      */
     public function execute(AuthThrottleScope $scope, string $email, ?string $ip): int
