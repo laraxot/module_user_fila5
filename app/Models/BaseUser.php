@@ -55,7 +55,6 @@ use Modules\Xot\Models\Traits\HasXotFactory;
 use Parental\HasChildren;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
-use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\PermissionRegistrar;
 
@@ -118,7 +117,6 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
 {
     use BaseUserMutators, BaseUserRelations, HasAuthenticationLogTrait, HasSpatiePermission, HasTeams, Notifiable {
         HasSpatiePermission::teams insteadof HasTeams;
-        HasSpatiePermission::hasPermissionTo as spatieHasPermissionTo;
         HasTeams::teams as membershipTeams;
         BaseUserRelations::notifications insteadof Notifiable;
         BaseUserRelations::unreadNotifications insteadof Notifiable;
@@ -317,23 +315,6 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
                 : LogAppAuthenticationLifecycleAction::EVENT_RECOVERY_REGENERATED;
             $lifecycle->execute($user, $event, $remainingCount);
         });
-    }
-
-    /**
-     * Permesso non seminato = negato, non eccezione: le policy
-     * dei moduli chiamano hasPermissionTo() e un permesso assente
-     * (modulo non ancora seedato per la ditta) non deve dare 500
-     * in sidebar/pannello.
-     *
-     * @param  string|int|\Spatie\Permission\Contracts\Permission  $permission
-     */
-    public function hasPermissionTo($permission, ?string $guardName = null): bool
-    {
-        try {
-            return $this->spatieHasPermissionTo($permission, $guardName);
-        } catch (PermissionDoesNotExist) {
-            return false;
-        }
     }
 
     public function canAccessPanel(Panel $panel): bool
