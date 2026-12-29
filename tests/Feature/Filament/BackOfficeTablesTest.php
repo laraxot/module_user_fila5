@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Filament\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Modules\Quaeris\Models\Customer;
 use Modules\User\Filament\Resources\TenantResource;
@@ -17,15 +16,14 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 
-it('mostra una sola azione per togliere un utente, a icona e con conferma', function (): void {
-    $actions = app(UsersTable::class)->getTableActions();
+it('mostra una sola azione per togliere un utente, nel menu della riga e con conferma', function (): void {
+    expect(app(UsersTable::class)->getTableActions())->not->toHaveKey('deactivate')->not->toHaveKey('delete');
 
+    $actions = usersTableMenuActions();
     expect($actions)->toHaveKey('deactivate')->not->toHaveKey('delete');
 
     $deactivate = $actions['deactivate'];
-    Assert::assertInstanceOf(Action::class, $deactivate);
-    expect($deactivate->isIconButton())->toBeTrue()
-        ->and($deactivate->getTooltip())->toBe(trans('user::users.actions.deactivate.tooltip'))
+    expect($deactivate->getTooltip())->toBe(trans('user::users.actions.deactivate.tooltip'))
         ->and($deactivate->isConfirmationRequired())->toBeTrue();
 });
 
