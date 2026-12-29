@@ -15,7 +15,7 @@ use Modules\User\Actions\Auth\ConfirmCurrentPasswordAction;
 use Modules\User\Actions\Auth\GetPostLoginUrlAction;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Enums\AuthThrottleScope;
-use Modules\User\Filament\Pages\MyProfilePage;
+use Modules\User\Filament\Pages\Auth\EditProfile;
 use Modules\User\Filament\Widgets\PasswordExpiredWidget;
 use Modules\User\Models\BaseUser;
 use Modules\User\Tests\TestCase;
@@ -110,12 +110,12 @@ test('with the second factor passed the owner changes the password', function ()
 test('typing in the confirmation page does not tell whether the password is right', function (): void {
     signedInUser();
 
-    Volt::test('auth.password.confirm')->set('password', 'errata')->assertHasNoErrors();
+    Volt::test('user.auth.password.confirm')->set('password', 'errata')->assertHasNoErrors();
 });
 
 test('wrong attempts count together on every page', function (): void {
     signedInUser();
-    $confirm = Volt::test('auth.password.confirm');
+    $confirm = Volt::test('user.auth.password.confirm');
     foreach (range(1, ConfirmCurrentPasswordAction::MAX_ATTEMPTS) as $attempt) {
         $confirm->set('password', 'errata-'.$attempt)->call('confirm');
     }
@@ -130,7 +130,7 @@ test('wrong attempts count together on every page', function (): void {
 
 test('an empty field does not use up an attempt', function (): void {
     signedInUser();
-    $confirm = Volt::test('auth.password.confirm');
+    $confirm = Volt::test('user.auth.password.confirm');
     for ($attempt = 0; $attempt <= ConfirmCurrentPasswordAction::MAX_ATTEMPTS; $attempt++) {
         $confirm->set('password', '')->call('confirm')->assertHasErrors('password');
     }
@@ -226,7 +226,7 @@ test('the account delete address asks for the password', function (): void {
 test('the verification mail cannot be sent without a limit', function (): void {
     Notification::fake();
     $user = signedInUser(['email_verified_at' => null]);
-    $page = Volt::test('auth.verify');
+    $page = Volt::test('user.auth.verify');
     $limit = AuthThrottleScope::VerifyEmail->maxPerEmail();
     for ($attempt = 0; $attempt <= $limit; $attempt++) {
         $page->call('resend');
@@ -254,31 +254,51 @@ test('in the panel a new address asks for the current password and must be confi
     Notification::fake();
     $user = signedInUser();
     $email = 'pannello-'.uniqid().'@example.test';
-    $page = Livewire::test(MyProfilePage::class);
-    $page->set('profileData.name', 'Ada');
-    $page->set('profileData.email', $email);
-    $page->call('updateProfile')->assertHasErrors('profileData.current_password');
-    $page->set('profileData.current_password', 'errata');
-    $page->call('updateProfile')->assertHasErrors('profileData.current_password');
+    Filament::setCurrentPanel('admin');
+    $page = Livewire::test(EditProfile::class);
+    $page->set('data.name', 'Ada');
+    $page->set('data.email', $email);
+    $page->call('save')->assertHasErrors('data.currentPassword');
+    $page->set('data.currentPassword', 'errata');
+    $page->call('save')->assertHasErrors('data.currentPassword');
     expect($user->refresh()->email)->not->toBe($email);
 
-    $page->set('profileData.current_password', PASSWORD_ATTUALE);
-    $page->call('updateProfile')->assertHasNoErrors();
+    $page->set('data.currentPassword', PASSWORD_ATTUALE);
+    $page->call('save')->assertHasNoErrors();
 
     $user->refresh();
     expect($user->email)->toBe($email)->and($user->email_verified_at)->toBeNull();
 });
 
-test('in the panel a new password closes the other accesses', function (): void {
+test('in the panel a new password asks for the current one and closes the other accesses', function (): void {
     $user = signedInUser();
     Event::fake([PasswordReset::class]);
-    $page = Livewire::test(MyProfilePage::class);
-    $page->set('passwordData.current_password', PASSWORD_ATTUALE);
-    $page->set('passwordData.new_password', PASSWORD_NUOVA);
-    $page->set('passwordData.password_confirmation', PASSWORD_NUOVA);
-    $page->call('updatePassword');
+    Filament::setCurrentPanel('admin');
+    $page = Livewire::test(EditProfile::class);
+    $page->set('data.password', PASSWORD_NUOVA);
+    $page->set('data.passwordConfirmation', PASSWORD_NUOVA);
+    $page->call('save')->assertHasErrors('data.currentPassword');
+    Event::assertNotDispatched(PasswordReset::class);
+
+    $page->set('data.currentPassword', PASSWORD_ATTUALE);
+    $page->call('save');
 
     $page->assertHasNoErrors();
     expect(Hash::check(PASSWORD_NUOVA, (string) $user->refresh()->password))->toBeTrue();
     Event::assertDispatched(PasswordReset::class);
+});
+
+test('the panel counts the wrong attempts made on the other pages', function (): void {
+    $user = signedInUser();
+    $confirm = Volt::test('user.auth.password.confirm');
+    foreach (range(1, ConfirmCurrentPasswordAction::MAX_ATTEMPTS) as $attempt) {
+        $confirm->set('password', 'errata-'.$attempt)->call('confirm');
+    }
+
+    $page = Livewire::test(EditProfile::class);
+    $page->set('data.email', 'pannello-'.uniqid().'@example.test');
+    $page->set('data.currentPassword', PASSWORD_ATTUALE);
+    $page->call('save')->assertHasErrors('data.currentPassword');
+
+    expect($user->refresh()->email)->not->toStartWith('pannello-');
 });

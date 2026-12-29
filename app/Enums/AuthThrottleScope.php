@@ -32,7 +32,7 @@ enum AuthThrottleScope: string implements HasColor, HasIcon, HasLabel
     /**
      * Invii consentiti per indirizzo email nella finestra: frena chi riempie una casella altrui da molti IP.
      *
-     * @see Modules/User/docs/auth-security.md
+     * @see Modules/User/docs/README.md
      */
     public function maxPerEmail(): int
     {

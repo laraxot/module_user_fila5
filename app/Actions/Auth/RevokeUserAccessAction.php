@@ -35,7 +35,7 @@ final class RevokeUserAccessAction
     use QueueableAction;
 
     /**
-     * @see Modules/User/docs/auth-security.md
+     * @see Modules/User/docs/adr/0004-deleted-accounts-are-filtered-by-auth-provider.md
      *
      * @return int numero di token di accesso revocati
      */

@@ -19,6 +19,9 @@ class UsersRelationManager extends XotBaseRelationManager
 
     protected static string $relationship = 'users';
 
+    /** Filament la indovinerebbe dal model del progetto (`customers`), che sull'utente non esiste. */
+    protected static ?string $inverseRelationship = 'tenants';
+
     protected static ?string $recordTitleAttribute = 'name';
 
     /**

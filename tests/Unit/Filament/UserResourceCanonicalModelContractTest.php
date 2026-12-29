@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Modules\User\Models\BaseUser;
+use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
 use Modules\Xot\Contracts\UserContract;
+
+use function Safe\class_implements;
+use function Safe\class_parents;
+use function Safe\file_get_contents;
 
 uses(TestCase::class);
 
@@ -18,15 +23,15 @@ uses(TestCase::class);
  * restringimento esplicito dove serve l'interfaccia MFA di Filament.
  */
 test('entrambi i modelli utente implementano UserContract tramite BaseUser', function (): void {
-    foreach ([\Modules\Quaeris\Models\User::class, \Modules\User\Models\User::class] as $modelClass) {
-        $model = new $modelClass;
+    // Il modello lo sceglie la configurazione: si prova quello, non un nome scritto qui.
+    $canonical = config()->string('auth.providers.users.model');
 
-        expect($model)->toBeInstanceOf(UserContract::class)
-            ->and($model)->toBeInstanceOf(BaseUser::class)
-            ->and($model)->toBeInstanceOf(HasAppAuthentication::class);
+    foreach ([$canonical, User::class] as $modelClass) {
+        expect(class_implements($modelClass))->toContain(UserContract::class, HasAppAuthentication::class)
+            ->and(class_parents($modelClass))->toContain(BaseUser::class);
     }
 
-    expect(is_subclass_of(\Modules\Quaeris\Models\User::class, \Modules\User\Models\User::class))->toBeFalse();
+    expect(class_parents($canonical))->not->toContain(User::class);
 });
 
 test('azioni e colonne UserResource non tipizzano la classe concreta del modulo', function (): void {
@@ -38,7 +43,7 @@ test('azioni e colonne UserResource non tipizzano la classe concreta del modulo'
     ];
 
     foreach ($files as $file) {
-        $source = (string) file_get_contents(__DIR__.'/../../../'.$file);
+        $source = file_get_contents(__DIR__.'/../../../'.$file);
 
         expect($source)->not->toContain('(User $record')
             ->and($source)->not->toContain('instanceof User)');

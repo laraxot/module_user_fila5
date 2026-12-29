@@ -51,7 +51,7 @@ test('the recovery form announces the same outcome for an unknown address', func
 
 test('password confirmation stops guessing after five wrong attempts', function (): void {
     $this->actingAs(UserFactory::new()->createOne(['password' => 'Corretta-Sintetica-1!']));
-    $form = Volt::test('auth.password.confirm');
+    $form = Volt::test('user.auth.password.confirm');
 
     foreach (range(1, 5) as $attempt) {
         $form->set('password', 'errata-'.$attempt)->call('confirm');

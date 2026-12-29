@@ -11,7 +11,8 @@ use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
 use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
-use Modules\User\Models\BaseUser;
+use Modules\User\Models\SocialiteUser;
+use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 /**
@@ -36,12 +37,11 @@ class SocialiteUsersRelationManager extends XotBaseRelationManager
     #[\Override]
     public static function getBadge(Model $ownerRecord, string $pageClass): ?string
     {
-        // BaseUser: antenato comune del model canonico di progetto e di quello del modulo.
-        if (! $ownerRecord instanceof BaseUser) {
+        if (! $ownerRecord instanceof UserContract) {
             return null;
         }
 
-        return (string) $ownerRecord->socialiteUsers()->count();
+        return (string) SocialiteUser::query()->where('user_id', $ownerRecord->getKey())->count();
     }
 
     /**

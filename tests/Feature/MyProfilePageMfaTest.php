@@ -40,7 +40,7 @@ test('dal profilo l\'utente vede l\'app di autenticazione e puo\' attivarla', fu
     Livewire::test(EditProfile::class)
         ->assertSuccessful()
         ->assertSeeInOrder([
-            'Autenticazione a due fattori (2FA)',
+            (string) __('user::edit_profile.two_factor.heading'),
             (string) __('filament-panels::auth/multi-factor/app/provider.management_schema.actions.label'),
             (string) __('filament-panels::auth/multi-factor/app/provider.management_schema.actions.messages.disabled'),
             (string) __('filament-panels::auth/multi-factor/app/actions/set-up.label'),

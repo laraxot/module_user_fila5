@@ -30,11 +30,11 @@ use Modules\Xot\Contracts\UserContract;
  *
  * Controlla il contratto `UserContract`, non `BaseUser` (guardia `tests/Unit/Contracts/UserContractBoundaryTest.php`).
  *
- * @see Modules/User/docs/auth-security.md
+ * @see Modules/User/docs/README.md
  */
 class PasswordResetListener
 {
-    /** @see Modules/User/docs/auth-security.md */
+    /** @see Modules/User/docs/README.md */
     public function handle(PasswordReset $event): void
     {
         $user = $event->user;

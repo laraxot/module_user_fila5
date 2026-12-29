@@ -12,6 +12,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\Width;
 use Illuminate\Auth\Events\PasswordReset;
+use Modules\User\Actions\Auth\ConfirmCurrentPasswordAction;
 use Modules\User\Datas\PasswordData;
 use Modules\Xot\Filament\Pages\Auth\XotBaseEditProfile;
 
@@ -121,6 +122,21 @@ class EditProfile extends XotBaseEditProfile
         }
 
         return $component;
+    }
+
+    /**
+     * I tentativi sulla password attuale si contano insieme a quelli delle altre pagine (#1310): il limite di Filament vale
+     * solo qui e regalava altri cinque tentativi a chi li aveva finiti altrove. Stessa condizione del campo di Filament.
+     */
+    protected function beforeValidate(): void
+    {
+        $user = $this->getUser();
+        if (blank($this->data['password'] ?? null) && ($this->data['email'] ?? null) === $user->getAttributeValue('email')) {
+            return;
+        }
+
+        $password = $this->data['currentPassword'] ?? null;
+        app(ConfirmCurrentPasswordAction::class)->execute($user, is_string($password) ? $password : '', 'data.currentPassword');
     }
 
     /**

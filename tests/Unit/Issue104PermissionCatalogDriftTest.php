@@ -334,6 +334,9 @@ it('uses only literal or declared-dynamic plain hasPermissionTo names outside ge
         'Quaeris/app/Actions/Authorization/GetRoleMatrixVerdictByAbilityAction.php',
         // Regole sugli indirizzi (#1284): il nome viene dalla matrice; uno assente nega, non lancia.
         'Quaeris/app/Http/Middleware/EnforceArt6RoleMatrixOnRequestMiddleware.php',
+        // Destinatari degli inviti (#1343): nome da GetRoleMatrixVerdictByAbilityAction::permissionName(),
+        // come sopra; uno assente esclude l'utente, non lancia.
+        'Quaeris/app/Actions/Invite/GetInviteManagersAction.php',
         // Il trait stesso: riceve il nome dal chiamante letterale.
         'User/app/Models/Traits/HasSpatiePermission.php',
         // Wrapper di pagina: riceve il nome dal chiamante; nessun

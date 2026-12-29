@@ -21,6 +21,9 @@ class ManageTenantUsers extends XotBaseManageRelatedRecords
 
     protected static string $relationship = 'users';
 
+    /** Filament la indovinerebbe dal model del progetto (`customers`), che sull'utente non esiste. */
+    protected static ?string $inverseRelationship = 'tenants';
+
     #[\Override]
     public function getBreadcrumb(): string
     {

@@ -12,7 +12,7 @@ name('dashboard');
 middleware(['auth', EnsureVerifiedIdentity::class]);
 ?>
 
-<x-layouts.app>
+<x-layouts.app :title="__('user::dashboard.title')">
     <x-slot name="header">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
             {{ __('user::dashboard.title') }}

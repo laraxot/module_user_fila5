@@ -51,7 +51,7 @@ declare(strict_types=1);
             wire:target="save"
             class="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-primary-700 px-4 py-3 font-semibold text-white hover:bg-primary-800 disabled:opacity-50"
         >
-            <span wire:loading wire:target="save" class="flex items-center gap-2" role="status" aria-live="polite">
+            <span wire:loading wire:target="save" class="flex items-center gap-2">
                 <x-filament::icon icon="heroicon-o-arrow-path" class="animate-spin h-5 w-5" aria-hidden="true" />
                 {{ __('user::auth.login.logging_in.text') }}
             </span>
@@ -61,6 +61,11 @@ declare(strict_types=1);
                 <x-filament::icon icon="heroicon-o-arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </div>
         </button>
+
+        {{-- Regione sempre presente e fuori dal pulsante: dentro, i lettori di schermo non la leggono. --}}
+        <div role="status" class="sr-only">
+            <span wire:loading wire:target="save">{{ __('user::auth.login.logging_in.text') }}</span>
+        </div>
     </form>
 
     @php

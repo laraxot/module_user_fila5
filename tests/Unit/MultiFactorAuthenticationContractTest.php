@@ -8,7 +8,11 @@ use Filament\Panel;
 use Illuminate\Support\Collection;
 use Modules\User\Models\BaseUser;
 use Modules\User\Models\User;
+use Modules\User\Tests\TestCase;
 use Spatie\Permission\Contracts\Role;
+
+// Il pannello di Filament chiede all'applicazione se gira in console: senza, il test cade prima di provare la regola.
+uses(TestCase::class);
 
 test('user model supports Filament app authentication and recovery contracts', function (): void {
     expect(User::class)

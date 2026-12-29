@@ -9,7 +9,7 @@
                 <label for="password" class="block text-sm font-medium text-gray-900">{{ __('user::user_form.fields.password.label') }}</label>
                 <input type="password" id="password" wire:model="password" required autocomplete="current-password" @error('password') aria-invalid="true" aria-describedby="password-error" @enderror class="mt-2 block min-h-[44px] w-full rounded-lg border border-gray-500 px-3 py-2 text-gray-900">
                 @error('password')
-                    <p id="password-error" role="alert" class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                    <p id="password-error" class="mt-2 text-sm text-red-700">{{ $message }}</p>
                 @enderror
             </div>
             <button type="submit" wire:loading.attr="disabled" class="min-h-[44px] w-full rounded-lg bg-primary-700 px-4 py-3 font-semibold text-white hover:bg-primary-800 disabled:opacity-50">

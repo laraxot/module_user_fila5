@@ -69,7 +69,7 @@ class Alignment extends XotBasePage
     }
 
     /**
-     * @see Modules/UI/docs/media-upload.md
+     * @see Modules/UI/docs/wiki/reference/raccolta-storie-e-requisiti.md
      */
     public function schema(Schema $schema): Schema
     {
