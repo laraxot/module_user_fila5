@@ -56,7 +56,7 @@ new class extends Component {
     :title="__('user::auth_pages.sections.verify.title')"
     :meta-description="__('user::auth_pages.verify.check_email.description')"
 >
-    @volt('auth.verify')
+    @volt('user.auth.verify')
         <div class="page-content content" data-dc data-slug="auth.verify" data-side="content">
             {{-- il tema può dare il suo contenuto; altrimenti quello di riserva del modulo --}}
             @includeFirst(['pub_theme::components.pages.auth.verify', 'user::partials.auth.verify'])

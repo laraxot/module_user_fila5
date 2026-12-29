@@ -16,7 +16,9 @@ use Spatie\QueueableAction\QueueableAction;
 /**
  * Chiude ogni accesso gia' concesso a un utente (SEC-05): token Passport, refresh token e cookie "ricordami".
  *
- * Si chiama quando l'account viene cancellato dal titolare. Il provider di {@see BuildActiveUserProviderAction} blocca gia' l'utente
+ * Si chiama quando l'account viene cancellato dal titolare, dopo un reset della password (`PasswordResetListener`)
+ * e dopo un cambio password dal profilo. Accetta il contratto `UserContract` (non `BaseUser`): confine tra moduli.
+ * Il provider di {@see BuildActiveUserProviderAction} blocca gia' l'utente
  * con `deleted_at` valorizzato; qui si revocano anche i token, cosi' restano inutilizzabili anche se `deleted_at` venisse azzerato
  * (ripristino da back office) e il registro dei token dice il vero. Le sessioni web aperte su altri dispositivi cadono alla richiesta
  * successiva, perche' il provider non trova piu' l'utente.
@@ -33,6 +35,8 @@ final class RevokeUserAccessAction
     use QueueableAction;
 
     /**
+     * @see Modules/User/docs/auth-security.md
+     *
      * @return int numero di token di accesso revocati
      */
     public function execute(UserContract&Model $user, DatabaseSessionRevocation $sessions = DatabaseSessionRevocation::None): int

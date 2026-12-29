@@ -27,9 +27,14 @@ use Modules\Xot\Contracts\UserContract;
  * la stessa di disattivazione/cancellazione/reset MFA) e si cancellano
  * le sessioni database dell'utente tranne quella corrente, che e' di chi
  * ha appena dimostrato il controllo dell'account.
+ *
+ * Controlla il contratto `UserContract`, non `BaseUser` (guardia `tests/Unit/Contracts/UserContractBoundaryTest.php`).
+ *
+ * @see Modules/User/docs/auth-security.md
  */
 class PasswordResetListener
 {
+    /** @see Modules/User/docs/auth-security.md */
     public function handle(PasswordReset $event): void
     {
         $user = $event->user;

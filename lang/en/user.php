@@ -160,7 +160,7 @@ return [
             'description' => 'Users and their permissions',
         ],
         'label' => 'Users',
-        'sort' => '26',
+        'sort' => 25,
         'icon' => 'user-main',
     ],
     'validation' => [

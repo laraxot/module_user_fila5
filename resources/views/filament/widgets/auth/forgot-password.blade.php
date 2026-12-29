@@ -27,7 +27,7 @@ declare(strict_types=1);
         </button>
     </form>
 
-    <a href="{{ route('login') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium text-primary-800 underline underline-offset-4">
+    <a href="{{ route('login') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium text-primary-800 underline underline-offset-4 dark:text-primary-300">
         {{ __('user::password_recovery.back_to_login') }}
     </a>
 </div>

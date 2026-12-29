@@ -29,7 +29,11 @@ enum AuthThrottleScope: string implements HasColor, HasIcon, HasLabel
     case ForgotPassword = 'forgot-password';
     case VerifyEmail = 'verify-email';
 
-    /** Invii consentiti per indirizzo email nella finestra: frena chi riempie una casella altrui da molti IP. */
+    /**
+     * Invii consentiti per indirizzo email nella finestra: frena chi riempie una casella altrui da molti IP.
+     *
+     * @see Modules/User/docs/auth-security.md
+     */
     public function maxPerEmail(): int
     {
         return match ($this) {

@@ -22,6 +22,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -32,6 +33,7 @@ use Modules\User\Actions\Auth\IsPrivilegedAccountAction;
 use Modules\User\Actions\Auth\LogAppAuthenticationActivationAction;
 use Modules\User\Actions\Auth\LogAppAuthenticationLifecycleAction;
 use Modules\User\Actions\Auth\RevokeUserAccessAction;
+use Modules\User\Actions\User\ResolveUserDisplayNameAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\HasTeamsContract;
 use Modules\User\Contracts\UserNotificationsContract;
@@ -53,7 +55,9 @@ use Modules\Xot\Models\Traits\HasXotFactory;
 use Parental\HasChildren;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\PermissionRegistrar;
 
 use function Safe\json_decode;
 
@@ -97,11 +101,11 @@ use function Safe\json_decode;
  * @property string|null $type
  * @property \DateTime|null $password_expires_at
  * @property \DateTime|null $otp_expires_at
- * @property \DateTime|null $email_verified_at
+ * @property Carbon|null $email_verified_at
  * @property string|null $remember_token
- * @property \DateTime|null $created_at
- * @property \DateTime|null $updated_at
- * @property \DateTime|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property string|null $created_by
  * @property string|null $updated_by
  * @property string|null $deleted_by
@@ -114,6 +118,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
 {
     use BaseUserMutators, BaseUserRelations, HasAuthenticationLogTrait, HasSpatiePermission, HasTeams, Notifiable {
         HasSpatiePermission::teams insteadof HasTeams;
+        HasSpatiePermission::hasPermissionTo as spatieHasPermissionTo;
         HasTeams::teams as membershipTeams;
         BaseUserRelations::notifications insteadof Notifiable;
         BaseUserRelations::unreadNotifications insteadof Notifiable;
@@ -178,7 +183,15 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
     protected $appends = [];
 
     /** @var array<string, class-string> */
-    protected $childTypes = [];
+    /** @var array<string, class-string> */
+    protected $childTypes = [
+        'master_admin' => User::class,
+        'backoffice_user' => User::class,
+        'customer_user' => User::class,
+        'system' => User::class,
+        'technician' => User::class,
+        'waiter_user' => User::class,
+    ];
 
     protected $attributes = [
         'is_active' => true,
@@ -211,21 +224,20 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         return \is_string($configured) ? $configured : 'users';
     }
 
+    /**
+     * Nome mostrato da Filament (menu utente, avatar, notifiche): regola in ResolveUserDisplayNameAction.
+     * `name` si legge grezzo: il suo accessor, se vuoto, genera e salva un identificativo.
+     */
     public function getFilamentName(): string
     {
-        $name = $this->name ?? '';
-        $firstName = $this->first_name ?? '';
-        $lastName = $this->last_name ?? '';
+        $name = $this->getAttributeFromArray('name');
 
-        $fullName = trim(\sprintf('%s %s %s', $name, $firstName, $lastName));
-
-        if (empty($fullName)) {
-            $email = $this->email ?? '';
-
-            return ! empty($email) ? $email : 'User';
-        }
-
-        return $fullName;
+        return app(ResolveUserDisplayNameAction::class)->execute(
+            \is_string($name) ? $name : null,
+            $this->first_name,
+            $this->last_name,
+            $this->email,
+        );
     }
 
     public function isSuperAdmin(): bool
@@ -235,8 +247,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
 
     public function assignModule(string $module): void
     {
-        $role_name = $module.'::admin';
-        $role = Role::firstOrCreate(['name' => $role_name]);
+        $role = Role::firstOrCreate(['name' => $module.'::admin']);
         $this->assignRole($role);
     }
 
@@ -308,8 +319,37 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         });
     }
 
+    /**
+     * Permesso non seminato = negato, non eccezione: le policy
+     * dei moduli chiamano hasPermissionTo() e un permesso assente
+     * (modulo non ancora seedato per la ditta) non deve dare 500
+     * in sidebar/pannello.
+     *
+     * @param  string|int|\Spatie\Permission\Contracts\Permission  $permission
+     */
+    public function hasPermissionTo($permission, ?string $guardName = null): bool
+    {
+        try {
+            return $this->spatieHasPermissionTo($permission, $guardName);
+        } catch (PermissionDoesNotExist) {
+            return false;
+        }
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
+        // Ruoli Spatie per ditta: il contesto team va impostato
+        // prima di hasRole(), e l'ordine middleware Filament non
+        // lo garantisce (Authenticate gira prima degli altri).
+        // Un progetto che assegna ruoli e permessi senza ditta lo spegne con
+        // `permission.team_context` a false (quaeris-tv/base_quaeris_fila5#1283).
+        if (config('permission.teams') === true && config('permission.team_context', true) === true) {
+            $teamId = $this->getAttribute('current_team_id');
+            app(PermissionRegistrar::class)->setPermissionsTeamId(
+                is_numeric($teamId) && (int) $teamId > 0 ? (int) $teamId : null
+            );
+        }
+
         $deletedAt = $this->getAttribute('deleted_at');
         if (is_string($deletedAt) || $deletedAt instanceof \DateTimeInterface) {
             return false;
@@ -353,6 +393,14 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
         }
 
         if ($this->hasAnyRole(['super-admin', 'admin'])) {
+            return true;
+        }
+
+        // Ruoli applicativi dichiarati dalla base (es. Fabrino
+        // owner/team_lead/worker): aprono il pannello, le policy
+        // e le feature decidono cosa vedono. Vuoto = nessuno.
+        $panelRoles = config('permission.panel_admin_roles', []);
+        if (is_array($panelRoles) && $panelRoles !== [] && $this->hasAnyRole($panelRoles)) {
             return true;
         }
 

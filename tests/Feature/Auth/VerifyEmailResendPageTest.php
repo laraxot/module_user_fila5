@@ -25,7 +25,7 @@ it('only redirects an already verified user and sends nothing', function (): voi
     $user = UserFactory::new()->createOne(['email_verified_at' => now()]);
 
     // dove si torna (home o home della lingua) lo decide il tema
-    Volt::actingAs($user)->test('auth.verify')->call('resend')->assertRedirect();
+    Volt::actingAs($user)->test('user.auth.verify')->call('resend')->assertRedirect();
 
     Notification::assertNothingSent();
     Event::assertNotDispatched(Verified::class);
@@ -36,7 +36,7 @@ it('sends one verification notification to an unverified user without announcing
     Event::fake([Verified::class]);
     $user = UserFactory::new()->createOne(['email_verified_at' => null]);
 
-    Volt::actingAs($user)->test('auth.verify')->call('resend')->assertDispatched('resent');
+    Volt::actingAs($user)->test('user.auth.verify')->call('resend')->assertDispatched('resent');
 
     Notification::assertSentToTimes($user, VerifyEmail::class, 1);
     Event::assertNotDispatched(Verified::class);
