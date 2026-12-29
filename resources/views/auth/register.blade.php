@@ -100,7 +100,7 @@ $title = __('user::auth_pages.register.page.title').' - ';
                         </div>
                         <div class="ml-3 text-sm">
                             <label for="privacy_accepted" class="text-blue-100">
-                                {!! __('user::register_page.consent.privacy.text', ['link' => '<a href="/it/informativa-privacy" target="_blank" class="text-white underline hover:text-blue-200">'.e(__('user::register_page.consent.privacy_link.label')).'</a>']) !!}
+                                {!! str(__('user::register_page.consent.privacy.text', ['link' => '<a href="/it/informativa-privacy" target="_blank" class="text-white underline hover:text-blue-200">'.e(__('user::register_page.consent.privacy_link.label')).'</a>']))->sanitizeHtml() !!}
                             </label>
                         </div>
                     </div>
@@ -111,7 +111,7 @@ $title = __('user::auth_pages.register.page.title').' - ';
                         </div>
                         <div class="ml-3 text-sm">
                             <label for="terms_accepted" class="text-blue-100">
-                                {!! __('user::register_page.consent.terms.text', ['cookie_link' => '<a href="/it/cookie-policy" target="_blank" class="text-white underline hover:text-blue-200">'.e(__('user::register_page.consent.cookie_link.label')).'</a>', 'terms_link' => '<a href="/it/note-legali" target="_blank" class="text-white underline hover:text-blue-200">'.e(__('user::register_page.consent.terms_link.label')).'</a>']) !!}
+                                {!! str(__('user::register_page.consent.terms.text', ['cookie_link' => '<a href="/it/cookie-policy" target="_blank" class="text-white underline hover:text-blue-200">'.e(__('user::register_page.consent.cookie_link.label')).'</a>', 'terms_link' => '<a href="/it/note-legali" target="_blank" class="text-white underline hover:text-blue-200">'.e(__('user::register_page.consent.terms_link.label')).'</a>']))->sanitizeHtml() !!}
                             </label>
                         </div>
                     </div>

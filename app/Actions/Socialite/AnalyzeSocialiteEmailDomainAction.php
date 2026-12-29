@@ -10,9 +10,9 @@ use Modules\User\Models\SsoProvider;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/analyze-socialite-email-domain-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/analyze-socialite-email-domain-action.md
+ * @contract docs/contracts/socialite.md
  */
 final class AnalyzeSocialiteEmailDomainAction
 {

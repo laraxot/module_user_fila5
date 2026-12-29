@@ -15,7 +15,7 @@ final class CreateGuestAccessLinkAction
     public function execute(
         int $customerId,
         GuestAccessPurposeEnum $purpose,
-        ?int $tenantId = null,
+        ?string $tenantId = null,
         ?string $subjectType = null,
         ?int $subjectId = null,
         int $validDays = 30,

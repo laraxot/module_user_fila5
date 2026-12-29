@@ -16,13 +16,13 @@ uses(TestCase::class);
  * #521 (WCAG 2.1 AA 3.3.1, 1.3.1): nelle viste di autenticazione ogni messaggio
  * @error('campo') ha id="campo-error" e il controllo id="campo" lo referenzia con
  * aria-describedby, marcandosi aria-invalid solo in presenza dell'errore.
- * Guardia statica sul sorgente: non rende le viste.
+ * Guardia statica sul sorgente: non rende le viste. `pages/auth/login` non c'e': monta `LoginWidget`, i cui campi
+ * sono di Filament, che lega da se' errore e controllo.
  *
- * @see Modules/Quaeris/docs/gara/m13-521-markup-errori-accessibili.md
+ * @see Modules/Quaeris/docs/wiki/argomenti/gara-dati-benchmark-e-governance.md#m13-521-markup-errori-accessibili-8295f6d263
  */
 
 const ISSUE521_AUTH_VIEWS = [
-    'pages/auth/login.blade.php',
     'livewire/auth/login-widget.blade.php',
     'livewire/auth/register.blade.php',
     'livewire/auth/passwords/email.blade.php',

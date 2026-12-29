@@ -63,5 +63,18 @@ return [
         'deleted_by' => [
             'label' => 'Eliminato da',
         ],
+        'team' => ['name' => ['label' => 'Team']],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun invito al team',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'role' => [
+            'label' => 'Ruolo',
+        ],
+        'accepted' => [
+            'label' => 'Accettato',
+        ],
     ],
 ];

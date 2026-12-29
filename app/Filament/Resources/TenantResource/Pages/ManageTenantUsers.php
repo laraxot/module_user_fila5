@@ -21,6 +21,12 @@ class ManageTenantUsers extends XotBaseManageRelatedRecords
 
     protected static string $relationship = 'users';
 
+    #[\Override]
+    public function getBreadcrumb(): string
+    {
+        return (string) __('user::tenant_users.title');
+    }
+
     /**
      * @return array<string, Component>
      */
@@ -45,7 +51,8 @@ class ManageTenantUsers extends XotBaseManageRelatedRecords
             'password_confirmation' => TextInput::make('password_confirmation')
                 ->password()
                 ->required(fn ($context) => $context === 'create')
-                ->minLength(8),
+                ->minLength(8)
+                ->dehydrated(false),
         ];
     }
 
@@ -56,11 +63,12 @@ class ManageTenantUsers extends XotBaseManageRelatedRecords
     public function getTableColumns(): array
     {
         return [
-            'id' => TextColumn::make('id')->sortable()->toggleable(),
+            // Tabella esplicita: utenti e legame hanno entrambi `id` e `created_at`, e l'ordinamento era ambiguo (500).
+            'id' => TextColumn::make('id')->sortable(['users.id'])->toggleable(isToggledHiddenByDefault: true),
             'name' => TextColumn::make('name')->searchable()->sortable(),
             'email' => TextColumn::make('email')->searchable()->sortable(),
             'email_verified_at' => TextColumn::make('email_verified_at')->dateTime()->sortable()->toggleable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->toggleable(),
+            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(['users.created_at'])->toggleable(),
         ];
     }
 
@@ -71,7 +79,7 @@ class ManageTenantUsers extends XotBaseManageRelatedRecords
     public function getTableHeaderActions(): array
     {
         return [
-            'create' => CreateAction::make(),
+            'create' => CreateAction::make()->modelLabel(mb_strtolower((string) __('user::user.label'))),
             'attach' => AttachAction::make()->preloadRecordSelect(),
         ];
     }

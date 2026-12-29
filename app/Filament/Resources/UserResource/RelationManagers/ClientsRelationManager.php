@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources\UserResource\RelationManagers;
 
 use Filament\Actions\Action;
+use Filament\Actions\CreateAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -12,14 +13,24 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
+use Modules\User\Actions\Passport\CreateGenericClientAction;
+use Modules\User\Actions\Passport\SendClientCredentialsNotificationAction;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\User\Models\OauthClient;
+use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
+use Webmozart\Assert\Assert;
 
 class ClientsRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'clients';
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -45,16 +56,16 @@ class ClientsRelationManager extends XotBaseRelationManager
     {
         return [
             'name' => TextColumn::make('name')
-                ->label('Nome'),
+                ->label(__('user::hardcoded_ui.name')),
             'id' => IDColumn::make('id')
-                ->label('Client ID')
+                ->label(__('user::hardcoded_ui.client_id'))
                 ->copyable()
                 ->copyMessage('Client ID copiato')
                 ->copyMessageDuration(1500),
             'secret' => TextColumn::make('secret')
-                ->label('Client Secret')
+                ->label(__('user::hardcoded_ui.client_secret'))
                 ->formatStateUsing(static fn (): string => 'Mostrato solo alla creazione')
-                ->tooltip('Il secret viene cifrato e non è più recuperabile: copia quello in chiaro al momento della creazione.'),
+                ->tooltip(__('user::hardcoded_ui.client_secret_tooltip')),
         ];
     }
 
@@ -67,18 +78,41 @@ class ClientsRelationManager extends XotBaseRelationManager
         /** @var array<string, Action> $actions */
         $actions = parent::getTableHeaderActions();
 
+        $create = $actions['create'];
+        Assert::isInstanceOf($create, CreateAction::class);
+        $create
+            ->authorize($this->canManageOwnerClients(...))
+            // Il salvataggio diretto del solo nome lasciava un client senza tipo di autorizzazione e senza segreto.
+            ->using(function (array $data): OauthClient {
+                $owner = $this->getOwnerRecord();
+                Assert::isInstanceOf($owner, UserContract::class);
+                Assert::stringNotEmpty($data['name'] ?? null);
+
+                return app(CreateGenericClientAction::class)->execute(
+                    name: $data['name'],
+                    redirect: '',
+                    personalAccess: false,
+                    password: false,
+                    user: $owner,
+                );
+            })
+            ->successNotification(null)
+            ->after(static function (OauthClient $record): void {
+                app(SendClientCredentialsNotificationAction::class)->execute($record);
+            });
+
         $actions['associateExistingClient'] = Action::make('associateExistingClient')
-            ->label('Associa client esistente')
+            ->label(__('user::hardcoded_ui.associate_existing_client'))
             ->icon('heroicon-o-link')
+            // I client senza proprietario sono della piattaforma, non di un gestore.
+            ->authorize(static fn (): bool => Auth::user()?->hasRole('super-admin') ?? false)
             ->schema([
                 Select::make('client_id')
-                    ->label('Client')
+                    ->label(__('user::hardcoded_ui.client'))
                     ->searchable()
                     ->required()
                     ->getSearchResultsUsing(static function (string $search): array {
-                        return OauthClient::query()
-                            ->whereNull('owner_id')
-                            ->whereNull('owner_type')
+                        return self::unownedClients()
                             ->where('name', 'like', "%{$search}%")
                             ->limit(25)
                             ->pluck('name', 'id')
@@ -90,7 +124,7 @@ class ClientsRelationManager extends XotBaseRelationManager
                         }
 
                         /** @var OauthClient|null $client */
-                        $client = OauthClient::query()->find($value);
+                        $client = self::unownedClients()->find($value);
 
                         return $client?->name;
                     }),
@@ -100,7 +134,7 @@ class ClientsRelationManager extends XotBaseRelationManager
 
                 if (! $ownerRecord instanceof AuthUser) {
                     Notification::make()
-                        ->title('Utente non valido per l\'associazione del client.')
+                        ->title(__('user::hardcoded_ui.client_user_invalid'))
                         ->danger()
                         ->send();
 
@@ -111,11 +145,11 @@ class ClientsRelationManager extends XotBaseRelationManager
                 $owner = $ownerRecord;
                 $clientId = $data['client_id'] ?? null;
                 /** @var OauthClient|null $client */
-                $client = $clientId !== null ? OauthClient::query()->find($clientId) : null;
+                $client = $clientId !== null ? self::unownedClients()->find($clientId) : null;
 
                 if ($client === null) {
                     Notification::make()
-                        ->title('Client non trovato.')
+                        ->title(__('user::hardcoded_ui.client_not_found'))
                         ->danger()
                         ->send();
 
@@ -131,7 +165,7 @@ class ClientsRelationManager extends XotBaseRelationManager
                 $client->save();
 
                 Notification::make()
-                    ->title('Client associato all\'utente.')
+                    ->title(__('user::hardcoded_ui.client_associated'))
                     ->success()
                     ->send();
             });
@@ -153,6 +187,7 @@ class ClientsRelationManager extends XotBaseRelationManager
 
         return [
             'edit' => EditAction::make()
+                ->authorize($this->canManageOwnerClients(...))
                 ->iconButton()
                 ->tooltip(trans('user::user.actions.edit.tooltip'))
                 ->visible(static function (?Model $record) use ($me): bool {
@@ -165,6 +200,7 @@ class ClientsRelationManager extends XotBaseRelationManager
             // `clients()` e' una MorphMany: DetachAction chiamerebbe detach(), che esiste solo su
             // BelongsToMany (BadMethodCallException). Si dissocia azzerando owner e user_id (issue #97).
             'dissociateClient' => Action::make('dissociateClient')
+                ->authorize($this->canManageOwnerClients(...))
                 ->iconButton()
                 ->icon('heroicon-o-link-slash')
                 ->color('danger')
@@ -187,10 +223,27 @@ class ClientsRelationManager extends XotBaseRelationManager
                     $record->save();
 
                     Notification::make()
-                        ->title('Client scollegato dall\'utente.')
+                        ->title(__('user::hardcoded_ui.client_detached'))
                         ->success()
                         ->send();
                 }),
         ];
+    }
+
+    /**
+     * Un client agisce via API come il suo proprietario: lo gestisce solo chi puo' modificare quell'utente. La regola di
+     * `OauthClientPolicy` non basta, perche' `user::admin` la scavalca e potrebbe intestare un client a un super-admin.
+     */
+    private function canManageOwnerClients(): bool
+    {
+        return Gate::allows('update', $this->getOwnerRecord());
+    }
+
+    /**
+     * @return Builder<OauthClient>
+     */
+    private static function unownedClients(): Builder
+    {
+        return OauthClient::query()->whereNull('owner_id')->whereNull('owner_type');
     }
 }

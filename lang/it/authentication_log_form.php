@@ -5,19 +5,19 @@ declare(strict_types=1);
 return [
     'sections' => [
         'Authentication Information' => [
-            'label' => 'Authentication Information',
-            'heading' => 'Authentication Information',
+            'label' => 'Accesso',
+            'heading' => 'Accesso',
         ],
     ],
     'fields' => [
         'authenticatable_type' => [
-            'label' => 'authenticatable_type',
+            'label' => 'Tipo di utente autenticato',
             'placeholder' => 'authenticatable_type',
             'helper_text' => 'authenticatable_type',
             'description' => 'authenticatable_type',
         ],
         'authenticatable_id' => [
-            'label' => 'authenticatable_id',
+            'label' => 'ID dell\'utente autenticato',
             'placeholder' => 'authenticatable_id',
             'helper_text' => 'authenticatable_id',
             'description' => 'authenticatable_id',
@@ -53,7 +53,7 @@ return [
             'description' => 'logout_at',
         ],
         'cleared_by_user' => [
-            'label' => 'cleared_by_user',
+            'label' => 'Annullato dall\'utente',
             'placeholder' => 'cleared_by_user',
             'helper_text' => 'cleared_by_user',
             'description' => 'cleared_by_user',

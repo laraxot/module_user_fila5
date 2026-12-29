@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Codici Dispositivo OAuth',
+        'label' => 'Codici dispositivo',
         'plural_label' => 'Codici Dispositivo OAuth',
         'group' => 'OAuth',
         'icon' => 'heroicon-o-device-phone-mobile',
         'sort' => 32,
     ],
-    'label' => 'Codice Dispositivo OAuth',
+    'label' => 'Codice dispositivo',
     'plural_label' => 'Codici Dispositivo OAuth',
     'fields' => [
         'id' => [
@@ -103,5 +103,10 @@ return [
         'logout' => [
             'label' => 'Esci',
         ],
+    ],
+    'filters' => [
+        'revoked' => 'Revocati',
+        'expired' => 'Scaduti',
+        'valid' => 'Validi',
     ],
 ];

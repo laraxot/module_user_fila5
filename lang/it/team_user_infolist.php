@@ -20,7 +20,7 @@ return [
             'label' => 'Ruolo',
         ],
         'customer_id' => [
-            'label' => 'customer_id',
+            'label' => 'Cliente',
         ],
         'permissions' => [
             'label' => 'Permessi',
@@ -34,5 +34,7 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'user' => ['name' => ['label' => 'Utente']],
+        'team' => ['name' => ['label' => 'Team']],
     ],
 ];

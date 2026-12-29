@@ -14,10 +14,13 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class TokensRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'tokens';
 
     /**
@@ -60,8 +63,8 @@ class TokensRelationManager extends XotBaseRelationManager
     public function getTableActions(): array
     {
         return [
-            'edit' => EditAction::make(),
-            'delete' => DeleteAction::make(),
+            'edit' => EditAction::make()->iconButton(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
     }
 

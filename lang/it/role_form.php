@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 return [
     'fields' => [
+        'description' => [
+            'label' => 'Descrizione',
+        ],
+        'display_name' => [
+            'label' => 'Nome visualizzato',
+        ],
         'name' => [
             'label' => 'Nome',
             'placeholder' => 'name',
@@ -15,12 +21,6 @@ return [
             'placeholder' => 'guard_name',
             'helper_text' => 'guard_name',
             'description' => 'guard_name',
-        ],
-        'enabled' => [
-            'label' => 'Abilitato',
-            'placeholder' => 'enabled',
-            'helper_text' => 'enabled',
-            'description' => 'enabled',
         ],
     ],
 ];

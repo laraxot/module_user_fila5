@@ -34,5 +34,7 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'grant_types' => ['label' => 'Tipi di autorizzazione'],
+        'redirect_uris' => ['label' => 'URL di ritorno'],
     ],
 ];

@@ -49,7 +49,7 @@
 </x-pulse::card>
 
 @script
-<script>
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
 Alpine.data('loginPulseChart', (config) => ({
     chart: null,
     unsubscribe: null,

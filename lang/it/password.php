@@ -27,7 +27,7 @@ return [
             'tooltip' => 'Esci dall\'account',
         ],
         'group' => [
-            'name' => 'Gestione account',
+            'name' => 'Sicurezza',
             'description' => 'Impostazioni e aggiornamento della password',
         ],
         'icon' => 'password.navigation',
@@ -38,7 +38,7 @@ return [
             'placeholder' => 'Inserisci la password',
         ],
         'password_confirmation' => [
-            'label' => 'Conferma Password',
+            'label' => 'Conferma password',
             'placeholder' => 'Ripeti la password',
         ],
         'otp_expiration_minutes' => [
@@ -92,8 +92,8 @@ return [
                 'heading' => 'Cambia Password',
                 'description' => 'Inserisci la nuova password per confermare il cambio.',
             ],
-        ],
+        ], 'updateDataAction' => ['label' => 'Salva'],
     ],
     'label' => 'Password',
-    'plural_label' => 'Password (Plurale)',
+    'plural_label' => 'Password',
 ];

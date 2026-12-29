@@ -22,7 +22,7 @@ describe('Password Data Labels', function (): void {
 
         // In italiano il campo resta "Password" (lang/it): "Parola d'ordine" non e' piu' usato.
         Assert::assertSame('Password', $passwordComponent->getLabel());
-        Assert::assertSame('Conferma Password', $confirmationComponent->getLabel());
+        Assert::assertSame('Conferma password', $confirmationComponent->getLabel());
     });
 
     test('login form labels are translated', function (): void {

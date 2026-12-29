@@ -61,4 +61,8 @@ return [
             'icon' => 'view',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessun cliente',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
 ];

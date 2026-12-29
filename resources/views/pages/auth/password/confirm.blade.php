@@ -2,23 +2,28 @@
 
 declare(strict_types=1);
 
-use Livewire\Attributes\Validate;
 use Livewire\Volt\Component;
+use Modules\User\Actions\Auth\ConfirmCurrentPasswordAction;
 
 use function Laravel\Folio\middleware;
 use function Laravel\Folio\name;
 
 // Si conferma la password dell'utente in sessione: un ospite non ne ha una.
-middleware(['auth', 'throttle:6,1']);
+middleware(['auth']);
 name('password.confirm');
 
 new class extends Component {
-    #[Validate('required|current_password')]
+    /** Nessun `#[Validate]`: valida a ogni aggiornamento e direbbe se la password e' giusta senza contare i tentativi (#1310). */
     public string $password = '';
 
     public function confirm(): void
     {
-        $this->validate();
+        $user = auth()->user();
+        abort_if($user === null, 403);
+        // Senza, l'errore del tentativo precedente resta a schermo anche con la password giusta.
+        $this->resetErrorBag();
+        app(ConfirmCurrentPasswordAction::class)->execute($user, $this->password, 'password');
+
         session()->put('auth.password_confirmed_at', time());
         redirect()->intended(route('home'));
     }

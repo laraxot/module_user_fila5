@@ -57,7 +57,7 @@ return [
             'label' => 'Password',
         ],
         'password_confirmation' => [
-            'label' => 'Conferma Password',
+            'label' => 'Conferma password',
         ],
     ],
 ];

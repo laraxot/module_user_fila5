@@ -17,7 +17,6 @@ class TeamForm extends XotBaseResourceForm
     {
         return [
             'name' => TextInput::make('name')->required()->maxLength(255),
-            'display_name' => TextInput::make('display_name')->maxLength(255),
             'description' => TextInput::make('description')->maxLength(255),
         ];
     }

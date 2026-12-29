@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'fields' => [
+        'email_password' => [
+            'label' => 'Current password (only if you change your email address)',
+        ],
         'current_password' => [
             'label' => 'Current Password',
         ],
@@ -14,40 +17,45 @@ return [
             'label' => 'Confirm New Password',
         ],
         'first_name' => [
-            'label' => '__(\'First Name\')',
+            'label' => 'First Name',
         ],
         'last_name' => [
-            'label' => '__(\'Last Name\')',
+            'label' => 'Last Name',
         ],
     ],
     'sections' => [
         'profile_information' => [
-            'title' => '__(\'Profile Information\')',
+            'title' => 'Profile Information',
             'description' => 'Update your account\'s profile information and email address.',
         ],
         'update_password' => [
             'description' => 'Ensure your account is using a long, random password to stay secure.',
         ],
         'delete_account' => [
-            'description' => 'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.',
+            'description' => 'If you delete your account you lose access immediately and the consents you gave are revoked. This page cannot undo it.',
         ],
     ],
     'actions' => [
         'update_profile' => [
-            'label' => '__(\'Update Profile\')',
+            'label' => 'Update Profile',
         ],
         'update_password' => [
-            'label' => '__(\'Update Password\')',
+            'label' => 'Update Password',
         ],
         'delete_account' => [
-            'label' => '__(\'Delete Account\')',
+            'label' => 'Delete Account',
         ],
     ],
     'modal' => [
         'delete_confirmation' => [
-            'title' => '__(\'Are you sure you want to delete your account?\')',
+            'title' => 'Are you sure you want to delete your account?',
             'message' => 'Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.',
-            'placeholder' => '__(\'Enter your password to confirm deletion\')',
+            'placeholder' => 'Enter your password to confirm deletion',
         ],
+    ],
+    'outcomes' => [
+        'profile_updated' => 'Profile updated.',
+        'email_changed' => 'Profile updated. We wrote to your new address: open the link to confirm it.',
+        'password_updated' => 'Password updated.',
     ],
 ];

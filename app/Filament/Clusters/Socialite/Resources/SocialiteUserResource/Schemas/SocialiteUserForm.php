@@ -31,20 +31,11 @@ class SocialiteUserForm extends XotBaseResourceForm
                     'twitter' => 'Twitter',
                     'linkedin' => 'LinkedIn',
                     'apple' => 'Apple',
-                    // Add other providers as needed
                 ])
                 ->searchable()
                 ->required(),
             'provider_id' => TextInput::make('provider_id')
                 ->required()
-                ->maxLength(255),
-            'provider_token' => TextInput::make('provider_token')
-                ->maxLength(255)
-                ->password(),
-            'provider_refresh_token' => TextInput::make('provider_refresh_token')
-                ->maxLength(255)
-                ->password(),
-            'provider_avatar' => TextInput::make('provider_avatar')
                 ->maxLength(255),
         ];
     }

@@ -19,10 +19,9 @@ class TeamUserInfolist extends XotBaseResourceInfolist
     public function getInfolistSchema(): array
     {
         return [
-            'id' => TextEntry::make('id'),
-            'team_id' => TextEntry::make('team_id'),
-            'user_id' => TextEntry::make('user_id'),
-            'role' => TextEntry::make('role'),
+            'team.name' => TextEntry::make('team.name')->placeholder('—'),
+            'user.name' => TextEntry::make('user.name')->placeholder('—'),
+            'role' => TextEntry::make('role')->badge()->placeholder('—'),
             'permissions' => TextEntry::make('permissions')
                 ->badge(),
             'joined_at' => TextEntry::make('joined_at')
@@ -31,6 +30,7 @@ class TeamUserInfolist extends XotBaseResourceInfolist
                 ->dateTime(),
             'updated_at' => TextEntry::make('updated_at')
                 ->dateTime(),
+            'id' => TextEntry::make('id')->copyable(),
         ];
     }
 }

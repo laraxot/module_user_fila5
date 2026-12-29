@@ -28,5 +28,8 @@ return [
                 'title' => 'Ajustes de administrador',
             ],
         ],
+        'fields' => ['is_otp' => ['label' => 'Contraseña temporal']],
     ],
+    'users_chart' => ['heading' => 'Accesos por día', 'label' => 'Accesos'],
+    'recent_logins' => ['heading' => 'Accesos recientes'],
 ];

@@ -58,10 +58,19 @@ return [
             'label' => 'Creato da',
         ],
         'entity_id' => [
-            'label' => 'entity_id',
+            'label' => 'ID dell\'entità',
         ],
         'redirect_url' => [
             'label' => 'URL di ritorno',
+        ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun provider SSO',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'type' => [
+            'label' => 'Tipo',
         ],
     ],
 ];

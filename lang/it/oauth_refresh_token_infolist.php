@@ -14,7 +14,7 @@ return [
             'label' => 'Creato il',
         ],
         'access_token_id' => [
-            'label' => 'access_token_id',
+            'label' => 'ID del token di accesso',
         ],
         'revoked' => [
             'label' => 'Revocato',

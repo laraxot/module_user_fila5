@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\User\Tests\Unit\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Mockery\Expectation;
 use Mockery\MockInterface;
 use Modules\User\Models\BaseTeam;
 use Modules\User\Tests\TestCase;
@@ -74,9 +73,7 @@ describe('BaseTeam in-memory behavior', function (): void {
 
         /** @var UserContract&MockInterface $user */
         $user = \Mockery::mock(UserContract::class);
-        $userExpectation = $user->shouldReceive('hasTeamPermission');
-        \assert($userExpectation instanceof Expectation);
-        $userExpectation->with($team, 'edit-team')->andReturnTrue();
+        mockeryExpect($user->shouldReceive('hasTeamPermission'))->with($team, 'edit-team')->andReturnTrue();
 
         Assert::assertTrue($team->userHasPermission($user, 'edit-team'));
     });

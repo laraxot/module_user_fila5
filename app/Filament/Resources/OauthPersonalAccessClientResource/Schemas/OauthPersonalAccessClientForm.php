@@ -20,11 +20,11 @@ class OauthPersonalAccessClientForm extends XotBaseResourceForm
             'oauth_personal_access_client' => Section::make('OAuth Personal Access Client Information')
                 ->schema([
                     Select::make('client_id')
-                        ->label('Client')
+                        ->label(__('user::hardcoded_ui.client'))
                         ->relationship('client', 'name')
                         ->required()
                         ->searchable()
-                        ->helperText('Associated OAuth client'),
+                        ->helperText(__('user::hardcoded_ui.associated_oauth_client')),
                 ])
                 ->columns(2),
         ];

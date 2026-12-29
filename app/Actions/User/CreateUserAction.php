@@ -8,9 +8,9 @@ use Modules\User\Models\User;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/user-create-user-action.md
+ * @see docs/contracts/user.md
  *
- * @contract docs/contracts/user-create-user-action.md
+ * @contract docs/contracts/user.md
  */
 class CreateUserAction
 {

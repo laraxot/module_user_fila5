@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 return [
     'create' => [
-        'label' => 'Crea Utente',
+        'label' => 'Crea utente',
         'icon' => 'heroicon-o-plus',
         'tooltip' => 'Crea un nuovo utente',
     ],
     'edit' => [
-        'label' => 'Modifica Utente',
+        'label' => 'Modifica utente',
         'icon' => 'heroicon-o-pencil',
         'tooltip' => 'Modifica l\'utente',
     ],
     'delete' => [
-        'label' => 'Elimina Utente',
+        'label' => 'Elimina utente',
         'icon' => 'heroicon-o-trash',
         'tooltip' => 'Elimina l\'utente',
     ],
     'view' => [
-        'label' => 'Visualizza Utente',
+        'label' => 'Visualizza utente',
         'icon' => 'heroicon-o-eye',
         'tooltip' => 'Visualizza i dettagli dell\'utente',
     ],
@@ -44,7 +44,7 @@ return [
         'tooltip' => 'Sblocca l\'utente',
     ],
     'send_reset_link' => [
-        'label' => 'Invia Link Reset Password',
+        'label' => 'Invia link reset password',
         'icon' => 'heroicon-o-envelope',
         'tooltip' => 'Invia link per reset password',
     ],

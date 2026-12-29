@@ -17,5 +17,5 @@ return [
         'user' => [
             'name' => ['label' => 'user.name'],
         ],
-    ],
+    ], 'sections' => ['OAuth Client Information' => ['label' => 'Client OAuth', 'heading' => 'Client OAuth']],
 ];

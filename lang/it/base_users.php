@@ -10,7 +10,7 @@ return [
     ],
     'fields' => [
         'name' => [
-            'label' => 'Nome',
+            'label' => 'Nome visualizzato',
         ],
         'first_name' => [
             'label' => 'Nome',

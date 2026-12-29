@@ -5,8 +5,8 @@ declare(strict_types=1);
 return [
     'sections' => [
         'OAuth Personal Access Client Information' => [
-            'label' => 'OAuth Personal Access Client Information',
-            'heading' => 'OAuth Personal Access Client Information',
+            'label' => 'Client di accesso personale',
+            'heading' => 'Client di accesso personale',
         ],
         'empty' => [
             'label' => '',

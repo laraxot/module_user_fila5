@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Tests\Unit\Http\Volt;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Modules\User\Http\Volt\LogoutAction;
 use Modules\User\Tests\TestCase;
 use PHPUnit\Framework\Assert;
@@ -23,6 +23,8 @@ function logoutRedirectPath(?string $referer): string
 {
     $server = $referer === null ? [] : ['HTTP_REFERER' => $referer];
     app()->instance('request', Request::create('/logout', 'POST', [], [], [], $server));
+    // Le lingue del sito le decide il dominio: qui sono dichiarate, per non dipendere da quello di prova.
+    LaravelLocalization::setSupportedLocales(array_fill_keys(['it', 'en', 'de', 'es'], ['name' => 'Lingua', 'script' => 'Latn']));
     app()->setLocale('it');
 
     $path = parse_url((new LogoutAction)()->getTargetUrl(), PHP_URL_PATH);
@@ -32,12 +34,6 @@ function logoutRedirectPath(?string $referer): string
 }
 
 it('goes back to the home of the language the user was browsing', function (string $referer, string $expected): void {
-    if (! Route::has('login')) {
-        Assert::assertSame('/home', logoutRedirectPath($referer));
-
-        return;
-    }
-
     Assert::assertSame($expected, logoutRedirectPath($referer));
 })->with([
     'german' => ['http://fixcity.test/de/blog', '/de'],
@@ -46,12 +42,6 @@ it('goes back to the home of the language the user was browsing', function (stri
 ]);
 
 it('keeps the application language when the referer says nothing usable', function (?string $referer): void {
-    if (! Route::has('login')) {
-        Assert::assertSame('/home', logoutRedirectPath($referer));
-
-        return;
-    }
-
     Assert::assertSame('/it', logoutRedirectPath($referer));
 })->with([
     'invented language' => ['http://fixcity.test/xx/blog'],

@@ -56,7 +56,7 @@ return [
             'description' => '',
         ],
         'password_confirmation' => [
-            'label' => 'Conferma Password',
+            'label' => 'Conferma password',
             'placeholder' => 'Conferma la password',
             'help' => 'Reinserisci la password per confermare',
             'validation' => [
@@ -79,7 +79,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Nuovo Utente',
+            'label' => 'Nuovo utente',
             'tooltip' => 'Crea un nuovo utente',
         ],
         'edit' => [
@@ -93,7 +93,7 @@ return [
     ],
     'teams' => [
         'personal_team' => [
-            'label' => 'Team Personale',
+            'label' => 'Team personale',
             'help' => 'Il team personale dell\'utente',
         ],
     ],
@@ -112,7 +112,7 @@ return [
                 'help' => 'Le lingue supportate dal dispositivo',
             ],
             'device_name' => [
-                'label' => 'Nome Dispositivo',
+                'label' => 'Nome dispositivo',
                 'help' => 'Il nome del dispositivo',
             ],
         ],
@@ -132,7 +132,7 @@ return [
                 'help' => 'Stato di attivazione del permesso',
             ],
             'created_at' => [
-                'label' => 'Data Creazione',
+                'label' => 'Data creazione',
                 'help' => 'Data di creazione del permesso',
             ],
         ],
@@ -145,7 +145,7 @@ return [
                     'help' => 'L\'utente che ha effettuato l\'accesso',
                 ],
                 'login_at' => [
-                    'label' => 'Data Accesso',
+                    'label' => 'Data accesso',
                     'help' => 'Data e ora dell\'accesso',
                 ],
                 'ip_address' => [

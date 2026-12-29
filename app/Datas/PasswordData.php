@@ -12,6 +12,7 @@ use Filament\Forms\Components\TextInput as FormsTextInput;
 use Illuminate\Validation\Rules\Password;
 use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 use Modules\User\Traits\PasswordValidationRules;
+use Modules\Xot\Actions\Data\DropNullsForRequiredPropertiesAction;
 use Spatie\LaravelData\Data;
 
 /**
@@ -64,7 +65,7 @@ class PasswordData extends Data
         // policy e campo password di un altro contesto.
         $data = app(GetTenantConfigArrayAction::class)->execute('password');
 
-        return self::from($data);
+        return self::from(app(DropNullsForRequiredPropertiesAction::class)->execute(self::class, $data));
     }
 
     /**

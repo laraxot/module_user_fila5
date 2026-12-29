@@ -8,9 +8,9 @@ use Illuminate\Contracts\Hashing\Hasher;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/verify-otp-hash-action.md
+ * @see docs/contracts/otp.md
  *
- * @contract docs/contracts/verify-otp-hash-action.md
+ * @contract docs/contracts/otp.md
  */
 final class VerifyOtpHashAction
 {

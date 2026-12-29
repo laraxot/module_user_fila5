@@ -7,7 +7,7 @@ return [
         'label' => 'Ruoli',
         'plural_label' => 'Ruoli',
         'group' => [
-            'name' => 'Gestione Utenti',
+            'name' => 'Gestione accessi',
             'description' => 'Gestione dei ruoli e dei permessi associati',
         ],
         'sort' => 26,
@@ -27,7 +27,7 @@ return [
             'description' => '',
         ],
         'name' => [
-            'label' => 'Nome Ruolo',
+            'label' => 'Nome ruolo',
             'placeholder' => 'Inserisci il nome del ruolo',
             'tooltip' => 'Nome identificativo del ruolo, es. "Admin"',
             'helper_text' => 'Nome univoco che identifica il ruolo nel sistema',
@@ -62,7 +62,7 @@ return [
             'description' => '',
         ],
         'users_count' => [
-            'label' => 'Numero Utenti',
+            'label' => 'Numero utenti',
             'tooltip' => 'Numero di utenti assegnati a questo ruolo',
             'helper_text' => 'Conteggio degli utenti che attualmente hanno questo ruolo assegnato',
             'description' => '',
@@ -76,13 +76,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => 'Data di creazione del ruolo',
             'helper_text' => 'Data e ora in cui il ruolo è stato creato nel sistema',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => 'Data dell\'ultima modifica del ruolo',
             'helper_text' => 'Data e ora dell\'ultimo aggiornamento del ruolo',
             'description' => '',
@@ -122,14 +122,14 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Ruolo',
+            'label' => 'Crea ruolo',
             'icon' => 'heroicon-o-plus',
             'color' => 'primary',
             'tooltip' => 'Crea un nuovo ruolo nel sistema',
             'modal' => [
-                'heading' => 'Crea Nuovo Ruolo',
+                'heading' => 'Crea nuovo ruolo',
                 'description' => 'Inserisci i dettagli per creare un nuovo ruolo',
-                'confirm' => 'Crea Ruolo',
+                'confirm' => 'Crea ruolo',
                 'cancel' => 'Annulla',
             ],
             'messages' => [
@@ -138,12 +138,12 @@ return [
             ],
         ],
         'edit' => [
-            'label' => 'Modifica Ruolo',
+            'label' => 'Modifica ruolo',
             'icon' => 'heroicon-o-pencil',
             'color' => 'warning',
             'tooltip' => 'Modifica il ruolo selezionato',
             'modal' => [
-                'heading' => 'Modifica Ruolo',
+                'heading' => 'Modifica ruolo',
                 'description' => 'Aggiorna le informazioni del ruolo',
                 'confirm' => 'Salva modifiche',
                 'cancel' => 'Annulla',
@@ -154,12 +154,12 @@ return [
             ],
         ],
         'delete' => [
-            'label' => 'Elimina Ruolo',
+            'label' => 'Elimina ruolo',
             'icon' => 'heroicon-o-trash',
             'color' => 'danger',
             'tooltip' => 'Elimina definitivamente il ruolo',
             'modal' => [
-                'heading' => 'Elimina Ruolo',
+                'heading' => 'Elimina ruolo',
                 'description' => 'Sei sicuro di voler eliminare questo ruolo? Questa azione è irreversibile.',
                 'confirm' => 'Elimina',
                 'cancel' => 'Annulla',
@@ -203,19 +203,19 @@ return [
             ],
         ],
         'view' => [
-            'label' => 'Visualizza Ruolo',
+            'label' => 'Visualizza ruolo',
             'icon' => 'heroicon-o-eye',
             'color' => 'secondary',
             'tooltip' => 'Visualizza i dettagli del ruolo',
         ],
         'bulk_actions' => [
             'delete' => [
-                'label' => 'Elimina Selezionati',
+                'label' => 'Elimina selezionati',
                 'icon' => 'heroicon-o-trash',
                 'color' => 'danger',
                 'tooltip' => 'Elimina tutti i ruoli selezionati',
                 'modal' => [
-                    'heading' => 'Elimina Ruoli Selezionati',
+                    'heading' => 'Elimina ruoli selezionati',
                     'description' => 'Sei sicuro di voler eliminare i ruoli selezionati? Questa azione è irreversibile.',
                     'confirm' => 'Elimina tutti',
                     'cancel' => 'Annulla',
@@ -279,7 +279,7 @@ return [
     ],
     'sections' => [
         'basic_info' => [
-            'label' => 'Informazioni Base',
+            'label' => 'Informazioni base',
             'description' => 'Informazioni fondamentali del ruolo',
             'icon' => 'heroicon-o-information-circle',
         ],
@@ -353,9 +353,9 @@ return [
             'user' => 'Utente',
         ],
         'permissions_groups' => [
-            'users' => 'Gestione Utenti',
-            'roles' => 'Gestione Ruoli',
-            'content' => 'Gestione Contenuti',
+            'users' => 'Gestione utenti',
+            'roles' => 'Gestione ruoli',
+            'content' => 'Gestione contenuti',
             'settings' => 'Impostazioni',
             'reports' => 'Report',
         ],
@@ -373,7 +373,7 @@ return [
         'user' => 'Utente',
     ],
     'label' => 'Ruolo',
-    'plural_label' => 'Role (Plurale)',
+    'plural_label' => 'Ruoli',
     'labels' => [
         'super-admin' => 'Super amministratore',
         'restaurant__admin' => 'Titolare',

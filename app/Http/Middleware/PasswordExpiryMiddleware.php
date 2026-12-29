@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Exceptions\UrlGenerationException;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
 use Modules\User\Filament\Pages\Auth\PasswordExpired;
+use Modules\Xot\Actions\Route\HasNamedRouteAction;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -84,7 +84,7 @@ class PasswordExpiryMiddleware
             }
         }
 
-        if (Route::has('errors.password-expired')) {
+        if (app(HasNamedRouteAction::class)->execute('errors.password-expired')) {
             return route('errors.password-expired');
         }
 

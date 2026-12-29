@@ -9,7 +9,7 @@ decision-makers:
   - Marco
 related:
   - ../../../Xot/docs/adr/0004-one-model-one-migration.md
-  - ../stories/0312-fold-query-indexes-into-owner-migrations.story.md
+  - ../wiki/argomenti/storie-concluse-0173-0331.md
 qmd: "ADR User 0009 ensureIndexes create owner migration mai add_query_supporting_indexes multi modello dati sacri"
 ---
 

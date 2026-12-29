@@ -13,21 +13,25 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\Column;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
+use Modules\User\Filament\Concerns\ConfirmsIdentityForRoleActions;
 use Modules\User\Models\Permission;
 use Modules\User\Models\Role;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 use Webmozart\Assert\Assert;
 
 class PermissionsTable extends XotBaseResourceTable
 {
+    use ConfirmsIdentityForRoleActions;
+
     /**
      * @var class-string<Permission>
      */
@@ -40,16 +44,6 @@ class PermissionsTable extends XotBaseResourceTable
     {
         return [
             'name' => TextColumn::make('name')->searchable()->sortable(),
-            // NOTA: 'display_name' non esiste nello schema reale (tabella `permissions`,
-            // connessione `user`; confermato via Schema::getColumnListing() e dalla
-            // migration owner 2026_09_01_150112_create_permissions_table.php, che
-            // dichiara esplicitamente nessuna colonna aggiuntiva). ->searchable()/
-            // ->sortable() generavano una query SQL su colonna inesistente: rimossi.
-            // Vedi https://github.com/laraxot/module_user_fila5/issues/90.
-            'display_name' => TextColumn::make('display_name'),
-            'guard_name' => TextColumn::make('guard_name')->searchable()->sortable(),
-            'active' => IconColumn::make('active')->boolean(),
-            'description' => TextColumn::make('description')->limit(60)->wrap()->toggleable(isToggledHiddenByDefault: true),
             'id' => IDColumn::make('id')->sortable()->copyable()->toggleable(isToggledHiddenByDefault: true),
             'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->placeholder('—'),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
@@ -63,6 +57,7 @@ class PermissionsTable extends XotBaseResourceTable
     {
         return [
             'guard_name' => SelectFilter::make('guard_name')
+                ->label(__('user::permissions.filters.guard_name.label'))
                 ->options([
                     'web' => 'Web',
                     'api' => 'API',
@@ -78,9 +73,9 @@ class PermissionsTable extends XotBaseResourceTable
     public function getTableActions(): array
     {
         return [
-            'view' => ViewAction::make(),
-            'edit' => EditAction::make(),
-            'delete' => DeleteAction::make(),
+            'view' => ViewAction::make()->iconButton(),
+            'edit' => EditAction::make()->iconButton(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
     }
 
@@ -93,7 +88,7 @@ class PermissionsTable extends XotBaseResourceTable
 
         return [
             'delete' => DeleteBulkAction::make(),
-            'attach_role' => BulkAction::make('Attach Role')
+            ...$this->confirmingIdentity(['attach_role' => BulkAction::make('Attach Role')
                 ->action(static function (EloquentCollection $collection, array $data): void {
                     foreach ($collection as $record) {
                         if (method_exists($record, 'roles')) {
@@ -120,7 +115,16 @@ class PermissionsTable extends XotBaseResourceTable
                         })
                         ->required(),
                 ])
-                ->deselectRecordsAfterCompletion(),
+                ->deselectRecordsAfterCompletion()]),
         ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('user::permissions.table.empty_heading'))
+            ->emptyStateDescription(__('user::permissions.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

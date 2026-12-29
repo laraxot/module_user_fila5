@@ -16,9 +16,9 @@ use Illuminate\Support\Str;
  * `user::login.actions.login.throttle`. Una differenza voluta: il widget conta solo i tentativi errati e azzera al successo, il middleware conta
  * ogni richiesta, che per un endpoint API di login e' lo schema standard. Un test blocca la coerenza delle due soglie.
  *
- * @see docs/contracts/build-api-login-limit-action.md
+ * @see docs/contracts/auth.md
  *
- * @contract docs/contracts/build-api-login-limit-action.md
+ * @contract docs/contracts/auth.md
  */
 final class BuildApiLoginLimitAction
 {
@@ -28,12 +28,24 @@ final class BuildApiLoginLimitAction
     /** Durata della finestra e del blocco, in secondi (come `LoginWidget::DECAY_SECONDS`). */
     public const int DECAY_SECONDS = 60;
 
-    public function execute(Request $request): Limit
+    /** Richieste per solo IP (come `LoginWidget::MAX_ATTEMPTS_PER_IP`): ferma la stessa password su molte email. */
+    public const int MAX_ATTEMPTS_PER_IP = 20;
+
+    /** @return list<Limit> */
+    public function execute(Request $request): array
     {
         $email = $request->input('email');
         $key = Str::transliterate(Str::lower(is_string($email) ? $email : '').'|'.$request->ip());
 
-        return (new Limit($key, self::MAX_ATTEMPTS, self::DECAY_SECONDS))
+        return [
+            $this->limit($key, self::MAX_ATTEMPTS),
+            $this->limit('ip|'.$request->ip(), self::MAX_ATTEMPTS_PER_IP),
+        ];
+    }
+
+    private function limit(string $key, int $maxAttempts): Limit
+    {
+        return (new Limit($key, $maxAttempts, self::DECAY_SECONDS))
             ->response(static function (Request $request, array $headers): JsonResponse {
                 $seconds = is_numeric($headers['Retry-After'] ?? null) ? (int) $headers['Retry-After'] : self::DECAY_SECONDS;
 

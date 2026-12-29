@@ -5,12 +5,17 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources\UserResource\RelationManagers;
 
 use Filament\Actions\Action;
+use Filament\Actions\AttachAction;
+use Filament\Actions\BulkAction;
+use Filament\Actions\DetachBulkAction;
 use Filament\Actions\DetachAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\User\Filament\Resources\TenantResource\Pages\ListTenants;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
@@ -22,6 +27,8 @@ use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
  */
 class TenantsRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'tenants';
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -69,6 +76,41 @@ class TenantsRelationManager extends XotBaseRelationManager
     }
 
     /**
+     * Associa uno o più tenant esistenti all'utente, con ricerca e precaricamento.
+     *
+     * @return array<string, Action>
+     */
+    #[\Override]
+    public function getTableHeaderActions(): array
+    {
+        $me = $this;
+
+        return [
+            'attach' => AttachAction::make()
+                ->label(__('user::hardcoded_ui.attach_tenants'))
+                ->icon('heroicon-o-link')
+                ->multiple()
+                ->preloadRecordSelect()
+                ->recordSelectSearchColumns(['name', 'email', 'slug'])
+                ->authorize(static fn (): bool => $me->canAttach() && Gate::allows('update', $me->getOwnerRecord()))
+                ->visible(static fn (?Model $_record): bool => $me->canAttach()),
+        ];
+    }
+
+    /**
+     * @return array<string, BulkAction>
+     */
+    #[\Override]
+    public function getTableBulkActions(): array
+    {
+        return [
+            'detach_bulk' => DetachBulkAction::make()
+                ->authorizeIndividualRecords('detach')
+                ->visible(fn (?Model $record): bool => $this->canDetachBulk($record)),
+        ];
+    }
+
+    /**
      * Override del default `XotBaseRelationManager::getTableActions()`: aggiunge
      * `->tooltip()` ai pulsanti icon-only, unico meccanismo di accessibilita'
      * (aria-label) per bottoni icona-sola in Filament.
@@ -92,6 +134,7 @@ class TenantsRelationManager extends XotBaseRelationManager
                     return $me->canEdit($record);
                 }),
             'detach' => DetachAction::make()
+                ->authorize('detach')
                 ->iconButton()
                 ->tooltip(trans('user::user.actions.detach_tooltip'))
                 ->visible(static function (?Model $record) use ($me): bool {

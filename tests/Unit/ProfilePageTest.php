@@ -5,9 +5,13 @@ declare(strict_types=1);
 use Filament\Facades\Filament;
 use Filament\Forms\Components\TextInput;
 use Filament\Panel;
+use Filament\Schemas\Schema;
 use Illuminate\Validation\Rules\Password;
 use Modules\User\Filament\Pages\Auth\EditProfile;
+use Modules\User\Filament\Pages\MyProfilePage;
 use Modules\User\Tests\TestCase;
+use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Enums\MultiFactorAuthenticationModeEnum;
 use Webmozart\Assert\Assert;
 
 /*
@@ -32,10 +36,11 @@ test('il pannello del gestore ha la pagina profilo, quella del modulo User', fun
     expect($panel->hasProfile())->toBeTrue()
         ->and($panel->getProfilePage())->toBe(EditProfile::class)
         ->and($panel->isProfilePageSimple())->toBeFalse();
-})->with(['quaeris::admin', 'user::admin']);
+})->with(['admin', 'quaeris::admin', 'user::admin']);
 
 test('il profilo ha la sezione MFA quando il pannello ha l\'MFA', function (): void {
     $panel = profilePanel('quaeris::admin');
+    app(ApplyMultiFactorAuthenticationToPanelAction::class)->execute($panel, MultiFactorAuthenticationModeEnum::Required);
 
     // La sezione la aggiunge Filament (`EditProfile::content()`) solo se il pannello ha dei
     // provider MFA: e' la condizione che rende la pagina il posto dove gestirli.
@@ -67,9 +72,22 @@ test('la password del profilo segue la regola delle password del progetto', func
 
     expect($component)->toBeInstanceOf(TextInput::class);
     assert($component instanceof TextInput);
+    $component->container(Schema::make($page));
 
     $rules = collect($component->getValidationRules())
         ->filter(fn (mixed $rule): bool => $rule instanceof Password);
 
     expect($rules)->not->toBeEmpty();
+});
+
+test('il profilo root e\' /admin/profile e il vecchio URL resta solo redirect', function (): void {
+    $panel = profilePanel('admin');
+
+    expect($panel->getProfileUrl())->toEndWith('/admin/profile')
+        ->and(app('router')->getRoutes()->hasNamedRoute('filament.admin.auth.profile'))->toBeTrue()
+        // Compatibilita': la vecchia pagina e' registrata ma non ha piu' form propri.
+        ->and($panel->getPages())->toContain(MyProfilePage::class)
+        ->and(method_exists(MyProfilePage::class, 'updateProfile'))->toBeFalse()
+        ->and(method_exists(MyProfilePage::class, 'updatePassword'))->toBeFalse()
+        ->and(method_exists(MyProfilePage::class, 'multiFactorAuthenticationForm'))->toBeFalse();
 });

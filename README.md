@@ -1,3 +1,10 @@
+---
+title: "User — identità e accessi Laraxot"
+type: note
+created: 2026-01-20
+updated: 2026-12-28
+---
+
 # User — identità e accessi Laraxot
 
 ## Scopo: perché esiste
@@ -55,6 +62,6 @@ personali Spatie.
 
 - Indice: `docs/00-index.md`, manuali per figura: `docs/manuals/`
 - Autenticazione: `docs/auth-login-implementation.md`,
-  `docs/auth-pages-implementation.md`, SSO: `docs/sso/`
+  `docs/auth-pages-implementation.md`, SSO: `docs/dominio/sso/`
 - Decisioni: `docs/adr/`, contratti: `docs/contracts/`,
   second brain: `docs/wiki/`, `docs/bmad/`

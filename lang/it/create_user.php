@@ -40,5 +40,5 @@ return [
         'icon' => 'heroicon-o-collection',
     ],
     'label' => 'Create User',
-    'plural_label' => 'Create User (Plurale)',
+    'plural_label' => 'Create User',
 ];

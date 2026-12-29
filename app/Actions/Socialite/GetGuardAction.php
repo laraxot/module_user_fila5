@@ -13,9 +13,9 @@ use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
 /**
- * @see docs/contracts/get-guard-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/get-guard-action.md
+ * @contract docs/contracts/socialite.md
  */
 class GetGuardAction
 {

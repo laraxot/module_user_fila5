@@ -16,7 +16,7 @@ declare(strict_types=1);
                 {{ __('user::auth.login.title.text') }}
             </h2>
             
-            @if (Route::has('register'))
+            @if (app(\Modules\Xot\Actions\Route\HasNamedRouteAction::class)->execute('register'))
                 <p class="mt-2 text-sm text-center text-gray-600 dark:text-gray-400">
                     {{ __('user::auth.login.no_account.text') }}
                     <a href="{{ route('register') }}" class="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
@@ -54,7 +54,7 @@ declare(strict_types=1);
                         <!-- Il campo remember è incluso nello schema del form e gestito da Filament -->
                     </div>
 
-                    @if (Route::has('password.request'))
+                    @if (app(\Modules\Xot\Actions\Route\HasNamedRouteAction::class)->execute('password.request'))
                         <div class="text-sm">
                             <a href="{{ route('password.request') }}" class="font-medium text-green-600 hover:text-green-500">
                                 {{ __('pub_theme::auth.login.forgot_password') }}

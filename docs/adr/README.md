@@ -19,7 +19,7 @@ Leggili prima di toccare `app/Actions/Auth/*`, i widget di login/registrazione o
 
 Un ADR solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Non è un diario né una spiegazione retroattiva. Una modifica sostanziale crea un nuovo ADR e segna il vecchio `superseded` (con `superseded_by`).
 Il nome del file è `NNNN-argomento-in-kebab-case.md`, senza date (la data sta nella frontmatter): lo impone `Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`. Intestazioni in italiano, imposte da `PackagesHaveContractsAndAdrTest.php`.
-Regola canonica: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md); standard condivisi: [Xot ADR](../../../Xot/docs/adr/README.md); il formato e' descritto nella sezione «Formato» qui sotto (il modulo non ha un `0000-template.md` locale).
+Regola canonica: [action-behavioral-contract](../../../Xot/docs/adr/rules/action-behavioral-contract.md); standard condivisi: [Xot ADR](../../../Xot/docs/adr/README.md); il formato e' descritto nella sezione «Formato» qui sotto (il modulo non ha un `0000-template.md` locale).
 
 ## Formato
 
@@ -84,10 +84,10 @@ Copie con path senza numero (verificato il 2026-12-08: tutte con `status: accept
 
 I file stale `.deprecated.md.old` sono stati eliminati nella bonifica docs del 2026-11-26 (la storia resta in git). Restano in `docs/wiki/decisions/`:
 
-- [contracts-and-lang-backup-archival](../wiki/decisions/contracts-and-lang-backup-archival.md)
+- [contracts-and-lang-backup-archival](../wiki/reference/raccolta-strumenti.md#contracts-and-lang-backup-archival-a2602daff4)
 - [contracts-and-lang-backup-archival.deprecated](../wiki/reference/raccolta-strumenti.md#contracts-and-lang-backup-archival-deprecated-40b63ede45)
-- [contracts-and-lang-backup-archival-30](../wiki/decisions/contracts-and-lang-backup-archival-30.md)
-- [archiviazione orfani (ponytail audit)](../wiki/decisions/contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit.md)
+- [contracts-and-lang-backup-archival-30](../wiki/argomenti/traduzioni.md#contracts-and-lang-backup-archival-30-6bf3d635e7)
+- [archiviazione orfani (ponytail audit)](../wiki/argomenti/traduzioni.md#contracts-and-lang-backup-archival-archiviazione-orfani-ponytail-audit-211d49c9c5)
 
 ## Riferimenti
 

@@ -8,8 +8,15 @@ use Modules\User\Actions\Auth\EnableAppAuthenticationAction;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Filament\Pages\Auth\EditProfile;
 use Modules\User\Tests\TestCase;
+use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Enums\MultiFactorAuthenticationModeEnum;
 
 uses(TestCase::class);
+
+// La modalita' la decide il dominio, e quello di prova ha l'MFA spenta: qui si prova la modalita' facoltativa.
+beforeEach(function (): void {
+    app(ApplyMultiFactorAuthenticationToPanelAction::class)->execute(userAdminPanel(), MultiFactorAuthenticationModeEnum::Optional);
+});
 
 /*
  * Lo stato dell'app di autenticazione e' PER UTENTE: «Non attiva» finche' non ha un segreto salvato, poi «Attiva».
@@ -20,7 +27,7 @@ uses(TestCase::class);
  */
 test('chi ha attivato l\'app la vede attiva e non gli viene riproposto il pulsante di attivazione', function (): void {
     app()->setLocale('it');
-    Filament::setCurrentPanel(Filament::getPanel('techplanner::admin'));
+    Filament::setCurrentPanel(userAdminPanel());
     $user = UserFactory::new()->createOne(['email' => 'profilo-stato.'.uniqid().'@example.com']);
     app(EnableAppAuthenticationAction::class)->execute($user);
     $this->actingAs($user->refresh());

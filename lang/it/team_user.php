@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'name' => 'Utente Team',
-        'plural' => 'Utenti Team',
-        'label' => 'Utenti Team',
+        'name' => 'Utente team',
+        'plural' => 'Utenti team',
+        'label' => 'Utenti team',
         'group' => [
-            'name' => 'Teams',
+            'name' => 'Team',
             'description' => 'Gestione degli utenti associati ai team',
         ],
         'sort' => 65,
         'icon' => 'heroicon-o-user-group',
     ],
-    'label' => 'Team User',
-    'plural_label' => 'Team User (Plurale)',
+    'label' => 'Utente team',
+    'plural_label' => 'Utenti team',
     'fields' => [
         'id' => [
             'label' => 'Identificativo',
@@ -24,13 +24,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -51,14 +51,14 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Team User',
+            'label' => 'Crea utente team',
             'icon' => 'create',
         ],
         'edit' => [
-            'label' => 'Modifica Team User',
+            'label' => 'Modifica team user',
         ],
         'delete' => [
-            'label' => 'Elimina Team User',
+            'label' => 'Elimina team user',
             'icon' => 'delete',
         ],
         'createAnother' => [

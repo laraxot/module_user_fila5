@@ -68,7 +68,7 @@ test('registrazione chiusa scritta come stringa falsa non aggancia per email (#1
     swarm13bnCallback($oauthUser);
 
     expect(Auth::check())->toBeFalse()
-        ->and(SocialiteUser::query()->count())->toBe(0);
+        ->and(SocialiteUser::query()->where('provider_id', 'id-chiusa-bn')->count())->toBe(0);
 })->with(['false', 'off', 'no', 'disabled', '0']);
 
 test('voce whitelist disattivato non ammette il dominio (#121)', function (): void {

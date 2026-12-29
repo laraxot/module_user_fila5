@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
 use Livewire\Volt\Component;
@@ -28,7 +29,6 @@ abstract class PasswordResetComponent extends Component
     #[Validate('required|email')]
     public string $email = '';
 
-    #[Validate('required|min:8|same:passwordConfirmation')]
     public string $password = '';
 
     public string $passwordConfirmation = '';
@@ -42,7 +42,13 @@ abstract class PasswordResetComponent extends Component
 
     public function resetPassword(): ?RedirectResponse
     {
-        $this->validate();
+        // Policy unica (PasswordData via Password::defaults()): l'attributo Validate con il solo minimo di 8 accettava `12345678` e password
+        // compromesse; la regola oggetto non sta in una stringa di attributo.
+        $this->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string', PasswordRule::defaults(), 'same:passwordConfirmation'],
+            'passwordConfirmation' => ['required'],
+        ]);
 
         $status = Password::broker()->reset(
             ['token' => $this->token, 'email' => $this->email, 'password' => $this->password],

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\User\Actions\Passport;
 
-use Illuminate\Support\Str;
 use Modules\User\Models\OauthClient;
 use Modules\Xot\Contracts\UserContract;
 use Spatie\QueueableAction\QueueableAction;
@@ -41,24 +40,13 @@ class CreateClientAction
         bool $password = false,
         ?string $provider = null,
     ): OauthClient {
-        $client = new OauthClient;
-        $client->name = $name;
-        $client->redirect = $redirect;
-        $client->personal_access_client = $personalAccess;
-        $client->password_client = $password;
-        $client->provider = $provider ?? 'users';
-        $client->revoked = false;
-
-        if ($user !== null) {
-            $client->user_id = $user->id;
-        }
-
-        // Genera ID e secret se non forniti
-        $client->id = (string) Str::uuid();
-        $client->secret = Str::random(40);
-
-        $client->save();
-
-        return $client;
+        return app(CreateGenericClientAction::class)->execute(
+            name: $name,
+            redirect: $redirect,
+            personalAccess: $personalAccess,
+            password: $password,
+            user: $user,
+            provider: $provider,
+        );
     }
 }

@@ -12,9 +12,9 @@ use Modules\User\Models\SsoProvider;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/is-user-allowed-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/is-user-allowed-action.md
+ * @contract docs/contracts/socialite.md
  */
 class IsUserAllowedAction
 {

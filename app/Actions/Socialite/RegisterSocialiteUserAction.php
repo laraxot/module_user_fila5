@@ -19,9 +19,9 @@ use Spatie\QueueableAction\QueueableAction;
 // use DutchCodingCompany\FilamentSocialite\FilamentSocialite;
 
 /**
- * @see docs/contracts/register-socialite-user-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/register-socialite-user-action.md
+ * @contract docs/contracts/socialite.md
  */
 class RegisterSocialiteUserAction
 {

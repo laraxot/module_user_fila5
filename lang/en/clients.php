@@ -8,7 +8,8 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-        ],
+            'label' => 'Name',
+        ], 'provider' => ['label' => 'Provider'], 'grant_types' => ['label' => 'Grant types'], 'redirect_uris' => ['label' => 'Redirect URLs'], 'revoked' => ['label' => 'Revoked'], 'created_at' => ['label' => 'Created at'], 'updated_at' => ['label' => 'Updated at'],
     ],
     'navigation' => [
         'label' => 'Missing Navigation Label',

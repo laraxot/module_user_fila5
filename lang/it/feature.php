@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Feature',
+        'label' => 'Funzionalità',
         'plural_label' => 'Features',
-        'group' => 'Gestione Utenti',
+        'group' => 'Configurazione',
         'icon' => 'heroicon-o-star',
         'sort' => 75,
     ],
-    'label' => 'Feature',
-    'plural_label' => 'Features',
+    'label' => 'Funzionalità',
+    'plural_label' => 'Funzionalità',
     'fields' => [
         'name' => [
             'label' => 'Nome',
@@ -56,7 +56,7 @@ return [
         ],
         'select_all' => [
             'name' => [
-                'label' => 'Seleziona Tutti',
+                'label' => 'Seleziona tutti',
                 'tooltip' => 'Seleziona tutti gli elementi',
                 'helper_text' => 'Seleziona tutti gli elementi disponibili',
                 'description' => 'Azione per selezionare tutto',
@@ -105,7 +105,7 @@ return [
             'description' => 'Applica i filtri alla tabella',
         ],
         'openFilters' => [
-            'label' => 'Apri Filtri',
+            'label' => 'Apri filtri',
             'tooltip' => 'Apri il pannello filtri',
             'helper_text' => 'Apre il pannello dei filtri',
             'description' => 'Apre il pannello dei filtri',
@@ -128,7 +128,7 @@ return [
             'description' => 'Azione per importare',
             'fields' => [
                 'import_file' => [
-                    'label' => 'File Import',
+                    'label' => 'File import',
                     'tooltip' => 'Seleziona un file da importare',
                     'placeholder' => 'Seleziona un file XLS o CSV da caricare',
                     'helper_text' => 'Seleziona un file XLS o CSV da caricare',
@@ -150,13 +150,13 @@ return [
             ],
             'columns' => [
                 'name' => [
-                    'label' => 'Nome Colonna',
+                    'label' => 'Nome colonna',
                     'tooltip' => 'Nome della colonna',
                     'helper_text' => 'Nome della colonna',
                     'description' => 'Nome della colonna',
                 ],
                 'parent_name' => [
-                    'label' => 'Nome Padre',
+                    'label' => 'Nome padre',
                     'tooltip' => 'Nome del livello superiore',
                     'helper_text' => 'Nome del parent',
                     'description' => 'Nome del parent',
@@ -170,6 +170,7 @@ return [
             'description' => 'Azione di logout',
             'icon' => 'heroicon-o-arrow-right-on-rectangle',
         ],
+        'create' => ['label' => 'Crea funzionalità'],
     ],
     'messages' => [
         'created' => 'Feature creata con successo',

@@ -18,7 +18,7 @@ return [
         'success_detached' => 'User successfully detached',
         'success_deleted' => 'Users successfully deleted',
         'toggle_layout' => 'Toggle Layout',
-        'create' => 'Create User',
+        'create' => ['label' => 'New user'],
         'delete' => 'Delete User',
         'associate' => 'Associate User',
         'bulk_delete' => 'Delete Selected',
@@ -66,6 +66,8 @@ return [
                 'blocked' => 'Bloccato',
             ],
         ],
+        'browser' => ['label' => 'Browser'],
+        'robot' => ['label' => 'Robot'],
     ],
     'filters' => [
         'active_users' => 'Active Users',

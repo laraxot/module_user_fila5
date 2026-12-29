@@ -21,6 +21,9 @@ use function Safe\json_encode;
 
 uses(TestCase::class);
 
+beforeEach(fn () => setPublicTheme(true));
+afterEach(fn () => setPublicTheme(false));
+
 /*
  * Ritorno SSO fail-safe (module_quaeris_fila5#122, REQ-03): la pagina Folio del
  * tema attivo e' l'unica porta del callback. Qualunque esito negativo del giro
@@ -56,7 +59,9 @@ test('a token exchange failure returns to the generic login, without leaking the
     $secret = 'token-endpoint-'.uniqid();
     $driver = new class($secret)
     {
-        public function __construct(private string $secret) {}
+        public function __construct(private string $secret)
+        {
+        }
 
         public function user(): never
         {
@@ -133,7 +138,9 @@ test('retrieve returns null on any provider failure and logs no message', functi
     $secret = 'provider-body-'.uniqid();
     $driver = new class($secret)
     {
-        public function __construct(private string $secret) {}
+        public function __construct(private string $secret)
+        {
+        }
 
         public function user(): never
         {

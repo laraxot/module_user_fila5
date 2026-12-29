@@ -48,7 +48,7 @@ return [
             'icon' => 'new_credentials',
         ],
         'create' => [
-            'label' => 'Crea Client',
+            'label' => 'Crea client',
             'tooltip' => 'Crea un nuovo client OAuth',
         ],
         'revoke' => [
@@ -60,7 +60,7 @@ return [
             'modal_description' => 'Questo comando installerà Passport e creerà le chiavi di crittografia necessarie.',
         ],
         'generate_keys' => [
-            'label' => 'Genera Chiavi',
+            'label' => 'Genera chiavi',
         ],
         'purge_tokens' => [
             'label' => 'Pulisci Token',
@@ -71,16 +71,16 @@ return [
             'modal_description' => 'Applica l\'hashing a tutti i client secret esistenti.',
         ],
         'passport_install' => [
-            'icon' => 'passport_install',
+            'icon' => 'passport_install', 'label' => 'Installa Passport',
         ],
         'passport_keys' => [
-            'icon' => 'passport_keys',
+            'icon' => 'passport_keys', 'label' => 'Genera chiavi',
         ],
         'passport_purge' => [
-            'icon' => 'passport_purge',
+            'icon' => 'passport_purge', 'label' => 'Elimina i token scaduti',
         ],
         'passport_hash' => [
-            'icon' => 'passport_hash',
+            'icon' => 'passport_hash', 'label' => 'Cifra i client secret',
         ],
         'save' => [
             'icon' => 'save',
@@ -91,6 +91,7 @@ return [
         'cancel' => [
             'icon' => 'cancel',
         ],
+        'maintenance' => ['label' => 'Manutenzione'],
     ],
     'status' => [
         'public_key' => 'Chiave Pubblica',
@@ -136,4 +137,5 @@ return [
             'helper_text' => 'Usa la rotellina del mouse per scorrere l\'output.',
         ],
     ],
+    'title' => 'Passport / API',
 ];

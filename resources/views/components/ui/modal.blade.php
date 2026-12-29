@@ -60,7 +60,7 @@ $maxWidth = [
                 x-transition:leave="ease-in duration-300"
                 x-transition:leave-start="opacity-100"
                 x-transition:leave-end="opacity-0"
-                @click="showModal=false" class="absolute inset-0 w-full h-full bg-black bg-opacity-40"></div>
+                @click="showModal=false" aria-hidden="true" class="absolute inset-0 w-full h-full bg-black bg-opacity-40"></div>
             <div x-show="showModal"
                 x-trap.inert.noscroll="showModal"
                 x-transition:enter="ease-out duration-300"

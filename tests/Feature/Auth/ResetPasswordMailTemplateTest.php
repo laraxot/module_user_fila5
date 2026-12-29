@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\URL;
 use Modules\Notify\Emails\SpatieEmail;
 use Modules\Notify\Models\MailTemplate;
 use Modules\User\Actions\Auth\EnsureResetPasswordMailTemplateAction;
@@ -159,4 +160,15 @@ it('restores the template an administrator deleted instead of failing on the uni
 
     Assert::assertSame($deleted->getKey(), $restored->getKey());
     Assert::assertFalse($restored->trashed());
+});
+
+it('takes the site links from app.url and not from the Host header of the request', function (): void {
+    config(['app.url' => 'https://quaeris.example']);
+    URL::useOrigin('http://evil.example');
+
+    $data = dcp285SendResetMail()->data;
+
+    expect($data['site_url'])->toStartWith('https://quaeris.example/')
+        ->and($data['login_url'])->toStartWith('https://quaeris.example/')
+        ->and(json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES))->not->toContain('evil.example');
 });

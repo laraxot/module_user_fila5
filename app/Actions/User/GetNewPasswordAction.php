@@ -12,9 +12,9 @@ use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
 /**
- * @see docs/contracts/get-new-password-action.md
+ * @see docs/contracts/user.md
  *
- * @contract docs/contracts/get-new-password-action.md
+ * @contract docs/contracts/user.md
  */
 class GetNewPasswordAction
 {

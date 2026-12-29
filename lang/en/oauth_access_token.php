@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'OAuth Access Token',
+        'label' => 'Access tokens',
         'group' => '',
         'icon' => 'heroicon-o-key',
         'sort' => 33,
     ],
-    'label' => 'OAuth Access Token',
+    'label' => 'Access token',
     'plural_label' => 'OAuth Access Tokens',
     'fields' => [
         'id' => [
@@ -62,5 +62,6 @@ return [
         'refresh' => [
             'label' => 'Refresh',
         ],
+        'create' => ['label' => 'New token'],
     ],
 ];

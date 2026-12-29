@@ -11,7 +11,7 @@ return [
             'label' => 'Nome',
         ],
         'scope' => [
-            'label' => 'scope',
+            'label' => 'Ambito',
         ],
         'value' => [
             'label' => 'Valore',

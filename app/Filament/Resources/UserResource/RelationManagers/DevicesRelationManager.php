@@ -12,10 +12,13 @@ use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class DevicesRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'devices';
 
     /**

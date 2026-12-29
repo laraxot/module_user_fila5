@@ -5,19 +5,23 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Clusters\Passport\Pages;
 
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Clusters\Cluster;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Passport\ClientRepository;
+use Modules\User\Actions\Passport\SendClientCredentialsNotificationAction;
 use Modules\User\Filament\Clusters\Passport;
-use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\ExecuteArtisanCommandAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Webmozart\Assert\Assert;
 
 class PassportDashboard extends XotBasePage
 {
+    use SuperAdminOnlyTrait;
+
     public bool $hasPublicKey = false;
 
     public bool $hasPrivateKey = false;
@@ -63,12 +67,12 @@ class PassportDashboard extends XotBasePage
 
             if ($result['status'] === 'completed') {
                 Notification::make()
-                    ->title('Command completed successfully')
+                    ->title(__('user::hardcoded_ui.command_completed'))
                     ->success()
                     ->send();
             } else {
                 Notification::make()
-                    ->title('Command failed')
+                    ->title(__('user::hardcoded_ui.command_failed'))
                     ->body(implode("\n", $result['output']))
                     ->danger()
                     ->send();
@@ -78,7 +82,7 @@ class PassportDashboard extends XotBasePage
             $this->isRunning = false;
 
             Notification::make()
-                ->title('Error executing command')
+                ->title(__('user::hardcoded_ui.command_error'))
                 ->body($e->getMessage())
                 ->danger()
                 ->send();
@@ -146,55 +150,53 @@ class PassportDashboard extends XotBasePage
                 $name = $data['name'];
 
                 $client = app(ClientRepository::class)->createClientCredentialsGrantClient($name);
-                $clientId = SafeStringCastAction::cast($client->getKey());
 
-                Notification::make()
-                    ->title(static::trans('messages.credentials_created'))
-                    ->body(
-                        'Client ID: '.$clientId."\n".
-                        'Client Secret: '.$client->plainSecret
-                    )
-                    ->success()
-                    ->persistent()
-                    ->send();
+                app(SendClientCredentialsNotificationAction::class)->execute($client);
             });
     }
 
+    /**
+     * @return array<string, Action|ActionGroup>
+     */
     protected function getHeaderActions(): array
     {
         return [
             'new_credentials' => $this->newCredentialsAction(),
 
-            'passport_install' => Action::make('passport_install')
-                ->icon('heroicon-o-arrow-down-tray')
-                ->color('success')
-                ->disabled(fn () => $this->isRunning)
-                ->requiresConfirmation()
-                ->modalDescription(static::trans('actions.install.modal_description'))
-                ->action(fn () => $this->executeCommand('passport:install --uuids')),
+            // Comandi di manutenzione, rari e delicati: un menu secondario, non cinque pulsanti pieni.
+            'maintenance' => ActionGroup::make([
+                'passport_install' => Action::make('passport_install')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->disabled(fn () => $this->isRunning)
+                    ->requiresConfirmation()
+                    ->modalDescription(static::trans('actions.install.modal_description'))
+                    ->action(fn () => $this->executeCommand('passport:install --uuids')),
 
-            'passport_keys' => Action::make('passport_keys')
-                ->icon('heroicon-o-key')
-                ->color('primary')
-                ->disabled(fn () => $this->isRunning)
-                ->requiresConfirmation()
-                ->action(fn () => $this->executeCommand('passport:keys')),
+                'passport_keys' => Action::make('passport_keys')
+                    ->icon('heroicon-o-key')
+                    ->disabled(fn () => $this->isRunning)
+                    ->requiresConfirmation()
+                    ->action(fn () => $this->executeCommand('passport:keys')),
 
-            'passport_purge' => Action::make('passport_purge')
-                ->icon('heroicon-o-trash')
-                ->color('warning')
-                ->disabled(fn () => $this->isRunning)
-                ->requiresConfirmation()
-                ->modalDescription(static::trans('actions.purge_tokens.modal_description'))
-                ->action(fn () => $this->executeCommand('passport:purge')),
+                'passport_purge' => Action::make('passport_purge')
+                    ->icon('heroicon-o-trash')
+                    ->disabled(fn () => $this->isRunning)
+                    ->requiresConfirmation()
+                    ->modalDescription(static::trans('actions.purge_tokens.modal_description'))
+                    ->action(fn () => $this->executeCommand('passport:purge')),
 
-            'passport_hash' => Action::make('passport_hash')
-                ->icon('heroicon-o-lock-closed')
-                ->color('danger')
-                ->disabled(fn () => $this->isRunning)
-                ->requiresConfirmation()
-                ->modalDescription(static::trans('actions.hash_secrets.modal_description'))
-                ->action(fn () => $this->executeCommand('passport:hash')),
+                'passport_hash' => Action::make('passport_hash')
+                    ->icon('heroicon-o-lock-closed')
+                    ->color('danger')
+                    ->disabled(fn () => $this->isRunning)
+                    ->requiresConfirmation()
+                    ->modalDescription(static::trans('actions.hash_secrets.modal_description'))
+                    ->action(fn () => $this->executeCommand('passport:hash')),
+            ])
+                ->label(static::trans('actions.maintenance.label'))
+                ->icon('heroicon-o-wrench-screwdriver')
+                ->color('gray')
+                ->button(),
         ];
     }
 }

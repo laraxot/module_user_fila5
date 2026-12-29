@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\User\Actions\Auth;
 
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Modules\User\Models\BaseUser;
+use Modules\User\Enums\DatabaseSessionRevocation;
 use Modules\User\Models\OauthRefreshToken;
 use Modules\User\Models\OauthToken;
+use Modules\Xot\Contracts\UserContract;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -18,9 +21,12 @@ use Spatie\QueueableAction\QueueableAction;
  * (ripristino da back office) e il registro dei token dice il vero. Le sessioni web aperte su altri dispositivi cadono alla richiesta
  * successiva, perche' il provider non trova piu' l'utente.
  *
- * @see docs/contracts/oauth-client-e-token.md
+ * Nei flussi di recovery si possono revocare anche le sessioni database, preservando
+ * quella corrente solo nel reset password. Gli altri chiamanti mantengono il comportamento originario.
  *
- * @contract docs/contracts/oauth-client-e-token.md
+ * @see docs/contracts/operazioni-generali.md
+ *
+ * @contract docs/contracts/operazioni-generali.md
  */
 final class RevokeUserAccessAction
 {
@@ -29,7 +35,7 @@ final class RevokeUserAccessAction
     /**
      * @return int numero di token di accesso revocati
      */
-    public function execute(BaseUser $user): int
+    public function execute(UserContract&Model $user, DatabaseSessionRevocation $sessions = DatabaseSessionRevocation::None): int
     {
         $tokenIds = OauthToken::query()
             ->where('user_id', $user->getKey())
@@ -59,10 +65,44 @@ final class RevokeUserAccessAction
         if ($user->getRememberToken() !== '') {
             $column = $user->getRememberTokenName();
             $user->setRememberToken(Str::random(60));
-            $user->newQueryWithoutScopes()->whereKey($user->getKey())->update([$column => $user->getRememberToken()]);
+            $query = $user->newQueryWithoutScopes();
+            $query->whereKey($user->getKey());
+            $query->update([$column => $user->getRememberToken()]);
             $user->syncOriginalAttribute($column);
         }
 
+        $this->revokeDatabaseSessions($user, $sessions);
+
         return \count($tokenIds);
+    }
+
+    private function revokeDatabaseSessions(UserContract&Model $user, DatabaseSessionRevocation $sessions): void
+    {
+        if ($sessions === DatabaseSessionRevocation::None || config('session.driver') !== 'database') {
+            return;
+        }
+
+        $table = config('session.table', 'sessions');
+        if (! is_string($table) || $table === '') {
+            return;
+        }
+
+        // Il controllo dello schema e la cancellazione devono usare lo stesso storage delle sessioni.
+        $configuredConnection = config('session.connection');
+        $connection = DB::connection(is_string($configuredConnection) ? $configuredConnection : null);
+        $schema = $connection->getSchemaBuilder();
+        if (! $schema->hasTable($table) || ! $schema->hasColumn($table, 'user_id')) {
+            return;
+        }
+
+        $query = $connection->table($table)->where('user_id', $user->getKey());
+        if ($sessions === DatabaseSessionRevocation::ExceptCurrent) {
+            $currentSessionId = session()->getId();
+            if ($currentSessionId !== '') {
+                $query->where('id', '!=', $currentSessionId);
+            }
+        }
+
+        $query->delete();
     }
 }

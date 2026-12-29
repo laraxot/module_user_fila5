@@ -120,11 +120,16 @@ test('le rotte di interazione Passport stanno sotto la challenge MFA', function 
 })->with([
     'passport.authorizations.authorize',
     'passport.authorizations.approve',
-    'passport.device',
-    'passport.device.authorizations.authorize',
-    'passport.device.authorizations.approve',
     'passport.token.refresh',
 ]);
+
+test('il flusso device, che non ha una pagina, non pubblica rotte ne\' codici', function (): void {
+    foreach (Route::getRoutes()->getRoutes() as $route) {
+        expect($route->uri())->not->toStartWith('oauth/device');
+    }
+
+    $this->get('/oauth/device')->assertNotFound();
+});
 
 test('il wrapper delega alla challenge MFA solo sulle rotte Passport di interazione', function (): void {
     $user = UserFactory::new()->createOne(['email' => 'mfa-device.'.uniqid().'@example.com']);

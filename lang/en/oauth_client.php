@@ -12,6 +12,11 @@ return [
     'label' => 'OAuth Client',
     'plural_label' => 'OAuth Clients',
     'fields' => [
+        'redirect_uris' => [
+            'label' => 'Redirect addresses',
+            'placeholder' => 'https://example.com/callback',
+            'helper_text' => 'Only for applications that sign users in: press Enter after each address. Leave empty for API credentials.',
+        ],
         'id' => [
             'label' => 'ID',
             'tooltip' => '',
@@ -88,12 +93,19 @@ return [
         ],
         'create_personal' => [
             'label' => 'New personal access client',
+            'success' => 'Personal access client created',
         ],
         'create_password' => [
             'label' => 'New password grant client',
         ],
         'create_client_credentials' => [
             'label' => 'New client credentials client',
+        ],
+    ],
+    'messages' => [
+        'credentials' => [
+            'title' => 'Credentials created successfully',
+            'once' => 'Copy the secret now: it cannot be shown again.',
         ],
     ],
 ];

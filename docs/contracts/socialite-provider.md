@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Provider Socialite — contratti"
 type: contract-group
 module: User
@@ -12,7 +13,25 @@ qmd: "socialite provider pulsanti scope redirect attributi utente contratto"
 
 Contratti di comportamento delle Action di questo dominio, uno per sezione, a testo integrale.
 
+<a id="get-provider-buttons-action-4b9018bbad"></a>
+
 ## GetProviderButtonsAction
+
+Fonte `contracts/get-provider-buttons-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetProviderButtonsAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Socialite\\GetProviderButtonsAction"
+qmd: "GetProviderButtonsAction pulsanti provider socialite segnaposto lista vuota"
+~~~
+
+</details>
 
 `Modules\User\Actions\Socialite\GetProviderButtonsAction`
 
@@ -44,7 +63,25 @@ Nessuno.
 
 - Non genera pulsanti: è un segnaposto. Nessun chiamante in produzione nel perimetro cercato.
 
+<a id="get-provider-redirect-uri-action-8a6b90cd26"></a>
+
 ## GetProviderRedirectUriAction
+
+Fonte `contracts/get-provider-redirect-uri-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetProviderRedirectUriAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Socialite\\GetProviderRedirectUriAction"
+qmd: "GetProviderRedirectUriAction URI callback OAuth lingua predefinita route oauth.callback locale"
+~~~
+
+</details>
 
 `Modules\User\Actions\Socialite\GetProviderRedirectUriAction`
 
@@ -78,7 +115,25 @@ Modifica temporanea della locale globale dell'applicazione durante la generazion
 - Non verifica che l'URI sia accettato dal provider.
 - Il test `ProviderSettingsActionsTest.php:95` controlla il sorgente della classe con una stringa: copertura fragile.
 
+<a id="get-provider-scopes-action-0b135dc367"></a>
+
 ## GetProviderScopesAction
+
+Fonte `contracts/get-provider-scopes-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetProviderScopesAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Socialite\\GetProviderScopesAction"
+qmd: "GetProviderScopesAction scope OAuth provider config services scopes normalizzazione"
+~~~
+
+</details>
 
 `Modules\User\Actions\Socialite\GetProviderScopesAction`
 
@@ -112,7 +167,25 @@ Nessuno.
 - Non applica scope di default per provider.
 - Nessun chiamante in produzione nel perimetro cercato.
 
+<a id="get-provider-setup-guide-action-1bcc5b2e6c"></a>
+
 ## GetProviderSetupGuideAction
+
+Fonte `contracts/get-provider-setup-guide-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetProviderSetupGuideAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Socialite\\GetProviderSetupGuideAction"
+qmd: "GetProviderSetupGuideAction guida configurazione provider OAuth console redirect localhost Google LAN DCP-271"
+~~~
+
+</details>
 
 `Modules\User\Actions\Socialite\GetProviderSetupGuideAction`
 
@@ -147,7 +220,25 @@ Nessuno sullo stato. Chiama `GetProviderRedirectUriAction`, che cambia temporane
 - Non scrive i file di lingua: il testo vive in `Lang`.
 - Il dato sul caso LAN di Google è una regola di dominio: se Google cambia la policy, va aggiornata qui.
 
+<a id="get-missing-provider-settings-action-f15da1cbcb"></a>
+
 ## GetMissingProviderSettingsAction
+
+Fonte `contracts/get-missing-provider-settings-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetMissingProviderSettingsAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Socialite\\GetMissingProviderSettingsAction"
+qmd: "GetMissingProviderSettingsAction variabili ambiente mancanti provider OAuth client_id client_secret redirect segnaposto DCP-271"
+~~~
+
+</details>
 
 `Modules\User\Actions\Socialite\GetMissingProviderSettingsAction`
 
@@ -182,7 +273,25 @@ Nessuno: sola lettura di config.
 - Il pattern segnaposto (`your-`, `xxx`, `changeme`, ...) è una lista chiusa nel codice.
 - Chiamanti in produzione: `ValidateProviderAction`, `IsProviderConfiguredAction`.
 
+<a id="is-provider-configured-action-c4ff050074"></a>
+
 ## IsProviderConfiguredAction
+
+Fonte `contracts/is-provider-configured-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "IsProviderConfiguredAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Socialite\\IsProviderConfiguredAction"
+qmd: "IsProviderConfiguredAction provider OAuth configurato client_id client_secret redirect booleano"
+~~~
+
+</details>
 
 `Modules\User\Actions\Socialite\IsProviderConfiguredAction`
 
@@ -215,7 +324,25 @@ Nessuno.
 - Non verifica le credenziali presso il provider.
 - Nessun chiamante in produzione nel perimetro cercato: `ValidateProviderAction` chiama direttamente `GetMissingProviderSettingsAction`.
 
+<a id="get-user-model-attributes-from-socialite-action-a6b7cac5a1"></a>
+
 ## GetUserModelAttributesFromSocialiteAction
+
+Fonte `contracts/get-user-model-attributes-from-socialite-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetUserModelAttributesFromSocialiteAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Socialite\\GetUserModelAttributesFromSocialiteAction"
+qmd: "GetUserModelAttributesFromSocialiteAction attributi utente da identità socialite nome cognome email validazione"
+~~~
+
+</details>
 
 `Modules\User\Actions\Socialite\GetUserModelAttributesFromSocialiteAction`
 
@@ -251,7 +378,25 @@ Nessuno.
 - Il controllo `if ($nameFieldsResolver === null)` non può essere vero: `app()` non restituisce null. È codice morto.
 - Risolve i nomi con `Utils/UserNameFieldsResolver`, che duplica la logica di `GetUserNameFieldsFromSocialiteAction`.
 
+<a id="get-user-name-fields-from-socialite-action-1a7bb81d09"></a>
+
 ## GetUserNameFieldsFromSocialiteAction
+
+Fonte `contracts/get-user-name-fields-from-socialite-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetUserNameFieldsFromSocialiteAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Socialite\\GetUserNameFieldsFromSocialiteAction"
+qmd: "GetUserNameFieldsFromSocialiteAction nome cognome da identità OAuth NameSearchEnum email fallback reflection getRaw"
+~~~
+
+</details>
 
 `Modules\User\Actions\Socialite\GetUserNameFieldsFromSocialiteAction`
 

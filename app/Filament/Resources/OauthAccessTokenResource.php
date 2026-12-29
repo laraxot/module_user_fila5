@@ -23,8 +23,30 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
 
 use function Safe\json_encode;
 
+/**
+ * Duplicato RITIRATO (#1315 lotto A, stesso prototipo di SsoProviderResource):
+ * stesso modello OauthAccessToken della Resource nel cluster Passport. La UI operativa e' `Modules\User\Filament\Clusters\Passport\Resources\OauthAccessTokenResource`.
+ * Questa non si apre piu': canAccess() falso (pagine 403), niente voce di
+ * navigazione ne' ricerca globale. La classe resta perche' superficie
+ * condivisa (ADR Quaeris 0249): cancellazione in story a parte.
+ *
+ * @deprecated usare `Modules\User\Filament\Clusters\Passport\Resources\OauthAccessTokenResource`
+ */
 class OauthAccessTokenResource extends XotBaseResource
 {
+    protected static bool $shouldRegisterNavigation = false;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
+    #[\Override]
+    public static function canAccess(): bool
+    {
+        return false;
+    }
+
     protected static ?string $model = OauthAccessToken::class;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-key';

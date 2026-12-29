@@ -8,9 +8,8 @@ use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
-use Modules\User\Models\BaseUser;
+use Modules\User\Enums\DatabaseSessionRevocation;
+use Modules\Xot\Contracts\UserContract;
 use Spatie\QueueableAction\QueueableAction;
 use Throwable;
 
@@ -39,15 +38,17 @@ class ResetAppAuthenticationAction
 
     public const string LOG_EVENT = 'user.mfa.reset';
 
+    /** Riferimento della richiesta: nessun dato personale, quindi niente email ne' spazi. */
+    public const string TICKET_PATTERN = '/\A[A-Za-z0-9][A-Za-z0-9._\/-]{2,63}\z/';
+
     /**
      * @param  string  $channel  da dove arriva il reset: `cli`, `panel`, ...
      * @param  string|null  $ticket  riferimento della richiesta con la verifica dell'identita'
      */
     public function execute(HasAppAuthentication&HasAppAuthenticationRecovery $user, string $channel = 'unknown', ?string $ticket = null): void
     {
-        if ($user instanceof BaseUser) {
-            app(RevokeUserAccessAction::class)->execute($user);
-            $this->deleteDatabaseSessions($user);
+        if ($user instanceof UserContract && $user instanceof Model) {
+            app(RevokeUserAccessAction::class)->execute($user, DatabaseSessionRevocation::All);
         }
 
         $user->saveAppAuthenticationSecret(null);
@@ -82,27 +83,5 @@ class ResetAppAuthenticationAction
             $logger->performedOn($user);
         }
         $logger->log(self::LOG_EVENT);
-    }
-
-    /**
-     * Sessioni web aperte su altri dispositivi: con driver `database` si
-     * cancellano le righe dell'utente; con altri driver non c'e' un
-     * indice per utente e restano revoca token e rotazione "ricordami".
-     */
-    private function deleteDatabaseSessions(BaseUser $user): void
-    {
-        if (config('session.driver') !== 'database') {
-            return;
-        }
-
-        $table = config('session.table', 'sessions');
-        if (! is_string($table) || $table === '' || ! Schema::hasTable($table) || ! Schema::hasColumn($table, 'user_id')) {
-            return;
-        }
-
-        $connection = config('session.connection');
-        DB::connection(is_string($connection) ? $connection : null)->table($table)
-            ->where('user_id', $user->getKey())
-            ->delete();
     }
 }

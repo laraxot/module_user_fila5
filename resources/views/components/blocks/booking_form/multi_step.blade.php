@@ -219,8 +219,8 @@ declare(strict_types=1);
 </section>
 
 @push('scripts')
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" integrity="sha384-xIMl+lkjsDN8G/RIDBscY4bn6EwDgUiYfxXAt02gtaARqjJCvekwd9j1fMnY6n5x" crossorigin="anonymous"></script>
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
     // Example listener for booking completed event
     window.addEventListener('booking-completed', (event) => {
         console.log('Booking completed:', event.detail.formData);

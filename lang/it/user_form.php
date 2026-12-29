@@ -7,13 +7,13 @@ return [
         'first_name' => [
             'label' => 'Nome',
             'placeholder' => 'Mario',
-            'helper_text' => 'Il tuo nome di battesimo',
+            'helper_text' => 'Nome di battesimo',
             'description' => 'Nome',
         ],
         'last_name' => [
             'label' => 'Cognome',
             'placeholder' => 'Rossi',
-            'helper_text' => 'Il tuo cognome',
+            'helper_text' => 'Cognome di famiglia',
             'description' => 'Cognome',
         ],
         'email' => [
@@ -27,6 +27,8 @@ return [
             'placeholder' => 'Inserisci una password sicura',
             'helper_text' => 'Minimo 12 caratteri, una maiuscola, una minuscola, un numero e un simbolo.',
             'description' => 'Password di accesso',
+            'create_help' => "Password temporanea: l'utente dovrà cambiarla al primo accesso. Usa almeno 12 caratteri, con maiuscole, minuscole, numeri e simboli.",
+            'edit_help' => 'Lascia vuoto per non cambiare la password.',
         ],
         'password_confirmation' => [
             'label' => 'Conferma password',
@@ -68,7 +70,7 @@ return [
             'description' => 'Tipo',
         ],
         'roles' => [
-            'label' => 'Ruoli',
+            'label' => 'Ruoli', 'not_assignable' => 'Ruoli che non puoi assegnare tu: :roles',
         ],
         'is_active' => [
             'label' => 'Attivo',
@@ -98,5 +100,9 @@ return [
             'label' => 'Lavoratore',
             'heading' => 'Lavoratore',
         ],
+        'signin' => ['heading' => 'Accesso'],
+        'access' => ['heading' => 'Ruoli e permessi'],
+        'status' => ['heading' => 'Stato'],
+        'record_info' => ['heading' => 'Informazioni sul record'],
     ],
 ];

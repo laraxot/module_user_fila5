@@ -8,7 +8,7 @@ related:
   - module: User
   - module: Fixcity
   - ./filament-blueprint.md
-  - ./decision-log.md
+  - ../wiki/reference/raccolta-storie-e-requisiti.md
   - ../../../../Themes/Sixteen/docs/bmad/plans/oauth-login-locale-fix.md
 summary: |
   Login Google sul FO pubblico: stesso prefisso lingua della pagina login.

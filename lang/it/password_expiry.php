@@ -8,7 +8,7 @@ return [
             'label' => 'password',
         ],
         'code' => [
-            'label' => 'code',
+            'label' => 'Codice',
         ],
         'recoveryCode' => [
             'label' => 'recoveryCode',

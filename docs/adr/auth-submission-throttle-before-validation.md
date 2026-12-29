@@ -7,7 +7,7 @@ updated: 2026-11-24
 related:
   - ../../app/Actions/Auth/ConsumeAuthSubmissionSlotAction.php
   - ../../app/Enums/AuthThrottleScope.php
-  - ../contracts/consume-auth-submission-slot-action.md
+  - ../contracts/auth.md
 superseded_by: ./0001-auth-submission-throttle-before-validation.md
 ---
 

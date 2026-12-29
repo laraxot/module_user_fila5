@@ -14,11 +14,16 @@ use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Filament\Actions\Header\AttachRoleAction;
+use Modules\User\Filament\Concerns\ConfirmsIdentityForRoleActions;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\User\Models\Role;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class RolesRelationManager extends XotBaseRelationManager
 {
+    use ConfirmsIdentityForRoleActions;
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'roles';
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -59,12 +64,12 @@ class RolesRelationManager extends XotBaseRelationManager
         /** @var array<string, Action> $parentActions */
         $parentActions = parent::getTableHeaderActions();
 
-        return array_merge(
+        return $this->confirmingIdentity(array_merge(
             $parentActions,
             [
                 'attach' => AttachRoleAction::make(),
             ]
-        );
+        ));
     }
 
     /**
@@ -82,7 +87,7 @@ class RolesRelationManager extends XotBaseRelationManager
             $actions['detach_bulk']->authorizeIndividualRecords('detach');
         }
 
-        return $actions;
+        return $this->confirmingIdentity($actions);
     }
 
     /**
@@ -97,7 +102,7 @@ class RolesRelationManager extends XotBaseRelationManager
     {
         $me = $this;
 
-        return [
+        return $this->confirmingIdentity([
             'edit' => EditAction::make()
                 ->iconButton()
                 ->tooltip(trans('user::user.actions.edit.tooltip'))
@@ -118,6 +123,6 @@ class RolesRelationManager extends XotBaseRelationManager
 
                     return $me->canDetach($record);
                 }),
-        ];
+        ]);
     }
 }

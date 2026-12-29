@@ -15,6 +15,9 @@ use function Safe\file_get_contents;
 
 uses(TestCase::class);
 
+beforeEach(fn () => setPublicTheme(true));
+afterEach(fn () => setPublicTheme(false));
+
 /*
  * DCP-360: il ritorno da Google e' una pagina Folio+Volt (`pages/auth/login/[provider]/callback.blade.php`), non un controller con una
  * rotta scritta a mano. La logica sta in `ProcessCallbackAction`; la pagina e' solo l'ingresso (`mount()` + redirect).

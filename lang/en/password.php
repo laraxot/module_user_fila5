@@ -7,7 +7,7 @@ return [
         'name' => 'Password',
         'plural' => 'Passwords',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Security',
         ],
     ],
     'fields' => [
@@ -132,6 +132,7 @@ return [
                 'description' => 'Enter the new password to confirm the change.',
             ],
         ],
+        'updateDataAction' => ['label' => 'Save'],
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

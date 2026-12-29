@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'group' => 'Authentication',
+        'group' => 'Security',
         'icon' => 'heroicon-o-shield-exclamation',
-        'label' => 'Authentication Logs',
+        'label' => 'Login history',
         'sort' => 5,
     ],
     'actions' => [
@@ -16,6 +16,6 @@ return [
             'label' => 'Reorder Records',
         ],
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Login',
+    'plural_label' => 'Login history',
 ];

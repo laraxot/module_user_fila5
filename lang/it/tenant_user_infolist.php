@@ -22,5 +22,7 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'user' => ['name' => ['label' => 'Utente']],
+        'tenant' => ['name' => ['label' => 'Tenant']],
     ],
 ];

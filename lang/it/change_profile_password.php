@@ -21,14 +21,14 @@ return [
             'description' => 'Password corrente dell\'utente',
         ],
         'new_password' => [
-            'label' => 'Nuova Password',
+            'label' => 'Nuova password',
             'tooltip' => 'Inserisci la nuova password',
             'placeholder' => 'Inserisci la nuova password',
             'helper_text' => 'Minimo 8 caratteri con lettere e numeri',
             'description' => 'Nuova password da impostare',
         ],
         'new_password_confirmation' => [
-            'label' => 'Conferma Nuova Password',
+            'label' => 'Conferma nuova password',
             'tooltip' => 'Ripeti la nuova password per sicurezza',
             'placeholder' => 'Conferma la tua nuova password',
             'helper_text' => 'Devi inserire la stessa password per conferma',
@@ -39,7 +39,7 @@ return [
     ],
     'actions' => [
         'save' => [
-            'label' => 'Salva Password',
+            'label' => 'Salva password',
             'tooltip' => 'Salva la nuova password',
             'helper_text' => 'Aggiorna la password del profilo',
             'description' => 'Azione per salvare',

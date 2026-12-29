@@ -15,7 +15,7 @@ use Modules\User\Enums\GuestAccessPurposeEnum;
  * preventivo/commessa/fattura degli altri moduli). Migrato da dade1987/gestionale_commesse (iTER7) con permesso dell'autore, adattato ai confini Laraxot.
  *
  * @property int $id
- * @property int|null $tenant_id
+ * @property string|null $tenant_id
  * @property int $customer_id
  * @property GuestAccessPurposeEnum $purpose
  * @property string|null $subject_type

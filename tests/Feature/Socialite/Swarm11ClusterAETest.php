@@ -27,6 +27,9 @@ use PHPUnit\Framework\Assert;
  */
 uses(TestCase::class);
 
+beforeEach(fn () => setPublicTheme(true));
+afterEach(fn () => setPublicTheme(false));
+
 /** @param  array<mixed>  $raw  claim grezzi del provider, come arrivano */
 function swarm11aeOauthUser(string $email, array $raw = [], string $id = 'provider-user-ae'): SocialiteTwoUser
 {

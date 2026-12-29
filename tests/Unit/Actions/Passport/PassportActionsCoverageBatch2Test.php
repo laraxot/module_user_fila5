@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
@@ -28,30 +27,20 @@ beforeEach(function (): void {
 });
 
 test('creates oauth client with defaults and user association', function (): void {
-    skipLegacyRedirectPersistenceCheck();
-
     $user = UserFactory::new()->createOne();
 
-    try {
-        $client = app(CreateClientAction::class)->execute(
-            name: 'Coverage Client',
-            redirect: 'https://example.test/callback',
-            user: $user,
-        );
-    } catch (QueryException $exception) {
-        if (str_contains((string) $exception->getMessage(), 'oauth_clients.redirect')) {
-            skipUserTest('oauth_clients.redirect NOT NULL constraint not satisfied by action persist path.');
-        }
-
-        throw $exception;
-    }
+    $client = app(CreateClientAction::class)->execute(
+        name: 'Coverage Client',
+        redirect: 'https://example.test/callback',
+        user: $user,
+    );
 
     Assert::assertNotNull($client);
     Assert::assertInstanceOf(OauthClient::class, $client);
     Assert::assertNotEmpty($client->id);
     Assert::assertSame('users', $client->provider);
-    Assert::assertFalse((bool) $client->personal_access_client);
-    Assert::assertFalse((bool) $client->password_client);
+    Assert::assertSame(['authorization_code', 'refresh_token'], $client->grant_types);
+    Assert::assertSame(['https://example.test/callback'], $client->redirect_uris);
     Assert::assertFalse((bool) $client->revoked);
     Assert::assertSame((string) $client->user_id, (string) $user->id);
     Assert::assertNotNull($client->secret);
@@ -60,27 +49,16 @@ test('creates oauth client with defaults and user association', function (): voi
 });
 
 test('creates generic oauth client with explicit flags and provider', function (): void {
-    skipLegacyRedirectPersistenceCheck();
-
-    try {
-        $client = app(CreateGenericClientAction::class)->execute(
-            name: 'Generic Coverage Client',
-            redirect: 'https://example.test/generic-callback',
-            personalAccess: true,
-            password: false,
-            provider: 'admins',
-        );
-    } catch (QueryException $exception) {
-        if (str_contains((string) $exception->getMessage(), 'oauth_clients.redirect')) {
-            skipUserTest('oauth_clients.redirect NOT NULL constraint not satisfied by action persist path.');
-        }
-
-        throw $exception;
-    }
+    $client = app(CreateGenericClientAction::class)->execute(
+        name: 'Generic Coverage Client',
+        redirect: 'https://example.test/generic-callback',
+        personalAccess: true,
+        password: false,
+        provider: 'admins',
+    );
 
     Assert::assertInstanceOf(OauthClient::class, $client);
-    Assert::assertTrue((bool) $client->personal_access_client);
-    Assert::assertFalse((bool) $client->password_client);
+    Assert::assertSame(['personal_access'], $client->grant_types);
     Assert::assertSame('admins', $client->provider);
     Assert::assertFalse((bool) $client->revoked);
 });

@@ -16,11 +16,11 @@ return [
         'attach_user' => 'Attacca utente',
     ],
     'new_password' => [
-        'label' => 'Nuova Password',
+        'label' => 'Nuova password',
         'placeholder' => 'Inserisci la tua nuova password',
     ],
     'confirm_password' => [
-        'label' => 'Conferma Password',
+        'label' => 'Conferma password',
         'placeholder' => 'Conferma la tua nuova password',
     ],
 ];

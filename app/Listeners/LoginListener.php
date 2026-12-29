@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace Modules\User\Listeners;
 
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\SessionGuard;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
+use Modules\User\Actions\Activity\GetCurrentLoginLogAction;
 use Modules\User\Actions\Auth\RecordAuthenticationLogAction;
+use Modules\User\Actions\Auth\RecordIdentityConfirmationAction;
 use Modules\User\Actions\Database\IsUserDatabaseConfiguredAction;
 use Modules\User\Actions\GetCurrentDeviceAction;
 use Modules\User\Actions\Login\RecordLoginPulseAction;
@@ -42,6 +46,14 @@ class LoginListener
         // (laraxot/module_quaeris_fila5#84/#191, ADR Xot 0049). L'evento gira prima che
         // `XotBaseLogin` segni la sessione, quindi il login del pannello non viene annullato.
         EnsureMultiFactorChallengePassedMiddleware::forgetSessionVerification();
+
+        // Un accesso nuovo vale come autenticazione recente (discussione 605); «ricordami» no: nessuno ha dimostrato nulla.
+        $guard = Auth::guard($event->guard);
+        if ($guard instanceof SessionGuard && $guard->viaRemember()) {
+            RecordIdentityConfirmationAction::forget();
+        } else {
+            app(RecordIdentityConfirmationAction::class)->execute($event->user);
+        }
 
         // Session::flash('login-success', 'Hello ' . $event->user->name . ', welcome back!');
         $user = $event->user;
@@ -80,13 +92,15 @@ class LoginListener
 
         $loginAt = now();
 
-        app(RecordAuthenticationLogAction::class)->execute($user, [
+        $log = app(RecordAuthenticationLogAction::class)->execute($user, [
             'ip_address' => $this->request->ip(),
             'user_agent' => $this->request->userAgent(),
             'login_at' => $loginAt,
             'login_successful' => true,
             'location' => [],
         ]);
+        // Il logout deve chiudere questa riga, non quella di un'altra sessione uguale.
+        session()->put(GetCurrentLoginLogAction::SESSION_KEY, $log?->getKey());
 
         app(RecordLoginPulseAction::class)->execute($loginAt);
     }

@@ -18,11 +18,14 @@ use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class ProfileRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'profile';
 
     protected static ?string $recordTitleAttribute = 'first_name';
@@ -51,8 +54,6 @@ class ProfileRelationManager extends XotBaseRelationManager
     public function getFormSchema(): array
     {
         return [
-            'ente' => TextInput::make('ente'),
-            'matr' => TextInput::make('matr'),
             'first_name' => TextInput::make('first_name')->required()->maxLength(255),
             'last_name' => TextInput::make('last_name'),
         ];
@@ -66,8 +67,6 @@ class ProfileRelationManager extends XotBaseRelationManager
     {
         return [
             'id' => IDColumn::make('id'),
-            'ente' => TextColumn::make('ente'),
-            'matr' => TextColumn::make('matr'),
             'first_name' => TextColumn::make('first_name'),
             'last_name' => TextColumn::make('last_name'),
         ];
@@ -91,9 +90,9 @@ class ProfileRelationManager extends XotBaseRelationManager
     public function getTableActions(): array
     {
         return [
-            'view' => ViewAction::make(),
-            'edit' => EditAction::make(),
-            'delete' => DeleteAction::make(),
+            'view' => ViewAction::make()->iconButton(),
+            'edit' => EditAction::make()->iconButton(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
     }
 

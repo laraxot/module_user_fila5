@@ -5,17 +5,16 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Widgets;
 
 use Filament\Actions\Action;
-use Filament\Facades\Filament;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Schema;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+use Modules\User\Actions\Auth\ChangeOwnPasswordAction;
+use Modules\User\Actions\Auth\ConfirmCurrentPasswordAction;
 use Modules\User\Datas\PasswordData;
+use Modules\User\Http\Livewire\Concerns\RequiresMultiFactorChallenge;
 use Modules\User\Http\Response\PasswordResetResponse;
 use Modules\User\Rules\CheckOtpExpiredRule;
-use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
 
@@ -30,6 +29,8 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
  */
 class PasswordExpiredWidget extends XotBaseSchemaWidget
 {
+    use RequiresMultiFactorChallenge;
+
     public ?string $current_password = '';
 
     public ?string $password = '';
@@ -75,59 +76,44 @@ class PasswordExpiredWidget extends XotBaseSchemaWidget
     }
 
     /**
-     * Reset the user's password.
+     * Stesse garanzie del profilo e del pannello: tentativi contati, password diversa dalla precedente, token e altre
+     * sessioni chiusi. Prima si poteva provare la password attuale senza limite da una sessione lasciata aperta (#1310).
      */
     public function resetPassword(): ?PasswordResetResponse
     {
-        $this->validate();
-
+        $data = $this->form->getState();
         $user = Auth::user();
-        if (! $user || ! ($user instanceof Model)) {
-            $this->addError('current_password', __('user::auth.user_not_found'));
+        abort_unless($user instanceof UserContract, 403);
+
+        $currentPassword = is_string($data['current_password'] ?? null) ? $data['current_password'] : '';
+        $newPassword = is_string($data['password'] ?? null) ? $data['password'] : '';
+
+        app(ConfirmCurrentPasswordAction::class)->execute($user, $currentPassword, 'data.current_password');
+
+        if (hash_equals($currentPassword, $newPassword)) {
+            $this->addError('data.password', __('user::otp.notifications.same_password.body'));
 
             return null;
         }
 
-        // Cast e verifica esistenza dei dati del form
-        $data = $this->data ?? [];
-        $currentPassword = SafeStringCastAction::cast($data['current_password'] ?? '');
-        $newPassword = SafeStringCastAction::cast($data['password'] ?? '');
-
-        if (empty($currentPassword) || empty($newPassword)) {
-            $this->addError('current_password', __('user::auth.password.error.text_fields_required'));
-
-            return null;
-        }
-
-        $userPassword = SafeStringCastAction::cast($user->getAttribute('password'));
-
-        if (! Hash::check($currentPassword, $userPassword)) {
-            $this->addError('current_password', __('user::auth.password.error.text_current_incorrect'));
-
-            return null;
-        }
-
-        $user->setAttribute('password', Hash::make($newPassword));
-        $user->save();
+        app(ChangeOwnPasswordAction::class)->execute($user, $newPassword);
 
         return new PasswordResetResponse;
     }
 
-    /**
-     * Get the current password form component.
-     */
     protected function getCurrentPasswordFormComponent(): Component
     {
-        $authUser = Filament::auth()->user();
-
         $input = TextInput::make('current_password')
             ->password()
             ->revealable()
             ->required()
             ->validationAttribute(static::trans('fields.current_password.validation_attribute'));
 
-        if ($authUser instanceof UserContract) {
-            $input->rule(new CheckOtpExpiredRule($authUser));
+        // Solo un codice temporaneo scade dopo pochi minuti: a chi ha una password scaduta la regola diceva sempre
+        // «codice scaduto» e il cambio era impossibile.
+        $user = Auth::user();
+        if ($user instanceof UserContract && (bool) $user->getAttribute('is_otp')) {
+            $input->rule(new CheckOtpExpiredRule($user));
         }
 
         return $input;

@@ -23,7 +23,7 @@ return [
             'description' => 'type',
         ],
         'entity_id' => [
-            'label' => 'entity_id',
+            'label' => 'ID dell\'entità',
             'placeholder' => 'entity_id',
             'helper_text' => 'entity_id',
             'description' => 'entity_id',
@@ -35,7 +35,7 @@ return [
             'description' => 'client_id',
         ],
         'client_secret' => [
-            'label' => 'client_secret',
+            'label' => 'Segreto del client',
             'placeholder' => 'client_secret',
             'helper_text' => 'client_secret',
             'description' => 'client_secret',
@@ -47,7 +47,7 @@ return [
             'description' => 'redirect_url',
         ],
         'metadata_url' => [
-            'label' => 'metadata_url',
+            'label' => 'Indirizzo dei metadati',
             'placeholder' => 'metadata_url',
             'helper_text' => 'metadata_url',
             'description' => 'metadata_url',
@@ -65,13 +65,13 @@ return [
             'description' => 'settings',
         ],
         'domain_whitelist' => [
-            'label' => 'domain_whitelist',
+            'label' => 'Domini ammessi',
             'placeholder' => 'domain_whitelist',
             'helper_text' => 'domain_whitelist',
             'description' => 'domain_whitelist',
         ],
         'role_mapping' => [
-            'label' => 'role_mapping',
+            'label' => 'Corrispondenza dei ruoli',
             'placeholder' => 'role_mapping',
             'helper_text' => 'role_mapping',
             'description' => 'role_mapping',

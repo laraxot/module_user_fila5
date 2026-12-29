@@ -3,6 +3,7 @@
 declare(strict_types=1);
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\Field;
 use Filament\Infolists\Components\Entry;
 use Filament\Panel;
@@ -25,12 +26,16 @@ use Modules\User\Models\Team;
 use Modules\User\Models\User;
 use Modules\User\Providers\Filament\AdminPanelProvider;
 use Modules\User\Tests\TestCase;
+use Modules\Xot\Datas\XotData;
 use PHPUnit\Framework\Assert;
 use PragmaRX\Google2FA\Google2FA;
 
 use function Safe\glob;
 use function Safe\json_decode;
 use function Safe\json_encode;
+use function Safe\openssl_pkey_export;
+use function Safe\openssl_pkey_get_details;
+use function Safe\openssl_pkey_new;
 
 /**
  * @param  array<string, mixed>  $attributes
@@ -237,9 +242,18 @@ function createProfile(array $attributes = []): Profile
     return $profile;
 }
 
+/**
+ * Accende o spegne il sito pubblico (`register_pub_theme`): nei test parte spento, e chi non entra finisce sul pannello.
+ * `XotData` e' un'istanza sola per tutta la run: chi lo accende lo spegne in `afterEach`.
+ */
+function setPublicTheme(bool $enabled): void
+{
+    XotData::make()->register_pub_theme = $enabled;
+}
+
 function setupFilamentAdminPanel(): void
 {
-    $filament = Filament\Facades\Filament::class;
+    $filament = Filament::class;
 
     try {
         $panel = $filament::getPanel('user::admin');
@@ -340,18 +354,28 @@ function skipUserTest(string $message): never
     Assert::markTestSkipped($message);
 }
 
-function skipLegacyRedirectPersistenceCheck(): void
+/**
+ * Chiavi RSA usa e getta in memoria: senza, dove `passport:keys` non e' mai stato eseguito emettere un token da' 500
+ * "Invalid key supplied". Una coppia per processo basta.
+ */
+function usePassportTestKeys(): void
 {
-    if (
-        Schema::connection('user')->hasColumn('oauth_clients', 'redirect')
-        && Schema::connection('user')->hasColumn('oauth_clients', 'redirect_uris')
-    ) {
-        skipUserTest('oauth_clients legacy redirect columns require redirect_uris sync not performed by Create*ClientAction.');
+    /** @var array{private: string, public: string}|null $pair */
+    static $pair = null;
+
+    if ($pair === null) {
+        $key = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
+        openssl_pkey_export($key, $private);
+        $pair = ['private' => $private, 'public' => openssl_pkey_get_details($key)['key']];
     }
+
+    config(['passport.private_key' => $pair['private'], 'passport.public_key' => $pair['public']]);
 }
 
 function ensurePersonalAccessClient(): void
 {
+    usePassportTestKeys();
+
     $clientModel = Passport::client();
 
     if ($clientModel->newQuery()->where('revoked', false)->exists()) {
@@ -615,5 +639,27 @@ if (! function_exists('skipUnlessView')) {
         if (! view()->exists($view)) {
             Assert::markTestSkipped("La vista «{$view}» non esiste nel tema di questo progetto.");
         }
+    }
+}
+
+if (! function_exists('oauthSkipUnsupportedLocale')) {
+    /** Il modulo User e' condiviso: una lingua che il progetto non offre (es. de su Trade) si salta, non fallisce. */
+    function oauthSkipUnsupportedLocale(string $lang): void
+    {
+        $supported = config('laravellocalization.supportedLocales');
+        if (! is_array($supported) || ! array_key_exists($lang, $supported)) {
+            Assert::markTestSkipped('Lingua '.$lang.' non offerta da questo progetto');
+        }
+    }
+}
+
+if (! function_exists('userAdminPanel')) {
+    /** Il pannello del modulo User, che ogni progetto ha: la pagina profilo e' la stessa in tutti i pannelli. */
+    function userAdminPanel(): Panel
+    {
+        $panel = Filament::getPanel('user::admin');
+        Assert::assertInstanceOf(Panel::class, $panel);
+
+        return $panel;
     }
 }

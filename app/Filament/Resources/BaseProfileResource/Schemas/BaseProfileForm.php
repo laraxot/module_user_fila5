@@ -21,8 +21,8 @@ class BaseProfileForm extends XotBaseResourceForm
             'first_name' => TextInput::make('first_name'),
             'last_name' => TextInput::make('last_name'),
             'photo_profile' => SpatieMediaLibraryFileUpload::make('photo_profile')
-                // ->image()
-                // ->maxSize(5000)
+                ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/gif', 'image/webp'])
+                ->maxSize(5120)
                 // ->multiple()
                 // ->enableReordering()
                 ->openable()

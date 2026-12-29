@@ -10,16 +10,16 @@ qmd: "user module documentation authentication authorization roles teams tenants
 
 # Documentazione del modulo User
 
-Questo README e' l'**unico indice** della cartella `docs/` del modulo (i vecchi `index.md`, `INDEX.md`,
+Questo README e' l'**unico indice** della cartella `raw/docs/` del modulo (i vecchi `index.md`, `INDEX.md`,
 `00-index.md` generati automaticamente sono stati rimossi: elencavano file duplicati o non piu' esistenti).
 
 | Area | Dove |
 |------|------|
-| Story BMAD del modulo | [stories/](./stories/) |
-| Audit qualita' corrente | [stories/audit-qualita.story.md](./stories/audit-qualita.story.md) |
-| Glossario di dominio | [glossary.md](./glossary.md) |
+| Story BMAD del modulo | [stories/](stories/) |
+| Audit qualita' corrente | [stories/audit-qualita.story.md](wiki/argomenti/storie-aperte-2.md#audit-qualita-44f15ee50e) |
+| Glossario di dominio | [glossary.md](wiki/argomenti/altri-argomenti.md#glossary-d3ab3df725) |
 | Wiki (concetti, decisioni, troubleshooting) | [wiki/](./wiki/) |
-| Roadmap | [roadmap.md](./roadmap.md) |
+| Roadmap | [roadmap.md](wiki/reference/raccolta-storie-e-requisiti.md#roadmap-51abe96bc4) |
 | Storico / documenti superati | [legacy/](./legacy/) |
 
 Regole sui nomi: kebab-case, **nessuna data nel nome** di file o cartelle (la data va nel frontmatter `created:`/`updated:`).
@@ -38,8 +38,8 @@ profili verticali, branding, ruoli applicativi e pagine pubbliche.
 | Indice curato | [index.md](./index.md) |
 | Manuali per ruolo | [manuals/](./manuals/) |
 | Decisioni architetturali | [adr/README.md](./adr/README.md) |
-| Contratti delle Action | [contracts/README.md](./contracts/README.md) |
-| Story attive | [stories/](./stories/) |
+| Contratti delle Action | [contracts/README.md](contracts/README.md) |
+| Story attive | [stories/](stories/) |
 | Documenti storici | [archive/docs-legacy/](../archive/docs-legacy/) |
 
 ## Manuali
@@ -72,7 +72,7 @@ definiti dall'applicazione ospitante e collegati tramite contratti stabili.
 - Il lavoro in corso vive in `stories/`.
 - Non duplicare qui documentazione del progetto ospitante.
 - Prima di aggiungere un Markdown cercare l'indice esistente e mantenere il
-  limite di 100 file `.md` ricorsivi in `docs/`.
+  limite di 100 file `.md` ricorsivi in `raw/docs/`.
 
 ## Verifica
 
@@ -120,8 +120,8 @@ In compliance with the [Global Rule](../../../../docs/wiki/rules/module-root-php
 | Ruolo | Path |
 |-------|------|
 | Procedura / saturazione host | [11-phpstan.md](../../../../bashscripts/docs/prompts/11-phpstan.md) |
-| Story zero errori User | [stories/phpstan-zero-errors-user.story.md](./stories/phpstan-zero-errors-user.story.md) |
-| Snapshot compliance | [phpstan-compliance.md](./phpstan-compliance.md) |
+| Story zero errori User | [stories/phpstan-zero-errors-user.story.md](wiki/argomenti/storie-aperte-2.md#phpstan-zero-errors-user-bd4c64f7a4) |
+| Snapshot compliance | [phpstan-compliance.md](wiki/argomenti/qualita-del-codice.md#phpstan-compliance-0714ac9e48) |
 | Decine di `phpstan-*.md` in docs/ | **storici** — non SSoT; non aggiungere file con date nel nome |
 
 Memoria: `php -d memory_limit=-1 ./vendor/bin/phpstan analyse [target] --memory-limit=-1` (da `laravel/`). Non lanciare `analyse Modules` se host saturo.
@@ -172,10 +172,10 @@ Rule: never commit files with conflict markers. Fix immediately when found.
 
 ## Documentation
 
-- [On-Demand Pattern](wiki/integrations/on-demand-pattern.md) — Pattern per caricamento efficiente
+- [On-Demand Pattern](wiki/reference/raccolta-strumenti.md#on-demand-pattern-6f3280e6a7) — Pattern per caricamento efficiente
 - [QMD Setup](wiki/reference/raccolta-strumenti.md#qmd-setup-aae4857211) — Configurazione ricerca locale
 - [Performance](wiki/reference/raccolta-interfaccia.md#performance-optimization-8c37e64ed5) — Metriche e best practice
-- [Project Structure](wiki/integrations/_da-riconciliare/project-structure.md) — Directory layout
+- [Project Structure](wiki/reference/raccolta-conoscenza.md#project-structure-eaa16ba2f3) — Directory layout
 
 ---
 
@@ -1192,10 +1192,10 @@ test('user can switch teams', function () {
 ## 📚 Documentation Index
 
 ### Architecture
-- [User Model Architecture](./architecture/user-model.md) - User model design
-- [Permission System](./architecture/permission-system.md) - RBAC architecture
-- [Multi-Tenancy](./architecture/multi-tenancy.md) - Tenant isolation
-- [Team System](./architecture/teams.md) - Team collaboration
+- [User Model Architecture](dominio/architecture/user-model.md) - User model design
+- [Permission System](dominio/architecture/permission-system.md) - RBAC architecture
+- [Multi-Tenancy](dominio/architecture/multi-tenancy.md) - Tenant isolation
+- [Team System](dominio/architecture/teams.md) - Team collaboration
 
 ### Authentication
 - [Authentication Flow](./auth/authentication-flow.md) - Login/logout process
@@ -1257,7 +1257,7 @@ See [CHANGELOG.md](wiki/reference/raccolta-funzionalita.md#changelog-06572a96a5)
 - Social login enhancements
 - Advanced audit reporting
 
-See [roadmap.md](./roadmap.md) for details.
+See [roadmap.md](wiki/reference/raccolta-storie-e-requisiti.md#roadmap-51abe96bc4) for details.
 
 ---
 

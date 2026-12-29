@@ -7,11 +7,11 @@ namespace Modules\User\Filament\Resources\UserResource\RelationManagers;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
-use Filament\Actions\EditAction;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
-use Modules\User\Models\User;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
+use Modules\User\Models\BaseUser;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 /**
@@ -19,6 +19,8 @@ use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
  */
 class SocialiteUsersRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'socialiteUsers';
 
     protected static ?string $recordTitleAttribute = 'provider';
@@ -34,7 +36,8 @@ class SocialiteUsersRelationManager extends XotBaseRelationManager
     #[\Override]
     public static function getBadge(Model $ownerRecord, string $pageClass): ?string
     {
-        if (! $ownerRecord instanceof User) {
+        // BaseUser: antenato comune del model canonico di progetto e di quello del modulo.
+        if (! $ownerRecord instanceof BaseUser) {
             return null;
         }
 
@@ -78,8 +81,18 @@ class SocialiteUsersRelationManager extends XotBaseRelationManager
     public function getTableActions(): array
     {
         return [
-            'edit' => EditAction::make(),
-            'delete' => DeleteAction::make(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
+    }
+
+    /**
+     * Il collegamento lo crea l'accesso col provider: «Nuovo» apriva il modulo dell'utente (#1315).
+     *
+     * @return array<string, Action>
+     */
+    #[\Override]
+    public function getTableHeaderActions(): array
+    {
+        return [];
     }
 }

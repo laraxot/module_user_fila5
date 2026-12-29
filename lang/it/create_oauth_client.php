@@ -26,7 +26,7 @@ return [
         'icon' => 'heroicon-o-collection',
     ],
     'label' => 'Create Oauth Client',
-    'plural_label' => 'Create Oauth Client (Plurale)',
+    'plural_label' => 'Create Oauth Client',
     'fields' => [
         'id' => [
             'label' => 'Identificativo',
@@ -35,13 +35,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',

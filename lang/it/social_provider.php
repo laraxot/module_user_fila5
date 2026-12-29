@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Provider Social',
+        'label' => 'Provider social',
         'plural_label' => 'Provider Social',
-        'group' => 'Gestione Utenti',
+        'group' => '',
         'icon' => 'heroicon-o-share',
         'sort' => 93,
     ],
-    'label' => 'Provider Social',
-    'plural_label' => 'Provider Social',
+    'label' => 'Provider social',
+    'plural_label' => 'Provider social',
     'resources' => [
         'label' => 'Risorse',
         'tooltip' => 'Risorse del sistema',
@@ -78,7 +78,7 @@ return [
         ],
         'select_all' => [
             'name' => [
-                'label' => 'Seleziona Tutti',
+                'label' => 'Seleziona tutti',
                 'tooltip' => 'Seleziona tutti gli elementi',
                 'helper_text' => 'Seleziona tutti gli elementi disponibili',
                 'description' => 'Azione per selezionare tutto',
@@ -113,7 +113,7 @@ return [
             'description' => 'Azione per importare',
             'fields' => [
                 'import_file' => [
-                    'label' => 'File Import',
+                    'label' => 'File import',
                     'tooltip' => 'Seleziona un file',
                     'placeholder' => 'Seleziona un file XLS o CSV da caricare',
                     'helper_text' => 'Seleziona un file XLS o CSV da caricare',
@@ -135,13 +135,13 @@ return [
             ],
             'columns' => [
                 'name' => [
-                    'label' => 'Nome Colonna',
+                    'label' => 'Nome colonna',
                     'tooltip' => 'Nome della colonna',
                     'helper_text' => 'Nome della colonna',
                     'description' => 'Nome della colonna',
                 ],
                 'parent_name' => [
-                    'label' => 'Nome Padre',
+                    'label' => 'Nome padre',
                     'tooltip' => 'Nome del livello superiore',
                     'helper_text' => 'Nome del parent',
                     'description' => 'Nome del parent',
@@ -149,7 +149,7 @@ return [
             ],
         ],
         'create' => [
-            'label' => 'Crea',
+            'label' => 'Crea provider social',
             'tooltip' => 'Crea nuovo elemento',
             'helper_text' => 'Crea un nuovo elemento',
             'description' => 'Azione per creare',

@@ -16,7 +16,7 @@ function interactsWithTenantModel(): InteractsWithTenantFixtureModel
     return new InteractsWithTenantFixtureModel;
 }
 
-function interactsWithTenantTenant(string $id): Model
+function interactsWithTenantTenant(int|string $id): Model
 {
     $tenantClass = XotData::make()->getTenantClass();
     $tenant = new $tenantClass;
@@ -37,21 +37,24 @@ describe('InteractsWithTenant', function (): void {
     });
 
     test('with a current tenant the scope filters on the qualified column', function (): void {
-        Filament::setTenant(interactsWithTenantTenant('9b1c6f4e-tenant-uuid'), isQuiet: true);
+        // La chiave la decide la classe tenant del dominio: UUID per `Tenant`, numerica per `Customer`.
+        $tenant = interactsWithTenantTenant('42');
+        Filament::setTenant($tenant, isQuiet: true);
 
         $query = interactsWithTenantModel()->newQuery();
 
         expect(str_replace(['"', '`'], '', $query->toSql()))->toContain('worksites.tenant_id')
-            ->and($query->getBindings())->toBe(['9b1c6f4e-tenant-uuid']);
+            ->and($query->getBindings())->toBe([$tenant->getKey()]);
     });
 
-    test('creating assigns the string key of the current tenant', function (): void {
-        Filament::setTenant(interactsWithTenantTenant('9b1c6f4e-tenant-uuid'), isQuiet: true);
+    test('creating assigns the key of the current tenant', function (): void {
+        $tenant = interactsWithTenantTenant('42');
+        Filament::setTenant($tenant, isQuiet: true);
         $model = interactsWithTenantModel();
 
         Model::getEventDispatcher()?->until('eloquent.creating: '.$model::class, $model);
 
-        expect($model->getAttribute('tenant_id'))->toBe('9b1c6f4e-tenant-uuid');
+        expect($model->getAttribute('tenant_id'))->toBe($tenant->getKey());
     });
 
     test('creating keeps an explicit tenant_id', function (): void {

@@ -13,10 +13,29 @@ use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
 /**
- * Class SocialiteUserResource.
+ * Duplicato RITIRATO (#1315 lotto A, stesso prototipo di SsoProviderResource):
+ * stesso modello SocialiteUser della Resource nel cluster Socialite. La UI operativa e' `Modules\User\Filament\Clusters\Socialite\Resources\SocialiteUserResource`.
+ * Questa non si apre piu': canAccess() falso (pagine 403), niente voce di
+ * navigazione ne' ricerca globale. La classe resta perche' superficie
+ * condivisa (ADR Quaeris 0249): cancellazione in story a parte.
+ *
+ * @deprecated usare `Modules\User\Filament\Clusters\Socialite\Resources\SocialiteUserResource`
  */
 class SocialiteUserResource extends XotBaseResource
 {
+    protected static bool $shouldRegisterNavigation = false;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
+    #[\Override]
+    public static function canAccess(): bool
+    {
+        return false;
+    }
+
     protected static ?string $model = SocialiteUser::class;
 
     /**

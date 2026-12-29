@@ -1,182 +1,68 @@
 ---
-updated: 2026-12-16
+created: 2026-11-30
+updated: 2026-12-25
 title: "Manuale utente frontoffice — User"
 type: user-manual
 status: active
-screenshot: assets/user-admin-login.webp
-qmd: "manuale utente frontoffice cittadino account self-service registrazione reset password dispositivi cronologia accessi"
+qmd: "manuale utente frontoffice cittadino account self-service folio registrazione login recupero password profilo verifica email dispositivi"
 ---
 
 # Manuale utente frontoffice — modulo User
 
-Guida per il **cittadino / utente finale** che usa l'account self-service
-del sito (non il pannello di amministrazione; per quello vedi
-[manuale-admin.md](./manuale-admin.md) e il riferimento completo
-[manuale-utente.md](./manuale-utente.md)).
+Per il cittadino o utente finale. Per le funzioni del pannello separato, consulta [manuale admin](./manuale-admin.md). Il layout dipende dal tema pubblico attivo; questa guida descrive i percorsi effettivamente definiti a sorgente, non il loro aspetto grafico.
 
-> **Nota di contesto.** Il modulo User fornisce le **capacità** di
-> autenticazione lato server e le rotte frontoffice base, ma le pagine
-> pubbliche finali (aspetto, testi, blocchi CMS) sono del tema e
-> dell'applicazione ospitante. Le rotte verificate in questo modulo sono quelle
-> sotto: dove una pagina non esiste o è delegata all'applicazione ospite,
-> è segnalato esplicitamente.
+## Accedi al servizio
 
-## Rotte frontoffice verificate
+Le pagine Folio di User sono montate da Cms con prefisso lingua. Le rotte web ordinarie sono registrate da `RouteServiceProvider` attraverso Xot, con [routes/web.php](../../routes/web.php); `web_tall.php` non è l'entrypoint caricato. La lingua effettiva dipende dalla configurazione dell'applicazione.
 
-Fonte: `routes/web_tall.php` e `routes/socialite.php` del modulo.
-Il prefisso lingua è `{lang}` e accetta solo `it` ed `en`
-(`->whereIn('lang', ['it', 'en'])`).
+| Percorso | Condizione | Cosa fa |
+|---|---|---|
+| `/{lang}/auth/login` | ospite | Accesso account |
+| `/{lang}/auth/register` | ospite, registrazione abilitata | Creazione account; consensi dove il tema li integra |
+| `/{lang}/auth/password/reset` | nessun middleware specifico dichiarato dalla pagina Folio | Richiesta link di recupero |
+| `/{lang}/auth/password/{token}` | nessun middleware specifico dichiarato dalla pagina Folio; token valido per il reset | Impostazione della nuova password |
+| `/{lang}/auth/verify` | autenticato | Avviso verifica, reinvio soggetto a limitazione |
+| `GET /email/verify/{id}/{hash}` | autenticato, firma valida, throttle 6/1 min | Verifica link email; senza prefisso lingua |
+| `/{lang}/auth/password/confirm` | autenticato | Conferma password attuale, registra timestamp in sessione |
+| `POST /logout` | autenticato, token CSRF | Esce dalla sessione; non usare un link GET |
+| `/{lang}/auth/login/{provider}` | provider configurato | OAuth: Google, Microsoft, GitHub, Auth0 |
+| `/{lang}/dashboard` | autenticato, identità verificata | Accesso ad area riservata, profilo e notifiche |
+| `/{lang}/profile/edit` | autenticato, identità verificata | Aggiorna i propri dati, password o cancella account se autorizzato |
 
-| Rotta | Nome | Chi può usarla | Widget/Controller |
-|---|---|---|---|
-| `/{lang}/register` | `register` | solo ospiti | `Widgets\Auth\RegisterWidget` |
-| `/{lang}/password/reset` | `password.request` | chiunque (middleware vuoto) | `Widgets\Auth\ForgotPasswordWidget` |
-| `/{lang}/password/reset/{token}` | `password.reset` | chiunque | `Widgets\Auth\ResetPasswordWidget` |
-| `/{lang}/email/verify` | `verification.notice` | autenticati | redirect a `/admin` (throttle 6/1 min) |
-| `/{lang}/email/verify/{id}/{hash}` | `verification.verify` | autenticati + firma | `EmailVerificationController` (signed, throttle 6/1) |
-| `/{lang}/password/confirm` | `password.confirm` | autenticati | redirect a `/admin` |
-| `/{lang}/logout` | `logout` | autenticati | `Http\Volt\LogoutAction` (GET+POST) |
-| `/{lang}/auth/login/{provider}` | `oauth.redirect` | chiunque | `Socialite\RedirectToProviderController` |
+I nomi delle route OAuth non garantiscono la disponibilità di un provider: dipende dalla configurazione. Il vincolo lingua usa le locale configurate; non è fisso a it/en.
 
-Il provider OAuth accettati sono `google`, `microsoft` e `github`
-(`->where('provider', 'google|microsoft|github')` in `routes/socialite.php`);
-l'effettiva disponibilità dipende dalla configurazione dei provider
-Socialite (vedi [manuale-super-admin.md](./manuale-super-admin.md)).
+## Registrazione, accesso e recupero
 
-Un scaffold Volt alternativo in `routes/auth.php` è **commentato e non
-attivo**: le pagine `pages.auth.*` non esistono in questo modulo.
+- Apri la pagina di registrazione solo se abilitata; altrimenti richiedi l'account al responsabile del servizio. Segui i consensi effettivamente mostrati.
+- Accedi con il tuo account ed eventuale MFA richiesta; verifica l'indirizzo quando il servizio lo richiede.
+- Per recuperare la password, richiedi un link dalla pagina di recupero. Il link è generato sulla base dell'URL configurato, non dell'header Host. Segui il link ricevuto per impostare la nuova password. Non condividere né catturare token, indirizzi reali o email di reset.
+- Per verificare l'email, usa il link firmato quando sei autenticato. Per una conferma password, inserisci la password attuale nella pagina dedicata: non è un semplice redirect.
 
-## Registrazione
+## Profilo
 
-La rotta `/{lang}/register` è riservata agli ospiti e serve il widget
-`RegisterWidget` (gruppo `Widgets\Auth`). Il comportamento di registrazione
-è governato dall'Action `IsRegistrationEnabledAction`: se la registrazione
-e' disabilitata lato configurazione la pagina non deve consentire la
-creazione dell'account. Il modulo registra anche il log della registrazione
-(`LogRegistrationAction`) e supporta l'assegnazione automatica di ruoli
-di default (`SetDefaultRolesBySocialiteUserAction`).
+La dashboard riservata collega profilo e notifiche. In [profilo](../../resources/views/pages/profile/edit.blade.php) puoi:
 
-## Accesso
+1. Aggiornare nome e cognome. Per cambiare l'indirizzo email occorre confermare la password attuale; la verifica precedente viene azzerata e, quando prevista, viene inviata una nuova richiesta di verifica.
+2. Cambiare password con quella attuale e la conferma della nuova. La nuova password deve rispettare le regole del servizio.
+3. Chiedere di cancellare l'account: la password e la policy sono controllate e l'azione GDPR gestisce revoca e uscita. È un'operazione effettiva, non un esempio da provare su account reali.
 
-Le pagine di login del frontoffice finale appartengono al tema ospitante;
-il modulo fornisce il widget `Widgets\Auth\LoginWidget` e
-`SocialLoginWidget` (login con i provider Socialite configurati) più le
-rotte OAuth qui sopra. Il rate limiting degli accessi API esiste
-(`build-api-login-limit-action`), mentre sul pannello admin il login è
-`/user/admin/login` (vedi [manuale-utente.md](./manuale-utente.md), sezione
-«Accesso»).
+Il codice contiene pagine area-personale, ma non tutte rappresentano servizi completi (ad esempio impostazioni). Non presumere che pratiche o servizi siano operativi. I dispositivi e la cronologia accessi sono capacità del modulo; non è provata una pagina FO autonoma per consultarli. Le risorse del pannello dipendono dai permessi: [altre figure](./manuale-altre-figure.md).
 
-## Recupero password
+## Se qualcosa non funziona
 
-Flusso in due passaggi, tutto lato modulo:
-
-1. **Richiesta** — `/{lang}/password/reset` (`ForgotPasswordWidget`).
-   L'Action `BuildPasswordResetUrlAction`
-   ([contratto](../contracts/build-password-reset-url-action.md)) costruisce
-   il link assoluto inserito nell'email: radice da `config('app.url')` (mai
-   dall'header `Host`), prefisso di lingua della richiesta e `?email=` di
-   precompilazione quando presente.
-2. **Reset** — `/{lang}/password/reset/{token}` (`ResetPasswordWidget` /
-   `PasswordResetConfirmWidget`).
-
-Il modello della mail di reset è garantito da
-`EnsureResetPasswordMailTemplateAction`
-([contratto](../contracts/ensure-reset-password-mail-template-action.md)):
-le variabili e il testo predefiniti sono quelli descritti nel contratto; il
-super admin può sovrascriverli (vedi
-[manuale-super-admin.md](./manuale-super-admin.md)).
-
-Sul pannello admin esiste anche la voce **Reset Password**
-(`PasswordResetResource`) per l'amministratore.
-
-## Verifica email e conferma password
-
-- `/{lang}/email/verify/{id}/{hash}` verifica l'email con URL firmato e
-  firma temporanea (`signed` + `throttle:6,1`).
-- `/{lang}/password/confirm` richiede la riconferma della password per le
-  aree sensibili; la rotta attuale è un redirect a `/admin`
-  (implementazione minima, non una schermata di conferma).
-- Esistono inoltre le Action `ResendEmailVerificationAction` e
-  `HasVerifiedIdentityAction` a supporto del flusso.
-
-## Profilo, dispositivi e cronologia accessi
-
-Le capacità esistono nel modulo, ma **non c'è una pagina FO «area
-personale» completa dedicata all'utente finale** in `routes/`: il
-self-service visibile è quello del pannello admin **«Il mio profilo»**
-(`/user/admin/my-profile-page`, screenshot
-`assets/user-admin-my-profile.webp`), che ogni utente autenticato del
-pannello può usare per modificare nome, email e password.
-
-Capacità lato dati (usate dal pannello e disponibili alle Action):
-
-- **Dispositivi** — `GetCurrentDeviceAction`
-  ([contratto](../contracts/registro-accessi.md)) trova o crea la
-  riga `Device` del browser/app che fa la richiesta (user agent, versione,
-  `mobile_id` per le app mobile) e la riscrive a ogni chiamata. In
-  amministrazione la gestione è in `DeviceResource`
-  («Dispositivi», contatore in sidebar); l'utente vede i propri dati solo
-  attraverso le sezioni Filament permesse (vedi
-  [manuale-altre-figure.md](./manuale-altre-figure.md)).
-- **Cronologia accessi** — ogni login è registrato in
-  `authentication_logs` (`RecordAuthenticationLogAction`,
-  `AuthenticationLogQueryAction`,
-  [contratto authentication-log-query](../contracts/registro-accessi.md)).
-  L'utente può consultare i propri accessi dove il tema/risorsa lo espone;
-  la consultazione completa è in `AuthenticationLogResource`
-  («Authentication Logs», sidebar, contatore).
-- **Storico aggregato** — `GetLoginHistoryAction`
-  ([contratto](../contracts/registro-accessi.md)) produce la serie
-  bucket-per-giorno/mese usata dal widget dashboard «Accessi utenti».
-
-> **Onestà documentale:** non esiste nel modulo una pagina FO
-> «i miei dispositivi» / «i miei accessi» separata dal pannello. Se il sito
-> ospitante la fornisce, vive nel tema o nell'applicazione ospitante, non qui.
-
-## Social login (SSO)
-
-Con i provider configurati l'utente può entrare con Google, Microsoft o
-GitHub tramite `/{lang}/auth/login/{provider}`. Il callback crea o
-aggancia l'utente (`CreateSocialiteUserAction`,
-`RegisterSocialiteUserAction`) e applica i ruoli di default se previsti.
-L'ammissione per dominio è controllata da `GetDomainAllowListAction` +
-`IsUserAllowedAction` (vedi
-[manuale-super-admin.md](./manuale-super-admin.md)).
-
-## Errori comuni
-
-| Sintomo | Causa probabile |
+| Sintomo | Verifica |
 |---|---|
-| `/{lang}/...` risponde 404 | lingua diversa da `it`/`en`, oppure pagina del tema non attiva in questo deploy |
-| Login social non appare | provider non configurato: vedi [manuale-super-admin.md](./manuale-super-admin.md) |
-| Link reset non apre la pagina | link costruito su `config('app.url')`: se l'URL pubblico non corrisponde, il reset va rifatto dopo la correzione |
+| Registrazione non disponibile | Il servizio può averla disabilitata |
+| Link firmato o reset non valido | Richiedi un nuovo link attraverso il servizio; non modificare l'URL |
+| Richiesta di verifica o conferma | Completa il passaggio usando il tuo account |
+| Login social assente o non disponibile | Provider configurato e autorizzato; contatta chi gestisce il servizio |
+| Accesso negato al pannello | Ruoli e tenant consentiti; non tentare di aggirare il gate |
 
-## Fonti verificabili
+## Fonti e schermate
 
-- `routes/web_tall.php`, `routes/socialite.php`, `routes/auth.php` (blocco commentato).
-- Contratti: `build-password-reset-url-action.md`, `get-current-device-action.md`,
-  `get-login-history-action.md`, `ensure-reset-password-mail-template-action.md`,
-  `authentication-log-query-action.md` in `docs/contracts/`.
-- Widget: `app/Filament/Widgets/Auth/` (`RegisterWidget`, `LoginWidget`,
-  `ForgotPasswordWidget`, `ResetPasswordWidget`, `SocialLoginWidget`).
+- [Entry point web](../../routes/web.php), [Socialite](../../routes/socialite.php), [provider](../../app/Providers/RouteServiceProvider.php).
+- [Pagine Folio di autenticazione](../../resources/views/pages/auth/), [dashboard](../../resources/views/pages/dashboard/index.blade.php), [profilo](../../resources/views/pages/profile/edit.blade.php).
+- [Contratti auth](../contracts/auth.md), [registro accessi](../contracts/registro-accessi.md).
+- [Manifesto delle schermate](./screenshots.json): solo back office. La [pagina di accesso al pannello](./assets/user-admin-login.webp) non è la pagina pubblica descritta qui. Le schermate di accesso, recupero senza token, verifica e profilo sintetico devono ancora essere collaudate secondo la [story 4796](../../../../../docs/progetto/stories/4796-manuali-owner-evidenze-reali.story.md). Il PDF non è stato rigenerato.
 
-## Riferimenti semantici per gli agenti AI (@see)
-
-@see laravel/Modules/User/routes/web_tall.php
-@see laravel/Modules/User/routes/socialite.php
-@see laravel/Modules/User/routes/auth.php
-@see laravel/Modules/User/app/Widgets/Auth/RegisterWidget.php
-@see laravel/Modules/User/app/Widgets/Auth/LoginWidget.php
-@see laravel/Modules/User/app/Widgets/Auth/ForgotPasswordWidget.php
-@see laravel/Modules/User/app/Widgets/Auth/ResetPasswordWidget.php
-@see laravel/Modules/User/app/Widgets/Auth/SocialLoginWidget.php
-@see laravel/Modules/User/app/Actions/IsRegistrationEnabledAction.php
-@see laravel/Modules/User/app/Actions/LogRegistrationAction.php
-@see laravel/Modules/User/app/Actions/BuildPasswordResetUrlAction.php
-@see laravel/Modules/User/app/Actions/CreateSocialiteUserAction.php
-@see laravel/Modules/User/app/Actions/RegisterSocialiteUserAction.php
-@see laravel/Modules/User/app/Actions/GetDomainAllowListAction.php
-@see laravel/Modules/User/app/Actions/IsUserAllowedAction.php
-@see laravel/Modules/User/docs/manuals/screenshots.json
-@see laravel/Modules/User/docs/manuals/manuale-admin.md
-@see laravel/Modules/User/docs/manuals/manuale-super-admin.md
+— ChatGPT Quaeris manuali-owner · verifica statica su `ae4b57b352a788fce5d81c43f457942df2326407`

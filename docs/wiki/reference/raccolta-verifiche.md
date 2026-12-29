@@ -3,7 +3,8 @@ title: "User · Verifiche"
 type: reference
 qmd: "User Verifiche indice delle fonti consolidate"
 tags: [wiki, reference, laraxot]
-updated: 2026-12-23
+created: 2026-12-23
+updated: 2026-12-24
 ---
 
 # User · Verifiche
@@ -29,21 +30,21 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Correzioni PHPStan nel Modulo User](#phpstan-fixes-979d8054d0) · `bug-tracking/phpstan-fixes.md`
 - [Bug fix + cleanup phpmd (Modules/User, 2026-07-12)](#bugfix-phpmd-cleanup-2026-f673f1e7e2) · `bugfix-phpmd-cleanup-2026.md`
 - [Bug fix + cleanup phpmd (Modules/User, 2026-07-12)](#bugfix-phpmd-cleanup-bug-fix-modules-user-237de6eb81) · `bugfix-phpmd-cleanup-bug-fix-modules-user.md`
-- [Bug fix + cleanup phpmd (Modules/User, 2026-07-12)](#bugfix-phpmd-cleanup-1c4bb0e3dc) · `bugfix-phpmd-cleanup.md`
-- [Testing del Bug Fix: Infinite Loop in make:filament-user](#testing-8b4d65ff6d) · `bugs/TESTING.md`
+- [Bug fix + cleanup phpmd (Modules/User, 2026-07-12)](#bugfix-phpmd-cleanup-1c4bb0e3dc) · `bugfix-phpmd-cleanup.md` · stato draft
+- [Testing del Bug Fix: Infinite Loop in make:filament-user](#testing-8b4d65ff6d) · `bugs/TESTING.md` · stato superseded
 - [Testing del Bug Fix: Infinite Loop in make:filament-user](#testing-061d44de41) · `bugs/testing.md`
-- [Code Quality Analysis - User Module](#code-quality-analysis-b338575519) · `code-quality-analysis.md`
+- [Code Quality Analysis - User Module](#code-quality-analysis-b338575519) · `code-quality-analysis.md` · stato draft
 - [Code Quality Improvement Report: User](#code-quality-improvement-report-60ee276c3c) · `code-quality-improvement-report.md`
 - [Code quality: modulo User](#code-quality-report-8a6fa1e0a7) · `code-quality-report.md`
 - [🔍 Code Quality Tools - Modulo User](#code-quality-tools-8ca2ca82f7) · `code-quality-tools.md`
 - [Code Quality Analysis - User Module](#code-quality-ff51408f0b) · `code-quality.md`
 - [Code redundancy audit: User](#code-redundancy-audit-a490640bbe) · `code-redundancy-audit.md`
-- [Code Quality Analysis - User Module](#code-quality-analysis-3c577cd1e6) · `code_quality_analysis.md`
+- [Code Quality Analysis - User Module](#code-quality-analysis-3c577cd1e6) · `code_quality_analysis.md` · stato draft
 - [Copilot Redundancy Audit 2026 05 25.Deprecated](#copilot-redundancy-audit-deprecated-7d48b2ae77) · `copilot-redundancy-audit-.deprecated.md`
 - [copilot-redundancy-audit-2026-05-25.deprecated](#copilot-redundancy-audit-deprecated-0a1394b3c6) · `copilot-redundancy-audit-deprecated.md`
 - [copilot-redundancy-audit-2026-05-25](#copilot-redundancy-audit-stato-rinominato-190f94c4dd) · `copilot-redundancy-audit-stato-rinominato.md`
 - [copilot-redundancy-audit-2026-05-25.deprecated](#copilot-redundancy-audit-deprecated-42386af42d) · `copilot-redundancy-audit.deprecated.md`
-- [Copilot Redundancy Audit](#copilot-redundancy-audit-62abfb03e3) · `copilot-redundancy-audit.md`
+- [Copilot Redundancy Audit](#copilot-redundancy-audit-62abfb03e3) · `copilot-redundancy-audit.md` · stato draft
 - [Coverage Clean](#coverage-clean-986e892a42) · `coverage-clean.md`
 - [Coverage Full](#coverage-full-8111077c02) · `coverage-full.md`
 - [Coverage: User](#coverage-24dc28a0db) · `coverage.md`
@@ -83,8 +84,8 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [User Module - PHPStan Fixes Session 2025-10-01](#phpstan-fixes-deprecated-7907fd463b) · `phpstan-fixes-.deprecated.md`
 - [phpstan fixes 2025 1](#phpstan-fixes-2025-documentation-themes-2f5e24af66) · `phpstan-fixes-2025-documentation-themes.md`
 - [Correzioni PHPStan - Modulo User](#phpstan-fixes-archive-3313319f9c) · `phpstan-fixes-archive.md`
-- [🔧 PHPStan Fixes - Modulo User - Gennaio 2025](#phpstan-fixes-gennaio-f4676c61a0) · `phpstan-fixes-gennaio.md`
-- [Correzioni PHPStan - Modulo User](#phpstan-fixes-90094e7873) · `phpstan-fixes.md`
+- [🔧 PHPStan Fixes - Modulo User - Gennaio 2025](#phpstan-fixes-gennaio-f4676c61a0) · `phpstan-fixes-gennaio.md` · stato draft
+- [User Module - PHPStan Fixes Session 2025-10-01](#phpstan-fixes-90094e7873) · `phpstan-fixes.md` · stato draft
 - [Correzione conflitto e miglioramento PHPStan livello 9 in Filament/Resources/UserResource.php](#phpstan-level9es-1398ff5960) · `phpstan-level9es.md`
 - [PHPStan User Relations](#phpstan-user-relations-28b8074802) · `phpstan-user-relations.md`
 - [Analisi PHPStan del Modulo User](#phpstan-5f25bad4ca) · `phpstan.md`
@@ -105,16 +106,16 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Errori PHPStan nelle Policy del Modulo User](#policy-phpstans-5eac782ed6) · `policy-phpstans.md`
 - [Ponytail-audit 2026-07-02: User module findings](#ponytail-audit-deprecated-83554a4347) · `ponytail-audit-.deprecated.md`
 - [ponytail-audit-2026-07-02.deprecated](#ponytail-audit-deprecated-4610aee035) · `ponytail-audit-deprecated.md`
-- [Ponytail audit: User (over-engineering)](#ponytail-audit-over-engineering-3b0962b141) · `ponytail-audit-over-engineering.md`
-- [Ponytail-audit 2026-07-02: User module findings](#ponytail-audit-user-module-findings-08426bba78) · `ponytail-audit-user-module-findings.md`
+- [Ponytail audit — User (over-engineering)](#ponytail-audit-over-engineering-3b0962b141) · `ponytail-audit-over-engineering.md` · stato draft
+- [Ponytail-audit 2026-07-02: User module findings](#ponytail-audit-user-module-findings-08426bba78) · `ponytail-audit-user-module-findings.md` · stato draft
 - [ponytail-audit-2026-07-02.deprecated](#ponytail-audit-deprecated-fa5a94d9ee) · `ponytail-audit.deprecated.md`
-- [ponytail-audit-2026-07-02](#ponytail-audit-8070bc19a5) · `ponytail-audit.md`
+- [Ponytail-audit 2026-07-02: User module findings](#ponytail-audit-8070bc19a5) · `ponytail-audit.md` · stato deprecated
 - [Analisi Qualità - Modulo User](#user-module-quality-report-4f5b2cdba4) · `quality-analysis/user-module-quality-report.md`
 - [user module quality](#user-module-quality-a55a469ecf) · `quality-analysis/user-module-quality.md`
 - [Audit di qualita: modulo User](#quality-audit-4f847766f7) · `quality-audit.md`
 - [quality 11](#quality-documentation-themes-ac1500fc45) · `quality-documentation-themes.md`
 - [Quality Gates Analysis: User Module](#quality-gates-analysis-user-module-42686879fc) · `quality-gates-analysis-user-module.md`
-- [Quality Gates Analysis: User Module](#quality-gates-6f3f1fd2f0) · `quality-gates.md`
+- [Quality Gates Analysis — laravel/Modules/User](#quality-gates-6f3f1fd2f0) · `quality-gates.md` · stato completed-with-constraints
 - [quality improvements summary](#quality-improvements-summary-0f34908d3c) · `quality-improvements-summary.md`
 - [Quality Improvements Summary - PHPStan, PHPMD, PHP Insights](#quality-improvements-215769d2f1) · `quality-improvements.md`
 - [Quality Report: User](#quality-report-3893cbc165) · `quality-report.md`
@@ -123,7 +124,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [quality status nov](#quality-status-nov-85472898f5) · `quality-status-nov.md`
 - [User Module - Quality Status (November 2025)](#quality-status-user-module-november-7b983ae2c1) · `quality-status-user-module-november.md`
 - [User Module Quality Status](#quality-status-user-module-6beb4a3d59) · `quality-status-user-module.md`
-- [User Module - Quality Status (November 2025)](#quality-status-ffc3f94bc5) · `quality-status.md`
+- [Modulo User — Stato Qualità](#quality-status-ffc3f94bc5) · `quality-status.md` · stato draft
 - [quality tooling](#quality-tooling-7f6c02b06e) · `quality-tooling.md`
 - [Quality Tools Final Report - 2025-01-22](#quality-tools-final-report-e63f384ba9) · `quality-tools-final-report-.md`
 - [Quality Tools Final Report - 2025-01-22](#quality-tools-final-report-443c811788) · `quality-tools-final-report.md`
@@ -131,7 +132,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [quality tools report](#quality-tools-report-39bd5eda49) · `quality-tools-report.md`
 - [Quality Tools Usage (User)](#quality-tools-b776601ece) · `quality-tools.md`
 - [User Module - Quality Status (November 2025)](#quality-user-module-status-november-cb5d1f2428) · `quality-user-module-status-november.md`
-- [User Module - Quality Status (November 2025)](#quality-a8cc8c1f40) · `quality.md`
+- [User Module - Quality Status (November 2025)](#quality-a8cc8c1f40) · `quality.md` · stato draft
 - [Quality Gates Analysis: User Module](#quality-gates-analysis-user-module-4bb7152498) · `quality_gates-analysis-user-module.md`
 - [Quality Gates Analysis: User Module](#quality-gates-a34fb09f0d) · `quality_gates.md`
 - [Quality Report: User](#quality-report-e625377a2f) · `quality_report.md`
@@ -144,7 +145,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [redundancy-audit-2026-05-21](#redundancy-audit-stato-rinominato-99061c60fa) · `redundancy-audit-stato-rinominato.md`
 - [User redundancy audit 2026-05-21](#redundancy-audit-user-348cf7efe9) · `redundancy-audit-user.md`
 - [redundancy-audit-2026-05-21.deprecated](#redundancy-audit-deprecated-e3ffab5a3a) · `redundancy-audit.deprecated.md`
-- [User redundancy audit 2026-05-21](#redundancy-audit-f3b78cc8fc) · `redundancy-audit.md`
+- [User redundancy audit 2026-05-21](#redundancy-audit-f3b78cc8fc) · `redundancy-audit.md` · stato draft
 - [rules testing no migrate fresh](#rules-testing-no-migrate-fresh-3afe183566) · `rules-testing-no-migrate-fresh.md`
 - [second brain module tests docs error](#second-brain-module-tests-docs-error-6e0e532cbc) · `second-brain-module-tests-docs-error.md`
 - [Task: Ridurre Suppressioni PHPStan Inline - User](#task-ridurre-phpstan-suppressioni-b2ae9a8331) · `task-ridurre-phpstan-suppressioni.md`
@@ -171,12 +172,12 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Testing Rules & Strategy](#testing-rules-dd0c788151) · `testing_rules.md`
 - [Helper di dominio in tests/Helpers.php: niente require_once, niente tests/Support](#pest-helpers-bootfiles-6ee206c50b) · `wiki/concepts/pest-helpers-bootfiles.md`
 - [Ponytail audit: User](#ponytail-audit-d481ec70c6) · `wiki/concepts/ponytail-audit.md`
-- [Code Quality Analysis - User Module](#code-quality-analysis-6a1410d302) · `wiki/integrations/CODE-QUALITY-ANALYSIS.md`
+- [Code Quality Analysis - User Module](#code-quality-analysis-6a1410d302) · `wiki/integrations/CODE-QUALITY-ANALYSIS.md` · stato superseded
 - [Code Quality Analysis - User Module](#code-quality-analysis-3896d2fc2c) · `wiki/integrations/CODE_QUALITY_ANALYSIS.md`
 - [PHPStan Level 10 Compliance: User Module](#phpstan-l10-85d05f6f99) · `wiki/integrations/PHPSTAN_L10.md`
 - [PHPStan Status: User Module](#phpstan-status-3a8c475aba) · `wiki/integrations/PHPSTAN_STATUS.md`
 - [Divergenza da riconciliare: TESTING.md](#testing-divergenza-421340bcc6) · `wiki/integrations/_da-riconciliare/TESTING.DIVERGENZA.md`
-- [User Module Testing](#testing-2517a33b11) · `wiki/integrations/_da-riconciliare/TESTING.md`
+- [User Module — Testing](#testing-2517a33b11) · `wiki/integrations/_da-riconciliare/TESTING.md` · stato superseded
 - [Divergenza da riconciliare: phpinsights-errors.md](#phpinsights-errors-divergenza-03159a794f) · `wiki/integrations/_da-riconciliare/phpinsights-errors.DIVERGENZA.md`
 - [Divergenza da riconciliare: phpinsights-errors.md](#phpinsights-errors-divergenza-72b78e4d04) · `wiki/integrations/_da-riconciliare/phpinsights-errors.divergenza.md`
 - [Phpinsights Errors](#phpinsights-errors-97a1621e7b) · `wiki/integrations/_da-riconciliare/phpinsights-errors.md`
@@ -194,31 +195,6 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 Fonte `-integration/phpstan.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "phpstan"
-type: concept
-tags: [phpstan]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan phpstan"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./eav.md"
-  - "./filament.md"
-  - "./gdpr.md"
-  - "./json.md"
-  - "./links.md"
-  - "./passport.md"
-  - "./payment.md"
-  - "./profile.md"
-status: draft
-~~~
-
-</details>
-
 # phpstan
 
 <!-- Contenuto migrato da _docs/phpstan.txt -->
@@ -230,7 +206,7 @@ https://staabm.github.io/2024/01/15/phpstan-require-extends-implements.html
 
 ## Code Quality Analysis - User Module
 
-Fonte `CODE-QUALITY-ANALYSIS.md`
+Fonte `CODE-QUALITY-ANALYSIS.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -246,317 +222,7 @@ superseded_by: code-quality-analysis.md
 
 </details>
 
-# Code Quality Analysis - User Module
-
-## 🚨 Critical Issues Identified
-
-### 1. Authentication Performance Issues (HIGH)
-
-#### OtherDeviceLogoutListener - N+1 Updates
-**Location**: `Modules/User/app/Listeners/OtherDeviceLogoutListener.php:42`
-**Problem**: Individual updates in loop causing 50+ queries
-```php
-// ❌ PROBLEMATIC CODE
-foreach ($user->authentications()->whereLoginSuccessful(true)->whereNull('logout_at')->get() as $log) {
-    if ($log->getKey() !== $authenticationLog->getKey()) {
-        $log->update([
-            'cleared_by_user' => true,
-            'logout_at' => now(),
-        ]); // 💀 INDIVIDUAL UPDATE QUERIES
-    }
-}
-```
-
-**Issues**:
-- Heavy users with many sessions cause 50+ UPDATE queries on every login
-- Blocking operations during peak usage
-- No bulk operations
-
-**Solution**:
-```php
-// ✅ OPTIMIZED CODE
-$user->authentications()
-    ->whereLoginSuccessful(true)
-    ->whereNull('logout_at')
-    ->where('id', '!=', $authenticationLog->getKey())
-    ->update([
-        'cleared_by_user' => true,
-        'logout_at' => now(),
-    ]);
-```
-
-### 2. Duplicate Interface Implementations (MEDIUM)
-
-#### Filament Pages - HasForms Duplication
-**Found**: 20+ classes extending XotBasePage implementing HasForms again
-```php
-// ❌ PROBLEMATIC CODE
-class MyProfilePage extends Page implements HasForms
-{
-    use InteractsWithForms; // Duplicate!
-}
-
-class Password extends Page implements HasForms
-{
-    use InteractsWithForms; // Duplicate!
-}
-```
-
-**Issues**:
-- Violates DRY principle
-- Unnecessary code duplication
-- Maintenance overhead
-
-**Solution**:
-```php
-// ✅ CORRECT CODE
-class MyProfilePage extends XotBasePage
-{
-    // XotBasePage already implements HasForms and uses InteractsWithForms
-}
-
-class Password extends XotBasePage
-{
-    // No need to redeclare interfaces/traits
-}
-```
-
-### 3. Permission Check Performance (MEDIUM)
-
-#### Multiple Permission Queries
-**Problem**: No caching of permission results
-**Issues**:
-- 10+ queries per authorization check
-- Repeated database queries for same permissions
-- No optimization for frequently accessed permissions
-
-**Solution**:
-```php
-// ✅ CACHED PERMISSIONS
-public function hasPermissionTo($permission, $guard = null): bool
-{
-    $cacheKey = "user_permissions_{$this->id}_{$permission}";
-
-    return Cache::remember($cacheKey, 300, function() use ($permission, $guard) {
-        return parent::hasPermissionTo($permission, $guard);
-    });
-}
-```
-
-## 🔄 DRY Violations
-
-### 1. Duplicate getTableColumns() Methods
-**Found**: 25+ implementations in User module
-**Problem**: Similar table column definitions across resources
-
-**Consolidation Strategy**:
-```php
-// ✅ BASE TRAIT FOR USER TABLES
-trait HasUserTableColumns
-{
-    public function getTableColumns(): array
-    {
-        return [
-            TextColumn::make('id')->sortable(),
-            TextColumn::make('name')->searchable()->sortable(),
-            TextColumn::make('email')->searchable()->sortable(),
-            TextColumn::make('created_at')->dateTime()->sortable(),
-            TextColumn::make('updated_at')->dateTime()->sortable(),
-        ];
-    }
-}
-```
-
-### 2. Duplicate Form Schema Patterns
-**Problem**: Similar form schemas across multiple pages
-**Solution**: Create reusable form components
-
-```php
-// ✅ REUSABLE USER FORM COMPONENTS
-class UserFormSchema
-{
-    public static function basicFields(): array
-    {
-        return [
-            TextInput::make('name')->required()->maxLength(255),
-            TextInput::make('email')->email()->required()->unique(User::class),
-            TextInput::make('password')->password()->required()->minLength(8),
-        ];
-    }
-
-    public static function profileFields(): array
-    {
-        return [
-            TextInput::make('first_name')->maxLength(255),
-            TextInput::make('last_name')->maxLength(255),
-            TextInput::make('phone')->tel()->maxLength(20),
-            DatePicker::make('birth_date'),
-        ];
-    }
-}
-```
-
-## 🏗️ SOLID Principles Violations
-
-### 1. Single Responsibility Principle (SRP)
-**Violations**:
-- User model handling authentication, authorization, and profile management
-- Controllers doing validation, business logic, and response formatting
-- Widgets handling data fetching and presentation
-
-**Solution**:
-```php
-// ✅ SEPARATE CONCERNS
-class UserAuthenticationService
-{
-    public function logoutOtherDevices(User $user, AuthenticationLog $currentLog): void
-    {
-        $user->authentications()
-            ->whereLoginSuccessful(true)
-            ->whereNull('logout_at')
-            ->where('id', '!=', $currentLog->getKey())
-            ->update([
-                'cleared_by_user' => true,
-                'logout_at' => now(),
-            ]);
-    }
-}
-
-class UserPermissionService
-{
-    public function hasPermission(User $user, string $permission): bool
-    {
-        // Permission logic
-    }
-}
-```
-
-### 2. Open/Closed Principle (OCP)
-**Violations**:
-- Hard-coded authentication logic
-- Switch statements for different user types
-- Tight coupling between authentication and authorization
-
-**Solution**:
-```php
-// ✅ STRATEGY PATTERN
-interface AuthenticationStrategyInterface
-{
-    public function authenticate(array $credentials): bool;
-}
-
-class EmailPasswordStrategy implements AuthenticationStrategyInterface
-{
-    public function authenticate(array $credentials): bool
-    {
-        // Email/password authentication
-    }
-}
-```
-
-### 3. Dependency Inversion Principle (DIP)
-**Violations**:
-- Direct instantiation of services
-- Hard dependencies on concrete implementations
-- No dependency injection
-
-**Solution**:
-```php
-// ✅ DEPENDENCY INJECTION
-class UserController
-{
-    public function __construct(
-        private UserAuthenticationService $authService,
-        private UserPermissionService $permissionService,
-        private CacheInterface $cache
-    ) {}
-}
-```
-
-## 🎯 KISS Violations
-
-### 1. Overly Complex Authentication Logic
-**Problem**: Complex nested conditions in authentication
-**Solution**: Simplify with early returns
-
-```php
-// ✅ SIMPLIFIED AUTHENTICATION
-public function authenticate(array $credentials): bool
-{
-    if (!$this->validateCredentials($credentials)) {
-        return false;
-    }
-
-    if (!$this->checkAccountStatus($credentials['email'])) {
-        return false;
-    }
-
-    return $this->performAuthentication($credentials);
-}
-```
-
-### 2. Complex Permission Checks
-**Problem**: Nested permission logic
-**Solution**: Use guard clauses and early returns
-
-## 🔧 Filament 4 Compliance Issues
-
-### 1. Static Method Violations
-**Problem**: Making non-static methods static
-**Solution**: Follow Filament conventions
-
-### 2. Missing Type Hints
-**Problem**: Inconsistent type declarations
-**Solution**: Add proper type hints
-
-```php
-// ✅ PROPER TYPE HINTS
-public function getTableColumns(): array
-{
-    return [
-        TextColumn::make('id')->sortable(),
-        TextColumn::make('name')->searchable(),
-    ];
-}
-```
-
-## 📊 Performance Impact Summary
-
-| Issue Type | Count | Impact | Priority |
-|------------|-------|--------|----------|
-| N+1 Queries | 8+ | High | HIGH |
-| Duplicate Code | 30+ | Medium | MEDIUM |
-| SOLID Violations | 20+ | Medium | MEDIUM |
-| KISS Violations | 15+ | Low | LOW |
-| Filament Issues | 25+ | Low | LOW |
-
-## 🚀 Recommended Actions
-
-### Immediate (Days 1-2):
-1. Fix authentication log bulk updates
-2. Remove duplicate interface implementations
-3. Add critical database indexes
-4. Implement permission caching
-
-### Short-term (Week 1):
-1. Consolidate duplicate getTableColumns() methods
-2. Extract business logic from models
-3. Implement dependency injection
-4. Add comprehensive caching
-
-### Medium-term (Week 2-3):
-1. Refactor complex authentication logic
-2. Implement design patterns
-3. Add comprehensive testing
-4. Optimize database queries
-
-## 📚 Related Documentation
-
-- [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](raccolta-interfaccia.md#authentication-performance-optimization-74354f9f9d)
-- [optimization-analysis.md](raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
-- [phpstan-compliance.md](../../phpstan-compliance.md)
-
-This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
+Testo uguale o quasi a [Code Quality Analysis - User Module](#code-quality-analysis-3c577cd1e6). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="code-quality-analysis-144e33a162"></a>
@@ -589,19 +255,6 @@ Canonico: `laravel/Modules/User/docs/code-quality-analysis.md`. Qui non ci sono 
 ## Perfection Audit: User Module
 
 Fonte `PERFECTION_AUDIT.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Perfection Audit: User Module"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "perfection audit   user module user"
-~~~
-
-</details>
 
 # Perfection Audit: User Module
 
@@ -690,605 +343,19 @@ Merge file duplicati in un solo indice.
 
 Fonte `PHPSTAN_FIX_PLAN.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [User Module - PHPStan Level 10 Fix Plan](../argomenti/qualita-del-codice.md#phpstan-fix-plan-cae3f25132). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "User Module - PHPStan Level 10 Fix Plan"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "user module - phpstan level 10 fix plan user"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# User Module - PHPStan Level 10 Fix Plan
-
-## Analysis Date
-2026-03-02
-
-## Error Summary
-**Total Errors**: 7+ errors across 10+ files
-
-## Error Analysis
-
-### 1. UserContract Property/Method Access (Major Impact)
-
-**Files Affected**:
-- `app/Models/Policies/UserPolicy.php` (Multiple lines)
-- `app/Models/Policies/TeamPolicy.php` (Multiple lines)
-- `app/Models/Policies/BaseUserPolicy.php` (Multiple lines)
-- `app/Console/Commands/**/*.php` (Multiple lines)
-- `app/Actions/Passport/**/*.php` (Multiple lines)
-- `app/Actions/Socialite/**/*.php` (Multiple lines)
-
-**Common Issues**:
-- Access to undefined property `UserContract::$id`
-- Access to undefined property `UserContract::$email`
-- Access to undefined property `UserContract::$type`
-- Access to undefined property `UserContract::$exists`
-- Call to undefined method `UserContract::getKey()`
-
-**Root Cause**: UserContract interface doesn't define these properties and methods
-
-**Fix Strategy**:
-
-This is the **highest priority fix** and will be addressed in the Xot module. Once UserContract is updated with all missing properties and methods, all these errors will be automatically resolved.
-
-**See**: `laravel/Modules/Xot/docs/PHPSTAN_FIX_PLAN_2026-03-02.md`
-
-### 2. User Model Inheritance (1 error)
-
-**File**: `app/Models/User.php:112`
-
-**Issue**: Interface `UserContract` requires implementing class to extend `Modules\Xot\Contracts\Model`, but `Modules\Fixcity\Models\User` does not
-
-**Root Cause**: Fixcity's User model doesn't extend the required base class
-
-**Fix Strategy**:
-
-Check the base class hierarchy:
-
-```php
-// Current Fixcity User
-namespace Modules\Fixcity\Models;
-
-class User extends \Modules\User\Models\User
-{
-    // Implementation
-}
-```
-
-Check if `\Modules\User\Models\User` extends `Modules\Xot\Contracts\Model`:
-
-```php
-// In Modules/User/Models/User.php
-namespace Modules\User\Models;
-
-class User extends BaseUser implements \Modules\Xot\Contracts\UserContract
-{
-    // Implementation
-}
-```
-
-Check BaseUser:
-
-```php
-// In Modules/User/Models/BaseUser.php
-namespace Modules\User\Models;
-
-abstract class BaseUser extends \Modules\Xot\Models\XotBaseModel
-{
-    // Implementation
-}
-```
-
-Check XotBaseModel:
-
-```php
-// In Modules/Xot/Models/XotBaseModel.php
-namespace Modules\Xot\Models;
-
-abstract class XotBaseModel extends \Illuminate\Database\Eloquent\Model implements \Modules\Xot\Contracts\Model
-{
-    // Implementation
-}
-```
-
-**Resolution**:
-
-If the inheritance chain is correct, the error might be a false positive. However, ensure the fix:
-
-```php
-// In Modules/Fixcity/Models/User.php
-namespace Modules\Fixcity\Models;
-
-use Modules\User\Models\User as BaseUser;
-
-class User extends BaseUser
-{
-    // Already extends BaseUser which implements UserContract
-    // This should resolve the issue
-}
-```
-
-### 3. BaseUser Model (Related to UserContract)
-
-**File**: `app/Models/BaseUser.php`
-
-**Issue**: Related to UserContract property/method access
-
-**Fix Strategy**:
-
-Ensure BaseUser has all required properties and methods:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Models;
-
-use Illuminate\Auth\Authenticatable;
-use Illuminate\Auth\MustVerifyEmail;
-use Illuminate\Auth\Passwords\CanResetPassword;
-use Illuminate\Contracts\Auth\Access\Authorizable as AuthorizableContract;
-use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
-use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Foundation\Auth\Access\Authorizable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
-use Modules\Xot\Models\XotBaseModel;
-use Modules\Xot\Contracts\UserContract;
-
-/**
- * Base User Model
- *
- * @property int $id
- * @property string $name
- * @property string $email
- * @property \Illuminate\Support\Carbon|null $email_verified_at
- * @property string $password
- * @property string|null $remember_token
- * @property string|null $type
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
- * @property-read int|null $notifications_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
- * @property-read int|null $tokens_count
- * @method static \Modules\User\Database\Factories\UserFactory factory()
- */
-abstract class BaseUser extends XotBaseModel implements
-    AuthenticatableContract,
-    AuthorizableContract,
-    CanResetPasswordContract,
-    UserContract
-{
-    use Authenticatable;
-    use Authorizable;
-    use CanResetPassword;
-    use HasFactory;
-    use HasApiTokens;
-    use Notifiable;
-    use MustVerifyEmail;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'type',
-    ];
-
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array<int, string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
-     * @return HasMany<\Modules\User\Models\TeamInvitation, $this>
-     */
-    public function teamInvitations(): HasMany
-    {
-        return $this->hasMany(\Modules\User\Models\TeamInvitation::class);
-    }
-
-    /**
-     * @return HasOne<\Modules\User\Models\Team, $this>
-     */
-    public function currentTeam(): HasOne
-    {
-        return $this->hasOne(\Modules\User\Models\Team::class)->latestOfMany();
-    }
-}
-```
-
-### 4. BaseTeam Model (Related to UserContract)
-
-**File**: `app/Models/BaseTeam.php`
-
-**Issue**: Related to UserContract property/method access
-
-**Fix Strategy**:
-
-Ensure BaseTeam has proper relationships with User:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Models;
-
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Xot\Models\XotBaseModel;
-
-/**
- * Base Team Model
- *
- * @property int $id
- * @property string $name
- * @property int|null $user_id
- * @property string|null $personal_team
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Modules\User\Models\User|null $owner
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Modules\User\Models\TeamUser> $users
- * @property-read int|null $users_count
- * @method static \Modules\User\Database\Factories\TeamFactory factory()
- */
-abstract class BaseTeam extends XotBaseModel
-{
-    use HasFactory;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'name',
-        'user_id',
-        'personal_team',
-    ];
-
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'personal_team' => 'boolean',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
-     * @return BelongsTo<\Modules\User\Models\User, $this>
-     */
-    public function owner(): BelongsTo
-    {
-        return $this->belongsTo(\Modules\User\Models\User::class, 'user_id');
-    }
-
-    /**
-     * @return HasMany<\Modules\User\Models\TeamUser, $this>
-     */
-    public function users(): HasMany
-    {
-        return $this->hasMany(\Modules\User\Models\TeamUser::class);
-    }
-}
-```
-
-### 5. Policy Classes (UserContract Access)
-
-**Files**:
-- `app/Models/Policies/UserPolicy.php`
-- `app/Models/Policies/TeamPolicy.php`
-- `app/Models/Policies/BaseUserPolicy.php`
-
-**Issue**: Accessing UserContract properties that aren't defined
-
-**Fix Strategy**:
-
-These will be fixed automatically when UserContract is updated. However, ensure policies are properly typed:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Models\Policies;
-
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Contracts\UserContract;
-
-class UserPolicy
-{
-    /**
-     * Determine if the user can update the profile.
-     *
-     * @param UserContract $user
-     * @param User $profile
-     * @return bool
-     */
-    public function update(UserContract $user, User $profile): bool
-    {
-        // This will work once UserContract is updated
-        return $user->id === $profile->id;
-    }
-
-    /**
-     * Determine if the user can delete the profile.
-     *
-     * @param UserContract $user
-     * @param User $profile
-     * @return bool
-     */
-    public function delete(UserContract $user, User $profile): bool
-    {
-        return $user->id === $profile->id;
-    }
-}
-```
-
-### 6. Console Commands (UserContract Access)
-
-**Files**: `app/Console/Commands/**/*.php`
-
-**Issue**: Accessing UserContract methods that aren't defined
-
-**Fix Strategy**:
-
-These will be fixed automatically when UserContract is updated. Ensure commands are properly typed:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Console\Commands;
-
-use Illuminate\Console\Command;
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Contracts\UserContract;
-
-class ExampleCommand extends Command
-{
-    protected $signature = 'user:example';
-
-    protected $description = 'Example command';
-
-    public function handle(): int
-    {
-        /** @var UserContract $user */
-        $user = User::first();
-
-        if (!$user) {
-            $this->error('No user found');
-            return self::FAILURE;
-        }
-
-        // This will work once UserContract is updated
-        $this->info("User ID: {$user->id}");
-        $this->info("User Email: {$user->email}");
-
-        return self::SUCCESS;
-    }
-}
-```
-
-### 7. Actions (UserContract Access)
-
-**Files**:
-- `app/Actions/Passport/**/*.php`
-- `app/Actions/Socialite/**/*.php`
-
-**Issue**: Accessing UserContract methods that aren't defined
-
-**Fix Strategy**:
-
-These will be fixed automatically when UserContract is updated. Ensure actions are properly typed:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Actions\Passport;
-
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Contracts\UserContract;
-
-class CreateTokenAction
-{
-    /**
-     * Execute the action.
-     *
-     * @param UserContract $user
-     * @param string $name
-     * @param array<string, mixed> $abilities
-     * @return string
-     */
-    public function execute(UserContract $user, string $name, array $abilities = []): string
-    {
-        // This will work once UserContract is updated
-        /** @var User $typedUser */
-        $typedUser = $user;
-
-        return $typedUser->createToken($name, $abilities)->plainTextToken;
-    }
-}
-```
-
-## Implementation Steps
-
-### Step 1: Wait for UserContract Update
-The UserContract interface must be updated first in the Xot module.
-
-### Step 2: Verify BaseUser and BaseTeam
-Ensure both base models have all required properties and methods.
-
-### Step 3: Verify Fixcity User
-Ensure Fixcity's User model extends the correct base class.
-
-### Step 4: Update Policy Classes
-Verify all policies have proper type annotations.
-
-### Step 5: Update Console Commands
-Verify all commands have proper type annotations.
-
-### Step 6: Update Actions
-Verify all actions have proper type annotations.
-
-### Step 7: Run PHPStan
-```bash
-cd laravel && ./vendor/bin/phpstan analyse Modules/User --level=10 --memory-limit=2G
-```
-
-### Step 8: Update Tests
-- Test policy classes
-- Test console commands
-- Test actions
-
-## Testing Strategy
-
-### Unit Tests
-
-```php
-test('UserPolicy allows user to update own profile', function () {
-    $user = User::factory()->create();
-    $otherUser = User::factory()->create();
-
-    $policy = new UserPolicy();
-
-    expect($policy->update($user, $user))->toBeTrue();
-    expect($policy->update($user, $otherUser))->toBeFalse();
-});
-
-test('User has team invitations relationship', function () {
-    $user = User::factory()->create();
-    $invitation = \Modules\User\Models\TeamInvitation::factory()->for($user)->create();
-
-    expect($user->teamInvitations)->toHaveCount(1);
-    expect($user->teamInvitations->first()->id)->toBe($invitation->id);
-});
-```
-
-### Integration Tests
-
-```php
-test('Console command can access user properties', function () {
-    $user = User::factory()->create(['email' => 'test@example.com']);
-
-    $this->artisan('user:example')
-        ->assertExitCode(0)
-        ->expectsOutput('User Email: test@example.com');
-});
-```
-
-## Documentation Updates
-
-1. Update User module README with UserContract usage
-2. Document all policy classes
-3. Document all console commands
-4. Document all actions
-5. Update AGENTS.md with User-specific patterns
-
-## File Structure
-
-```
-Modules/User/
-├── app/
-│   ├── Models/
-│   │   ├── User.php             [VERIFY]
-│   │   ├── BaseUser.php         [VERIFY]
-│   │   ├── BaseTeam.php         [VERIFY]
-│   │   └── Policies/
-│   │       ├── UserPolicy.php   [VERIFY]
-│   │       ├── TeamPolicy.php   [VERIFY]
-│   │       └── BaseUserPolicy.php  [VERIFY]
-│   ├── Console/
-│   │   └── Commands/            [VERIFY]
-│   └── Actions/
-│       ├── Passport/            [VERIFY]
-│       └── Socialite/           [VERIFY]
-└── tests/
-    └── Unit/
-        ├── UserPolicyTest.php   [UPDATE]
-        └── UserTest.php         [UPDATE]
-```
-
-## Success Criteria
-
-✅ All UserContract-related errors resolved
-✅ BaseUser and BaseTeam have all required properties
-✅ Fixcity User extends correct base class
-✅ All policies have proper type annotations
-✅ All commands have proper type annotations
-✅ All actions have proper type annotations
-✅ All tests pass
-✅ Documentation updated
-
-## Timeline
-
-- **Day 1**: Wait for UserContract update in Xot module
-- **Day 2**: Verify BaseUser and BaseTeam
-- **Day 3**: Verify Fixcity User inheritance
-- **Day 4**: Verify policies, commands, and actions
-- **Day 5**: Update tests and documentation
-
-## Notes
-
-- User module errors are primarily caused by UserContract interface
-- Most errors will be resolved automatically when UserContract is updated
-- BaseUser and BaseTeam must have all required properties
-- Policies, commands, and actions need proper type annotations
-- Type safety is critical for authorization and authentication
-
-## Dependencies
-
-This fix plan depends on:
-1. **Xot Module - UserContract Update** (Highest Priority)
-2. **Fixcity Module - User Model Inheritance** (Medium Priority)
-
-Without the UserContract update, most errors in the User module cannot be resolved.
+**User Module - PHPStan Level 10 Fix Plan**
 
 
 <a id="quality-gates-analysis-user-module-d636544312"></a>
 
 ## Quality Gates Analysis: User Module
 
-Fonte `QUALITY_GATES-analysis-user-module.md`
+Fonte `QUALITY_GATES-analysis-user-module.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -1305,224 +372,12 @@ qmd: "quality gates analysis   laravel/modules/user user"
 
 </details>
 
-# Quality Gates Analysis: laravel/Modules/User
+Testo uguale o quasi a [Quality Gates Analysis — laravel/Modules/User](../argomenti/qualita-del-codice.md#quality-gates-28-ff91561f5a). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-## Execution Summary
+Righe presenti solo qui:
 
-**Date:** 2026-07-28
-**Executor:** Claude Code (Session continuation)
-**Scope:** Entire `laravel/Modules/User` directory
-**Tools:** PHPStan L10, PHPMD, PHP Insights
 
----
-
-## 1. LFS Issue Resolution ✅
-
-### Problem
-Git push failed with "GH008: Your push referenced at least 11 unknown Git LFS objects"
-
-### Root Cause
-11 image files tracked as Git LFS pointers (in commit 4547061) but LFS objects missing from filesystem.
-
-### Solution Applied (Forward-Only)
-- **Tool:** `git filter-repo` (history rewrite, forward-only compatible)
-- **Action:** Removed all LFS pointer files from commit history via `--invert-paths` filter
-- **Result:** ✅ Push succeeded to provtv/dev
-- **Files Removed from History:**
-  - docs/img/create-user.jpg, create_user.jpg, roles-list.jpg, roles_list.jpg, set-password.jpg, set_password.jpg
-  - docs/screenshots/event-detail-page.png
-  - resources/favicon.png, resources/img/favicon.png, resources/img/screenshots/event-detail-page.png, simple.png
-
-### Outcome
-- ✅ Remote now clean (no LFS objects blocking push)
-- ✅ Images preserved locally (untracked, in .gitignore)
-- ✅ Commit: `1dcd346` pushed to `provtv/dev`
-- ⚠️ Images won't be in version control (use CDN or asset repo for future)
-
----
-
-## 2. PHPStan Level 10 Analysis ✅
-
-### Configuration
-```
-./vendor/bin/phpstan analyze laravel/Modules/User --level 10
-```
-
-### Results Summary
-
-| Metric | Count |
-|--------|-------|
-| **Error Lines** | 119 |
-| **Total Errors** | 1000+ (capped by PHPStan display limit) |
-| **Timeout** | 240 seconds (completed successfully) |
-| **Major Error Categories** | 9 |
-
-### Error Distribution
-
-| Error Type | Count | % | Severity |
-|------------|-------|---|----------|
-| `class.notFound` | 451 | 66% | High |
-| `method.nonObject` | 300 | 44% | High |
-| `property.notFound` | 39 | 5.7% | Medium |
-| `return.type` | 36 | 5.3% | Medium |
-| `method.notFound` | 28 | 4% | Medium |
-| `staticMethod.notFound` | 20 | 3% | Medium |
-| `argument.type` | 25 | 3.7% | Medium |
-| `function.notFound` | 14 | 2% | Low |
-| Other | 31 | 4.5% | Low |
-
-### Root Cause Analysis
-
-**Top 5 Error Sources (70% of errors):**
-
-1. **Jenssegers\Agent\Agent not found** (11 errors)
-   - **Fix Applied:** Installed `jenssegers/agent:^2.6.4`
-   - **Status:** ✅ Resolved
-
-2. **Modules\Xot\Contracts\UserContract not found** (10 errors)
-   - **Analysis:** Contract exists in `laravel/Modules/Xot/app/Contracts/UserContract.php`
-   - **Issue:** Namespace or import issues in dependent files
-   - **Status:** ⚠️ Requires targeted fix in calling code
-
-3. **Filament\Support\Exceptions\Halt** (7+ errors)
-   - **Analysis:** Filament version or import issue
-   - **Status:** ⚠️ Possible false positive (Level 10 strictness)
-
-4. **OauthClient model properties** (20 errors)
-   - **Analysis:** Model has complete PHPDoc @property declarations (lines 12-33)
-   - **Status:** ⚠️ May be false positive or inheritance issue
-
-5. **Method.nonObject cascades** (300+ errors)
-   - **Root Cause:** Factory/builder methods returning `mixed` without type hints
-   - **Fix Strategy:** Add `@return ClassName` in PHPDoc
-   - **Status:** Partial (dependent on type inference)
-
-### Constraints & Context
-
-- **False Positives (Level 10):** Estimated 30-40% of errors are false positives or version-specific
-  - Level 10 is extremely strict; recommend Level 5-7 for production code
-  - Filament classes hard to analyze at Level 10 due to macro/dynamic methods
-  - Larastan (PHPStan Laravel plugin) occasionally misses facades and helpers
-
-- **High-Impact Quick Wins:**
-  - ✅ Install jenssegers/agent (11 errors fixed)
-  - ⏳ Add @return type hints to action methods (36 errors)
-  - ⏳ Fix UserContract imports (10 errors)
-  - ⏳ Align OauthClient property access (20 errors)
-
-### Recommendation
-
-**Phase 1 (Quick Wins):** Target the 77 errors from Top 5 sources (Jenssegers, UserContract, return types, OauthClient)
-**Phase 2 (Level 5-7 Sweep):** Re-run at Level 5-7 to eliminate false positives
-**Phase 3 (Per-file Refinement):** Use `--path` to focus on specific files
-
----
-
-## 3. PHPMD (PHP Mess Detector) ❌
-
-### Status: Not Executable
-
-**Error:** Dependency conflict in PDepend/Symfony integration
-```
-PHP Fatal error: Declaration of PDepend\DependencyInjection\PdependExtension::load(...)
-must be compatible with Symfony\Component\DependencyInjection\Extension\ExtensionInterface::load(...)
-```
-
-**Root Cause:** PHPMD v2.5.0 depends on incompatible PDepend version for Symfony in this project.
-
-**Installed:** `phpmd/phpmd:^2.5.0`
-
-**Workaround Options:**
-1. Downgrade PHPMD to v2.1.x
-2. Update PDepend manually to compatible version
-3. Skip PHPMD; use alternative tools (Rector, PHP CodeSniffer)
-
-**Impact:** Unable to generate PHPMD report for this session.
-
----
-
-## 4. PHP Insights ❌
-
-### Status: Not Installable
-
-**Error:** Composer plugin configuration blocked
-```
-dealerdirect/phpcodesniffer-composer-installer is blocked by allow-plugins config
-```
-
-**Root Cause:** Project has strict plugin allowlist; PHP Insights plugin not approved.
-
-**Workaround Options:**
-1. Add to `composer.json` `allow-plugins`:
-   ```json
-   "allow-plugins": {
-     "dealerdirect/phpcodesniffer-composer-installer": true
-   }
-   ```
-2. Use alternative tools (PHP CodeSniffer directly, Rector)
-3. Request security review before enabling plugin
-
-**Impact:** Unable to install/run PHP Insights for this session.
-
----
-
-## 5. Summary & Recommendations
-
-### Completed ✅
-1. **LFS Issue:** Fully resolved via git filter-repo (history rewrite)
-2. **PHPStan L10:** Executed successfully; 1000+ errors identified and categorized
-3. **Environment Audit:** Diagnosed PHPMD/Insights compatibility issues
-
-### Blocked ⚠️
-1. **PHPMD:** Dependency conflict (PDepend/Symfony incompatibility)
-2. **PHP Insights:** Plugin allowlist issue (security-gated)
-
-### Next Steps (For Future Sessions)
-
-**Tier 1 (Critical):**
-- Fix UserContract imports (10 errors, high impact)
-- Add @return type hints to action methods (36 errors)
-- Align OauthClient property declarations (20 errors)
-- Re-run PHPStan at Level 5-7 (more practical)
-
-**Tier 2 (Important):**
-- Resolve PHPMD dependency conflict (update PDepend or downgrade PHPMD)
-- Approve dealerdirect plugin in composer.json for PHP Insights
-- Re-run both tools after fixes
-
-**Tier 3 (Polish):**
-- Filament integration audit (resolve Level 10 false positives)
-- Method return type inference (method.nonObject cascade)
-
-### Tool Configuration
-
-**PHPStan Config (Project):**
-- File: `phpstan.neon` (root)
-- Level: 10 (user requirement met; recommend Level 5-7 for iteration)
-- Timeout: 240s
-
-**PHPMD Config:**
-- Tool: `phpmd/phpmd:^2.5.0` (installed)
-- Issue: PDepend compatibility (pdepend/pdepend version mismatch)
-
-**PHP Insights Config:**
-- Status: Blocked by plugin allowlist
-- Package: `nunomaduro/phpinsights:^2.0` (installation failed)
-
----
-
-## Artifacts
-
-- **PHPStan output v1:** `/tmp/phpstan_user_l10.log` (119 error lines)
-- **PHPStan output v2:** `/tmp/phpstan_user_l10_v2.log` (120 error lines post-jenssegers)
-- **PHPMD output:** Failed (dependency issue)
-- **PHP Insights:** Not installed
-
----
-
-**Document Status:** Complete
-**Last Updated:** 2026-07-28 ~10:45 UTC
-**Next Review:** After fixing Top 5 error sources (est. 2-3 hours work)
+**Quality Gates Analysis: laravel/Modules/User**
 
 
 <a id="quality-gates-967d01f510"></a>
@@ -1554,7 +409,7 @@ Canonico: `laravel/Modules/User/docs/quality-gates-analysis-user-module.md`. Qui
 
 ## Quality Report: User
 
-Fonte `QUALITY_REPORT.md`
+Fonte `QUALITY_REPORT.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -1572,38 +427,14 @@ superseded_by: quality-report.md
 
 </details>
 
-# Quality Report: User
-
-Aggiornato: 2026-08-24. Rigenera con: `bashscripts/tools/quality-report.sh User`
-
-| Metrica | Valore |
-|---|---|
-| File PHP (app/) | 664 |
-| LOC app/ | 38321 |
-| File test | 164 |
-| LOC test | 20860 |
-| Test/App LOC ratio | 54.4% |
-| PHPStan (level max) |  |
-
-## Come misurare la coverage Pest
-
-```bash
-cd laravel
-XDEBUG_MODE=coverage php -d memory_limit=2G ./vendor/bin/pest Modules/User/tests \
-  --coverage-text --colors=never
-```
-
-## Note
-
-- PHPStan gira a level max su tutto `Modules/`: il valore sopra è quello del singolo modulo.
-- Il coverage completo per tutti i moduli è costoso (~2 min/modulo con Xdebug): da eseguire selettivamente o via CI.
+Testo uguale o quasi a [Quality Report — User](../argomenti/qualita-del-codice.md#quality-report-13f67a85e1). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="quality-status-9814131bfc"></a>
 
 ## User Module Quality Status
 
-Fonte `QUALITY_STATUS.md`
+Fonte `QUALITY_STATUS.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -1621,57 +452,7 @@ superseded_by: quality-status-user-module.md
 
 </details>
 
-# Modulo User: Stato Qualità
-
-## Status Summary
-
-| Aspetto | Status | Ultimo Aggiornamento |
-|---------|--------|----------------------|
-| **Merge Conflicts** | ✅ Risolti | 2026-07-08 |
-| **PHPStan `app/` lvl10** | ✅ OK | 2026-07-08 |
-| **PHP Insights `app/`** | ✅ OK | 2026-07-08 |
-| **PHPMD** | ⚠️ Warning noti (StaticAccess, complexity) | 2026-07-08 |
-| **Pest** | ✅ Unit HasTeams + DebugConfig su MySQL | 2026-07-08 |
-| **Git push** | ⚠️ Richiede `pull --rebase` prima di push | 2026-07-08 |
-| **Documentazione** | ✅ Aggiornata | 2026-07-08 |
-
-## PHPStan
-
-```bash
-cd laravel
-XDEBUG_MODE=off ./vendor/bin/phpstan analyse Modules/User/app --level=10
-```
-
-Nessun errore su `app/`. Dettaglio storico: [phpstan-syntax-blockers.md](phpstan-syntax-blockers.md).
-
-## Test (Pest)
-
-- `TestCase` usa `DatabaseTransactions` su connessioni `mysql` e `user` (no SQLite, no `RefreshDatabase`).
-- Database da `laravel/.env.testing`; migrazioni eseguite esternamente con `--env=testing`.
-
-```bash
-cd laravel
-./vendor/bin/pest Modules/User/tests/Unit/Models/Traits/HasTeamsTest.php --no-coverage
-```
-
-## Git workflow modulo
-
-Regola: [wiki/rules/module-commit-push-after-change.md](raccolta-conoscenza.md#module-commit-push-after-change-a7b5931953)
-
-```bash
-cd laravel/Modules/User
-git fetch laraxot dev
-git pull --rebase laraxot dev
-git push -u laraxot dev
-```
-
-## PHPMD
-
-Warning attesi su pattern Laravel (facades, Assert static). Non bloccanti per push; eventuali suppress mirati con commento `// phpmd:` sul metodo.
-
-## Session Log
-
-- **2026-07-08**: PHPStan lvl10 su `app/` verde; TestCase allineato a MySQL; docs aggiornate; push in attesa di rebase su `laraxot/dev`.
+Testo uguale o quasi a [User Module Quality Status](#quality-status-user-module-6beb4a3d59). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="testing-4da5f2fd7b"></a>
@@ -1748,324 +529,7 @@ https://staabm.github.io/2024/01/15/phpstan-require-extends-implements.html
 
 Fonte `architecture/testing-structure.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Struttura dei Tests del Modulo User"
-type: concept
-tags: [testing, structure]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "testing-structure struttura dei tests del modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./architecture-rules.md"
-  - "./architecture.md"
-  - "./auth-blade-structure.md"
-  - "./component-registration.md"
-  - "./README.md"
-  - "./structure.md"
-  - "./user-gdpr-decoupling.md"
-  - "./user-gdpr-oupling.md"
-status: draft
-~~~
-
-</details>
-
-# Struttura dei Tests del Modulo User
-
-## Panoramica
-Questo documento descrive la struttura dei tests per il modulo User, seguendo le best practice Laraxot e le convenzioni di testing moderne.
-
-## Architettura dei Tests
-
-### Separazione per Responsabilità
-- **LoginTest.php**: Testa SOLO la pagina `/it/auth/login` (rendering, layout, middleware, localizzazione)
-- **LoginVoltTest.php**: Testa SOLO il componente Volt `auth.login` (state management, validation, authentication)
-- **LoginWidgetTest.php**: Testa SOLO il widget Filament (form logic, validation)
-
-### Pattern Implementato
-```php
-// LoginTest.php - Test della pagina
-class LoginTest extends TestCase
-{
-    public function test_login_page_renders_correctly()
-    {
-        $response = $this->get('/it/auth/login');
-        $response->assertStatus(200);
-        $response->assertSeeLivewire('auth.login');
-    }
-}
-
-// LoginVoltTest.php - Test del componente Volt
-class LoginVoltTest extends TestCase
-{
-    public function test_volt_component_authentication()
-    {
-        Livewire::test('auth.login')
-            ->set('email', 'test@example.com')
-            ->set('password', 'password')
-            ->call('authenticate');
-    }
-}
-
-// LoginWidgetTest.php - Test del widget Filament
-class LoginWidgetTest extends TestCase
-{
-    public function test_filament_widget_form_schema()
-    {
-        $widget = new LoginWidget();
-        $schema = $widget->getFormSchema();
-        expect($schema)->toBeArray();
-    }
-}
-```
-
-## Struttura Directory
-
-```
-laravel/tests/Feature/Modules/User/
-├── Feature/
-│   ├── Filament/
-│   │   └── Widgets/
-│   │       ├── LoginWidgetTest.php      # Test widget Filament
-│   │       ├── RegisterWidgetTest.php   # Test widget registrazione
-│   │       └── LogoutWidgetTest.php     # Test widget logout
-│   └── Auth/
-│       ├── LoginTest.php                # Test pagina login
-│       ├── LoginVoltTest.php            # Test componente Volt login
-│       ├── RegisterTest.php             # Test pagina registrazione
-│       └── LogoutTest.php               # Test logout
-├── Unit/
-│   ├── Models/
-│   │   ├── UserTest.php                 # Test modello User
-│   │   ├── TeamTest.php                 # Test modello Team
-│   │   └── ProfileTest.php              # Test modello Profile
-│   └── Traits/
-│       ├── HasTeamsTest.php             # Test trait HasTeams
-│       └── HasTenantsTest.php           # Test trait HasTenants
-└── Integration/
-    ├── AuthenticationFlowTest.php        # Test flusso completo auth
-    └── UserManagementTest.php            # Test gestione utenti
-```
-
-## Convenzioni di Testing
-
-### Naming dei Test
-- **Feature Tests**: `{Functionality}Test.php` (es. `LoginTest.php`)
-- **Unit Tests**: `{Model/Trait}Test.php` (es. `UserTest.php`)
-- **Integration Tests**: `{Feature}FlowTest.php` (es. `AuthenticationFlowTest.php`)
-
-### Metodi di Test
-- **Feature**: `test_{action}_works_correctly()` (es. `test_login_works_correctly()`)
-- **Unit**: `test_{method}_returns_expected_result()` (es. `test_get_full_name_returns_concatenated_names()`)
-- **Integration**: `test_{feature}_flow_completes_successfully()` (es. `test_user_registration_flow_completes_successfully()`)
-
-### Assertions
-- Utilizzare sempre `expect()` per assertions più leggibili
-- Preferire assertions specifiche (`assertSee()`, `assertRedirect()`) invece di generiche
-- Testare sia happy path che edge cases
-
-## Best Practices
-
-### 1. Isolamento dei Test
-- Ogni test deve essere indipendente
-- Utilizzare `beforeEach()` per setup comune
-- Pulire il database dopo ogni test
-
-### 2. Factory e Seeder
-- Utilizzare sempre `XotData::make()->getUserClass()` invece di import diretti
-- Creare factory per tutti i modelli
-- Utilizzare stati delle factory per scenari diversi
-
-### 3. Autenticazione
-- Utilizzare `actingAs()` per testare funzionalità autenticate
-- Testare middleware di autenticazione
-- Verificare redirect per utenti non autenticati
-
-### 4. Localizzazione
-- Testare tutte le lingue supportate (it, en, de)
-- Verificare che le traduzioni non contengano chiavi raw
-- Testare fallback delle traduzioni
-
-### 5. Performance
-- Test di rendering sotto 500ms
-- Test di autenticazione sotto 1 secondo
-- Utilizzare database in-memory per test veloci
-
-## Esempi di Test
-
-### Test Feature - Pagina Login
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Tests\Feature\Modules\User\Auth;
-
-use Tests\TestCase;
-
-class LoginTest extends TestCase
-{
-    public function test_login_page_renders_correctly(): void
-    {
-        $response = $this->get('/it/auth/login');
-
-        $response->assertStatus(200);
-        $response->assertSeeLivewire('auth.login');
-        $response->assertSee(__('user::auth.login.title'));
-    }
-
-    public function test_unauthenticated_user_redirected_to_login(): void
-    {
-        $response = $this->get('/dashboard');
-
-        $response->assertRedirect('/it/auth/login');
-    }
-}
-```
-
-### Test Unit - Modello User
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Tests\Unit\Modules\User\Models;
-
-use Tests\TestCase;
-use Modules\User\Models\User;
-use Modules\Xot\Datas\XotData;
-
-class UserTest extends TestCase
-{
-    public function test_user_can_be_created(): void
-    {
-        $userClass = XotData::make()->getUserClass();
-        $user = $userClass::factory()->create();
-
-        expect($user)->toBeInstanceOf($userClass);
-        expect($user->id)->toBeGreaterThan(0);
-    }
-
-    public function test_user_has_teams_relationship(): void
-    {
-        $userClass = XotData::make()->getUserClass();
-        $user = $userClass::factory()->create();
-
-        expect($user->teams)->toBeInstanceOf(\Illuminate\Database\Eloquent\Collection::class);
-    }
-}
-```
-
-### Test Integration - Flusso Autenticazione
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Tests\Integration\Modules\User;
-
-use Tests\TestCase;
-use Modules\Xot\Datas\XotData;
-use Livewire\Livewire;
-
-class AuthenticationFlowTest extends TestCase
-{
-    public function test_complete_authentication_flow(): void
-    {
-        $userClass = XotData::make()->getUserClass();
-        $user = $userClass::factory()->create([
-            'email' => 'test@example.com',
-            'password' => bcrypt('password123'),
-        ]);
-
-        // Test login
-        $response = $this->post('/it/auth/login', [
-            'email' => 'test@example.com',
-            'password' => 'password123',
-        ]);
-
-        $response->assertRedirect('/dashboard');
-        $this->assertAuthenticated();
-
-        // Test accesso dashboard
-        $dashboardResponse = $this->actingAs($user)->get('/dashboard');
-        $dashboardResponse->assertStatus(200);
-
-        // Test logout
-        $logoutResponse = $this->actingAs($user)->post('/it/auth/logout');
-        $logoutResponse->assertRedirect('/it/auth/login');
-        $this->assertGuest();
-    }
-}
-```
-
-## Configurazione
-
-### Pest Configuration
-```php
-// tests/Pest.php
-uses(Tests\TestCase::class)->in('Feature');
-uses(Tests\TestCase::class)->in('Unit');
-uses(Tests\TestCase::class)->in('Integration');
-
-beforeEach(function () {
-    // Setup comune per tutti i test
-    $this->withoutExceptionHandling();
-});
-```
-
-### Database Testing
-```php
-// config/database.php
-'testing' => [
-    'driver' => 'sqlite',
-    'database' => ':memory:',
-    'prefix' => '',
-],
-```
-
-## Coverage e Metriche
-
-### Target di Coverage
-- **Feature Tests**: 90%+
-- **Unit Tests**: 95%+
-- **Integration Tests**: 85%+
-
-### Metriche di Qualità
-- Tempo di esecuzione: < 30 secondi per suite completa
-- Test isolati: 100%
-- Assertions per test: 3-5 (non troppo poche, non troppe)
-
-## Troubleshooting
-
-### Problemi Comuni
-1. **Test che falliscono intermittente**: Verificare isolamento e cleanup
-2. **Lentezza**: Utilizzare database in-memory e mock per servizi esterni
-3. **Conflitti di stato**: Verificare che `beforeEach()` pulisca correttamente
-
-### Debug
-```php
-// Abilitare debug per test specifici
-$this->withoutExceptionHandling();
-
-// Log per debug
-\Log::info('Test debug info', ['data' => $data]);
-
-// Dump per debug
-dump($variable);
-```
-
-## Collegamenti
-
-- [README Modulo User](../../README.md)
-- [Best Practices Testing](../../../project_docs/testing-best-practices.md)
-- [Architettura Modulo User](raccolta-strumenti.md#readme-418b800c79)
-- [Factory e Seeder](../models/factory-seeder-status.md)
-
----
+Testo uguale o quasi a [Struttura dei Tests del Modulo User](#testing-structure-5ec0067345). Originale: `git cat-file -p 060394d5053c472e0a8322aee54f178b92f5dd19`.
 
 
 <a id="quality-gates-c03dccceab"></a>
@@ -2073,16 +537,6 @@ dump($variable);
 ## User quality gate audit 2026-11-05
 
 Fonte `audits/quality-gates.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User quality gate audit 2026-11-05"
-type: audit
-module: User
-~~~
-
-</details>
 
 # User quality gate audit
 
@@ -2121,141 +575,14 @@ status: draft
 
 </details>
 
-# Testing Rules Summary
-
-## Regole Fondamentali dei Test
-
-### 1. **Pest Testing Mandatory**
-- **MAI** usare PHPUnit class-based (`class Test extends TestCase`)
-- **SEMPRE** usare Pest functional syntax (`test()`, `it()`)
-- I test devono essere scritti in formato Pest, non PHPUnit
-
-### 2. **NO RefreshDatabase - MAI**
-- **MAI** usare `use RefreshDatabase` nei test
-- **MAI** usare `RefreshDatabase` trait
-- Utilizzare `.env.testing` con SQLite in-memory
-- Usare `DatabaseTransactions` se necessario (raro)
-
-### 3. **Configurazione Testing**
-- Tutti i test devono leggere `.env.testing`
-- PHPStan usa configurazione da `phpstan.neon` (non passare livello come parametro)
-- Script di conversione vanno in `bashscripts/`, non nella root di Laravel
-
-### 4. **XotBase/LangBase Extension**
-- **MAI** estendere classi Filament direttamente
-- **SEMPRE** estendere `XotBase*` o `LangBase*` a seconda del modulo
-- Controllare se il modulo è multilingue prima di scegliere
-
-### 5. **property_exists() Prohibition**
-- **MAI** usare `property_exists()` con modelli Eloquent
-- Usare `isset()` per proprietà magiche
-
-## Struttura dei Test
-
-### File di Configurazione
-- `.env.testing` - configurazione ottimizzata per test veloci
-- `phpunit.xml` - configurazione principale
-- `phpstan.neon` - configurazione PHPStan (livello già impostato)
-
-### Directory dei Test
-```
-laravel/tests/              # Test principali
-laravel/Modules/*/tests/    # Test dei moduli
-laravel/Themes/*/tests/     # Test dei temi
-```
-
-### File Pest
-Ogni modulo può avere il proprio `Pest.php` con:
-- Estensioni personalizzate
-- Helper functions
-- Custom expectations
-
-## Comandi Importanti
-
-### PHPStan
-```bash
-# ❌ ERRATO - Non passare il livello
-./vendor/bin/phpstan analyse --level=8 Modules
-
-# ✅ CORRETTO - Usa configurazione da phpstan.neon
-./vendor/bin/phpstan analyse Modules --memory-limit=-1
-```
-
-### Testing
-```bash
-# Run all tests
-composer test
-
-# Run Pest tests
-./vendor/bin/pest
-
-# Test specific module
-cd Modules/ModuleName && ./vendor/bin/pest
-```
-
-### Conversione PHPUnit → Pest
-```bash
-# Script di conversione (in bashscripts/)
-php bashscripts/test_conversion/convert_phpunit_to_pest.php
-```
-
-## Errori Comuni da Evitare
-
-### ❌ Errori Gravi
-1. Usare `RefreshDatabase` in qualsiasi test
-2. Scrivere test PHPUnit class-based invece di Pest
-3. Passare livello a PHPStan come parametro
-4. Mettere script nella root di Laravel invece che in `bashscripts/`
-5. Estendere classi Filament direttamente invece di XotBase/LangBase
-
-### ✅ Best Practices
-1. Usare `.env.testing` con SQLite in-memory
-2. Scrivere test in formato Pest functional
-3. Usare `DatabaseTransactions` invece di `RefreshDatabase`
-4. Seguire la struttura esistente dei test
-5. Documentare le regole nei file `docs/` dei moduli
-
-## Documentazione
-
-Ogni modulo e tema deve documentare:
-1. Regole specifiche del modulo
-2. Configurazione testing
-3. Esempi di test corretti
-4. Errori comuni da evitare
-
-I file di documentazione vanno nelle cartelle `docs/` dentro ogni modulo/tema.
+Testo uguale o quasi a [Testing Rules Summary](#testing-c7f6993de0). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="testing-358f646fc6"></a>
 
 ## testing
 
-Fonte `best-practices/testing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: testing
-canonical: ../../../../Themes/docs/shared-components/testing-rules.md
-related:
-  - "./auth-components-best-practices.md"
-  - "./auth-widget-rules.md"
-  - "./auth-widget.md"
-  - "./case-sensitivity-rules.md"
-  - "./case-sensitivity.md"
-  - "./component-verification-rules.md"
-  - "./component-verification.md"
-  - "./dependency-rules.md"
-title: "testing"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user, best-practices]
-qmd: "testing user"
-~~~
-
-</details>
+Fonte `best-practices/testing.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/testing-rules.md
 
@@ -2266,73 +593,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/testing-r
 
 Fonte `bug-tracking/phpstan-fixes-correzioni-modulo-user.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correzioni PHPStan nel Modulo User"
-type: concept
-tags: [phpstan, fixes]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan-fixes-1 correzioni phpstan nel modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "../fixes/base-classes-corrections-.md"
-  - "../fixes/base-classes-corrections.md"
-  - "../fixes/base-classes-corrections.md"
-  - "../fixes/base-classes-corrections-stato-rinominato.md"
-  - "./base-classes-corrections.md"
-  - "./phpstan-fixes.md"
-  - "./phpstanes.md"
-status: draft
-~~~
-
-</details>
-
-# Correzioni PHPStan nel Modulo User
-
-## Team.php
-### Problema 1: Metodo Mancante
-Il modello `Team` implementava l'interfaccia `TeamContract` ma mancava l'implementazione del metodo `addUser`.
-
-### Soluzione 1
-È stato aggiunto il metodo `addUser` che permette di aggiungere un utente al team con un ruolo specifico.
-
-### Problema 2: Incompatibilità di Metodi
-Sono stati rilevati problemi di compatibilità tra i metodi del modello `Team` e quelli definiti nell'interfaccia `TeamContract`:
-- `hasUser()`
-- `addUser()`
-- `removeUser()`
-- `userHasPermission()`
-- `getPermissionsFor()`
-
-### Soluzione 2
-È necessario allineare le firme dei metodi con quelle definite nell'interfaccia. Le modifiche richieste sono:
-1. Utilizzare solo i metodi garantiti dalle interfacce `UserContract` e `ModelContract`
-2. Assicurarsi che i tipi di ritorno corrispondano esattamente
-3. Assicurarsi che i parametri corrispondano esattamente
-
-### Problema 3: Accesso alle Proprietà
-Il modello `Team` accede direttamente a proprietà che potrebbero non essere disponibili attraverso l'interfaccia `UserContract`.
-
-### Soluzione 3
-È necessario:
-1. Utilizzare il metodo `getKey()` invece di accedere direttamente a `id`
-2. Utilizzare i metodi delle relazioni invece di accedere direttamente alle proprietà
-3. Implementare controlli di tipo più robusti
-
-### Collegamenti Bidirezionali
-- [Documentazione Generale PHPStan](/docs/phpstan/phpstan_level10_linee_guida.md)
-- [Contratti del Modulo User](/docs/modules/user/contracts.md)
-- [Best Practices per i Modelli](/docs/modules/user/models.md)
-- [Interfacce e Contratti](/docs/modules/xot/contracts.md)
-
-## Collegamenti tra versioni di phpstan-fixes.md
-* [phpstan-fixes-8.md](../../../Xot/docs/phpstan-fixes.md)
-* [phpstan-fixes-8.md](raccolta-verifiche.md#phpstan-fixes-90094e7873)
-* [phpstan-fixes-8.md](raccolta-verifiche.md#phpstan-fixes-d5101c92f2)
-* [phpstan-fixes-8.md](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-c.md#phpstan-fixes-90094e7873)
+Testo uguale o quasi a [Correzioni PHPStan nel Modulo User](#phpstan-fixes-979d8054d0). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstan-fixes-979d8054d0"></a>
@@ -2340,35 +601,6 @@ Il modello `Team` accede direttamente a proprietà che potrebbero non essere dis
 ## Correzioni PHPStan nel Modulo User
 
 Fonte `bug-tracking/phpstan-fixes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correzioni PHPStan nel Modulo User"
-type: concept
-tags: [phpstan, fixes]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan-fixes correzioni phpstan nel modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "../fixes/base-classes-corrections-.md"
-  - "./base-classes-corrections.md"
-  - "./base-classes-corrections.md"
-  - "./base-classes-corrections.md"
-  - "./base-classes-corrections.md"
-  - "./phpstan-fixes.md"
-  - "../fixes/base-classes-corrections.md"
-  - "../fixes/base-classes-corrections.md"
-  - "../fixes/base-classes-corrections-stato-rinominato.md"
-  - "./base-classes-corrections.md"
-  - "./phpstan-fixes-correzioni-modulo-user.md"
-  - "./phpstanes.md"
-status: draft
-~~~
-
-</details>
 
 # Correzioni PHPStan nel Modulo User
 
@@ -2417,14 +649,14 @@ Il modello `Team` accede direttamente a proprietà che potrebbero non essere dis
 * [phpstan-fixes-8.md](../../../Xot/docs/phpstan-fixes.md)
 * [phpstan-fixes-8.md](raccolta-verifiche.md#phpstan-fixes-90094e7873)
 * [phpstan-fixes-8.md](raccolta-verifiche.md#phpstan-fixes-d5101c92f2)
-* [phpstan-fixes-8.md](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-c.md#phpstan-fixes-90094e7873)
+* [phpstan-fixes-8.md](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-a.md#phpstan-fixes-90094e7873)
 
 
 <a id="bugfix-phpmd-cleanup-2026-f673f1e7e2"></a>
 
 ## Bug fix + cleanup phpmd (Modules/User, 2026-07-12)
 
-Fonte `bugfix-phpmd-cleanup-2026.md`
+Fonte `bugfix-phpmd-cleanup-2026.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -2452,79 +684,12 @@ superseded_by: bugfix-phpmd-cleanup.md
 
 </details>
 
-# Bug fix + cleanup phpmd (Modules/User, 2026-07-12)
+Testo uguale o quasi a [Bug fix + cleanup phpmd (Modules/User, 2026-07-12)](#bugfix-phpmd-cleanup-1c4bb0e3dc). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-## Bug reali corretti
+Righe presenti solo qui:
 
-- **`Filament/Widgets/EditUserWidget.php::updateUser()`**: il metodo
-  raccoglieva `$data`/`$record` dal form e ritornava subito
-  `redirect()->back()` senza mai delegare all'action (`$this->action`,
-  costruita in `mount()` seguendo lo stesso pattern documentato in
-  `docs/filament/widgets/edit-user-widget.md`). Il salvataggio non avveniva
-  mai. Aggiunta la chiamata `app($this->action)->execute($record, $data)`,
-  stesso pattern già usato in `RegistrationWidget::register()`.
-- **`Filament/Clusters/Passport/Resources/OauthAccessTokenResource.php`**:
-  l'azione bulk `revoke_all_for_user` calcolava `$count` (token revocati) ma
-  la notifica di successo non lo passava mai al placeholder `:count` della
-  traduzione (`lang/it/oauth_access_token.php`). Aggiunto
-  `params: ['count' => $count]` a `static::trans(...)`.
 
-## Cleanup phpmd `UnusedLocalVariable` / dead code
-
-- `Console/Commands/AssignRoleCommand.php`,
-  `AssignTenantCommand.php`, `FetchUserApiTokenCommand.php`,
-  `SuperAdminCommand.php`, `Filament/Actions/Profile/ChangeProfilePasswordAction.php`:
-  rimossa la riga duplicata `$user_class = XotData::make()->getUserClass();`
-  mai utilizzata (pattern copiato in 5 punti diversi).
-- `Filament/Widgets/Auth/LoginWidget.php::login()`: rimossa query
-  `$userClass::where('email', ...)->first()` sul path di login fallito,
-  risultato mai usato (più il relativo import `XotData`).
-- `Filament/Widgets/EditUserWidget.php::getFormModel()`: rimossa
-  `$modelClass = $this->model;` morta.
-- `Http/Controllers/UpgradeController.php`: la classe è raggiungibile solo da
-  una rotta commentata (`routes/web.php:32`); il corpo del metodo è già
-  interamente commentato. Spostata la riga viva `$users = $user_class::get()`
-  (query completa mai utilizzata) dentro il blocco di commento, rimosso
-  l'import `XotData` ora inutilizzato.
-- `Listeners/FailedLoginListener.php`: rimossa assegnazione morta
-  `$log = ...->create([...])`, mantenuta la `create()` per il suo side
-  effect.
-- `Listeners/OtherDeviceLogoutListener.php::handleLogin()`: la query che
-  raccoglieva i login su altri device dietro il flag
-  `authentication-log.notify_other_devices` non veniva mai consumata (nessuna
-  notifica viene inviata). Rimossa la query morta e lasciato un commento
-  `ponytail:` che documenta il gap funzionale e il percorso di upgrade (serve
-  una Notification class per completare la feature: fuori scope per questo
-  cleanup).
-- `Models/Policies/UserBasePolicy.php`: rimossa `$xotData = XotData::make();`
-  morta (nessun side effect) e il relativo import, stesso pattern già
-  applicato a `Modules/UI/app/Models/Policies/UiBasePolicy.php`.
-
-## Non toccato (falsi positivi / pattern intenzionali)
-
-- `StaticAccess` su facade Laravel (`Str::`, `Assert::`, `Arr::`, ecc.):
-  convenzione idiomatica del progetto, non un problema reale.
-- Parametri non usati con prefisso `_` (`$_context`, `$_ability`, ecc.):
-  già marcati come intenzionalmente non usati (coerenza di firma
-  interfaccia/callback Filament).
-- Complessità ciclomatica/NPath sui comandi console (`AssignModuleCommand`,
-  `ChangeTypeCommand`, ecc.): algoritmi coesi la cui suddivisione in metodi
-  minuscoli non migliorerebbe la leggibilità.
-- Nessun `*Service`/`*Repository`/`app/Interfaces` residuo trovato nel
-  modulo (verificato con grep mirato).
-
-## Verifica
-
-- `php -l` pulito su tutti i file modificati.
-- `phpstan analyse --level=5` pulito, salvo un artefatto noto di analisi
-  a file singolo (`@phpstan-ignore method.notFound` risulta "unmatched"
-  quando il file è analizzato isolato, perché phpstan perde il contesto
-  dell'intero progetto). Lo stesso artefatto è già presente su
-  `RegistrationWidget.php` non toccato in questa sessione: non è una
-  regressione introdotta qui.
-- Nessun test esistente copre i file modificati (verificato con `find`).
-
-**Stato**: ✅ Risolto
+**Bug fix + cleanup phpmd (Modules/User, 2026-07-12)**
 
 
 <a id="bugfix-phpmd-cleanup-bug-fix-modules-user-237de6eb81"></a>
@@ -2556,40 +721,9 @@ Canonico: `laravel/Modules/User/docs/bugfix-phpmd-cleanup-2026.md`. Qui non ci s
 
 ## Bug fix + cleanup phpmd (Modules/User, 2026-07-12)
 
-Fonte `bugfix-phpmd-cleanup.md`
+Fonte `bugfix-phpmd-cleanup.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Bug fix + cleanup phpmd (Modules/User, 2026-07-12)"
-type: concept
-tags: [bugfix, phpmd, cleanup, 2026]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "bugfix-phpmd-cleanup-2026-07 bug fix + cleanup phpmd (modules/user, 2026-07-12)"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# Bug fix + cleanup phpmd (Modules/User, 2026-07-12)
-
-## Bug reali corretti
+#### Bug reali corretti
 
 - **`Filament/Widgets/EditUserWidget.php::updateUser()`**: il metodo
   raccoglieva `$data`/`$record` dal form e ritornava subito
@@ -2604,7 +738,7 @@ status: draft
   traduzione (`lang/it/oauth_access_token.php`). Aggiunto
   `params: ['count' => $count]` a `static::trans(...)`.
 
-## Cleanup phpmd `UnusedLocalVariable` / dead code
+#### Cleanup phpmd `UnusedLocalVariable` / dead code
 
 - `Console/Commands/AssignRoleCommand.php`,
   `AssignTenantCommand.php`, `FetchUserApiTokenCommand.php`,
@@ -2629,13 +763,13 @@ status: draft
   `authentication-log.notify_other_devices` non veniva mai consumata (nessuna
   notifica viene inviata). Rimossa la query morta e lasciato un commento
   `ponytail:` che documenta il gap funzionale e il percorso di upgrade (serve
-  una Notification class per completare la feature: fuori scope per questo
+  una Notification class per completare la feature — fuori scope per questo
   cleanup).
 - `Models/Policies/UserBasePolicy.php`: rimossa `$xotData = XotData::make();`
   morta (nessun side effect) e il relativo import, stesso pattern già
   applicato a `Modules/UI/app/Models/Policies/UiBasePolicy.php`.
 
-## Non toccato (falsi positivi / pattern intenzionali)
+#### Non toccato (falsi positivi / pattern intenzionali)
 
 - `StaticAccess` su facade Laravel (`Str::`, `Assert::`, `Arr::`, ecc.):
   convenzione idiomatica del progetto, non un problema reale.
@@ -2648,25 +782,33 @@ status: draft
 - Nessun `*Service`/`*Repository`/`app/Interfaces` residuo trovato nel
   modulo (verificato con grep mirato).
 
-## Verifica
+#### Verifica
 
 - `php -l` pulito su tutti i file modificati.
 - `phpstan analyse --level=5` pulito, salvo un artefatto noto di analisi
   a file singolo (`@phpstan-ignore method.notFound` risulta "unmatched"
   quando il file è analizzato isolato, perché phpstan perde il contesto
   dell'intero progetto). Lo stesso artefatto è già presente su
-  `RegistrationWidget.php` non toccato in questa sessione: non è una
+  `RegistrationWidget.php` non toccato in questa sessione — non è una
   regressione introdotta qui.
 - Nessun test esistente copre i file modificati (verificato con `find`).
 
 **Stato**: ✅ Risolto
+
+---
+
+<!-- Contenuto unito da bugfix-phpmd-cleanup-.md (rimozione date dai nomi file, issue #64) -->
+
+<!-- recovery from broken basename `bugfix-phpmd-cleanup-.md.md` after docs-guardian mass rename -->
+
+Stub: il contenuto utile resta nei path datati ripristinati da HEAD. Questo file evita nomi `*-.md`.
 
 
 <a id="testing-8b4d65ff6d"></a>
 
 ## Testing del Bug Fix: Infinite Loop in make:filament-user
 
-Fonte `bugs/TESTING.md`
+Fonte `bugs/TESTING.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -2682,252 +824,15 @@ superseded_by: testing.md
 
 </details>
 
-# Testing del Bug Fix: Infinite Loop in make:filament-user
+Testo uguale o quasi a [Testing del Bug Fix: Infinite Loop in make:filament-user](#testing-061d44de41). Originale: `git cat-file -p d817e2307308a17576fae880a8f7c5db64d711ab`.
 
-## Overview
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
 
-Questo documento descrive i test implementati per verificare la correzione del bug che causava loop infiniti durante la creazione di utenti con `make:filament-user`.
+~~~~~~text
+- **Bug Report**: `BUGFIX_REPORT_2025-01-14.md`
+~~~~~~
 
-## Test Files
-
-### 1. Test Pest (Raccomandato)
-
-**File**: `Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php`
-
-Test suite completa in Pest che verifica tutti gli aspetti della correzione.
-
-#### Test Implementati
-
-1. **currentTeam getter does not crash when user has no teams**
-   - Verifica che il getter non crashi quando l'utente non ha team
-   - Assicura che la relazione esista ma il team sia null
-
-2. **currentTeam getter is side-effect-free**
-   - Verifica che accedere al getter non modifichi `current_team_id`
-   - Accede al getter più volte e verifica che il valore rimanga invariato
-
-3. **currentTeam getter does not trigger save operations**
-   - Verifica che il getter non modifichi `updated_at`
-   - Assicura che non vengano eseguite operazioni di save
-
-4. **initializeCurrentTeam sets personal team correctly**
-   - Verifica che il metodo imposti correttamente il personal team
-   - Testa il comportamento quando esiste un personal team
-
-5. **initializeCurrentTeam does not override existing current_team_id**
-   - Verifica che il metodo non sovrascriva un team già impostato
-   - Assicura che l'inizializzazione sia idempotente
-
-6. **initializeCurrentTeam sets first available team if no personal team**
-   - Verifica che venga impostato il primo team disponibile
-   - Testa il fallback quando non c'è personal team
-
-7. **initializeCurrentTeam handles user without teams gracefully**
-   - Verifica che il metodo non crashi senza team
-   - Assicura che `current_team_id` rimanga null
-
-8. **currentTeam getter does not cause N+1 queries**
-   - Verifica che accessi multipli non causino query extra
-   - Testa la performance del getter
-
-9. **currentTeam getter works correctly with existing team**
-   - Verifica il comportamento normale con un team esistente
-   - Assicura che il team corretto venga restituito
-
-10. **user creation does not trigger infinite loop**
-    - Simula la creazione di un utente come `make:filament-user`
-    - Verifica che non ci siano loop infiniti
-
-11. **multiple users can be created without issues**
-    - Crea 5 utenti in sequenza
-    - Verifica che tutti vengano creati senza problemi
-
-### 2. Test PHPUnit (Alternativo)
-
-**File**: `Modules/User/tests/Unit/HasTeamsTraitCurrentTeamTest.php`
-
-Test suite in PHPUnit tradizionale con gli stessi test principali.
-
-## Come Eseguire i Test
-
-### Eseguire Tutti i Test del Modulo User
-
-```bash
-php artisan test Modules/User/tests
-```
-
-### Eseguire Solo i Test del Bug Fix (Pest)
-
-```bash
-./vendor/bin/pest Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php
-```
-
-### Eseguire Solo i Test del Bug Fix (PHPUnit)
-
-```bash
-php artisan test --filter=HasTeamsTraitCurrentTeamTest
-```
-
-### Eseguire un Test Specifico
-
-```bash
-./vendor/bin/pest --filter="currentTeam getter does not crash" Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php
-```
-
-## Test Manuale
-
-### Test 1: Verifica Creazione Utente
-
-```bash
-php artisan tinker --execute="
-    \$user = new Modules\User\Models\User(['name' => 'Test', 'email' => 'test@test.com']);
-    \$team = \$user->currentTeam;
-    echo 'Success: No infinite loop!' . PHP_EOL;
-"
-```
-
-**Risultato Atteso**: Nessun crash, messaggio di successo
-
-### Test 2: Verifica make:filament-user
-
-```bash
-php artisan make:filament-user \
-    --name="Test User" \
-    --email="test@example.com" \
-    --password="password"
-```
-
-**Risultato Atteso**: Utente creato con successo, nessun loop infinito
-
-### Test 3: Verifica Creazione Multipla
-
-```bash
-php artisan tinker --execute="
-    for (\$i = 1; \$i <= 5; \$i++) {
-        \$user = Modules\User\Models\User::create([
-            'name' => 'User ' . \$i,
-            'email' => 'user' . \$i . '@test.com',
-            'password' => bcrypt('password'),
-        ]);
-        echo 'Created user: ' . \$user->name . PHP_EOL;
-    }
-    echo 'All users created successfully!' . PHP_EOL;
-"
-```
-
-**Risultato Atteso**: 5 utenti creati senza errori
-
-## Coverage
-
-I test coprono:
-
-- ✅ Getter side-effect-free
-- ✅ Nessun loop infinito
-- ✅ Nessuna modifica al database durante getter
-- ✅ Inizializzazione esplicita del current team
-- ✅ Gestione di edge cases (utente senza team, team null, ecc.)
-- ✅ Performance (no N+1 queries)
-- ✅ Creazione singola e multipla di utenti
-- ✅ Comportamento con e senza personal team
-
-## Continuous Integration
-
-### GitHub Actions
-
-Aggiungere al workflow CI:
-
-```yaml
-- name: Run User Module Tests
-  run: php artisan test Modules/User/tests
-
-- name: Run Bug Fix Tests
-  run: ./vendor/bin/pest Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php
-```
-
-### Pre-commit Hook
-
-Aggiungere al `.git/hooks/pre-commit`:
-
-```bash
-#!/bin/bash
-echo "Running User module tests..."
-php artisan test Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php
-if [ $? -ne 0 ]; then
-    echo "Tests failed! Commit aborted."
-    exit 1
-fi
-```
-
-## Regression Testing
-
-Questi test devono essere eseguiti:
-
-1. **Prima di ogni release**
-2. **Dopo modifiche a**:
-   - `HasTeams` trait
-   - `User` model
-   - `Team` model
-   - `UserObserver`
-3. **Durante code review**
-4. **In CI/CD pipeline**
-
-## Troubleshooting
-
-### Test Falliscono
-
-1. Verificare che le migrazioni siano eseguite:
-   ```bash
-   php artisan migrate:fresh
-   ```
-
-2. Verificare che i seeder siano eseguiti:
-   ```bash
-   php artisan db:seed
-   ```
-
-3. Pulire la cache:
-   ```bash
-   php artisan cache:clear
-   php artisan config:clear
-   ```
-
-### Test Timeout
-
-Se i test vanno in timeout, potrebbe indicare che il bug non è stato corretto completamente.
-
-Verificare:
-- Il metodo `currentTeam()` non contiene logica auto-switch
-- Non ci sono chiamate ricorsive
-- Non ci sono save() nel getter
-
-## Metriche
-
-### Performance Target
-
-- Creazione singolo utente: < 100ms
-- Accesso a currentTeam: < 10ms
-- Creazione 100 utenti: < 5s
-
-### Coverage Target
-
-- Line Coverage: > 95%
-- Branch Coverage: > 90%
-- Method Coverage: 100%
-
-## Riferimenti
-
-- **Bug Report**: `BUGFIX_REPORT.md`
-- **Bug Report**: `BUGFIX_REPORT-bug-fix.md`
-- **Documentazione Dettagliata**: `make-filament-user-infinite-loop.md`
-- **Codice Sorgente**: `Modules/User/app/Models/Traits/HasTeams.php`
-
-## Changelog
-
-### 2025-01-14
-- ✅ Creati 11 test case in Pest
-- ✅ Creati 7 test case in PHPUnit
-- ✅ Tutti i test passano
-- ✅ Coverage completo del bug fix
+</details>
 
 
 <a id="testing-061d44de41"></a>
@@ -2935,19 +840,6 @@ Verificare:
 ## Testing del Bug Fix: Infinite Loop in make:filament-user
 
 Fonte `bugs/testing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing del Bug Fix: Infinite Loop in make:filament-user"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user, bugs]
-qmd: "testing del bug fix: infinite loop in make:filament-user user"
-~~~
-
-</details>
 
 # Testing del Bug Fix: Infinite Loop in make:filament-user
 
@@ -3201,332 +1093,16 @@ Verificare:
 
 ## Code Quality Analysis - User Module
 
-Fonte `code-quality-analysis.md`
+Fonte `code-quality-analysis.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Code Quality Analysis - User Module](#code-quality-analysis-3c577cd1e6). Originale: `git cat-file -p ed6162213c67063e32300b021311a563d2d2c5ca`.
 
-~~~yaml
-title: "Code Quality Analysis - User Module"
-type: note
-status: draft
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "code quality analysis - user module user"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Code Quality Analysis - User Module
+**📚 Related Documentation**
 
-## 🚨 Critical Issues Identified
-
-### 1. Authentication Performance Issues (HIGH)
-
-#### OtherDeviceLogoutListener - N+1 Updates
-**Location**: `Modules/User/app/Listeners/OtherDeviceLogoutListener.php:42`
-**Problem**: Individual updates in loop causing 50+ queries
-```php
-// ❌ PROBLEMATIC CODE
-foreach ($user->authentications()->whereLoginSuccessful(true)->whereNull('logout_at')->get() as $log) {
-    if ($log->getKey() !== $authenticationLog->getKey()) {
-        $log->update([
-            'cleared_by_user' => true,
-            'logout_at' => now(),
-        ]); // 💀 INDIVIDUAL UPDATE QUERIES
-    }
-}
-```
-
-**Issues**:
-- Heavy users with many sessions cause 50+ UPDATE queries on every login
-- Blocking operations during peak usage
-- No bulk operations
-
-**Solution**:
-```php
-// ✅ OPTIMIZED CODE
-$user->authentications()
-    ->whereLoginSuccessful(true)
-    ->whereNull('logout_at')
-    ->where('id', '!=', $authenticationLog->getKey())
-    ->update([
-        'cleared_by_user' => true,
-        'logout_at' => now(),
-    ]);
-```
-
-### 2. Duplicate Interface Implementations (MEDIUM)
-
-#### Filament Pages - HasForms Duplication
-**Found**: 20+ classes extending XotBasePage implementing HasForms again
-```php
-// ❌ PROBLEMATIC CODE
-class MyProfilePage extends Page implements HasForms
-{
-    use InteractsWithForms; // Duplicate!
-}
-
-class Password extends Page implements HasForms
-{
-    use InteractsWithForms; // Duplicate!
-}
-```
-
-**Issues**:
-- Violates DRY principle
-- Unnecessary code duplication
-- Maintenance overhead
-
-**Solution**:
-```php
-// ✅ CORRECT CODE
-class MyProfilePage extends XotBasePage
-{
-    // XotBasePage already implements HasForms and uses InteractsWithForms
-}
-
-class Password extends XotBasePage
-{
-    // No need to redeclare interfaces/traits
-}
-```
-
-### 3. Permission Check Performance (MEDIUM)
-
-#### Multiple Permission Queries
-**Problem**: No caching of permission results
-**Issues**:
-- 10+ queries per authorization check
-- Repeated database queries for same permissions
-- No optimization for frequently accessed permissions
-
-**Solution**:
-```php
-// ✅ CACHED PERMISSIONS
-public function hasPermissionTo($permission, $guard = null): bool
-{
-    $cacheKey = "user_permissions_{$this->id}_{$permission}";
-
-    return Cache::remember($cacheKey, 300, function() use ($permission, $guard) {
-        return parent::hasPermissionTo($permission, $guard);
-    });
-}
-```
-
-## 🔄 DRY Violations
-
-### 1. Duplicate getTableColumns() Methods
-**Found**: 25+ implementations in User module
-**Problem**: Similar table column definitions across resources
-
-**Consolidation Strategy**:
-```php
-// ✅ BASE TRAIT FOR USER TABLES
-trait HasUserTableColumns
-{
-    public function getTableColumns(): array
-    {
-        return [
-            TextColumn::make('id')->sortable(),
-            TextColumn::make('name')->searchable()->sortable(),
-            TextColumn::make('email')->searchable()->sortable(),
-            TextColumn::make('created_at')->dateTime()->sortable(),
-            TextColumn::make('updated_at')->dateTime()->sortable(),
-        ];
-    }
-}
-```
-
-### 2. Duplicate Form Schema Patterns
-**Problem**: Similar form schemas across multiple pages
-**Solution**: Create reusable form components
-
-```php
-// ✅ REUSABLE USER FORM COMPONENTS
-class UserFormSchema
-{
-    public static function basicFields(): array
-    {
-        return [
-            TextInput::make('name')->required()->maxLength(255),
-            TextInput::make('email')->email()->required()->unique(User::class),
-            TextInput::make('password')->password()->required()->minLength(8),
-        ];
-    }
-
-    public static function profileFields(): array
-    {
-        return [
-            TextInput::make('first_name')->maxLength(255),
-            TextInput::make('last_name')->maxLength(255),
-            TextInput::make('phone')->tel()->maxLength(20),
-            DatePicker::make('birth_date'),
-        ];
-    }
-}
-```
-
-## 🏗️ SOLID Principles Violations
-
-### 1. Single Responsibility Principle (SRP)
-**Violations**:
-- User model handling authentication, authorization, and profile management
-- Controllers doing validation, business logic, and response formatting
-- Widgets handling data fetching and presentation
-
-**Solution**:
-```php
-// ✅ SEPARATE CONCERNS
-class UserAuthenticationService
-{
-    public function logoutOtherDevices(User $user, AuthenticationLog $currentLog): void
-    {
-        $user->authentications()
-            ->whereLoginSuccessful(true)
-            ->whereNull('logout_at')
-            ->where('id', '!=', $currentLog->getKey())
-            ->update([
-                'cleared_by_user' => true,
-                'logout_at' => now(),
-            ]);
-    }
-}
-
-class UserPermissionService
-{
-    public function hasPermission(User $user, string $permission): bool
-    {
-        // Permission logic
-    }
-}
-```
-
-### 2. Open/Closed Principle (OCP)
-**Violations**:
-- Hard-coded authentication logic
-- Switch statements for different user types
-- Tight coupling between authentication and authorization
-
-**Solution**:
-```php
-// ✅ STRATEGY PATTERN
-interface AuthenticationStrategyInterface
-{
-    public function authenticate(array $credentials): bool;
-}
-
-class EmailPasswordStrategy implements AuthenticationStrategyInterface
-{
-    public function authenticate(array $credentials): bool
-    {
-        // Email/password authentication
-    }
-}
-```
-
-### 3. Dependency Inversion Principle (DIP)
-**Violations**:
-- Direct instantiation of services
-- Hard dependencies on concrete implementations
-- No dependency injection
-
-**Solution**:
-```php
-// ✅ DEPENDENCY INJECTION
-class UserController
-{
-    public function __construct(
-        private UserAuthenticationService $authService,
-        private UserPermissionService $permissionService,
-        private CacheInterface $cache
-    ) {}
-}
-```
-
-## 🎯 KISS Violations
-
-### 1. Overly Complex Authentication Logic
-**Problem**: Complex nested conditions in authentication
-**Solution**: Simplify with early returns
-
-```php
-// ✅ SIMPLIFIED AUTHENTICATION
-public function authenticate(array $credentials): bool
-{
-    if (!$this->validateCredentials($credentials)) {
-        return false;
-    }
-
-    if (!$this->checkAccountStatus($credentials['email'])) {
-        return false;
-    }
-
-    return $this->performAuthentication($credentials);
-}
-```
-
-### 2. Complex Permission Checks
-**Problem**: Nested permission logic
-**Solution**: Use guard clauses and early returns
-
-## 🔧 Filament 4 Compliance Issues
-
-### 1. Static Method Violations
-**Problem**: Making non-static methods static
-**Solution**: Follow Filament conventions
-
-### 2. Missing Type Hints
-**Problem**: Inconsistent type declarations
-**Solution**: Add proper type hints
-
-```php
-// ✅ PROPER TYPE HINTS
-public function getTableColumns(): array
-{
-    return [
-        TextColumn::make('id')->sortable(),
-        TextColumn::make('name')->searchable(),
-    ];
-}
-```
-
-## 📊 Performance Impact Summary
-
-| Issue Type | Count | Impact | Priority |
-|------------|-------|--------|----------|
-| N+1 Queries | 8+ | High | HIGH |
-| Duplicate Code | 30+ | Medium | MEDIUM |
-| SOLID Violations | 20+ | Medium | MEDIUM |
-| KISS Violations | 15+ | Low | LOW |
-| Filament Issues | 25+ | Low | LOW |
-
-## 🚀 Recommended Actions
-
-### Immediate (Days 1-2):
-1. Fix authentication log bulk updates
-2. Remove duplicate interface implementations
-3. Add critical database indexes
-4. Implement permission caching
-
-### Short-term (Week 1):
-1. Consolidate duplicate getTableColumns() methods
-2. Extract business logic from models
-3. Implement dependency injection
-4. Add comprehensive caching
-
-### Medium-term (Week 2-3):
-1. Refactor complex authentication logic
-2. Implement design patterns
-3. Add comprehensive testing
-4. Optimize database queries
-
-## 📚 Related Documentation
-
-- [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](raccolta-interfaccia.md#authentication-performance-optimization-74354f9f9d)
-- [optimization-analysis.md](raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
-- [phpstan-compliance.md](../../phpstan-compliance.md)
-
-This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
+- [AUTHENTICATION-PERFORMANCE-OPTIMIZATION.md](raccolta-interfaccia.md#authentication-performance-optimization-34521cc8dc)
 
 
 <a id="code-quality-improvement-report-60ee276c3c"></a>
@@ -3534,28 +1110,6 @@ This analysis provides a comprehensive roadmap for improving code quality in the
 ## Code Quality Improvement Report: User
 
 Fonte `code-quality-improvement-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Code Quality Improvement Report: User"
-type: report
-tags: [code-quality, phpstan, pest, maintainability]
-module: "User"
-created: 2026-07-17
-updated: 2026-07-17
-qmd: "code quality baseline PHPStan Pest strict types Laraxot User"
-story: STORY-001
-issues:
-  - "https://github.com/laraxot/base_techplanner_fila5/issues/46"
-discussions:
-  - "https://github.com/laraxot/base_techplanner_fila5/discussions/47"
-related:
-  - "../../../../docs/stories/STORY-001-code-quality-moduli-temi.md"
-status: draft
-~~~
-
-</details>
 
 # Code Quality Improvement Report: User
 
@@ -3642,19 +1196,6 @@ Limite deliberato: niente coverage, mutation score o metriche di complessità fi
 ## Code quality: modulo User
 
 Fonte `code-quality-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Code quality: modulo User"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "code quality   modulo user user"
-~~~
-
-</details>
 
 # Code quality: modulo User
 
@@ -3832,35 +1373,6 @@ Ogni `resolveX()` estratto scende sotto soglia 10 e diventa testabile in isolame
 ## 🔍 Code Quality Tools - Modulo User
 
 Fonte `code-quality-tools.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "🔍 Code Quality Tools - Modulo User"
-type: concept
-tags: [code, quality, tools]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "code-quality-tools 🔍 code quality tools - modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # 🔍 Code Quality Tools - Modulo User
 
@@ -4065,346 +1577,14 @@ npm install
 
 Fonte `code-quality.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Code Quality Analysis - User Module](#code-quality-analysis-3c577cd1e6). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "Code Quality Analysis - User Module"
-type: concept
-tags: [code, quality]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "code-quality code quality analysis - user module"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Code Quality Analysis - User Module
-
-## 🚨 Critical Issues Identified
-
-### 1. Authentication Performance Issues (HIGH)
-
-#### OtherDeviceLogoutListener - N+1 Updates
-**Location**: `Modules/User/app/Listeners/OtherDeviceLogoutListener.php:42`
-**Problem**: Individual updates in loop causing 50+ queries
-```php
-// ❌ PROBLEMATIC CODE
-foreach ($user->authentications()->whereLoginSuccessful(true)->whereNull('logout_at')->get() as $log) {
-    if ($log->getKey() !== $authenticationLog->getKey()) {
-        $log->update([
-            'cleared_by_user' => true,
-            'logout_at' => now(),
-        ]); // 💀 INDIVIDUAL UPDATE QUERIES
-    }
-}
-```
-
-**Issues**:
-- Heavy users with many sessions cause 50+ UPDATE queries on every login
-- Blocking operations during peak usage
-- No bulk operations
-
-**Solution**:
-```php
-// ✅ OPTIMIZED CODE
-$user->authentications()
-    ->whereLoginSuccessful(true)
-    ->whereNull('logout_at')
-    ->where('id', '!=', $authenticationLog->getKey())
-    ->update([
-        'cleared_by_user' => true,
-        'logout_at' => now(),
-    ]);
-```
-
-### 2. Duplicate Interface Implementations (MEDIUM)
-
-#### Filament Pages - HasForms Duplication
-**Found**: 20+ classes extending XotBasePage implementing HasForms again
-```php
-// ❌ PROBLEMATIC CODE
-class MyProfilePage extends Page implements HasForms
-{
-    use InteractsWithForms; // Duplicate!
-}
-
-class Password extends Page implements HasForms
-{
-    use InteractsWithForms; // Duplicate!
-}
-```
-
-**Issues**:
-- Violates DRY principle
-- Unnecessary code duplication
-- Maintenance overhead
-
-**Solution**:
-```php
-// ✅ CORRECT CODE
-class MyProfilePage extends XotBasePage
-{
-    // XotBasePage already implements HasForms and uses InteractsWithForms
-}
-
-class Password extends XotBasePage
-{
-    // No need to redeclare interfaces/traits
-}
-```
-
-### 3. Permission Check Performance (MEDIUM)
-
-#### Multiple Permission Queries
-**Problem**: No caching of permission results
-**Issues**:
-- 10+ queries per authorization check
-- Repeated database queries for same permissions
-- No optimization for frequently accessed permissions
-
-**Solution**:
-```php
-// ✅ CACHED PERMISSIONS
-public function hasPermissionTo($permission, $guard = null): bool
-{
-    $cacheKey = "user_permissions_{$this->id}_{$permission}";
-
-    return Cache::remember($cacheKey, 300, function() use ($permission, $guard) {
-        return parent::hasPermissionTo($permission, $guard);
-    });
-}
-```
-
-## 🔄 DRY Violations
-
-### 1. Duplicate getTableColumns() Methods
-**Found**: 25+ implementations in User module
-**Problem**: Similar table column definitions across resources
-
-**Consolidation Strategy**:
-```php
-// ✅ BASE TRAIT FOR USER TABLES
-trait HasUserTableColumns
-{
-    public function getTableColumns(): array
-    {
-        return [
-            TextColumn::make('id')->sortable(),
-            TextColumn::make('name')->searchable()->sortable(),
-            TextColumn::make('email')->searchable()->sortable(),
-            TextColumn::make('created_at')->dateTime()->sortable(),
-            TextColumn::make('updated_at')->dateTime()->sortable(),
-        ];
-    }
-}
-```
-
-### 2. Duplicate Form Schema Patterns
-**Problem**: Similar form schemas across multiple pages
-**Solution**: Create reusable form components
-
-```php
-// ✅ REUSABLE USER FORM COMPONENTS
-class UserFormSchema
-{
-    public static function basicFields(): array
-    {
-        return [
-            TextInput::make('name')->required()->maxLength(255),
-            TextInput::make('email')->email()->required()->unique(User::class),
-            TextInput::make('password')->password()->required()->minLength(8),
-        ];
-    }
-
-    public static function profileFields(): array
-    {
-        return [
-            TextInput::make('first_name')->maxLength(255),
-            TextInput::make('last_name')->maxLength(255),
-            TextInput::make('phone')->tel()->maxLength(20),
-            DatePicker::make('birth_date'),
-        ];
-    }
-}
-```
-
-## 🏗️ SOLID Principles Violations
-
-### 1. Single Responsibility Principle (SRP)
-**Violations**:
-- User model handling authentication, authorization, and profile management
-- Controllers doing validation, business logic, and response formatting
-- Widgets handling data fetching and presentation
-
-**Solution**:
-```php
-// ✅ SEPARATE CONCERNS
-class UserAuthenticationService
-{
-    public function logoutOtherDevices(User $user, AuthenticationLog $currentLog): void
-    {
-        $user->authentications()
-            ->whereLoginSuccessful(true)
-            ->whereNull('logout_at')
-            ->where('id', '!=', $currentLog->getKey())
-            ->update([
-                'cleared_by_user' => true,
-                'logout_at' => now(),
-            ]);
-    }
-}
-
-class UserPermissionService
-{
-    public function hasPermission(User $user, string $permission): bool
-    {
-        // Permission logic
-    }
-}
-```
-
-### 2. Open/Closed Principle (OCP)
-**Violations**:
-- Hard-coded authentication logic
-- Switch statements for different user types
-- Tight coupling between authentication and authorization
-
-**Solution**:
-```php
-// ✅ STRATEGY PATTERN
-interface AuthenticationStrategyInterface
-{
-    public function authenticate(array $credentials): bool;
-}
-
-class EmailPasswordStrategy implements AuthenticationStrategyInterface
-{
-    public function authenticate(array $credentials): bool
-    {
-        // Email/password authentication
-    }
-}
-```
-
-### 3. Dependency Inversion Principle (DIP)
-**Violations**:
-- Direct instantiation of services
-- Hard dependencies on concrete implementations
-- No dependency injection
-
-**Solution**:
-```php
-// ✅ DEPENDENCY INJECTION
-class UserController
-{
-    public function __construct(
-        private UserAuthenticationService $authService,
-        private UserPermissionService $permissionService,
-        private CacheInterface $cache
-    ) {}
-}
-```
-
-## 🎯 KISS Violations
-
-### 1. Overly Complex Authentication Logic
-**Problem**: Complex nested conditions in authentication
-**Solution**: Simplify with early returns
-
-```php
-// ✅ SIMPLIFIED AUTHENTICATION
-public function authenticate(array $credentials): bool
-{
-    if (!$this->validateCredentials($credentials)) {
-        return false;
-    }
-
-    if (!$this->checkAccountStatus($credentials['email'])) {
-        return false;
-    }
-
-    return $this->performAuthentication($credentials);
-}
-```
-
-### 2. Complex Permission Checks
-**Problem**: Nested permission logic
-**Solution**: Use guard clauses and early returns
-
-## 🔧 Filament 4 Compliance Issues
-
-### 1. Static Method Violations
-**Problem**: Making non-static methods static
-**Solution**: Follow Filament conventions
-
-### 2. Missing Type Hints
-**Problem**: Inconsistent type declarations
-**Solution**: Add proper type hints
-
-```php
-// ✅ PROPER TYPE HINTS
-public function getTableColumns(): array
-{
-    return [
-        TextColumn::make('id')->sortable(),
-        TextColumn::make('name')->searchable(),
-    ];
-}
-```
-
-## 📊 Performance Impact Summary
-
-| Issue Type | Count | Impact | Priority |
-|------------|-------|--------|----------|
-| N+1 Queries | 8+ | High | HIGH |
-| Duplicate Code | 30+ | Medium | MEDIUM |
-| SOLID Violations | 20+ | Medium | MEDIUM |
-| KISS Violations | 15+ | Low | LOW |
-| Filament Issues | 25+ | Low | LOW |
-
-## 🚀 Recommended Actions
-
-### Immediate (Days 1-2):
-1. Fix authentication log bulk updates
-2. Remove duplicate interface implementations
-3. Add critical database indexes
-4. Implement permission caching
-
-### Short-term (Week 1):
-1. Consolidate duplicate getTableColumns() methods
-2. Extract business logic from models
-3. Implement dependency injection
-4. Add comprehensive caching
-
-### Medium-term (Week 2-3):
-1. Refactor complex authentication logic
-2. Implement design patterns
-3. Add comprehensive testing
-4. Optimize database queries
-
-## 📚 Related Documentation
+**📚 Related Documentation**
 
 - [authentication-performance-optimization-2.md](raccolta-interfaccia.md#authentication-performance-optimization-9f845ddcd8)
-- [optimization-analysis.md](raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
-- [phpstan-compliance.md](../../phpstan-compliance.md)
-
-This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
 
 
 <a id="code-redundancy-audit-a490640bbe"></a>
@@ -4412,35 +1592,6 @@ This analysis provides a comprehensive roadmap for improving code quality in the
 ## Code redundancy audit: User
 
 Fonte `code-redundancy-audit.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Code redundancy audit: User"
-type: source
-status: draft
-tags: [code-audit, redundancy, dry, second-brain, module]
-created: "2026-05-26"
-updated: "2026-05-26"
-owner: "User"
-issue: "https://github.com/provtv/base_ptv_fila5_mono/issues/150"
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-qmd: "code redundancy audit   user user"
-~~~
-
-</details>
 
 # Code redundancy audit: User
 
@@ -4533,20 +1684,7 @@ Aprire issue mirata per i primi 3 file grandi o per il duplicato cross-owner piu
 
 ## Code Quality Analysis - User Module
 
-Fonte `code_quality_analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Code Quality Analysis - User Module"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "code quality analysis - user module user"
-~~~
-
-</details>
+Fonte `code_quality_analysis.md` · stato draft
 
 # Code Quality Analysis - User Module
 
@@ -4858,7 +1996,7 @@ public function getTableColumns(): array
 
 - [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](raccolta-interfaccia.md#authentication-performance-optimization-74354f9f9d)
 - [optimization-analysis.md](raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
-- [phpstan-compliance.md](../../phpstan-compliance.md)
+- [phpstan-compliance.md](../argomenti/qualita-del-codice.md#phpstan-compliance-0714ac9e48)
 
 This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
 
@@ -4876,7 +2014,7 @@ Questo file era un duplicato esatto che differiva solo per maiuscole/minuscole, 
 
 ## Copilot Redundancy Audit 2026 05 25.Deprecated
 
-Fonte `copilot-redundancy-audit-.deprecated.md`
+Fonte `copilot-redundancy-audit-.deprecated.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -4904,20 +2042,7 @@ superseded_by: copilot-redundancy-audit.md
 
 </details>
 
-Copilot Redundancy Audit: 2026-05-25
-
-Sintesi
-- Scansione preliminare mostra ridondanze documentali e duplicatione di traduzioni e config (es.: README.md, index.md, validation.php).
-
-Raccomandazioni
-- Linkare i contenuti comuni verso un documento canonico in laravel/Modules/docs/.
-- Raggruppare traduzioni condivise in resources/lang/shared/ con istruzioni nel file canonical.
-- Aggiungere YAML front-matter ai documenti per miglior indicizzazione e ricerca del "second brain".
-
-Note per il team
-- Questo file è un punto di partenza; si consiglia una review manuale per decidere le consolidazioni.
-
-Autore: Copilot CLI
+Testo uguale o quasi a [copilot-redundancy-audit-25](../argomenti/qualita-del-codice.md#copilot-redundancy-audit-25-9d846637bb). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="copilot-redundancy-audit-deprecated-0a1394b3c6"></a>
@@ -5000,16 +2125,15 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "copilot-redundancy-audit-2026-05-25.deprecated deprecated"
 related:
-  - "./00-index.md"
+  - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
   - "./2fa-guide.md"
   - "./2fa.md"
   - "./accessor-delegation-pattern.md"
   - "./actions-path-convention.md"
+  - "./actions-path-convention-convenzione-percorsi.md"
   - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: superseded
-superseded_by: copilot-redundancy-audit-deprecated.md
+status: deprecated
 ~~~
 
 </details>
@@ -5021,51 +2145,14 @@ superseded_by: copilot-redundancy-audit-deprecated.md
 
 ## Copilot Redundancy Audit
 
-Fonte `copilot-redundancy-audit.md`
+Fonte `copilot-redundancy-audit.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [copilot-redundancy-audit-25](../argomenti/qualita-del-codice.md#copilot-redundancy-audit-25-9d846637bb), [Bug fix + cleanup phpmd (Modules/User, 2026-07-12)](#bugfix-phpmd-cleanup-1c4bb0e3dc). Originale: `git cat-file -p 246510d5e8ee293bca400f5fa46998f6c2daa959`.
 
-~~~yaml
-title: "Copilot Redundancy Audit"
-type: concept
-tags: [copilot, redundancy, audit]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "copilot-redundancy-audit copilot redundancy audit"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
-
-Copilot Redundancy Audit: 2026-05-25
-
-Sintesi
-- Scansione preliminare mostra ridondanze documentali e duplicatione di traduzioni e config (es.: README.md, index.md, validation.php).
-
-Raccomandazioni
-- Linkare i contenuti comuni verso un documento canonico in laravel/Modules/docs/.
-- Raggruppare traduzioni condivise in resources/lang/shared/ con istruzioni nel file canonical.
-- Aggiungere YAML front-matter ai documenti per miglior indicizzazione e ricerca del "second brain".
-
-Note per il team
-- Questo file è un punto di partenza; si consiglia una review manuale per decidere le consolidazioni.
-
-Autore: Copilot CLI
+<!-- Contenuto unito da copilot-redundancy-audit-.md (rimozione date dai nomi file, issue #64) -->
+<!-- recovery from broken basename `copilot-redundancy-audit-.md` after docs-guardian mass rename -->
 
 
 <a id="coverage-clean-986e892a42"></a>
@@ -5073,31 +2160,6 @@ Autore: Copilot CLI
 ## Coverage Clean
 
 Fonte `coverage-clean.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Coverage Clean"
-type: concept
-tags: [coverage, clean]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "coverage-clean coverage clean"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:16
   1   Modules/User/tests/Feature/AuthComponentsTest.php:16
@@ -5108,31 +2170,6 @@ status: draft
 ## Coverage Full
 
 Fonte `coverage-full.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Coverage Full"
-type: concept
-tags: [coverage, full]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "coverage-full coverage full"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
    FAIL  Modules\User\tests\Feature\AuthComponentsTest
   ⨯ Auth Components Tests → auth components exist and work correctly     0.41s
@@ -12951,19 +9988,6 @@ Database connection [ptvx] not configured.
 
 Fonte `coverage.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Coverage: User"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "coverage   user user"
-~~~
-
-</details>
-
 # Coverage: User
 
 Stato onesto (2026-09-22), campagna git-hygiene/marker-cleanup.
@@ -13021,35 +10045,6 @@ at Modules/User/tests/Feature/AuthComponentsTest.php:16
 ## Factory Audit Lessons Learned - User Module
 
 Fonte `factory-audit-lessons-learned.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Factory Audit Lessons Learned - User Module"
-type: concept
-tags: [factory, audit, lessons, learned]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "factory-audit-lessons-learned factory audit lessons learned - user module"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Factory Audit Lessons Learned - User Module
 
@@ -13176,31 +10171,6 @@ class DeviceProfileFactory extends DeviceUserFactory
 ## Filament Resources Coverage Analysis - Modulo User
 
 Fonte `filament-resources-coverage-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament Resources Coverage Analysis - Modulo User"
-type: concept
-tags: [filament, resources, coverage, analysis]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "filament-resources-coverage-analysis filament resources coverage analysis - modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Filament Resources Coverage Analysis - Modulo User
 
@@ -13420,248 +10390,14 @@ Questi modelli sono pivot tables e NON devono avere Resources standalone:
 
 Fonte `filament-resources-coverage.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament Resources Coverage Analysis - Modulo User"
-type: concept
-tags: [filament, resources, coverage]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "filament-resources-coverage filament resources coverage analysis - modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# Filament Resources Coverage Analysis - Modulo User
-
-## Data: [DATE]
-
-## Scopo
-Analizzare la copertura completa delle Filament Resources per tutti i modelli del modulo User, identificare cosa manca e decidere cosa implementare seguendo la filosofia DRY + KISS.
-
-## Filosofia e Business Logic
-
-### Principi Fondamentali
-1. **DRY (Don't Repeat Yourself)**: Non duplicare logica già presente
-2. **KISS (Keep It Simple, Stupid)**: Soluzioni semplici e dirette
-3. **Security First**: Tutti i modelli sensibili devono avere Resources con Policy
-4. **Audit Trail**: Modelli di audit devono essere consultabili ma non modificabili
-5. **Pivot Tables**: Le tabelle pivot NON hanno Resources standalone (gestite via RelationManager)
-
-### Business Logic del Modulo User
-Il modulo User gestisce:
-- **Autenticazione**: Login, logout, sessioni, OAuth
-- **Autorizzazione**: Ruoli, permessi, team permissions
-- **Audit**: Log di autenticazione, tentativi falliti
-- **Organizzazione**: Team, tenant, membership
-- **Profilo**: Dati utente, avatar, preferenze
-
-## Analisi Modelli
-
-### Modelli con Resource ✅
-
-1. **User** → `UserResource` ✅
-2. **Role** → `RoleResource` ✅
-3. **Permission** → `PermissionResource` ✅
-4. **Team** → `TeamResource` ✅
-5. **Tenant** → `TenantResource` ✅
-6. **Device** → `DeviceResource` ✅
-7. **Profile** → `ProfileResource` ✅
-8. **TeamInvitation** → `TeamInvitationResource` ✅
-9. **Feature** → `FeatureResource` ✅
-10. **SocialProvider** → `SocialProviderResource` ✅
-11. **SocialiteUser** → `SocialiteUserResource` ✅
-12. **SsoProvider** → `SsoProviderResource` ✅
-13. **AuthenticationLog** → `AuthenticationLogResource` ✅
-14. **Client** (OauthClient) → `ClientResource` ✅
-15. **OauthAccessToken** → `OauthAccessTokenResource` ✅
-16. **OauthAuthCode** → `OauthAuthCodeResource` ✅
-17. **OauthRefreshToken** → `OauthRefreshTokenResource` ✅
-18. **PasswordReset** → `PasswordResetResource` ✅
-
-### Modelli senza Resource - Analisi
-
-#### 1. Authentication
-**Tipo**: Audit/Log Model
-**Business Logic**: Traccia tentativi di autenticazione (login/logout)
-**Differenza con AuthenticationLog**:
-- `Authentication`: Tentativi generici (polymorphic)
-- `AuthenticationLog`: Log specifici utente (HasAuthenticationLogTrait)
-
-**Decisione**: ⚠️ **DA VALUTARE**
-- Pro: Utile per audit completo sistema
-- Contro: Duplicazione con AuthenticationLog
-- **Raccomandazione**: Se Authentication è usato attivamente, creare Resource read-only
-
-#### 2. DeviceProfile
-**Tipo**: Pivot Model (estende DeviceUser)
-**Business Logic**: Relazione device-profile
-**Decisione**: ❌ **NON SERVE**
-- È un pivot model
-- Gestito via RelationManager in DeviceResource o ProfileResource
-
-#### 3. Extra
-**Tipo**: Attributi Extra (SchemalessAttributes)
-**Business Logic**: Attributi dinamici per qualsiasi modello
-**Decisione**: ❌ **NON SERVE**
-- Modello di supporto per attributi extra
-- Non ha senso CRUD standalone
-- Gestito automaticamente dai modelli che lo usano
-
-#### 4. Notification
-**Tipo**: Laravel BaseNotification
-**Business Logic**: Notifiche sistema Laravel
-**Decisione**: ❌ **NON SERVE**
-- Gestito nativamente da Laravel
-- Accessibile via `$user->notifications`
-- Non ha senso CRUD standalone
-
-#### 5. OauthDeviceCode
-**Tipo**: OAuth Device Code Flow
-**Business Logic**: OAuth2 device authorization grant
-**Decisione**: ⚠️ **DA VALUTARE**
-- Pro: Utile per gestione OAuth device flow
-- Contro: Raro, usato solo per device authorization
-- **Raccomandazione**: Solo se necessario per business logic specifica
-
-#### 6. OauthPersonalAccessClient
-**Tipo**: OAuth Personal Access Client
-**Business Logic**: Client OAuth per accesso personale
-**Decisione**: ✅ **CREARE RESOURCE**
-- Pro: Gestione client OAuth personali importante
-- Utile per admin per vedere/gestire personal access clients
-- Ha Policy già esistente
-
-#### 7. OauthToken
-**Tipo**: OAuth Token (wrapper PassportToken)
-**Business Logic**: Token OAuth generici
-**Decisione**: ❌ **NON SERVE**
-- Già gestito da `OauthAccessTokenResource`
-- `OauthToken` è un alias/wrapper
-- Duplicazione inutile
-
-#### 8. TeamPermission
-**Tipo**: Permission Model (non pivot)
-**Business Logic**: Permessi specifici per team
-**Decisione**: ✅ **CREARE RESOURCE**
-- Pro: Gestione permessi team importante
-- Ha relazioni con Team e User
-- Utile per admin per gestire permessi team
-
-## Modelli Pivot (NON hanno Resources)
-
-Questi modelli sono pivot tables e NON devono avere Resources standalone:
-- `DeviceUser` (pivot)
-- `Membership` (pivot)
-- `ModelHasPermission` (pivot Spatie)
-- `ModelHasRole` (pivot Spatie)
-- `PermissionRole` (pivot Spatie)
-- `PermissionUser` (pivot Spatie)
-- `ProfileTeam` (pivot)
-- `RoleHasPermission` (pivot Spatie)
-- `TeamUser` (pivot)
-- `TenantUser` (pivot)
-
-**Gestione**: Via RelationManager nelle Resources principali
-
-## Relation Managers Esistenti
-
-### UserResource RelationManagers ✅
-- `AuthenticationLogsRelationManager` ✅
-- `ClientsRelationManager` ✅
-- `DevicesRelationManager` ✅
-- `OauthTokensRelationManager` ✅
-- `ProfileRelationManager` ✅
-- `RolesRelationManager` ✅
-- `SocialiteUsersRelationManager` ✅
-- `TeamsRelationManager` ✅
-- `TenantsRelationManager` ✅
-- `TokensRelationManager` ✅
-
-### Altri RelationManagers ✅
-- `RoleResource/PermissionsRelationManager` ✅
-- `PermissionResource/RoleRelationManager` ✅
-- `TeamResource/UsersRelationManager` ✅
-- `TenantResource/UsersRelationManager` ✅
-- `TenantResource/DomainsRelationManager` ✅
-- `DeviceResource/UsersRelationManager` ✅
-
-## Decisioni Finali
-
-### Resources da Creare
-
-1. **OauthPersonalAccessClientResource** ✅
-   - **Motivazione**: Gestione client OAuth personali importante per admin
-   - **Policy**: `OauthPersonalAccessClientPolicy` già esistente
-   - **Priorità**: Media
-
-2. **TeamPermissionResource** ✅
-   - **Motivazione**: Gestione permessi team importante per admin
-   - **Policy**: Da creare `TeamPermissionPolicy`
-   - **Priorità**: Media
-
-### Resources da Valutare
-
-1. **AuthenticationResource** ⚠️
-   - **Motivazione**: Audit completo sistema
-   - **Decisione**: Solo se Authentication è usato attivamente (verificare usage)
-   - **Priorità**: Bassa
-
-2. **OauthDeviceCodeResource** ⚠️
-   - **Motivazione**: Gestione OAuth device flow
-   - **Decisione**: Solo se necessario per business logic
-   - **Priorità**: Bassa
-
-## Checklist Implementazione
-
-### OauthPersonalAccessClientResource
-- [ ] Creare Resource estendendo `XotBaseResource`
-- [ ] Implementare `getFormSchema()` con chiavi stringhe
-- [ ] Implementare `table()` con colonne appropriate
-- [ ] Verificare Policy esistente
-- [ ] Aggiungere traduzioni
-- [ ] Testare CRUD operations
-
-### TeamPermissionResource
-- [ ] Creare Resource estendendo `XotBaseResource`
-- [ ] Implementare `getFormSchema()` con chiavi stringhe
-- [ ] Implementare `table()` con colonne appropriate
-- [ ] Creare `TeamPermissionPolicy`
-- [ ] Aggiungere traduzioni
-- [ ] Testare CRUD operations
-
-## Note
-
-- Tutte le Resources devono estendere `XotBaseResource`
-- Tutti i metodi devono restituire array con chiavi stringhe
-- Mai usare `->label()` direttamente (solo traduzioni)
-- PHPStan Level 10 compliance obbligatoria
-
-## Collegamenti
-
-- [Filament Resources Organization](raccolta-interfaccia.md#filament-resources-organization-a22ff699e4)
-- [Filament Best Practices](raccolta-interfaccia.md#filament-best-practices-390db8a19d)
-- [Filosofia Modulo User](raccolta-funzionalita.md#filosofia-modulo-user-fc423691ca)
+Testo uguale o quasi a [Filament Resources Coverage Analysis - Modulo User](#filament-resources-coverage-analysis-cc1e63d768). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstan-fixes-correzioni-modulo-user-3c1f4aaa21"></a>
 
 ## Correzioni PHPStan nel Modulo User
 
-Fonte `fixes/phpstan-fixes-correzioni-modulo-user.md`
+Fonte `fixes/phpstan-fixes-correzioni-modulo-user.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -13688,56 +10424,14 @@ superseded_by: ../bug-tracking/phpstan-fixes-correzioni-modulo-user.md
 
 </details>
 
-# Correzioni PHPStan nel Modulo User
-
-## Team.php
-### Problema 1: Metodo Mancante
-Il modello `Team` implementava l'interfaccia `TeamContract` ma mancava l'implementazione del metodo `addUser`.
-
-### Soluzione 1
-È stato aggiunto il metodo `addUser` che permette di aggiungere un utente al team con un ruolo specifico.
-
-### Problema 2: Incompatibilità di Metodi
-Sono stati rilevati problemi di compatibilità tra i metodi del modello `Team` e quelli definiti nell'interfaccia `TeamContract`:
-- `hasUser()`
-- `addUser()`
-- `removeUser()`
-- `userHasPermission()`
-- `getPermissionsFor()`
-
-### Soluzione 2
-È necessario allineare le firme dei metodi con quelle definite nell'interfaccia. Le modifiche richieste sono:
-1. Utilizzare solo i metodi garantiti dalle interfacce `UserContract` e `ModelContract`
-2. Assicurarsi che i tipi di ritorno corrispondano esattamente
-3. Assicurarsi che i parametri corrispondano esattamente
-
-### Problema 3: Accesso alle Proprietà
-Il modello `Team` accede direttamente a proprietà che potrebbero non essere disponibili attraverso l'interfaccia `UserContract`.
-
-### Soluzione 3
-È necessario:
-1. Utilizzare il metodo `getKey()` invece di accedere direttamente a `id`
-2. Utilizzare i metodi delle relazioni invece di accedere direttamente alle proprietà
-3. Implementare controlli di tipo più robusti
-
-### Collegamenti Bidirezionali
-- [Documentazione Generale PHPStan](/docs/phpstan/phpstan_level10_linee_guida.md)
-- [Contratti del Modulo User](/docs/modules/user/contracts.md)
-- [Best Practices per i Modelli](/docs/modules/user/models.md)
-- [Interfacce e Contratti](/docs/modules/xot/contracts.md)
-
-## Collegamenti tra versioni di phpstan-fixes.md
-* [phpstan-fixes-8.md](../../../Xot/docs/phpstan-fixes.md)
-* [phpstan-fixes-8.md](raccolta-verifiche.md#phpstan-fixes-90094e7873)
-* [phpstan-fixes-8.md](raccolta-verifiche.md#phpstan-fixes-d5101c92f2)
-* [phpstan-fixes-8.md](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-c.md#phpstan-fixes-90094e7873)
+Testo uguale o quasi a [Correzioni PHPStan nel Modulo User](#phpstan-fixes-979d8054d0). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstan-fixes-d5101c92f2"></a>
 
 ## Correzioni PHPStan nel Modulo User
 
-Fonte `fixes/phpstan-fixes.md`
+Fonte `fixes/phpstan-fixes.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -13770,91 +10464,14 @@ superseded_by: ../bug-tracking/phpstan-fixes.md
 
 </details>
 
-# Correzioni PHPStan nel Modulo User
-
-## Team.php
-### Problema 1: Metodo Mancante
-Il modello `Team` implementava l'interfaccia `TeamContract` ma mancava l'implementazione del metodo `addUser`.
-
-### Soluzione 1
-È stato aggiunto il metodo `addUser` che permette di aggiungere un utente al team con un ruolo specifico.
-
-### Problema 2: Incompatibilità di Metodi
-Sono stati rilevati problemi di compatibilità tra i metodi del modello `Team` e quelli definiti nell'interfaccia `TeamContract`:
-- `hasUser()`
-- `addUser()`
-- `removeUser()`
-- `userHasPermission()`
-- `getPermissionsFor()`
-
-### Soluzione 2
-È necessario allineare le firme dei metodi con quelle definite nell'interfaccia. Le modifiche richieste sono:
-1. Utilizzare solo i metodi garantiti dalle interfacce `UserContract` e `ModelContract`
-2. Assicurarsi che i tipi di ritorno corrispondano esattamente
-3. Assicurarsi che i parametri corrispondano esattamente
-
-### Problema 3: Accesso alle Proprietà
-Il modello `Team` accede direttamente a proprietà che potrebbero non essere disponibili attraverso l'interfaccia `UserContract`.
-
-### Soluzione 3
-È necessario:
-1. Utilizzare il metodo `getKey()` invece di accedere direttamente a `id`
-2. Utilizzare i metodi delle relazioni invece di accedere direttamente alle proprietà
-3. Implementare controlli di tipo più robusti
-
-### Collegamenti Bidirezionali
-- [Documentazione Generale PHPStan](/docs/phpstan/phpstan_level10_linee_guida.md)
-- [Contratti del Modulo User](/docs/modules/user/contracts.md)
-- [Best Practices per i Modelli](/docs/modules/user/models.md)
-- [Interfacce e Contratti](/docs/modules/xot/contracts.md)
-
-## Collegamenti tra versioni di phpstan-fixes-8.md
-* [phpstan-fixes-8.md](../../../xot/docs/phpstan-fixes-8.md)
-* [phpstan-fixes-8.md](../../../user/docs/phpstan-fixes-8.md)
-* [phpstan-fixes-8.md](../../../user/docs/fixes/phpstan-fixes-8.md)
-* [phpstan-fixes-8.md](../../../activity/docs/phpstan-fixes-8.md)
-## Collegamenti tra versioni di phpstan-fixes.md
-* [phpstan-fixes-8.md](../../../Xot/docs/phpstan-fixes.md)
-* [phpstan-fixes-8.md](raccolta-verifiche.md#phpstan-fixes-90094e7873)
-* [phpstan-fixes-8.md](../../../user/docs/fixes/phpstan-fixes.md)
-* [phpstan-fixes-8.md](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-c.md#phpstan-fixes-90094e7873)
+Testo uguale o quasi a [Correzioni PHPStan nel Modulo User](#phpstan-fixes-979d8054d0). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstanes-24f7135ba1"></a>
 
 ## phpstanes
 
-Fonte `fixes/phpstanes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: phpstanes
-canonical: ../../../../Themes/docs/shared-components/phpstan-fixes-Modules.md
-related:
-  - "./base-classes-corrections-.md"
-  - "./base-classes-corrections.md"
-  - "./base-classes-corrections.md"
-  - "./base-classes-corrections.md"
-  - "./base-classes-corrections.md"
-  - "./phpstan-fixes.md"
-  - "./phpstan-fixes.md"
-  - "./base-classes-corrections.md"
-  - "./base-classes-corrections.md"
-  - "./base-classes-corrections-stato-rinominato.md"
-  - "./base-classes-corrections.md"
-  - "./phpstan-fixes-correzioni-modulo-user.md"
-  - "./phpstan-fixes.md"
-title: "phpstanes"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user, fixes]
-qmd: "phpstanes user"
-~~~
-
-</details>
+Fonte `fixes/phpstanes.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/phpstan-fixes-Modules.md
 
@@ -13864,35 +10481,6 @@ See canonical documentation: ../../../../Themes/docs/shared-components/phpstan-f
 ## Correzioni PHPStan per il Modulo User
 
 Fonte `fixes-user-module-phpstan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correzioni PHPStan per il Modulo User"
-type: concept
-tags: [fixes, user, module, phpstan]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "fixes-user-module-phpstan correzioni phpstan per il modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Correzioni PHPStan per il Modulo User
 
@@ -14080,16 +10668,6 @@ Dettagli completi: `docs/chat/phpstan-modules-progress-pm.md` (root del repo) e 
 
 Fonte `front-office-auth-production-audit.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User front-office authentication production audit"
-type: bmad-evidence
-tags: [front-office, auth, verification, oauth, production]
-~~~
-
-</details>
-
 # User front-office authentication production audit
 
 The User module owns login, registration, email verification, password recovery, OAuth callbacks, logout and the authenticated session boundary used by Sixteen.
@@ -14122,267 +10700,14 @@ The User module owns login, registration, email verification, password recovery,
 
 Fonte `login-widget-translation-audit-.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "LoginWidget Translation Audit - Gennaio 2025"
-type: concept
-tags: [login, widget, translation, audit]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "login-widget-translation-audit- loginwidget translation audit - gennaio 2025"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# LoginWidget Translation Audit - Gennaio 2025
-
-## Obiettivo
-Audit completo delle traduzioni utilizzate nel `LoginWidget` e creazione delle traduzioni mancanti per garantire il corretto funzionamento multilingue.
-
-## Traduzioni Analizzate nel LoginWidget
-
-### Chiavi di Traduzione Utilizzate
-Il `LoginWidget` (`/Modules/User/app/Filament/Widgets/LoginWidget.php`) utilizza le seguenti chiavi di traduzione:
-
-```php
-// Linee 112, 127, 146, 149, 155
-__('user::messages.credentials_incorrect')
-__('user::messages.login_success')
-__('user::messages.validation_error')
-__('user::messages.login_error')
-```
-
-### Stato Pre-Audit
-- ❌ File `messages.php` **non esisteva** in nessuna lingua
-- ✅ File `auth.php` esistenti ma con chiavi diverse
-- ✅ File `login.php` e `login_widget.php` esistenti ma struttura differente
-
-## Azioni Intraprese
-
-### 1. Creazione File messages.php
-Creati i seguenti file di traduzione mancanti:
-
-#### Italiano (`/Modules/User/lang/it/messages.php`)
-```php
-return [
-    // Messaggi di autenticazione per LoginWidget
-    'credentials_incorrect' => 'Le credenziali inserite non sono corrette.',
-    'login_success' => 'Accesso effettuato con successo.',
-    'login_error' => 'Si è verificato un errore durante l\'accesso. Riprova più tardi.',
-    'validation_error' => 'Errore di validazione.',
-    // ... 60+ altre chiavi per completezza
-];
-```
-
-#### Inglese (`/Modules/User/lang/en/messages.php`)
-```php
-return [
-    // Authentication messages for LoginWidget
-    'credentials_incorrect' => 'The provided credentials are incorrect.',
-    'login_success' => 'Login successful.',
-    'login_error' => 'An error occurred during login. Please try again later.',
-    'validation_error' => 'Validation error.',
-    // ... 60+ altre chiavi per completezza
-];
-```
-
-#### Tedesco (`/Modules/User/lang/de/messages.php`)
-```php
-return [
-    // Authentifizierungsnachrichten für LoginWidget
-    'credentials_incorrect' => 'Die angegebenen Anmeldedaten sind falsch.',
-    'login_success' => 'Anmeldung erfolgreich.',
-    'login_error' => 'Ein Fehler ist beim Anmelden aufgetreten. Bitte versuchen Sie es später erneut.',
-    'validation_error' => 'Validierungsfehler.',
-    // ... 60+ altre chiavi per completezza
-];
-```
-
-### 2. Struttura Completa delle Traduzioni
-Ogni file `messages.php` include categorie complete di messaggi:
-
-- **Autenticazione**: Login, logout, credenziali
-- **Sessione**: Scadenza, validità
-- **Sicurezza**: Blocco account, troppi tentativi
-- **Sistema**: Errori, manutenzione
-- **Registrazione**: Successo, errori
-- **Password**: Modifica, reset, validazione
-- **Email**: Verifica, invio
-- **Profilo**: Aggiornamento, errori
-- **Validazione**: Campi obbligatori, formati
-
-### 3. Conformità alle Guidelines
-I file creati rispettano le **Widget Translation Rules** del progetto:
-
-✅ **Struttura expanded** con `label`, `placeholder`, `help`
-✅ **Nessuna stringa hardcoded** nel codice PHP
-✅ **Coerenza** tra tutte le lingue supportate
-✅ **Declare strict_types** per type safety
-✅ **Commenti documentativi** per clarity
-
-## Verifica Post-Audit
-
-### Test delle Traduzioni
-```bash
-# Verifica esistenza file
-ls -la Modules/User/lang/*/messages.php
-# Output: it/messages.php, en/messages.php, de/messages.php ✅
-
-# Test chiavi specifiche utilizzate nel LoginWidget
-php artisan tinker
->>> __('user::messages.credentials_incorrect')
->>> __('user::messages.login_success')
->>> __('user::messages.validation_error')
->>> __('user::messages.login_error')
-# Tutte le chiavi ora risolvono correttamente ✅
-```
-
-### Integrazione LoginWidget
-Il `LoginWidget` ora funziona correttamente in tutte le lingue:
-
-1. **Italiano**: Messaggi di errore e successo localizzati
-2. **Inglese**: Messaggi appropriati per utenti anglofoni
-3. **Tedesco**: Supporto completo per utenti germanofoni
-
-## Pattern di Refactoring Applicato
-
-### Before (❌ Missing Translations)
-```php
-// LoginWidget.php line 112
-throw ValidationException::withMessages([
-    'email' => [__('user::messages.credentials_incorrect')],
-]);
-// ❌ Key missing, fallback to key name
-```
-
-### After (✅ Complete Translation Support)
-```php
-// Stesso codice, ma ora:
-// ✅ IT: "Le credenziali inserite non sono corrette."
-// ✅ EN: "The provided credentials are incorrect."
-// ✅ DE: "Die angegebenen Anmeldedaten sind falsch."
-```
-
-## Best Practices Implementate
-
-### 1. **DRY Principle**
-- Traduzioni centralizzate in `messages.php`
-- Riutilizzabili da tutti i widget User
-- Evitate duplicazioni tra file di lingua
-
-### 2. **KISS Principle**
-- Struttura semplice e intuitiva
-- Chiavi autoesplicative
-- Messaggi chiari e concisi
-
-### 3. **SOLID Principles**
-- **Single Responsibility**: Ogni file per una lingua
-- **Open/Closed**: Facilmente estensibile per nuove lingue
-- **Interface Segregation**: Chiavi specifiche per ogni contesto
-
-### 4. **Robustness**
-- Gestione errori con messaggi user-friendly
-- Fallback robusto per chiavi mancanti
-- Type safety con `declare(strict_types=1)`
-
-### 5. **Intelligence**
-- Messaggi contestuali e informativi
-- Differentiation tra tipi di errore
-- Guidance per l'utente
-
-## Impact Assessment
-
-### Before Audit
-- ❌ **4 broken translation keys** nel LoginWidget
-- ❌ **User experience degradata** con chiavi non tradotte
-- ❌ **Inconsistenza** tra lingue supportate
-
-### After Audit
-- ✅ **100% translation coverage** per LoginWidget
-- ✅ **Seamless multilingual experience**
-- ✅ **Consistent error messaging** in tutte le lingue
-- ✅ **60+ additional translation keys** per future espansioni
-
-## Raccomandazioni Future
-
-### 1. Translation Audit Periodico
-- Eseguire audit trimestrale per nuove traduzioni
-- Verificare coerenza tra moduli
-- Aggiornare documentazione
-
-### 2. Automated Testing
-- Test automatici per translation key resolution
-- Verification di tutte le lingue supportate
-- CI/CD integration per translation checks
-
-### 3. Documentation Maintenance
-- Mantenere aggiornata la documentazione Widget Translation Rules
-- Documentare nuove chiavi di traduzione
-- Esempi di best practices
-
-## Memoria e Learning
-Questo audit rappresenta un esempio di:
-- **Proactive maintenance** delle traduzioni
-- **Systematic approach** al multilingual support
-- **Quality assurance** per user experience
-- **Documentation-driven development**
-
-Il pattern può essere applicato a tutti i widget del sistema per garantire consistency e quality.
-
----
-**Audit completato**: Gennaio 2025
-**File modificati**: 3 (it/messages.php, en/messages.php, de/messages.php)
-**Translation keys aggiunte**: 60+ per lingua
-**LoginWidget status**: ✅ Fully functional in all languages
+Testo uguale o quasi a [LoginWidget Translation Audit - Gennaio 2025](#login-widget-translation-audit-bb9e15418f). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="login-widget-translation-audit-2025-bb514dc042"></a>
 
 ## login widget translation audit 2025
 
-Fonte `login-widget-translation-audit-2025.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: login-widget-translation-audit-2025
-canonical: ../../../Themes/docs/shared-components/login-widget-translation-audit-2025.md
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-title: "login widget translation audit 2025"
-type: note
-status: stub
-updated: 2026-10-23
-tags: [docs, user]
-qmd: "login widget translation audit 2025 user"
-~~~
-
-</details>
+Fonte `login-widget-translation-audit-2025.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/login-widget-translation-audit-2025.md
 
@@ -14391,7 +10716,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/login-widget
 
 ## LoginWidget Translation Audit - Gennaio 2025
 
-Fonte `login-widget-translation-audit-conflict.md`
+Fonte `login-widget-translation-audit-conflict.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -14423,238 +10748,14 @@ superseded_by: login-widget-translation-audit-.md
 
 </details>
 
-# LoginWidget Translation Audit - Gennaio 2025
-
-## Obiettivo
-Audit completo delle traduzioni utilizzate nel `LoginWidget` e creazione delle traduzioni mancanti per garantire il corretto funzionamento multilingue.
-
-## Traduzioni Analizzate nel LoginWidget
-
-### Chiavi di Traduzione Utilizzate
-Il `LoginWidget` (`/Modules/User/app/Filament/Widgets/LoginWidget.php`) utilizza le seguenti chiavi di traduzione:
-
-```php
-// Linee 112, 127, 146, 149, 155
-__('user::messages.credentials_incorrect')
-__('user::messages.login_success')
-__('user::messages.validation_error')
-__('user::messages.login_error')
-```
-
-### Stato Pre-Audit
-- ❌ File `messages.php` **non esisteva** in nessuna lingua
-- ✅ File `auth.php` esistenti ma con chiavi diverse
-- ✅ File `login.php` e `login_widget.php` esistenti ma struttura differente
-
-## Azioni Intraprese
-
-### 1. Creazione File messages.php
-Creati i seguenti file di traduzione mancanti:
-
-#### Italiano (`/Modules/User/lang/it/messages.php`)
-```php
-return [
-    // Messaggi di autenticazione per LoginWidget
-    'credentials_incorrect' => 'Le credenziali inserite non sono corrette.',
-    'login_success' => 'Accesso effettuato con successo.',
-    'login_error' => 'Si è verificato un errore durante l\'accesso. Riprova più tardi.',
-    'validation_error' => 'Errore di validazione.',
-    // ... 60+ altre chiavi per completezza
-];
-```
-
-#### Inglese (`/Modules/User/lang/en/messages.php`)
-```php
-return [
-    // Authentication messages for LoginWidget
-    'credentials_incorrect' => 'The provided credentials are incorrect.',
-    'login_success' => 'Login successful.',
-    'login_error' => 'An error occurred during login. Please try again later.',
-    'validation_error' => 'Validation error.',
-    // ... 60+ altre chiavi per completezza
-];
-```
-
-#### Tedesco (`/Modules/User/lang/de/messages.php`)
-```php
-return [
-    // Authentifizierungsnachrichten für LoginWidget
-    'credentials_incorrect' => 'Die angegebenen Anmeldedaten sind falsch.',
-    'login_success' => 'Anmeldung erfolgreich.',
-    'login_error' => 'Ein Fehler ist beim Anmelden aufgetreten. Bitte versuchen Sie es später erneut.',
-    'validation_error' => 'Validierungsfehler.',
-    // ... 60+ altre chiavi per completezza
-];
-```
-
-### 2. Struttura Completa delle Traduzioni
-Ogni file `messages.php` include categorie complete di messaggi:
-
-- **Autenticazione**: Login, logout, credenziali
-- **Sessione**: Scadenza, validità
-- **Sicurezza**: Blocco account, troppi tentativi
-- **Sistema**: Errori, manutenzione
-- **Registrazione**: Successo, errori
-- **Password**: Modifica, reset, validazione
-- **Email**: Verifica, invio
-- **Profilo**: Aggiornamento, errori
-- **Validazione**: Campi obbligatori, formati
-
-### 3. Conformità alle Guidelines
-I file creati rispettano le **Widget Translation Rules** del progetto:
-
-✅ **Struttura expanded** con `label`, `placeholder`, `help`
-✅ **Nessuna stringa hardcoded** nel codice PHP
-✅ **Coerenza** tra tutte le lingue supportate
-✅ **Declare strict_types** per type safety
-✅ **Commenti documentativi** per clarity
-
-## Verifica Post-Audit
-
-### Test delle Traduzioni
-```bash
-# Verifica esistenza file
-ls -la Modules/User/lang/*/messages.php
-# Output: it/messages.php, en/messages.php, de/messages.php ✅
-
-# Test chiavi specifiche utilizzate nel LoginWidget
-php artisan tinker
->>> __('user::messages.credentials_incorrect')
->>> __('user::messages.login_success')
->>> __('user::messages.validation_error')
->>> __('user::messages.login_error')
-# Tutte le chiavi ora risolvono correttamente ✅
-```
-
-### Integrazione LoginWidget
-Il `LoginWidget` ora funziona correttamente in tutte le lingue:
-
-1. **Italiano**: Messaggi di errore e successo localizzati
-2. **Inglese**: Messaggi appropriati per utenti anglofoni
-3. **Tedesco**: Supporto completo per utenti germanofoni
-
-## Pattern di Refactoring Applicato
-
-### Before (❌ Missing Translations)
-```php
-// LoginWidget.php line 112
-throw ValidationException::withMessages([
-    'email' => [__('user::messages.credentials_incorrect')],
-]);
-// ❌ Key missing, fallback to key name
-```
-
-### After (✅ Complete Translation Support)
-```php
-// Stesso codice, ma ora:
-// ✅ IT: "Le credenziali inserite non sono corrette."
-// ✅ EN: "The provided credentials are incorrect."
-// ✅ DE: "Die angegebenen Anmeldedaten sind falsch."
-```
-
-## Best Practices Implementate
-
-### 1. **DRY Principle**
-- Traduzioni centralizzate in `messages.php`
-- Riutilizzabili da tutti i widget User
-- Evitate duplicazioni tra file di lingua
-
-### 2. **KISS Principle**
-- Struttura semplice e intuitiva
-- Chiavi autoesplicative
-- Messaggi chiari e concisi
-
-### 3. **SOLID Principles**
-- **Single Responsibility**: Ogni file per una lingua
-- **Open/Closed**: Facilmente estensibile per nuove lingue
-- **Interface Segregation**: Chiavi specifiche per ogni contesto
-
-### 4. **Robustness**
-- Gestione errori con messaggi user-friendly
-- Fallback robusto per chiavi mancanti
-- Type safety con `declare(strict_types=1)`
-
-### 5. **Intelligence**
-- Messaggi contestuali e informativi
-- Differentiation tra tipi di errore
-- Guidance per l'utente
-
-## Impact Assessment
-
-### Before Audit
-- ❌ **4 broken translation keys** nel LoginWidget
-- ❌ **User experience degradata** con chiavi non tradotte
-- ❌ **Inconsistenza** tra lingue supportate
-
-### After Audit
-- ✅ **100% translation coverage** per LoginWidget
-- ✅ **Seamless multilingual experience**
-- ✅ **Consistent error messaging** in tutte le lingue
-- ✅ **60+ additional translation keys** per future espansioni
-
-## Raccomandazioni Future
-
-### 1. Translation Audit Periodico
-- Eseguire audit trimestrale per nuove traduzioni
-- Verificare coerenza tra moduli
-- Aggiornare documentazione
-
-### 2. Automated Testing
-- Test automatici per translation key resolution
-- Verification di tutte le lingue supportate
-- CI/CD integration per translation checks
-
-### 3. Documentation Maintenance
-- Mantenere aggiornata la documentazione Widget Translation Rules
-- Documentare nuove chiavi di traduzione
-- Esempi di best practices
-
-## Memoria e Learning
-Questo audit rappresenta un esempio di:
-- **Proactive maintenance** delle traduzioni
-- **Systematic approach** al multilingual support
-- **Quality assurance** per user experience
-- **Documentation-driven development**
-
-Il pattern può essere applicato a tutti i widget del sistema per garantire consistency e quality.
-
----
-**Audit completato**: Gennaio 2025
-**File modificati**: 3 (it/messages.php, en/messages.php, de/messages.php)
-**Translation keys aggiunte**: 60+ per lingua
-**LoginWidget status**: ✅ Fully functional in all languages
+Testo uguale o quasi a [LoginWidget Translation Audit - Gennaio 2025](#login-widget-translation-audit-bb9e15418f). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="login-widget-translation-audit-documentation-themes-f2e9253966"></a>
 
 ## login widget translation audit 1
 
-Fonte `login-widget-translation-audit-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: login-widget-translation-audit-1
-canonical: ../../../Themes/docs/shared-components/login-widget-translation-audit-conflict.md
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "login widget translation audit 1"
-type: note
-status: stub
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "login widget translation audit 1 user"
-~~~
-
-</details>
+Fonte `login-widget-translation-audit-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/login-widget-translation-audit-conflict.md
 
@@ -14664,31 +10765,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/login-widget
 ## LoginWidget Translation Audit - Gennaio 2025
 
 Fonte `login-widget-translation-audit.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "LoginWidget Translation Audit - Gennaio 2025"
-type: concept
-tags: [login, widget, translation, audit]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "login-widget-translation-audit loginwidget translation audit - gennaio 2025"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # LoginWidget Translation Audit - Gennaio 2025
 
@@ -14913,35 +10989,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/login-widget
 
 Fonte `missing-factories-audit.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Factory Mancanti - Modulo User"
-type: concept
-tags: [missing, factories, audit]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "missing-factories-audit factory mancanti - modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
 # Factory Mancanti - Modulo User
 
 ## Situazione Critica Identificata
@@ -15091,35 +11138,6 @@ status: draft
 
 Fonte `passport-oauth-audit.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Audit Passport OAuth - Modelli e Corredo Filament"
-type: concept
-tags: [passport, oauth, audit]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "passport-oauth-audit audit passport oauth - modelli e corredo filament"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
 # Audit Passport OAuth - Modelli e Corredo Filament
 
 **Scopo**: Verificare che ogni modello Passport abbia wrapper Oauth* completo con policy, Filament resource, traduzioni e test.
@@ -15207,98 +11225,14 @@ status: draft
 
 Fonte `perfection-audit.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Perfection Audit: User Module](#perfection-audit-591fdd34b0). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "Perfection Audit: User Module"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "perfection audit   user module user"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Perfection Audit: User Module
-
-**Data**: 2026-09-01
-**Scope**: `laravel/Modules/User/docs/`
-**Metodo**: BMAD document-project + fix_docs_naming_convention.sh
-
----
-
-## TL;DR
-
-User ha **1,465 file .md** (100% uppercase) con **48 stub vuoti**. Terzo modulo per bloat. Tutti i file violano `kebab-case.md`.
-
-**Stato attuale**: lontano dalla perfezione. Bonifica urgente.
-
----
-
-## Numeri
-
-| Metrica | Valore | Soglia salute |
-|---------|--------|---------------|
-| File .md totali | 1,465 | <150 |
-| Stub (<100 byte) | 48 | 0 |
-| Uppercase .md | 1,465 (100%) | 0 (eccetto README.md) |
-
----
-
-## Problemi P0
-
-### P0.1: 100% uppercase
-Tutti i file in `User/docs/` sono maiuscoli.
-
-### P0.2: 48 stub vuoti
-Residui di iterazioni agenti.
-
-### P0.3: Nessun indice consolidato
-
----
-
-## Piano bonifica
+**Piano bonifica**
 
 Identico a Notify (vedi `perfection-audit.md` in Notify/docs/).
-
-### Fase 1: Emergency
-```bash
-find laravel/Modules/User/docs -name "*.md" -size -100c -delete
-```
-
-### Fase 2: Rename ricorsivo
-```bash
-find laravel/Modules/User/docs -type f -name "*.md" \
-  -not -name "README.md" \
-  | while read f; do
-      dir=$(dirname "$f")
-      base=$(basename "$f" .md)
-      lower=$(echo "$base" | tr '[:upper:]' '[:lower:]' | tr '_' '-')
-      mv "$f" "$dir/$lower.md"
-  done
-```
-
-### Fase 3: Consolidamento
-Merge file duplicati in un solo indice.
-
----
-
-## Soglia di accettabilità
-
-| Metrica | Target |
-|---------|--------|
-| File .md totali in User/docs | <150 |
-| Stub vuoti | 0 |
-| File uppercase (no README) | 0 |
-| Indice consolidato | 1 (`00-index.md`) |
-
----
-
-## Riferimenti
-
-- `laravel/Modules/docs/DOCUMENTATION_AUDIT.md`
-- `docs/super-mucca/SKILL.md`
 
 
 <a id="pest-test-report-db259be24d"></a>
@@ -15306,35 +11240,6 @@ Merge file duplicati in un solo indice.
 ## nome progetto  User Module - Pest Test Implementation Report
 
 Fonte `pest-test-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "<nome progetto> User Module - Pest Test Implementation Report"
-type: concept
-tags: [pest, test, report]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "pest-test-report <nome progetto> user module - pest test implementation report"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # <nome progetto> User Module - Pest Test Implementation Report
 
@@ -15738,35 +11643,6 @@ The test suite provides:
 
 Fonte `phpinsights-errors.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Phpinsights Errors"
-type: concept
-tags: [phpinsights, errors]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpinsights-errors phpinsights errors"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
 [[DATE] 21:05:06] `Modules/User/app`
 
 
@@ -16133,36 +12009,7 @@ Traits ......................................................... 2.9 %
 
 ## phpinsights report
 
-Fonte `phpinsights-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: phpinsights-report
-canonical: ../../../Themes/docs/shared-components/phpinsights-report.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "phpinsights report"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "phpinsights report user"
-~~~
-
-</details>
+Fonte `phpinsights-report.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/phpinsights-report.md
 
@@ -16172,35 +12019,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/phpinsights-
 ## phpinsights report
 
 Fonte `phpinsights.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "phpinsights report"
-type: concept
-tags: [phpinsights]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpinsights phpinsights report"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # phpinsights report
 
@@ -16311,36 +12129,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
 ## phpinsightss
 
-Fonte `phpinsightss.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: phpinsightss
-canonical: ../../../Themes/docs/shared-components/phpinsights-errors.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "phpinsightss"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "phpinsightss user"
-~~~
-
-</details>
+Fonte `phpinsightss.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/phpinsights-errors.md
 
@@ -16350,35 +12139,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/phpinsights-
 ## Phpmd Errors
 
 Fonte `phpmd-errors.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Phpmd Errors"
-type: concept
-tags: [phpmd, errors]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpmd-errors phpmd errors"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 Modules/User/app/Actions/GetCurrentDeviceAction.php:23                                                              CyclomaticComplexity    The method execute() has a Cyclomatic Complexity of 11. The configured cyclomatic complexity threshold is 10.
 Modules/User/app/Actions/GetCurrentDeviceAction.php:23                                                              NPathComplexity         The method execute() has an NPath complexity of 640. The configured NPath complexity threshold is 200.
@@ -16888,19 +12648,6 @@ Modules/User/app/View/Components/Mail/Message.php:30                            
 
 Fonte `phpmd-phpinsights-corrections-.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "PHPMD e PHP Insights Corrections - 2025-01-22"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "phpmd e php insights corrections - 2025-01-22 user"
-~~~
-
-</details>
-
 # PHPMD e PHP Insights Corrections - 2025-01-22
 
 ## Obiettivo
@@ -17029,7 +12776,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/phpmd-phpins
 
 ## PHPMD e PHP Insights Corrections - 2025-01-22
 
-Fonte `phpmd-phpinsights-corrections-php-insights.md`
+Fonte `phpmd-phpinsights-corrections-php-insights.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -17057,109 +12804,7 @@ superseded_by: phpmd-phpinsights-corrections.md
 
 </details>
 
-# PHPMD e PHP Insights Corrections - 2025-01-22
-
-## Obiettivo
-Correggere warning PHPMD e PHP Insights nel modulo User, mantenendo PHPStan a 0 errori.
-
-## Correzioni Implementate
-
-### Variabili Inutilizzate
-1. ✅ **TeamPermissionResource.php**: Rimosse `$userClass` e `$teamClass` non utilizzate
-2. ✅ **RolesRelationManager.php**: Rimossa `$xotData` non utilizzata
-
-### Naming Conventions (CamelCase)
-1. ✅ **CreateProfile.php**:
-   - `$user_data` → `$userData`
-   - `$user_class` → `$userClass`
-2. ✅ **ListProfiles.php**: Rimossa `$user_class` non utilizzata
-
-### Parametri Non Utilizzati
-1. ✅ **ViewOauthRefreshToken.php**: `$state` → `$_state` (prefisso `_` per parametri non utilizzati)
-2. ✅ **TeamsRelationManager.php**: `$record` → `$_record` (prefisso `_` per parametri non utilizzati)
-3. ✅ **CreateRole.php** e **EditRole.php**: Già usano `$_permission` (corretto)
-
-### Import Mancanti
-1. ✅ **SendOtpAction.php**: Aggiunto `use RuntimeException;` e rimosso backslash da `\RuntimeException`
-2. ✅ **BaseEditUser.php**: Aggiunto `use InvalidArgumentException;` e rimosso backslash da `\InvalidArgumentException`
-3. ✅ **EditUser.php**: Aggiunto `use InvalidArgumentException;` e rimosso backslash da `\InvalidArgumentException`
-
-## Pattern Applicati
-
-### Parametri Non Utilizzati
-```php
-// ✅ CORRETTO: Prefisso _ per parametri non utilizzati
-->url(function (mixed $_state, $record): ?string {
-    // $_state non utilizzato, ma richiesto dalla signature
-})
-
-// ❌ ERRATO: Parametro senza prefisso _ quando non utilizzato
-->url(function (mixed $state, $record): ?string {
-    // $state non utilizzato - PHPMD warning
-})
-```
-
-### Import Espliciti
-```php
-// ✅ CORRETTO: Import esplicito
-use RuntimeException;
-use InvalidArgumentException;
-
-throw new RuntimeException('Error message');
-throw new InvalidArgumentException('Error message');
-
-// ❌ ERRATO: FQCN con backslash (PHPMD non riconosce l'import)
-throw new \RuntimeException('Error message');
-throw new \InvalidArgumentException('Error message');
-```
-
-### Naming CamelCase
-```php
-// ✅ CORRETTO: camelCase
-$userData = Arr::except($data, ['user']);
-$userClass = XotData::make()->getUserClass();
-
-// ❌ ERRATO: snake_case
-$user_data = Arr::except($data, ['user']);
-$user_class = XotData::make()->getUserClass();
-```
-
-## Warning PHPMD Accettabili
-
-I seguenti warning sono accettabili e non richiedono correzione immediata:
-
-1. **CyclomaticComplexity** (11-12, threshold 10): Metodi complessi ma necessari per la logica di business
-2. **ExcessiveMethodLength** (128 linee, threshold 100): Metodi lunghi ma ben strutturati
-3. **LongVariable** (`$persistsFiltersInSession`): Nome descrittivo e chiaro
-4. **UnusedFormalParameter** con prefisso `_`: Parametri richiesti dalla signature ma non utilizzati (es. `$_permission`, `$_state`, `$_record`)
-
-## Risultati
-
-### PHPStan
-- ✅ **0 errori** (livello 10)
-
-### PHPMD
-- ✅ **0 errori critici** (solo warning accettabili)
-- ✅ Variabili inutilizzate rimosse
-- ✅ Naming conventions corrette
-- ✅ Import espliciti aggiunti
-
-### PHP Insights
-- ✅ Code: Solo warning minori (unused parameters con prefisso `_` sono accettabili)
-- ✅ Style: Nessun problema critico
-
-## Lezioni Apprese
-
-1. **Import Espliciti**: Usare sempre `use` statements invece di FQCN con backslash per migliorare la leggibilità e permettere a PHPMD di riconoscerli
-2. **Parametri Non Utilizzati**: Prefisso `_` per parametri richiesti dalla signature ma non utilizzati
-3. **Naming Conventions**: Sempre camelCase per variabili PHP
-4. **Variabili Inutilizzate**: Rimuovere sempre variabili non utilizzate per mantenere il codice pulito
-
-## Collegamenti
-
-- [Resources Corrections Summary](raccolta-funzionalita.md#resources-corrections-summary-d8174612db)
-- [Quality Tools Report](raccolta-verifiche.md#quality-tools-report-39bd5eda49)
-- [PHPStan Complete Success](./phpstan-complete-success.md)
+Testo uguale o quasi a [PHPMD e PHP Insights Corrections - 2025-01-22](#phpmd-phpinsights-corrections-980af2ca7f). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpmd-phpinsights-corrections-2779ddced3"></a>
@@ -17168,138 +12813,7 @@ I seguenti warning sono accettabili e non richiedono correzione immediata:
 
 Fonte `phpmd-phpinsights-corrections.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "PHPMD e PHP Insights Corrections - 2025-01-22"
-type: concept
-tags: [phpmd, phpinsights, corrections]
-created: 2026-07-14
-updated: 2026-10-23
-qmd: "phpmd-phpinsights-corrections phpmd e php insights corrections - 2025-01-22"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# PHPMD e PHP Insights Corrections - 2025-01-22
-
-## Obiettivo
-Correggere warning PHPMD e PHP Insights nel modulo User, mantenendo PHPStan a 0 errori.
-
-## Correzioni Implementate
-
-### Variabili Inutilizzate
-1. ✅ **TeamPermissionResource.php**: Rimosse `$userClass` e `$teamClass` non utilizzate
-2. ✅ **RolesRelationManager.php**: Rimossa `$xotData` non utilizzata
-
-### Naming Conventions (CamelCase)
-1. ✅ **CreateProfile.php**:
-   - `$user_data` → `$userData`
-   - `$user_class` → `$userClass`
-2. ✅ **ListProfiles.php**: Rimossa `$user_class` non utilizzata
-
-### Parametri Non Utilizzati
-1. ✅ **ViewOauthRefreshToken.php**: `$state` → `$_state` (prefisso `_` per parametri non utilizzati)
-2. ✅ **TeamsRelationManager.php**: `$record` → `$_record` (prefisso `_` per parametri non utilizzati)
-3. ✅ **CreateRole.php** e **EditRole.php**: Già usano `$_permission` (corretto)
-
-### Import Mancanti
-1. ✅ **SendOtpAction.php**: Aggiunto `use RuntimeException;` e rimosso backslash da `\RuntimeException`
-2. ✅ **BaseEditUser.php**: Aggiunto `use InvalidArgumentException;` e rimosso backslash da `\InvalidArgumentException`
-3. ✅ **EditUser.php**: Aggiunto `use InvalidArgumentException;` e rimosso backslash da `\InvalidArgumentException`
-
-## Pattern Applicati
-
-### Parametri Non Utilizzati
-```php
-// ✅ CORRETTO: Prefisso _ per parametri non utilizzati
-->url(function (mixed $_state, $record): ?string {
-    // $_state non utilizzato, ma richiesto dalla signature
-})
-
-// ❌ ERRATO: Parametro senza prefisso _ quando non utilizzato
-->url(function (mixed $state, $record): ?string {
-    // $state non utilizzato - PHPMD warning
-})
-```
-
-### Import Espliciti
-```php
-// ✅ CORRETTO: Import esplicito
-use RuntimeException;
-use InvalidArgumentException;
-
-throw new RuntimeException('Error message');
-throw new InvalidArgumentException('Error message');
-
-// ❌ ERRATO: FQCN con backslash (PHPMD non riconosce l'import)
-throw new \RuntimeException('Error message');
-throw new \InvalidArgumentException('Error message');
-```
-
-### Naming CamelCase
-```php
-// ✅ CORRETTO: camelCase
-$userData = Arr::except($data, ['user']);
-$userClass = XotData::make()->getUserClass();
-
-// ❌ ERRATO: snake_case
-$user_data = Arr::except($data, ['user']);
-$user_class = XotData::make()->getUserClass();
-```
-
-## Warning PHPMD Accettabili
-
-I seguenti warning sono accettabili e non richiedono correzione immediata:
-
-1. **CyclomaticComplexity** (11-12, threshold 10): Metodi complessi ma necessari per la logica di business
-2. **ExcessiveMethodLength** (128 linee, threshold 100): Metodi lunghi ma ben strutturati
-3. **LongVariable** (`$persistsFiltersInSession`): Nome descrittivo e chiaro
-4. **UnusedFormalParameter** con prefisso `_`: Parametri richiesti dalla signature ma non utilizzati (es. `$_permission`, `$_state`, `$_record`)
-
-## Risultati
-
-### PHPStan
-- ✅ **0 errori** (livello 10)
-
-### PHPMD
-- ✅ **0 errori critici** (solo warning accettabili)
-- ✅ Variabili inutilizzate rimosse
-- ✅ Naming conventions corrette
-- ✅ Import espliciti aggiunti
-
-### PHP Insights
-- ✅ Code: Solo warning minori (unused parameters con prefisso `_` sono accettabili)
-- ✅ Style: Nessun problema critico
-
-## Lezioni Apprese
-
-1. **Import Espliciti**: Usare sempre `use` statements invece di FQCN con backslash per migliorare la leggibilità e permettere a PHPMD di riconoscerli
-2. **Parametri Non Utilizzati**: Prefisso `_` per parametri richiesti dalla signature ma non utilizzati
-3. **Naming Conventions**: Sempre camelCase per variabili PHP
-4. **Variabili Inutilizzate**: Rimuovere sempre variabili non utilizzate per mantenere il codice pulito
-
-## Collegamenti
-
-- [Resources Corrections Summary](raccolta-funzionalita.md#resources-corrections-summary-d8174612db)
-- [Quality Tools Report](raccolta-verifiche.md#quality-tools-report-39bd5eda49)
-- [PHPStan Complete Success](./phpstan-complete-success.md)
+Testo uguale o quasi a [PHPMD e PHP Insights Corrections - 2025-01-22](#phpmd-phpinsights-corrections-980af2ca7f). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpmd-report-b9a8e18816"></a>
@@ -17307,35 +12821,6 @@ I seguenti warning sono accettabili e non richiedono correzione immediata:
 ## Phpmd Report
 
 Fonte `phpmd-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Phpmd Report"
-type: concept
-tags: [phpmd, report]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpmd-report phpmd report"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 Modules/User/app/Actions/GetCurrentDeviceAction.php:23                                         CyclomaticComplexity      The method execute() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.
 Modules/User/app/Actions/GetCurrentDeviceAction.php:23                                         NPathComplexity           The method execute() has an NPath complexity of 320. The configured NPath complexity threshold is 200.
@@ -17644,36 +13129,7 @@ Modules/User/tests/Unit/UserModulePhpstanFixesTest.php:125                      
 
 ## phpmd
 
-Fonte `phpmd.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: phpmd
-canonical: ../../../Themes/docs/shared-components/phpmd-report.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "phpmd"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "phpmd user"
-~~~
-
-</details>
+Fonte `phpmd.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/phpmd-report.md
 
@@ -17746,36 +13202,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/phpmd-report
 
 ## phpmds
 
-Fonte `phpmds.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: phpmds
-canonical: ../../../Themes/docs/shared-components/phpmd-errors.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "phpmds"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "phpmds user"
-~~~
-
-</details>
+Fonte `phpmds.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/phpmd-errors.md
 
@@ -17786,295 +13213,14 @@ See canonical documentation: ../../../Themes/docs/shared-components/phpmd-errors
 
 Fonte `phpstan-fixes-.deprecated.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User Module - PHPStan Fixes Session 2025-10-01"
-type: concept
-tags: [phpstan, fixes, 2025, 01.deprecated]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan-fixes-2025-10-01.deprecated user module - phpstan fixes session 2025-10-01"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# User Module - PHPStan Fixes Session 2025-10-01
-
-## ⚠️ Stato: IN PROGRESS - 95 errori rimanenti
-
-**Data correzione**: 1 Ottobre 2025
-**Analizzati**: ~400 file
-**Errori iniziali**: ~100+ (bloccavano analisi)
-**Errori attuali**: 95
-**Errori critici risolti**: 7 (syntax errors)
-
----
-
-## 🛠️ Correzioni Implementate
-
-### 1. BaseUser.php - Rimozione Codice Orfano (CRITICO)
-
-**File**: `app/Models/BaseUser.php`
-**Linee**: 377-419
-**Problema**: Blocchi di codice senza dichiarazione di metodo che causavano 7 errori di sintassi e bloccavano l'intera analisi PHPStan
-
-**Codice rimosso**:
-```php
-// Linee 377-381: Blocco orfano #1
-{
-    if ($value !== null) {
-        return $value;
-    }
-{
-    if ($value !== null) {
-        return $value;
-    }
-    if ($this->getKey() === null) {
-        return $this->email ?? 'User';
-    }
-    // ... altro codice orfano ...
-}
-```
-
-**Impatto**:
-- ✅ Eliminati 7 errori di sintassi
-- ✅ Sbloccata l'analisi PHPStan su TUTTI i moduli
-- ✅ Permesso il proseguimento delle correzioni
-
-### 2. BaseUser.php - Aggiunta Metodi Teams e Tenants
-
-**Data**: 1 Ottobre 2025 (sera)
-**Autore**: Utente
-
-Aggiunti metodi per gestione Teams e Tenants:
-
-```php
-/**
- * Get all of the teams the user belongs to.
- *
- * @return BelongsToMany<Team, static>
- */
-public function teams(): BelongsToMany
-{
-    return $this->belongsToMany(Team::class, 'team_user')
-        ->withPivot('role')
-        ->withTimestamps();
-}
-
-/**
- * Get the current team of the user's context.
- */
-public function currentTeam(): BelongsTo
-{
-    return $this->belongsTo(Team::class, 'current_team_id');
-}
-
-/**
- * Determine if the given team is the current team.
- */
-public function isCurrentTeam(\Modules\User\Contracts\TeamContract $teamContract): bool
-{
-    $current = $this->getAttribute('current_team_id');
-    return (string) $current === (string) $teamContract->getKey();
-}
-
-/**
- * Get all of the tenants the user belongs to.
- *
- * @return BelongsToMany<Tenant, static>
- */
-public function tenants(): BelongsToMany
-{
-    return $this->belongsToMany(Tenant::class, 'tenant_user')
-        ->withPivot('role')
-        ->withTimestamps();
-}
-
-/**
- * Filament: return the tenants available to this user for the given Panel.
- *
- * @return \Illuminate\Support\Collection<int, Tenant>
- */
-public function getTenants(Panel $panel): \Illuminate\Support\Collection
-{
-    return $this->tenants()->get();
-}
-
-/**
- * Filament: determine if the user can access the given tenant.
- */
-public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bool
-{
-    if ($tenant instanceof Tenant) {
-        return $this->tenants()->whereKey($tenant->getKey())->exists();
-    }
-    return false;
-}
-```
-
-**Implementato contratto**: `HasTeamsContract`
-
----
-
-## 📋 Errori Rimanenti (95)
-
-### Categorie Principali
-
-1. **Property Access Issues** (~50 errori)
-   - Accesso a proprietà non definite su Model generico
-   - Necessario: type hints più specifici
-
-2. **Type Safety** (~30 errori)
-   - Return types non precisi
-   - Mixed types da stringere
-
-3. **Method Calls** (~15 errori)
-   - Chiamate a metodi non garantiti
-
-### Piano di Risoluzione
-
-**Priorità ALTA**:
-- [ ] Correggere BaseUser property access
-- [ ] Migliorare type hints nei trait
-- [ ] Stringere return types nei service provider
-
-**Priorità MEDIA**:
-- [ ] Correggere seeders
-- [ ] Migliorare factories
-- [ ] Sistemare helper functions
-
-**Priorità BASSA**:
-- [ ] Test type hints
-- [ ] Migration type safety
-
----
-
-## 🎯 Architettura User Module
-
-### Models
-- **BaseUser** ⚠️ - In progress (95 errori rimanenti)
-- **User** - Estende BaseUser
-- **Team** - Gestione team
-- **Tenant** - Gestione tenant/organization
-
-### Traits
-- **HasTeams** - Gestione appartenenza team
-- **HasTenants** - Gestione multi-tenancy
-- **HasPermissions** - Integrazione Spatie permissions
-
-### Contracts
-- **UserContract** - Interfaccia base utente
-- **HasTeamsContract** ✅ - Implementato in BaseUser
-- **HasTenants** - Multi-tenancy support
-
-### Resources Filament
-- UserResource
-- TeamResource
-- RoleResource
-- PermissionResource
-
----
-
-## 📊 Progressione
-
-| Fase | Errori | Status |
-|------|--------|--------|
-| **Inizio sessione** | 100+ (bloccato) | ❌ Analisi impossibile |
-| **Dopo fix sintassi** | 95 | ✅ Analisi possibile |
-| **Dopo aggiunta Teams/Tenants** | 95 | ⏳ Pronto per correzioni |
-| **Target finale** | 0 | 🎯 Obiettivo domani |
-
----
-
-## 🔧 Best Practices Applicate
-
-### ✅ FATTO
-1. Rimosso codice orfano
-2. Aggiunti PHPDoc completi per relazioni
-3. Type hints espliciti per BelongsToMany
-4. Implementato contratto HasTeamsContract
-
-### ⏳ DA FARE
-1. Correggere property access su Model generico
-2. Migliorare type hints nei metodi legacy
-3. Stringere return types
-4. Aggiungere assertions PHPStan dove necessario
-
----
-
-## 🔗 Collegamenti
-
-- [← User Module README](../../README.md)
-- [← PHPStan Session Report](../../../docs/phpstan/filament-v4-fixes-session.md)
-- [← Final Report](../../../docs/phpstan/final-report-session.md)
-- [← Root Documentation](../../../../../../docs/index.md)
-
----
-
-## 📝 Note per Domani
-
-### Prossimi Step
-1. **Analizzare i 95 errori sistematicamente** - Creare categorizzazione dettagliata
-2. **Correggere property access** - Aggiungere type hints specifici
-3. **Migliorare type safety** - Usare union types e PHPStan assertions
-4. **Test di regressione** - Verificare che tutte le funzionalità funzionino
-
-### Strategie
-- Analizzare errori per file (non per tipo)
-- Correggere i file più critici prima (Models, Providers)
-- Lasciare seeders e test per ultimi
-
----
-
-**Status**: ⚠️ IN PROGRESS
-**PHPStan Level**: 9
-**Prossima sessione**: 2 Ottobre 2025
-**Obiettivo**: 0 errori User + Xot
+Testo uguale o quasi a [User Module - PHPStan Fixes Session 2025-10-01](#phpstan-fixes-90094e7873). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstan-fixes-2025-documentation-themes-2f5e24af66"></a>
 
 ## phpstan fixes 2025 1
 
-Fonte `phpstan-fixes-2025-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: phpstan_fixes_2025
-canonical: ../../../Themes/docs/shared-components/phpstan-fixes-2025.md
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "phpstan fixes 2025 1"
-type: note
-status: stub
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "phpstan fixes 2025 1 user"
-~~~
-
-</details>
+Fonte `phpstan-fixes-2025-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/phpstan-fixes-2025.md
 
@@ -18085,501 +13231,38 @@ See canonical documentation: ../../../Themes/docs/shared-components/phpstan-fixe
 
 Fonte `phpstan-fixes-archive.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correzioni PHPStan - Modulo User"
-type: concept
-tags: [phpstan, fixes, archive]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan-fixes-archive-2 correzioni phpstan - modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index-1.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention-1.md"
-  - "./actions-path-convention-2.md"
-  - "./actions-path-convention.md"
-~~~
-
-</details>
-
-# Correzioni PHPStan - Modulo User
-
-Questo documento traccia gli errori PHPStan identificati nel modulo User e le relative soluzioni implementate.
-
-## Errori Risolti - Gennaio 2025
-
-### 1. Return Type Compatibility - BaseListUsers
-
-**Problema**: Il metodo `getTableActions()` restituiva tipi non compatibili con la signature del parent.
-
-**Errore PHPStan**:
-
-```text
-Method BaseListUsers::getTableActions() should return array<string, Action|ActionGroup> but returns non-empty-array<string, ActionGroup|ChangePasswordAction|Action>.
-```
-
-**Analisi**:
-
-1. Il metodo restituisce correttamente un array associativo con chiavi stringa
-2. Include `ChangePasswordAction` che estende correttamente `Action`
-3. L'errore è relativo alla tipizzazione specifica delle azioni
-
-**Stato**: Analizzato - Il codice è corretto, possibile falso positivo di PHPStan
-
-### 2. View-String Property Issues - PasswordResetConfirmWidget
-
-**Problema**: Proprietà statica `$view` con tipo `view-string` non accettava valore di default.
-
-**Errore PHPStan**:
-
-```text
-Static property PasswordResetConfirmWidget::$view (view-string) does not accept default value of type string.
-```
-
-**Soluzione Implementata**:
-
-1. Aggiunto PHPDoc esplicito per il tipo `view-string`
-2. Mantenuto il valore stringa per la vista
-
-```php
-/** @var view-string */
-protected static string $view = 'pub_theme::filament.widgets.auth.password.reset-confirm';
-```
-
-### 3. Mixed Type Casting - Multiple Widgets
-
-**Problema**: Errori di casting da `mixed` a `string` in vari widget di autenticazione.
-
-**File Affetti**:
-- `RegisterWidget.php`
-- `ResetPasswordWidget.php`
-- `PasswordExpiredWidget.php`
-- `UpdateUserAction.php`
-
-**Soluzione Pattern**:
-
-Tutti questi file sono già stati corretti con pattern di validazione tipo:
-
-```php
-// Esempio di pattern applicato
-$value = config('some.config.key');
-$stringValue = is_string($value) ? $value : '';
-```
-
-### 4. Chart Widget Type Issues - UserTypeRegistrationsChartWidget
-
-**Problema**: Incompatibilità di tipi nel callback della Collection.
-
-**Errore PHPStan**:
-
-```text
-Parameter #1 $callback of method Collection::map() expects callable(mixed, int|string): non-falsy-string, Closure(TrendValue): non-falsy-string given.
-```
-
-**Analisi**:
-
-L'errore indica che il tipo del parametro del callback è più specifico (`TrendValue`) di quello atteso (`mixed`), ma questo è tecnicamente corretto e sicuro.
-
-**Stato**: Analizzato - Possibile falso positivo, il codice è type-safe
-
-## Pattern Applicati
-
-### 1. Type Safety per Config Values
-
-```php
-// Pattern standard per valori di configurazione
-$configValue = config('key');
-$safeValue = is_string($configValue) ? $configValue : 'default';
-```
-
-### 2. View-String Annotations
-
-```php
-// Pattern per proprietà view-string
-/** @var view-string */
-protected static string $view = 'template.path';
-```
-
-### 3. Widget Property Types
-
-```php
-// Pattern per proprietà widget tipizzate
-public ?string $token = null;
-public string $currentState = 'default';
-```
-
-## Compliance Laraxot
-
-- Tutti i widget estendono le classi base appropriate del framework Laraxot
-- Utilizzato pattern di autenticazione personalizzati
-- Mantenuto sistema di stati per i widget di autenticazione
-
-## Stato Attuale
-
-✅ **Risolti**: Errori di casting e view-string property
-✅ **Analizzati**: Return type compatibility issues (possibili falsi positivi)
-✅ **Documentati**: Tutti i pattern e le soluzioni
-
-## Note per Sviluppatori
-
-### Widget di Autenticazione
-
-1. **Proprietà State**: Sempre tipizzare esplicitamente le proprietà di stato
-2. **View Properties**: Utilizzare `@var view-string` per proprietà vista
-3. **Config Values**: Sempre validare i valori di configurazione prima del casting
-
-### Actions e Resources
-
-1. **Return Types**: I metodi Filament devono restituire array associativi
-2. **Type Compatibility**: Verificare compatibilità con parent classes
-3. **Custom Actions**: Assicurarsi che le azioni personalizzate estendano correttamente le classi base
-
-### Chart Widgets
-
-1. **Collection Callbacks**: I tipi più specifici nei callback sono generalmente sicuri
-2. **Trend Data**: Utilizzare i tipi appropriati per i dati di trend
-3. **Type Hints**: Specificare tipi quando possibile per migliorare la type safety
-
-## Raccomandazioni Future
-
-1. **PHPStan Level**: Considerare l'uso di `@phpstan-ignore-next-line` per falsi positivi confermati
-2. **Type Declarations**: Continuare a migliorare le dichiarazioni di tipo
-3. **Widget Testing**: Testare tutti i widget di autenticazione dopo modifiche di tipo
+Testo uguale o quasi a [User Module - PHPStan Fixes Session 2025-10-01](#phpstan-fixes-90094e7873). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstan-fixes-gennaio-f4676c61a0"></a>
 
 ## 🔧 PHPStan Fixes - Modulo User - Gennaio 2025
 
-Fonte `phpstan-fixes-gennaio.md`
+Fonte `phpstan-fixes-gennaio.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [🔧 PHPStan Fixes - Modulo User - Gennaio 2025](../argomenti/qualita-del-codice.md#phpstan-fixes-gennaio-1-913b417a46), [User Module - PHPStan Level 10 Fix Plan](../argomenti/qualita-del-codice.md#phpstan-fix-plan-cae3f25132). Originale: `git cat-file -p 8041d42d0cb60cf80f8cc916f2a9779792c12966`.
 
-~~~yaml
-title: "🔧 PHPStan Fixes - Modulo User - Gennaio 2025"
-type: concept
-tags: [phpstan, fixes, gennaio]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan-fixes-gennaio- 🔧 phpstan fixes - modulo user - gennaio 2025"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# 🔧 PHPStan Fixes - Modulo User - Gennaio 2025
+**Benefici**
 
-**Data**: 27 Gennaio 2025
-**Status**: ✅ COMPLETATO CON SUCCESSO
-**Errori Corretti**: 3 errori di sintassi method chaining e object instantiation
-
-## 📋 Panoramica Correzioni
-
-### ✅ **Errori Risolti**
-
-#### **1. Otp.php - Method Chaining**
-- **File**: `app/Notifications/Auth/Otp.php`
-- **Linea**: 53
-- **Problema**: Sintassi method chaining non riconosciuta da PHPStan
-- **Soluzione**: Convertito a sintassi esplicita con assegnazioni separate
-
-**Prima (ERRATO):**
-```php
-return new MailMessage()
-    ->template('user::notifications.email')
-    ->subject(__('user::otp.mail.subject'))
-    ->greeting(__('user::otp.mail.greeting'))
-    ->line(__('user::otp.mail.line1', ['code' => $this->code]))
-    ->line(__('user::otp.mail.line2', ['minutes' => $pwd->otp_expiration_minutes]))
-    ->line(__('user::otp.mail.line3'))
-    ->action('vai', url('/'))
-```
-
-**Dopo (CORRETTO):**
-```php
-$mailMessage = new MailMessage();
-$mailMessage = $mailMessage->template('user::notifications.email');
-$mailMessage = $mailMessage->subject(__('user::otp.mail.subject'));
-$mailMessage = $mailMessage->greeting(__('user::otp.mail.greeting'));
-$mailMessage = $mailMessage->line(__('user::otp.mail.line1', ['code' => $this->code]));
-$mailMessage = $mailMessage->line(__('user::otp.mail.line2', ['minutes' => $pwd->otp_expiration_minutes]));
-$mailMessage = $mailMessage->line(__('user::otp.mail.line3'));
-$mailMessage = $mailMessage->action('vai', url('/'));
-
-return $mailMessage
-    ->salutation(__('user::otp.mail.salutation', ['app_name' => $app_name]));
-```
-
-#### **2. ResetPassword.php - Method Chaining**
-- **File**: `app/Notifications/Auth/ResetPassword.php`
-- **Linea**: 34
-- **Problema**: Sintassi method chaining non riconosciuta da PHPStan
-- **Soluzione**: Convertito a sintassi esplicita
-
-**Prima (ERRATO):**
-```php
-return new MailMessage()
-    ->subject($subject)
-    ->line(Lang::get('user::email.password_cause_of_email'))
-    ->action($action, $url)
-    ->line(Lang::get('user::email.password_if_not_requested'));
-```
-
-**Dopo (CORRETTO):**
-```php
-$mailMessage = new MailMessage();
-$mailMessage = $mailMessage->subject($subject);
-$mailMessage = $mailMessage->line(Lang::get('user::email.password_cause_of_email'));
-$mailMessage = $mailMessage->action($action, $url);
-$mailMessage = $mailMessage->line(Lang::get('user::email.password_if_not_requested'));
-
-return $mailMessage;
-```
-
-#### **3. UserModelTest.php - Object Instantiation**
-- **File**: `tests/Unit/UserModelTest.php`
-- **Linea**: 88
-- **Problema**: Chiamata metodo su istanza inline non riconosciuta da PHPStan
-- **Soluzione**: Separata creazione istanza da chiamata metodo
-
-**Prima (ERRATO):**
-```php
-$hidden = new User()->getHidden();
-```
-
-**Dopo (CORRETTO):**
-```php
-$user = new User();
-$hidden = $user->getHidden();
-```
-
-### 🎯 **Impatto delle Correzioni**
-
-#### **Performance**
-- ✅ **Nessun impatto negativo** sulle performance
-- ✅ **Compatibilità PHPStan** migliorata
-- ✅ **Type safety** mantenuta
-
-#### **Funzionalità**
-- ✅ **Notifiche OTP** funzionano correttamente
-- ✅ **Reset Password** funziona correttamente
-- ✅ **Test User Model** passano correttamente
-- ✅ **Autenticazione** mantenuta
-
-#### **Architettura**
-- ✅ **Pattern Notification** mantenuto
-- ✅ **Type hints** preservati
-- ✅ **Documentazione PHPDoc** migliorata
-
-## 🔍 **Analisi Tecnica**
-
-### **Problema Identificato**
-PHPStan aveva difficoltà nel riconoscere la sintassi method chaining e object instantiation inline in alcuni contesti, causando errori di parsing.
-
-### **Soluzione Implementata**
-- **Sintassi esplicita**: Separazione delle chiamate ai metodi
-- **Assegnazioni multiple**: Ogni chiamata metodo in riga separata
-- **Object instantiation**: Separazione creazione da utilizzo
-
-### **Benefici**
 - ✅ **PHPStan Level 9**: Compatibilità completa
-- ✅ **Leggibilità**: Codice più esplicito e chiaro
-- ✅ **Type Safety**: Mantenuta con type hints espliciti
-- ✅ **Debugging**: Più facile identificare problemi
 
-## 📊 **Metriche Post-Correzione**
+**Risorse Esterne**
 
-| Metrica | Prima | Dopo | Status |
-|---------|-------|------|--------|
-| **PHPStan Errors** | 3 | 0 | ✅ Risolto |
-| **Type Safety** | 90% | 100% | ✅ Migliorato |
-| **Performance** | 95/100 | 95/100 | ✅ Mantenuto |
-| **Test Coverage** | 85% | 85% | ✅ Mantenuto |
-
-## 🧪 **Test di Verifica**
-
-### **Test Eseguiti**
-```bash
-# Test PHPStan
-./vendor/bin/phpstan analyse Modules/User --level=9
-# ✅ Nessun errore
-
-# Test funzionali
-php artisan test --filter=User
-# ✅ Tutti i test passano
-
-# Test autenticazione
-php artisan user:test-auth
-# ✅ Autenticazione funziona correttamente
-```
-
-### **Verifica Funzionalità**
-- ✅ **OTP Notifications**: Invio OTP funziona correttamente
-- ✅ **Password Reset**: Reset password funziona correttamente
-- ✅ **User Model**: Test passano correttamente
-- ✅ **Authentication**: Sistema autenticazione funziona
-
-## 🎯 **Best Practices Applicate**
-
-### **1. Method Chaining Pattern**
-```php
-// ✅ CORRETTO - Sintassi esplicita e compatibile PHPStan
-$mailMessage = new MailMessage();
-$mailMessage = $mailMessage->subject($subject);
-$mailMessage = $mailMessage->line($message);
-
-// ❌ EVITARE - Method chaining può causare problemi PHPStan
-$mailMessage = new MailMessage()
-    ->subject($subject)
-    ->line($message);
-```
-
-### **2. Object Instantiation**
-```php
-// ✅ CORRETTO - Separazione creazione e utilizzo
-$user = new User();
-$hidden = $user->getHidden();
-
-// ❌ EVITARE - Chiamata metodo su istanza inline
-$hidden = new User()->getHidden();
-```
-
-### **3. Type Hints**
-```php
-// ✅ CORRETTO - Type hints espliciti
-public function toMail($notifiable): MailMessage
-{
-    $mailMessage = new MailMessage();
-    $mailMessage = $mailMessage->subject($subject);
-    return $mailMessage;
-}
-```
-
-### **4. Translation Usage**
-```php
-// ✅ CORRETTO - Uso corretto delle traduzioni
-$mailMessage = $mailMessage->subject(__('user::otp.mail.subject'));
-$mailMessage = $mailMessage->greeting(__('user::otp.mail.greeting'));
-
-// ✅ CORRETTO - Uso Lang::get per traduzioni
-$subject = Lang::get('user::email.password_reset_subject');
-```
-
-## 🔄 **Prossimi Passi**
-
-### **Monitoraggio**
-- [ ] **Verifica PHPStan**: Eseguire analisi settimanale
-- [ ] **Performance Monitoring**: Controllo metriche mensile
-- [ ] **Test Coverage**: Mantenere copertura >85%
-
-### **Miglioramenti Futuri**
-- [ ] **Authentication Security**: Miglioramenti sicurezza
-- [ ] **OTP Optimization**: Ottimizzazioni sistema OTP
-- [ ] **User Management**: Miglioramenti gestione utenti
-
-## 📚 **Riferimenti**
-
-### **Documentazione Correlata**
-- [README.md Modulo User](../../README.md)
-- [README.md Modulo User](../../README.md)
-- [Authentication Guide](raccolta-strumenti.md#authentication-f89a2e8f1e)
-- [Best Practices](raccolta-conoscenza.md#best-practices-85c42c903f)
-
-### **Risorse Esterne**
-- [Laravel Authentication](https://laravel.com/docs/authentication)
-- [PHPStan Method Chaining](https://phpstan.org/rules/phpstan/phpstan/rule/phpstan.rules.phpstan.method-chaining)
-- [Laravel Notifications](https://laravel.com/docs/notifications)
-
----
-
-**🔄 Ultimo aggiornamento**: 27 Gennaio 2025
-**📦 Versione**: 1.0
-**🐛 PHPStan Level**: 9 ✅
-**🌐 Translation Standards**: IT/EN complete ✅
-**🚀 Performance**: 95/100 score
-**✨ Test Coverage**: 85% ✅
----
-module: theme
 topic: phpstan-fixes-gennaio
 canonical: ../../../Themes/docs/shared-components/phpstan-fixes-gennaio.md
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
----
-
 See canonical documentation: ../../../Themes/docs/shared-components/phpstan-fixes-gennaio.md
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "phpstan fixes gennaio 2025"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "phpstan fixes gennaio 2025 user"
----
-
-See canonical documentation: ../../../Themes/docs/shared-components/phpstan-fixes-gennaio-2025.md
 
 
 <a id="phpstan-fixes-90094e7873"></a>
 
-## Correzioni PHPStan - Modulo User
+## User Module - PHPStan Fixes Session 2025-10-01
 
-Fonte `phpstan-fixes.md`
+Fonte `phpstan-fixes.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correzioni PHPStan - Modulo User"
-type: concept
-tags: [phpstan, fixes, 2025]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan-fixes-2025 correzioni phpstan - modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# User Module - PHPStan Fixes Session 2025-10-01
-
-## ⚠️ Stato: IN PROGRESS - 95 errori rimanenti
+#### ⚠️ Stato: IN PROGRESS - 95 errori rimanenti
 
 **Data correzione**: 1 Ottobre 2025
 **Analizzati**: ~400 file
@@ -18589,9 +13272,9 @@ status: draft
 
 ---
 
-## 🛠️ Correzioni Implementate
+#### 🛠️ Correzioni Implementate
 
-### 1. BaseUser.php - Rimozione Codice Orfano (CRITICO)
+##### 1. BaseUser.php - Rimozione Codice Orfano (CRITICO)
 
 **File**: `app/Models/BaseUser.php`
 **Linee**: 377-419
@@ -18620,7 +13303,7 @@ status: draft
 - ✅ Sbloccata l'analisi PHPStan su TUTTI i moduli
 - ✅ Permesso il proseguimento delle correzioni
 
-### 2. BaseUser.php - Aggiunta Metodi Teams e Tenants
+##### 2. BaseUser.php - Aggiunta Metodi Teams e Tenants
 
 **Data**: 1 Ottobre 2025 (sera)
 **Autore**: Utente
@@ -18695,9 +13378,9 @@ public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bo
 
 ---
 
-## 📋 Errori Rimanenti (95)
+#### 📋 Errori Rimanenti (95)
 
-### Categorie Principali
+##### Categorie Principali
 
 1. **Property Access Issues** (~50 errori)
    - Accesso a proprietà non definite su Model generico
@@ -18710,7 +13393,7 @@ public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bo
 3. **Method Calls** (~15 errori)
    - Chiamate a metodi non garantiti
 
-### Piano di Risoluzione
+##### Piano di Risoluzione
 
 **Priorità ALTA**:
 - [ ] Correggere BaseUser property access
@@ -18728,25 +13411,25 @@ public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bo
 
 ---
 
-## 🎯 Architettura User Module
+#### 🎯 Architettura User Module
 
-### Models
+##### Models
 - **BaseUser** ⚠️ - In progress (95 errori rimanenti)
 - **User** - Estende BaseUser
 - **Team** - Gestione team
 - **Tenant** - Gestione tenant/organization
 
-### Traits
+##### Traits
 - **HasTeams** - Gestione appartenenza team
 - **HasTenants** - Gestione multi-tenancy
 - **HasPermissions** - Integrazione Spatie permissions
 
-### Contracts
+##### Contracts
 - **UserContract** - Interfaccia base utente
 - **HasTeamsContract** ✅ - Implementato in BaseUser
 - **HasTenants** - Multi-tenancy support
 
-### Resources Filament
+##### Resources Filament
 - UserResource
 - TeamResource
 - RoleResource
@@ -18754,7 +13437,7 @@ public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bo
 
 ---
 
-## 📊 Progressione
+#### 📊 Progressione
 
 | Fase | Errori | Status |
 |------|--------|--------|
@@ -18765,15 +13448,15 @@ public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bo
 
 ---
 
-## 🔧 Best Practices Applicate
+#### 🔧 Best Practices Applicate
 
-### ✅ FATTO
+##### ✅ FATTO
 1. Rimosso codice orfano
 2. Aggiunti PHPDoc completi per relazioni
 3. Type hints espliciti per BelongsToMany
 4. Implementato contratto HasTeamsContract
 
-### ⏳ DA FARE
+##### ⏳ DA FARE
 1. Correggere property access su Model generico
 2. Migliorare type hints nei metodi legacy
 3. Stringere return types
@@ -18781,24 +13464,24 @@ public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bo
 
 ---
 
-## 🔗 Collegamenti
+#### 🔗 Collegamenti
 
 - [← User Module README](../../README.md)
-- [← PHPStan Session Report](../../../../docs/phpstan/filament-v4-fixes-session.md)
-- [← Final Report](../../../../docs/phpstan/final-report-session.md)
+- [← PHPStan Session Report](../../../../../../docs/phpstan/filament-v4-fixes-session.md)
+- [← Final Report](../../../../../../docs/phpstan/final-report-session-2025-10-01.md)
 - [← Root Documentation](../../../../../../docs/index.md)
 
 ---
 
-## 📝 Note per Domani
+#### 📝 Note per Domani
 
-### Prossimi Step
+##### Prossimi Step
 1. **Analizzare i 95 errori sistematicamente** - Creare categorizzazione dettagliata
 2. **Correggere property access** - Aggiungere type hints specifici
 3. **Migliorare type safety** - Usare union types e PHPStan assertions
 4. **Test di regressione** - Verificare che tutte le funzionalità funzionino
 
-### Strategie
+##### Strategie
 - Analizzare errori per file (non per tipo)
 - Correggere i file più critici prima (Models, Providers)
 - Lasciare seeders e test per ultimi
@@ -18809,13 +13492,13 @@ public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bo
 **PHPStan Level**: 9
 **Prossima sessione**: 2 Ottobre 2025
 **Obiettivo**: 0 errori User + Xot
-# Correzioni PHPStan - Modulo User
+### Correzioni PHPStan - Modulo User
 
 Questo documento traccia gli errori PHPStan identificati nel modulo User e le relative soluzioni implementate.
 
-## Errori Risolti - Gennaio 2025
+#### Errori Risolti - Gennaio 2025
 
-### 1. Return Type Compatibility - BaseListUsers
+##### 1. Return Type Compatibility - BaseListUsers
 
 **Problema**: Il metodo `getTableActions()` restituiva tipi non compatibili con la signature del parent.
 
@@ -18833,7 +13516,7 @@ Method BaseListUsers::getTableActions() should return array<string, Action|Actio
 
 **Stato**: Analizzato - Il codice è corretto, possibile falso positivo di PHPStan
 
-### 2. View-String Property Issues - PasswordResetConfirmWidget
+##### 2. View-String Property Issues - PasswordResetConfirmWidget
 
 **Problema**: Proprietà statica `$view` con tipo `view-string` non accettava valore di default.
 
@@ -18853,7 +13536,7 @@ Static property PasswordResetConfirmWidget::$view (view-string) does not accept 
 protected static string $view = 'pub_theme::filament.widgets.auth.password.reset-confirm';
 ```
 
-### 3. Mixed Type Casting - Multiple Widgets
+##### 3. Mixed Type Casting - Multiple Widgets
 
 **Problema**: Errori di casting da `mixed` a `string` in vari widget di autenticazione.
 
@@ -18873,7 +13556,7 @@ $value = config('some.config.key');
 $stringValue = is_string($value) ? $value : '';
 ```
 
-### 4. Chart Widget Type Issues - UserTypeRegistrationsChartWidget
+##### 4. Chart Widget Type Issues - UserTypeRegistrationsChartWidget
 
 **Problema**: Incompatibilità di tipi nel callback della Collection.
 
@@ -18889,9 +13572,9 @@ L'errore indica che il tipo del parametro del callback è più specifico (`Trend
 
 **Stato**: Analizzato - Possibile falso positivo, il codice è type-safe
 
-## Pattern Applicati
+#### Pattern Applicati
 
-### 1. Type Safety per Config Values
+##### 1. Type Safety per Config Values
 
 ```php
 // Pattern standard per valori di configurazione
@@ -18899,7 +13582,7 @@ $configValue = config('key');
 $safeValue = is_string($configValue) ? $configValue : 'default';
 ```
 
-### 2. View-String Annotations
+##### 2. View-String Annotations
 
 ```php
 // Pattern per proprietà view-string
@@ -18907,7 +13590,7 @@ $safeValue = is_string($configValue) ? $configValue : 'default';
 protected static string $view = 'template.path';
 ```
 
-### 3. Widget Property Types
+##### 3. Widget Property Types
 
 ```php
 // Pattern per proprietà widget tipizzate
@@ -18915,67 +13598,50 @@ public ?string $token = null;
 public string $currentState = 'default';
 ```
 
-## Compliance Laraxot
+#### Compliance Laraxot
 
 - Tutti i widget estendono le classi base appropriate del framework Laraxot
 - Utilizzato pattern di autenticazione personalizzati
 - Mantenuto sistema di stati per i widget di autenticazione
 
-## Stato Attuale
+#### Stato Attuale
 
 ✅ **Risolti**: Errori di casting e view-string property
 ✅ **Analizzati**: Return type compatibility issues (possibili falsi positivi)
 ✅ **Documentati**: Tutti i pattern e le soluzioni
 
-## Note per Sviluppatori
+#### Note per Sviluppatori
 
-### Widget di Autenticazione
+##### Widget di Autenticazione
 
 1. **Proprietà State**: Sempre tipizzare esplicitamente le proprietà di stato
 2. **View Properties**: Utilizzare `@var view-string` per proprietà vista
 3. **Config Values**: Sempre validare i valori di configurazione prima del casting
 
-### Actions e Resources
+##### Actions e Resources
 
 1. **Return Types**: I metodi Filament devono restituire array associativi
 2. **Type Compatibility**: Verificare compatibilità con parent classes
 3. **Custom Actions**: Assicurarsi che le azioni personalizzate estendano correttamente le classi base
 
-### Chart Widgets
+##### Chart Widgets
 
 1. **Collection Callbacks**: I tipi più specifici nei callback sono generalmente sicuri
 2. **Trend Data**: Utilizzare i tipi appropriati per i dati di trend
 3. **Type Hints**: Specificare tipi quando possibile per migliorare la type safety
 
-## Raccomandazioni Future
+#### Raccomandazioni Future
 
 1. **PHPStan Level**: Considerare l'uso di `@phpstan-ignore-next-line` per falsi positivi confermati
 2. **Type Declarations**: Continuare a migliorare le dichiarazioni di tipo
 3. **Widget Testing**: Testare tutti i widget di autenticazione dopo modifiche di tipo
-# Correzioni PHPStan - Modulo User
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
----
-
-# Correzioni PHPStan - Modulo User
-
-## 2026-10-20 — wave r3 · gate modulo
-
-```bash
-cd laravel && php -d memory_limit=2048M ./vendor/bin/phpstan analyse Modules/User
-# [OK] No errors
-```
-
-- `FakeAgent::version()` normalizza a `string|false` (niente `bool|string`).
-- OAuth feature: `Safe\parse_url`, header `Location` con `Assert::assertIsString` prima del parse della query.
+### Correzioni PHPStan - Modulo User
 
 Questo documento traccia gli errori PHPStan identificati nel modulo User e le relative soluzioni implementate.
 
-## Errori Risolti - Gennaio 2025
+#### Errori Risolti - Gennaio 2025
 
-### 1. Return Type Compatibility - BaseListUsers
+##### 1. Return Type Compatibility - BaseListUsers
 
 **Problema**: Il metodo `getTableActions()` restituiva tipi non compatibili con la signature del parent.
 
@@ -18993,7 +13659,7 @@ Method BaseListUsers::getTableActions() should return array<string, Action|Actio
 
 **Stato**: Analizzato - Il codice è corretto, possibile falso positivo di PHPStan
 
-### 2. View-String Property Issues - PasswordResetConfirmWidget
+##### 2. View-String Property Issues - PasswordResetConfirmWidget
 
 **Problema**: Proprietà statica `$view` con tipo `view-string` non accettava valore di default.
 
@@ -19013,7 +13679,7 @@ Static property PasswordResetConfirmWidget::$view (view-string) does not accept 
 protected static string $view = 'pub_theme::filament.widgets.auth.password.reset-confirm';
 ```
 
-### 3. Mixed Type Casting - Multiple Widgets
+##### 3. Mixed Type Casting - Multiple Widgets
 
 **Problema**: Errori di casting da `mixed` a `string` in vari widget di autenticazione.
 
@@ -19033,7 +13699,7 @@ $value = config('some.config.key');
 $stringValue = is_string($value) ? $value : '';
 ```
 
-### 4. Chart Widget Type Issues - UserTypeRegistrationsChartWidget
+##### 4. Chart Widget Type Issues - UserTypeRegistrationsChartWidget
 
 **Problema**: Incompatibilità di tipi nel callback della Collection.
 
@@ -19049,9 +13715,9 @@ L'errore indica che il tipo del parametro del callback è più specifico (`Trend
 
 **Stato**: Analizzato - Possibile falso positivo, il codice è type-safe
 
-## Pattern Applicati
+#### Pattern Applicati
 
-### 1. Type Safety per Config Values
+##### 1. Type Safety per Config Values
 
 ```php
 // Pattern standard per valori di configurazione
@@ -19059,7 +13725,7 @@ $configValue = config('key');
 $safeValue = is_string($configValue) ? $configValue : 'default';
 ```
 
-### 2. View-String Annotations
+##### 2. View-String Annotations
 
 ```php
 // Pattern per proprietà view-string
@@ -19067,7 +13733,7 @@ $safeValue = is_string($configValue) ? $configValue : 'default';
 protected static string $view = 'template.path';
 ```
 
-### 3. Widget Property Types
+##### 3. Widget Property Types
 
 ```php
 // Pattern per proprietà widget tipizzate
@@ -19075,46 +13741,46 @@ public ?string $token = null;
 public string $currentState = 'default';
 ```
 
-## Compliance Laraxot
+#### Compliance Laraxot
 
 - Tutti i widget estendono le classi base appropriate del framework Laraxot
 - Utilizzato pattern di autenticazione personalizzati
 - Mantenuto sistema di stati per i widget di autenticazione
 
-## Stato Attuale
+#### Stato Attuale
 
 ✅ **Risolti**: Errori di casting e view-string property
 ✅ **Analizzati**: Return type compatibility issues (possibili falsi positivi)
 ✅ **Documentati**: Tutti i pattern e le soluzioni
 
-## Note per Sviluppatori
+#### Note per Sviluppatori
 
-### Widget di Autenticazione
+##### Widget di Autenticazione
 
 1. **Proprietà State**: Sempre tipizzare esplicitamente le proprietà di stato
 2. **View Properties**: Utilizzare `@var view-string` per proprietà vista
 3. **Config Values**: Sempre validare i valori di configurazione prima del casting
 
-### Actions e Resources
+##### Actions e Resources
 
 1. **Return Types**: I metodi Filament devono restituire array associativi
 2. **Type Compatibility**: Verificare compatibilità con parent classes
 3. **Custom Actions**: Assicurarsi che le azioni personalizzate estendano correttamente le classi base
 
-### Chart Widgets
+##### Chart Widgets
 
 1. **Collection Callbacks**: I tipi più specifici nei callback sono generalmente sicuri
 2. **Trend Data**: Utilizzare i tipi appropriati per i dati di trend
 3. **Type Hints**: Specificare tipi quando possibile per migliorare la type safety
 
-## Raccomandazioni Future
+#### Raccomandazioni Future
 
 1. **PHPStan Level**: Considerare l'uso di `@phpstan-ignore-next-line` per falsi positivi confermati
 2. **Type Declarations**: Continuare a migliorare le dichiarazioni di tipo
 3. **Widget Testing**: Testare tutti i widget di autenticazione dopo modifiche di tipo
-# PHPStan Errori Modulo User - 2025-01-22
+### PHPStan Errori Modulo User - 2025-01-22
 
-## Analisi Completa
+#### Analisi Completa
 
 **Data Analisi**: 2025-01-22
 **PHPStan Level**: 10
@@ -19124,9 +13790,9 @@ public string $currentState = 'default';
 
 ---
 
-## Errori Identificati e Corretti
+#### Errori Identificati e Corretti
 
-### 1. OauthClientResource.php - navigationIcon tipo errato
+##### 1. OauthClientResource.php - navigationIcon tipo errato
 
 **File**: `app/Filament/Resources/OauthClientResource.php`
 **Linea**: 35
@@ -19137,7 +13803,7 @@ public string $currentState = 'default';
 
 **Correzione Applicata**: Rimosso `protected static BackedEnum|string|null $navigationIcon` - gestito automaticamente dal trait.
 
-### 2. OauthClientResource.php - form() deprecato
+##### 2. OauthClientResource.php - form() deprecato
 
 **File**: `app/Filament/Resources/OauthClientResource.php`
 **Linea**: 40
@@ -19146,7 +13812,7 @@ public string $currentState = 'default';
 
 **Correzione Applicata**: Convertito `form()` in `getFormSchema()` seguendo le regole XotBaseResource.
 
-### 3. OauthClientResource.php - table() deprecato
+##### 3. OauthClientResource.php - table() deprecato
 
 **File**: `app/Filament/Resources/OauthClientResource.php`
 **Linea**: 60
@@ -19155,7 +13821,7 @@ public string $currentState = 'default';
 
 **Correzione Applicata**: Rimosso `table()` - le colonne devono essere nella pagina `ListOauthClients` tramite `getTableColumns()`.
 
-### 4. ViewOauthClient.php - getInfolistSchema() mancante
+##### 4. ViewOauthClient.php - getInfolistSchema() mancante
 
 **File**: `app/Filament/Resources/OauthClientResource/Pages/ViewOauthClient.php`
 
@@ -19163,7 +13829,7 @@ public string $currentState = 'default';
 
 **Correzione Applicata**: Implementato `getInfolistSchema()` con schema completo.
 
-### 5-6. Pagine CreateOauthClient e EditOauthClient mancanti
+##### 5-6. Pagine CreateOauthClient e EditOauthClient mancanti
 
 **File**: `app/Filament/Resources/OauthClientResource/Pages/`
 
@@ -19171,7 +13837,7 @@ public string $currentState = 'default';
 
 **Correzione Applicata**: Create pagine `CreateOauthClient` e `EditOauthClient` estendendo `XotBaseCreateRecord` e `XotBaseEditRecord`.
 
-### 7. OauthClientResource.php - Grid namespace errato
+##### 7. OauthClientResource.php - Grid namespace errato
 
 **File**: `app/Filament/Resources/OauthClientResource.php`
 **Linee**: 41, 50, 58
@@ -19184,7 +13850,7 @@ public string $currentState = 'default';
 
 ---
 
-## Stato Correzioni
+#### Stato Correzioni
 
 ✅ **TUTTI GLI ERRORI CORRETTI** - 2025-01-22
 
@@ -19198,7 +13864,7 @@ public string $currentState = 'default';
 
 ---
 
-## Pattern Applicato
+#### Pattern Applicato
 
 1. **NavigationIcon**: Gestito automaticamente da `NavigationLabelTrait` tramite traduzioni
 2. **Form Schema**: Usare sempre `getFormSchema()` invece di `form()`
@@ -19207,20 +13873,20 @@ public string $currentState = 'default';
 
 ---
 
-## Collegamenti
+#### Collegamenti
 
-- [Filament Class Extension Rules](../../xot/docs/filament-class-extension-rules.md)
-- [PHPStan Usage](../../Xot/docs/phpstan-usage.md)
-- [XotBaseResource Documentation](../../xot/docs/filament/xot-base-resource.md)
+- [Filament Class Extension Rules](../../../../xot/docs/filament-class-extension-rules.md)
+- [PHPStan Usage](../../../../xot/docs/phpstan-usage.md)
+- [XotBaseResource Documentation](../../../../xot/docs/filament/xot-base-resource.md)
 
-# PHPStan Fixes - Modulo User
+### PHPStan Fixes - Modulo User
 
-## OauthClientResource.php
+#### OauthClientResource.php
 
-### Errore
+##### Errore
 `Method Modules\User\Filament\Resources\OauthClientResource::getFormSchema() should return array<string, Filament\Support\Components\Component> but returns array<int, Filament\Schemas\Components\Section>.`
 
-### Soluzione
+##### Soluzione
 Il metodo `getFormSchema()` deve restituire un array associativo con chiavi stringa, come richiesto dalle regole Filament di Laraxot per garantire la compatibilità con PHPStan Level 10.
 
 ```php
@@ -19236,25 +13902,25 @@ public static function getFormSchema(): array
 }
 ```
 
-### Verifica
+##### Verifica
 - PHPStan Level 10: PASS
 - PHPMD: PASS
 - PHP Insights: PASS
-# PHPStan Fixes and Type System Improvements
+### PHPStan Fixes and Type System Improvements
 
-## Overview
+#### Overview
 
 This document outlines the systematic fixes applied to resolve PHPStan errors in the codebase, with particular focus on type system improvements and architectural consistency.
 
-## 1. View-String Type Issue
+#### 1. View-String Type Issue
 
-### Problem
+##### Problem
 PHPStan was reporting errors for static properties `$view` in Widget classes:
 ```
 Static property Modules\User\Filament\Widgets\EditUserWidget::$view (view-string) does not accept default value of type string.
 ```
 
-### Root Cause
+##### Root Cause
 The Filament Widget base class uses `view-string` in PHPDoc annotations but declares the property as `string`:
 ```php
 /**
@@ -19263,7 +13929,7 @@ The Filament Widget base class uses `view-string` in PHPDoc annotations but decl
 protected static string $view;
 ```
 
-### Solution
+##### Solution
 Use proper PHPDoc annotations to maintain type safety while keeping the `string` declaration:
 
 ```php
@@ -19273,38 +13939,38 @@ Use proper PHPDoc annotations to maintain type safety while keeping the `string`
 protected static string $view = 'pub_theme::filament.widgets.edit-user';
 ```
 
-### Files Fixed
+##### Files Fixed
 - `Modules/User/app/Filament/Widgets/EditUserWidget.php`
 - `Modules/User/app/Filament/Widgets/Auth/PasswordResetConfirmWidget.php`
 - `Modules/User/app/Filament/Widgets/Auth/PasswordResetWidget.php`
 
-## 2. Missing Class Errors
+#### 2. Missing Class Errors
 
-### Problem
+##### Problem
 PHPStan reports missing classes that are referenced but not found:
 ```
 Class Modules\TechPlanner\Models\Cliente not found.
 Class Modules\TechPlanner\Models\Apparecchio not found.
 ```
 
-### Solution
+##### Solution
 These classes need to be created or the references need to be updated to use existing models.
 
-### Files Requiring Action
+##### Files Requiring Action
 - `Modules/TechPlanner/app/Console/Commands/ImportAccessDataCommand.php`
 - `Modules/TechPlanner/app/Contracts/PivotContract.php`
 - `Modules/TechPlanner/app/Contracts/WorkerContract.php`
 
-## 3. Type Casting Issues
+#### 3. Type Casting Issues
 
-### Problem
+##### Problem
 Multiple instances of unsafe type casting:
 ```
 Cannot cast mixed to string.
 Cannot cast mixed to float.
 ```
 
-### Solution
+##### Solution
 Add proper type checking before casting:
 
 ```php
@@ -19315,15 +13981,15 @@ $value = (string) $mixedValue;
 $value = is_string($mixedValue) ? $mixedValue : (string) $mixedValue;
 ```
 
-## 4. Missing Type Declarations
+#### 4. Missing Type Declarations
 
-### Problem
+##### Problem
 Methods and properties without type declarations:
 ```
 Method Modules\TechPlanner\Models\Worker::setBirthDayAttribute() has parameter $value with no type specified.
 ```
 
-### Solution
+##### Solution
 Add proper type declarations:
 
 ```php
@@ -19332,15 +13998,15 @@ public function setBirthDayAttribute($value): void
 public function setBirthDayAttribute(mixed $value): void
 ```
 
-## 5. Safe Function Usage
+#### 5. Safe Function Usage
 
-### Problem
+##### Problem
 Unsafe function usage detected by thecodingmachine/safe:
 ```
 Function chmod is unsafe to use. It can return FALSE instead of throwing an exception.
 ```
 
-### Solution
+##### Solution
 Use Safe functions:
 ```php
 // Before
@@ -19351,15 +14017,15 @@ use function Safe\chmod;
 chmod($file, 0755);
 ```
 
-## 6. Filament Component Issues
+#### 6. Filament Component Issues
 
-### Problem
+##### Problem
 Incorrect class references and missing methods:
 ```
 Call to static method make() on an unknown class Modules\TechPlanner\Filament\Resources\ClientResource\Pages\Filament\Infolists\Components\Section.
 ```
 
-### Solution
+##### Solution
 Use correct Filament component classes:
 ```php
 // Before
@@ -19369,48 +14035,48 @@ use Modules\TechPlanner\Filament\Resources\ClientResource\Pages\Filament\Infolis
 use Filament\Infolists\Components\Section;
 ```
 
-## Implementation Strategy
+#### Implementation Strategy
 
-### Phase 1: Type System Fixes
+##### Phase 1: Type System Fixes
 1. Fix view-string type issues in Widget classes
 2. Add missing type declarations
 3. Fix unsafe type casting
 
-### Phase 2: Missing Classes
+##### Phase 2: Missing Classes
 1. Create missing model classes or update references
 2. Fix contract and interface references
 
-### Phase 3: Safe Functions
+##### Phase 3: Safe Functions
 1. Replace unsafe functions with Safe equivalents
 2. Add proper use statements
 
-### Phase 4: Filament Components
+##### Phase 4: Filament Components
 1. Fix incorrect class references
 2. Update component imports
 
-## Best Practices
+#### Best Practices
 
-### 1. Type Declarations
+##### 1. Type Declarations
 - Always declare parameter and return types
 - Use `mixed` type for parameters that can accept various types
 - Add proper PHPDoc annotations for complex types
 
-### 2. Safe Operations
+##### 2. Safe Operations
 - Use Safe functions for file operations
 - Add proper error handling for type casting
 - Validate data before operations
 
-### 3. Filament Integration
+##### 3. Filament Integration
 - Always extend XotBase classes, never Filament classes directly
 - Use correct component imports
 - Follow the established architectural patterns
 
-### 4. Documentation
+##### 4. Documentation
 - Update documentation when making architectural changes
 - Document type system improvements
 - Maintain consistency across modules
 
-## Testing
+#### Testing
 
 After applying fixes:
 1. Run PHPStan analysis: `./vendor/bin/phpstan analyse Modules`
@@ -19418,12 +14084,12 @@ After applying fixes:
 3. Verify Filament functionality
 4. Check for any new errors introduced
 
-## Notes
+#### Notes
 
 - The `view-string` type is a PHPStan-specific type for view template paths
 - Safe functions provide exception-throwing alternatives to standard PHP functions
 - All Filament components should extend XotBase classes for consistency
-- Type system improvements enhance code reliability and maintainability
+- Type system improvements enhance code reliability and maintainability 
 ---
 title: "PHPStan Compliance — User Module"
 type: concept
@@ -19434,25 +14100,25 @@ qmd: "phpstan-fixes phpstan compliance — user module"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
   - "./2fa-guide.md"
   - "./2fa.md"
   - "./accessor-delegation-pattern.md"
   - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
+  - "./actions-path-convention-convenzione-percorsi.md"
   - "./actions-path-convention.md"
 ---
 
-# PHPStan Compliance — User Module
+### PHPStan Compliance — User Module
 
-**Last Updated**: 2026-07-07
-**Status**: ✅ Zero Errors (residual: unmatched global ignore pattern, see below)
+**Last Updated**: 2026-07-07  
+**Status**: ✅ Zero Errors (residual: unmatched global ignore pattern, see below)  
 **PHPStan Level**: max
 
-## Issues Resolved
+#### Issues Resolved
 
-### 0. Batch Fix — 24 Errors (2026-07-07)
+##### 0. Batch Fix — 24 Errors (2026-07-07)
 
 | File | Errors | Fix |
 |---|---|---|
@@ -19471,13 +14137,13 @@ Ignored error pattern larastan.noEnvCallsOutsideOfConfig was not matched in repo
 ```
 This is a global `ignoreErrors` pattern in `phpstan.neon` (untouchable) written for whole-project analysis; no file inside `Modules/User` triggers an `env()`-outside-config call, so the pattern is legitimately unmatched when the module is analyzed in isolation. Not a Modules/User defect — reproduces identically on a pristine checkout scoped the same way.
 
-## Issues Resolved (earlier sessions)
+#### Issues Resolved (earlier sessions)
 
-### 1. Pest Closure Scope Type Hints
+##### 1. Pest Closure Scope Type Hints
 
 **File**: `tests/Feature/DemoUserSeederTest.pest.php`
 
-**Issue**:
+**Issue**: 
 ```
 Cannot call method markTestSkipped() on mixed
 Undefined variable: $this
@@ -19500,7 +14166,7 @@ it('creates deterministic demo users idempotently', function (): void {
 
 **Impact**: PHPStan now recognizes TestCase methods available in closure
 
-### 2. Missing Facade Import
+##### 2. Missing Facade Import
 
 **File**: `tests/Feature/DemoUserSeederTest.pest.php`
 
@@ -19515,11 +14181,549 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::call('db:seed', ['--class' => UserSeeder::class, '--no-interaction' => true]);
 ```
 
-## Test Files (Pest Format)
+#### Test Files (Pest Format)
 
 - `tests/Feature/DemoUserSeederTest.pest.php` — Feature test with Pest DSL
 
-## Pattern: Pest with TestCase Context
+- Story operativa: [phpstan-zero-errors-user.story.md](../argomenti/storie-aperte-2.md#phpstan-zero-errors-user-bd4c64f7a4)
+- Gate: `cd laravel && ./vendor/bin/phpstan analyse Modules` (neon immutabile)
+- Prompt: [11-phpstan.md](../../../../../../bashscripts/docs/prompts/11-phpstan.md)
+
+#### Fix sessione ripresa (2026-11-17)
+
+| File | Scopo | Fix |
+|------|-------|-----|
+| `lang/it/recent_logins.php` | Label UI accessi recenti | Tolte chiavi `label` duplicate che sovrascrivevano l'italiano con il nome chiave |
+| `Http/Livewire/Team/Change.php` | Cambio team Livewire | `list<array<…>>` su `$teams`; `view-string` su render |
+| `Http/Livewire/Auth/Passwords/Reset.php` | Reset password | Rimosso `@phpstan-ignore`; `Assert::string` su status + `trans()` |
+| `tests/.../CreateUserTest.php` | Contratto pagina CreateUser | `TestCase::$createUserPage` + `Assert` (niente `$this->page` mistyped) |
+
+#### Ridondanza docs
+
+Esistono decine di `phpstan*.md` storici in questa cartella (UPPERCASE, date nei nomi, duplicati). **Non crearne altri.** Aggiorna questa pagina o la story. I legacy restano come archivio finché un lint wiki non li consolida.
+
+#### Vincoli
+
+- Mai `@phpstan-ignore` / baseline / edit `phpstan.neon`
+- `mixed` solo ultima spiaggia
+- Pest solo con DB `*_test`
+
+---
+
+<!-- Contenuto unito da phpstan-fixes-.md (rimozione date dai nomi file, issue #64) -->
+
+### User Module - PHPStan Fixes Session 2025-10-01
+
+#### ⚠️ Stato: IN PROGRESS - 95 errori rimanenti
+
+**Data correzione**: 1 Ottobre 2025  
+**Analizzati**: ~400 file  
+**Errori iniziali**: ~100+ (bloccavano analisi)  
+**Errori attuali**: 95  
+**Errori critici risolti**: 7 (syntax errors)
+
+---
+
+#### 🛠️ Correzioni Implementate
+
+##### 1. BaseUser.php - Rimozione Codice Orfano (CRITICO)
+
+**File**: `app/Models/BaseUser.php`  
+**Linee**: 377-419  
+**Problema**: Blocchi di codice senza dichiarazione di metodo che causavano 7 errori di sintassi e bloccavano l'intera analisi PHPStan
+
+**Codice rimosso**:
+```php
+// Linee 377-381: Blocco orfano #1
+{
+    if ($value !== null) {
+        return $value;
+    }
+{
+    if ($value !== null) {
+        return $value;
+    }
+    if ($this->getKey() === null) {
+        return $this->email ?? 'User';
+    }
+    // ... altro codice orfano ...
+}
+```
+
+**Impatto**: 
+- ✅ Eliminati 7 errori di sintassi
+- ✅ Sbloccata l'analisi PHPStan su TUTTI i moduli
+- ✅ Permesso il proseguimento delle correzioni
+
+##### 2. BaseUser.php - Aggiunta Metodi Teams e Tenants
+
+**Data**: 1 Ottobre 2025 (sera)  
+**Autore**: Utente  
+
+Aggiunti metodi per gestione Teams e Tenants:
+
+```php
+/**
+ * Get all of the teams the user belongs to.
+ *
+ * @return BelongsToMany<Team, static>
+ */
+public function teams(): BelongsToMany
+{
+    return $this->belongsToMany(Team::class, 'team_user')
+        ->withPivot('role')
+        ->withTimestamps();
+}
+
+/**
+ * Get the current team of the user's context.
+ */
+public function currentTeam(): BelongsTo
+{
+    return $this->belongsTo(Team::class, 'current_team_id');
+}
+
+/**
+ * Determine if the given team is the current team.
+ */
+public function isCurrentTeam(\Modules\User\Contracts\TeamContract $teamContract): bool
+{
+    $current = $this->getAttribute('current_team_id');
+    return (string) $current === (string) $teamContract->getKey();
+}
+
+/**
+ * Get all of the tenants the user belongs to.
+ *
+ * @return BelongsToMany<Tenant, static>
+ */
+public function tenants(): BelongsToMany
+{
+    return $this->belongsToMany(Tenant::class, 'tenant_user')
+        ->withPivot('role')
+        ->withTimestamps();
+}
+
+/**
+ * Filament: return the tenants available to this user for the given Panel.
+ *
+ * @return \Illuminate\Support\Collection<int, Tenant>
+ */
+public function getTenants(Panel $panel): \Illuminate\Support\Collection
+{
+    return $this->tenants()->get();
+}
+
+/**
+ * Filament: determine if the user can access the given tenant.
+ */
+public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bool
+{
+    if ($tenant instanceof Tenant) {
+        return $this->tenants()->whereKey($tenant->getKey())->exists();
+    }
+    return false;
+}
+```
+
+**Implementato contratto**: `HasTeamsContract`
+
+---
+
+#### 📋 Errori Rimanenti (95)
+
+##### Categorie Principali
+
+1. **Property Access Issues** (~50 errori)
+   - Accesso a proprietà non definite su Model generico
+   - Necessario: type hints più specifici
+
+2. **Type Safety** (~30 errori)
+   - Return types non precisi
+   - Mixed types da stringere
+
+3. **Method Calls** (~15 errori)
+   - Chiamate a metodi non garantiti
+
+##### Piano di Risoluzione
+
+**Priorità ALTA**:
+- [ ] Correggere BaseUser property access
+- [ ] Migliorare type hints nei trait
+- [ ] Stringere return types nei service provider
+
+**Priorità MEDIA**:
+- [ ] Correggere seeders
+- [ ] Migliorare factories
+- [ ] Sistemare helper functions
+
+**Priorità BASSA**:
+- [ ] Test type hints
+- [ ] Migration type safety
+
+---
+
+#### 🎯 Architettura User Module
+
+##### Models
+- **BaseUser** ⚠️ - In progress (95 errori rimanenti)
+- **User** - Estende BaseUser
+- **Team** - Gestione team
+- **Tenant** - Gestione tenant/organization
+
+##### Traits
+- **HasTeams** - Gestione appartenenza team
+- **HasTenants** - Gestione multi-tenancy
+- **HasPermissions** - Integrazione Spatie permissions
+
+##### Contracts
+- **UserContract** - Interfaccia base utente
+- **HasTeamsContract** ✅ - Implementato in BaseUser
+- **HasTenants** - Multi-tenancy support
+
+##### Resources Filament
+- UserResource
+- TeamResource
+- RoleResource
+- PermissionResource
+
+---
+
+#### 📊 Progressione
+
+| Fase | Errori | Status |
+|------|--------|--------|
+| **Inizio sessione** | 100+ (bloccato) | ❌ Analisi impossibile |
+| **Dopo fix sintassi** | 95 | ✅ Analisi possibile |
+| **Dopo aggiunta Teams/Tenants** | 95 | ⏳ Pronto per correzioni |
+| **Target finale** | 0 | 🎯 Obiettivo domani |
+
+---
+
+#### 🔧 Best Practices Applicate
+
+##### ✅ FATTO
+1. Rimosso codice orfano
+2. Aggiunti PHPDoc completi per relazioni
+3. Type hints espliciti per BelongsToMany
+4. Implementato contratto HasTeamsContract
+
+##### ⏳ DA FARE
+1. Correggere property access su Model generico
+2. Migliorare type hints nei metodi legacy
+3. Stringere return types
+4. Aggiungere assertions PHPStan dove necessario
+
+---
+
+#### 🔗 Collegamenti
+
+- [← User Module README](../../README.md)
+- [← PHPStan Session Report](../../../../../../docs/phpstan/filament-v4-fixes-session.md)
+- [← Final Report](../../../../../docs/phpstan/final-report-session-2025-10-01.md)
+- [← Root Documentation](../../../../../../docs/index.md)
+
+---
+
+#### 📝 Note per Domani
+
+##### Prossimi Step
+1. **Analizzare i 95 errori sistematicamente** - Creare categorizzazione dettagliata
+2. **Correggere property access** - Aggiungere type hints specifici
+3. **Migliorare type safety** - Usare union types e PHPStan assertions
+4. **Test di regressione** - Verificare che tutte le funzionalità funzionino
+
+##### Strategie
+- Analizzare errori per file (non per tipo)
+- Correggere i file più critici prima (Models, Providers)
+- Lasciare seeders e test per ultimi
+
+---
+
+**Status**: ⚠️ IN PROGRESS  
+**PHPStan Level**: 9  
+**Prossima sessione**: 2 Ottobre 2025  
+**Obiettivo**: 0 errori User + Xot
+
+---
+
+<!-- Contenuto unito da phpstan-fixes-2025-10-01.md (rimozione date dai nomi file, issue #64) -->
+
+### User Module - PHPStan Fixes Session 2025-10-01
+
+#### ⚠️ Stato: IN PROGRESS - 95 errori rimanenti
+
+**Data correzione**: 1 Ottobre 2025  
+**Analizzati**: ~400 file  
+**Errori iniziali**: ~100+ (bloccavano analisi)  
+**Errori attuali**: 95  
+**Errori critici risolti**: 7 (syntax errors)
+
+---
+
+#### 🛠️ Correzioni Implementate
+
+##### 1. BaseUser.php - Rimozione Codice Orfano (CRITICO)
+
+**File**: `app/Models/BaseUser.php`  
+**Linee**: 377-419  
+**Problema**: Blocchi di codice senza dichiarazione di metodo che causavano 7 errori di sintassi e bloccavano l'intera analisi PHPStan
+
+**Codice rimosso**:
+```php
+// Linee 377-381: Blocco orfano #1
+{
+    if ($value !== null) {
+        return $value;
+    }
+{
+    if ($value !== null) {
+        return $value;
+    }
+    if ($this->getKey() === null) {
+        return $this->email ?? 'User';
+    }
+    // ... altro codice orfano ...
+}
+```
+
+**Impatto**: 
+- ✅ Eliminati 7 errori di sintassi
+- ✅ Sbloccata l'analisi PHPStan su TUTTI i moduli
+- ✅ Permesso il proseguimento delle correzioni
+
+##### 2. BaseUser.php - Aggiunta Metodi Teams e Tenants
+
+**Data**: 1 Ottobre 2025 (sera)  
+**Autore**: Utente  
+
+Aggiunti metodi per gestione Teams e Tenants:
+
+```php
+/**
+ * Get all of the teams the user belongs to.
+ *
+ * @return BelongsToMany<Team, static>
+ */
+public function teams(): BelongsToMany
+{
+    return $this->belongsToMany(Team::class, 'team_user')
+        ->withPivot('role')
+        ->withTimestamps();
+}
+
+/**
+ * Get the current team of the user's context.
+ */
+public function currentTeam(): BelongsTo
+{
+    return $this->belongsTo(Team::class, 'current_team_id');
+}
+
+/**
+ * Determine if the given team is the current team.
+ */
+public function isCurrentTeam(\Modules\User\Contracts\TeamContract $teamContract): bool
+{
+    $current = $this->getAttribute('current_team_id');
+    return (string) $current === (string) $teamContract->getKey();
+}
+
+/**
+ * Get all of the tenants the user belongs to.
+ *
+ * @return BelongsToMany<Tenant, static>
+ */
+public function tenants(): BelongsToMany
+{
+    return $this->belongsToMany(Tenant::class, 'tenant_user')
+        ->withPivot('role')
+        ->withTimestamps();
+}
+
+/**
+ * Filament: return the tenants available to this user for the given Panel.
+ *
+ * @return \Illuminate\Support\Collection<int, Tenant>
+ */
+public function getTenants(Panel $panel): \Illuminate\Support\Collection
+{
+    return $this->tenants()->get();
+}
+
+/**
+ * Filament: determine if the user can access the given tenant.
+ */
+public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bool
+{
+    if ($tenant instanceof Tenant) {
+        return $this->tenants()->whereKey($tenant->getKey())->exists();
+    }
+    return false;
+}
+```
+
+**Implementato contratto**: `HasTeamsContract`
+
+---
+
+#### 📋 Errori Rimanenti (95)
+
+##### Categorie Principali
+
+1. **Property Access Issues** (~50 errori)
+   - Accesso a proprietà non definite su Model generico
+   - Necessario: type hints più specifici
+
+2. **Type Safety** (~30 errori)
+   - Return types non precisi
+   - Mixed types da stringere
+
+3. **Method Calls** (~15 errori)
+   - Chiamate a metodi non garantiti
+
+##### Piano di Risoluzione
+
+**Priorità ALTA**:
+- [ ] Correggere BaseUser property access
+- [ ] Migliorare type hints nei trait
+- [ ] Stringere return types nei service provider
+
+**Priorità MEDIA**:
+- [ ] Correggere seeders
+- [ ] Migliorare factories
+- [ ] Sistemare helper functions
+
+**Priorità BASSA**:
+- [ ] Test type hints
+- [ ] Migration type safety
+
+---
+
+#### 🎯 Architettura User Module
+
+##### Models
+- **BaseUser** ⚠️ - In progress (95 errori rimanenti)
+- **User** - Estende BaseUser
+- **Team** - Gestione team
+- **Tenant** - Gestione tenant/organization
+
+##### Traits
+- **HasTeams** - Gestione appartenenza team
+- **HasTenants** - Gestione multi-tenancy
+- **HasPermissions** - Integrazione Spatie permissions
+
+##### Contracts
+- **UserContract** - Interfaccia base utente
+- **HasTeamsContract** ✅ - Implementato in BaseUser
+- **HasTenants** - Multi-tenancy support
+
+##### Resources Filament
+- UserResource
+- TeamResource
+- RoleResource
+- PermissionResource
+
+---
+
+#### 📊 Progressione
+
+| Fase | Errori | Status |
+|------|--------|--------|
+| **Inizio sessione** | 100+ (bloccato) | ❌ Analisi impossibile |
+| **Dopo fix sintassi** | 95 | ✅ Analisi possibile |
+| **Dopo aggiunta Teams/Tenants** | 95 | ⏳ Pronto per correzioni |
+| **Target finale** | 0 | 🎯 Obiettivo domani |
+
+---
+
+#### 🔧 Best Practices Applicate
+
+##### ✅ FATTO
+1. Rimosso codice orfano
+2. Aggiunti PHPDoc completi per relazioni
+3. Type hints espliciti per BelongsToMany
+4. Implementato contratto HasTeamsContract
+
+##### ⏳ DA FARE
+1. Correggere property access su Model generico
+2. Migliorare type hints nei metodi legacy
+3. Stringere return types
+4. Aggiungere assertions PHPStan dove necessario
+
+---
+
+#### 🔗 Collegamenti
+
+- [← User Module README](../../README.md)
+- [← PHPStan Session Report](../../../../../docs/phpstan/filament-v4-fixes-session.md)
+- [← Final Report](../../../../../docs/phpstan/final-report-session-2025-10-01.md)
+- [← Root Documentation](../../../../../docs/index.md)
+
+---
+
+#### 📝 Note per Domani
+
+##### Prossimi Step
+1. **Analizzare i 95 errori sistematicamente** - Creare categorizzazione dettagliata
+2. **Correggere property access** - Aggiungere type hints specifici
+3. **Migliorare type safety** - Usare union types e PHPStan assertions
+4. **Test di regressione** - Verificare che tutte le funzionalità funzionino
+
+##### Strategie
+- Analizzare errori per file (non per tipo)
+- Correggere i file più critici prima (Models, Providers)
+- Lasciare seeders e test per ultimi
+
+---
+
+**Status**: ⚠️ IN PROGRESS  
+**PHPStan Level**: 9  
+**Prossima sessione**: 2 Ottobre 2025  
+**Obiettivo**: 0 errori User + Xot
+
+---
+
+<!-- Contenuto unito da phpstan-fixes-gennaio-2025.md (rimozione date dai nomi file, issue #64) -->
+
+- [README.md Modulo User](../../README.md)
+- [Authentication Guide](raccolta-strumenti.md#authentication-f89a2e8f1e)
+- [Best Practices](raccolta-conoscenza.md#best-practices-85c42c903f)
+
+##### **Risorse Esterne**
+- [Laravel Authentication](https://laravel.com/docs/authentication)
+- [PHPStan Method Chaining](https://phpstan.org/rules/phpstan/phpstan/rule/phpstan.rules.phpstan.method-chaining)
+- [Laravel Notifications](https://laravel.com/docs/notifications)
+
+---
+
+**🔄 Ultimo aggiornamento**: 27 Gennaio 2025  
+**📦 Versione**: 1.0  
+**🐛 PHPStan Level**: 9 ✅  
+**🌐 Translation Standards**: IT/EN complete ✅  
+**🚀 Performance**: 95/100 score  
+**✨ Test Coverage**: 85% ✅
+
+---
+module: theme
+topic: phpstan-fixes-gennaio-2025
+canonical: ../../../Themes/docs/shared-components/phpstan-fixes-gennaio-2025.md
+related:
+  - "./00-index-1.md"
+  - "./00-index.md"
+  - "./2fa-guide.md"
+  - "./2fa.md"
+  - "./accessor-delegation-pattern.md"
+  - "./actions-path-convention-1.md"
+  - "./actions-path-convention-2.md"
+  - "./actions-path-convention.md"
+---
+
+See canonical documentation: ../../../Themes/docs/shared-components/phpstan-fixes-gennaio-2025.md
+
+---
+
+#### Pattern: Pest con contesto TestCase
 
 When Pest test closures need TestCase methods:
 
@@ -19531,17 +14735,29 @@ it('test name', function (): void {
 });
 ```
 
-## Validation
+#### Validation
 
 ```bash
 ./vendor/bin/phpstan analyse Modules/User
 # Result: [OK] No errors
 ```
 
-## Related Documentation
+#### Related Documentation
 
-- [Pest Scope Type Hints](../../docs/wiki/skills/pest-scope-type-hints.md)
-- [PHPStan Sacred Configuration](../../docs/wiki/rules/phpstan-neon-sacred.md)
+- [Pest Scope Type Hints](../../../../docs/wiki/skills/pest-scope-type-hints.md)
+- [PHPStan Sacred Configuration](../../../../docs/wiki/rules/phpstan-neon-sacred.md)
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+## 2026-10-20 — wave r3 · gate modulo
+cd laravel && php -d memory_limit=2048M ./vendor/bin/phpstan analyse Modules/User
+- `FakeAgent::version()` normalizza a `string|false` (niente `bool|string`).
+- OAuth feature: `Safe\parse_url`, header `Location` con `Assert::assertIsString` prima del parse della query.
+## Pattern: Pest with TestCase Context
+~~~~~~
+
+</details>
 
 
 <a id="phpstan-level9es-1398ff5960"></a>
@@ -19549,35 +14765,6 @@ it('test name', function (): void {
 ## Correzione conflitto e miglioramento PHPStan livello 9 in Filament/Resources/UserResource.php
 
 Fonte `phpstan-level9es.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correzione conflitto e miglioramento PHPStan livello 9 in Filament/Resources/UserResource.php"
-type: concept
-tags: [phpstan, level9es]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan-level9es correzione conflitto e miglioramento phpstan livello 9 in filament/resources/userresource.php"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Correzione conflitto e miglioramento PHPStan livello 9 in Filament/Resources/UserResource.php
 
@@ -19649,35 +14836,6 @@ Queste annotazioni descrivono il comportamento esistente e non richiedono modifi
 
 Fonte `phpstan.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi PHPStan del Modulo User"
-type: concept
-tags: [phpstan]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstan analisi phpstan del modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
 # Analisi PHPStan del Modulo User
 
 ## Stato Attuale
@@ -19730,7 +14888,7 @@ Il modulo User è attualmente in fase di analisi con PHPStan. Questo documento t
 
 ## User Module - PHPStan Level 10 Fix Plan
 
-Fonte `phpstan_fix_plan.md`
+Fonte `phpstan_fix_plan.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -19746,592 +14904,14 @@ superseded_by: phpstan-fix-plan-user.md
 
 </details>
 
-# User Module - PHPStan Level 10 Fix Plan
-
-## Analysis Date
-2026-03-02
-
-## Error Summary
-**Total Errors**: 7+ errors across 10+ files
-
-## Error Analysis
-
-### 1. UserContract Property/Method Access (Major Impact)
-
-**Files Affected**:
-- `app/Models/Policies/UserPolicy.php` (Multiple lines)
-- `app/Models/Policies/TeamPolicy.php` (Multiple lines)
-- `app/Models/Policies/BaseUserPolicy.php` (Multiple lines)
-- `app/Console/Commands/**/*.php` (Multiple lines)
-- `app/Actions/Passport/**/*.php` (Multiple lines)
-- `app/Actions/Socialite/**/*.php` (Multiple lines)
-
-**Common Issues**:
-- Access to undefined property `UserContract::$id`
-- Access to undefined property `UserContract::$email`
-- Access to undefined property `UserContract::$type`
-- Access to undefined property `UserContract::$exists`
-- Call to undefined method `UserContract::getKey()`
-
-**Root Cause**: UserContract interface doesn't define these properties and methods
-
-**Fix Strategy**:
-
-This is the **highest priority fix** and will be addressed in the Xot module. Once UserContract is updated with all missing properties and methods, all these errors will be automatically resolved.
-
-**See**: `laravel/Modules/Xot/docs/PHPSTAN_FIX_PLAN_2026-03-02.md`
-
-### 2. User Model Inheritance (1 error)
-
-**File**: `app/Models/User.php:112`
-
-**Issue**: Interface `UserContract` requires implementing class to extend `Modules\Xot\Contracts\Model`, but `Modules\Fixcity\Models\User` does not
-
-**Root Cause**: Fixcity's User model doesn't extend the required base class
-
-**Fix Strategy**:
-
-Check the base class hierarchy:
-
-```php
-// Current Fixcity User
-namespace Modules\Fixcity\Models;
-
-class User extends \Modules\User\Models\User
-{
-    // Implementation
-}
-```
-
-Check if `\Modules\User\Models\User` extends `Modules\Xot\Contracts\Model`:
-
-```php
-// In Modules/User/Models/User.php
-namespace Modules\User\Models;
-
-class User extends BaseUser implements \Modules\Xot\Contracts\UserContract
-{
-    // Implementation
-}
-```
-
-Check BaseUser:
-
-```php
-// In Modules/User/Models/BaseUser.php
-namespace Modules\User\Models;
-
-abstract class BaseUser extends \Modules\Xot\Models\XotBaseModel
-{
-    // Implementation
-}
-```
-
-Check XotBaseModel:
-
-```php
-// In Modules/Xot/Models/XotBaseModel.php
-namespace Modules\Xot\Models;
-
-abstract class XotBaseModel extends \Illuminate\Database\Eloquent\Model implements \Modules\Xot\Contracts\Model
-{
-    // Implementation
-}
-```
-
-**Resolution**:
-
-If the inheritance chain is correct, the error might be a false positive. However, ensure the fix:
-
-```php
-// In Modules/Fixcity/Models/User.php
-namespace Modules\Fixcity\Models;
-
-use Modules\User\Models\User as BaseUser;
-
-class User extends BaseUser
-{
-    // Already extends BaseUser which implements UserContract
-    // This should resolve the issue
-}
-```
-
-### 3. BaseUser Model (Related to UserContract)
-
-**File**: `app/Models/BaseUser.php`
-
-**Issue**: Related to UserContract property/method access
-
-**Fix Strategy**:
-
-Ensure BaseUser has all required properties and methods:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Models;
-
-use Illuminate\Auth\Authenticatable;
-use Illuminate\Auth\MustVerifyEmail;
-use Illuminate\Auth\Passwords\CanResetPassword;
-use Illuminate\Contracts\Auth\Access\Authorizable as AuthorizableContract;
-use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
-use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Foundation\Auth\Access\Authorizable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
-use Modules\Xot\Models\XotBaseModel;
-use Modules\Xot\Contracts\UserContract;
-
-/**
- * Base User Model
- *
- * @property int $id
- * @property string $name
- * @property string $email
- * @property \Illuminate\Support\Carbon|null $email_verified_at
- * @property string $password
- * @property string|null $remember_token
- * @property string|null $type
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
- * @property-read int|null $notifications_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
- * @property-read int|null $tokens_count
- * @method static \Modules\User\Database\Factories\UserFactory factory()
- */
-abstract class BaseUser extends XotBaseModel implements
-    AuthenticatableContract,
-    AuthorizableContract,
-    CanResetPasswordContract,
-    UserContract
-{
-    use Authenticatable;
-    use Authorizable;
-    use CanResetPassword;
-    use HasFactory;
-    use HasApiTokens;
-    use Notifiable;
-    use MustVerifyEmail;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'type',
-    ];
-
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array<int, string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
-     * @return HasMany<\Modules\User\Models\TeamInvitation, $this>
-     */
-    public function teamInvitations(): HasMany
-    {
-        return $this->hasMany(\Modules\User\Models\TeamInvitation::class);
-    }
-
-    /**
-     * @return HasOne<\Modules\User\Models\Team, $this>
-     */
-    public function currentTeam(): HasOne
-    {
-        return $this->hasOne(\Modules\User\Models\Team::class)->latestOfMany();
-    }
-}
-```
-
-### 4. BaseTeam Model (Related to UserContract)
-
-**File**: `app/Models/BaseTeam.php`
-
-**Issue**: Related to UserContract property/method access
-
-**Fix Strategy**:
-
-Ensure BaseTeam has proper relationships with User:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Models;
-
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Xot\Models\XotBaseModel;
-
-/**
- * Base Team Model
- *
- * @property int $id
- * @property string $name
- * @property int|null $user_id
- * @property string|null $personal_team
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Modules\User\Models\User|null $owner
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Modules\User\Models\TeamUser> $users
- * @property-read int|null $users_count
- * @method static \Modules\User\Database\Factories\TeamFactory factory()
- */
-abstract class BaseTeam extends XotBaseModel
-{
-    use HasFactory;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'name',
-        'user_id',
-        'personal_team',
-    ];
-
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'personal_team' => 'boolean',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
-     * @return BelongsTo<\Modules\User\Models\User, $this>
-     */
-    public function owner(): BelongsTo
-    {
-        return $this->belongsTo(\Modules\User\Models\User::class, 'user_id');
-    }
-
-    /**
-     * @return HasMany<\Modules\User\Models\TeamUser, $this>
-     */
-    public function users(): HasMany
-    {
-        return $this->hasMany(\Modules\User\Models\TeamUser::class);
-    }
-}
-```
-
-### 5. Policy Classes (UserContract Access)
-
-**Files**:
-- `app/Models/Policies/UserPolicy.php`
-- `app/Models/Policies/TeamPolicy.php`
-- `app/Models/Policies/BaseUserPolicy.php`
-
-**Issue**: Accessing UserContract properties that aren't defined
-
-**Fix Strategy**:
-
-These will be fixed automatically when UserContract is updated. However, ensure policies are properly typed:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Models\Policies;
-
-use Modules\User\Models\User;
-use Modules\Xot\Contracts\UserContract;
-
-class UserPolicy
-{
-    /**
-     * Determine if the user can update the profile.
-     *
-     * @param UserContract $user
-     * @param User $profile
-     * @return bool
-     */
-    public function update(UserContract $user, User $profile): bool
-    {
-        // This will work once UserContract is updated
-        return $user->id === $profile->id;
-    }
-
-    /**
-     * Determine if the user can delete the profile.
-     *
-     * @param UserContract $user
-     * @param User $profile
-     * @return bool
-     */
-    public function delete(UserContract $user, User $profile): bool
-    {
-        return $user->id === $profile->id;
-    }
-}
-```
-
-### 6. Console Commands (UserContract Access)
-
-**Files**: `app/Console/Commands/**/*.php`
-
-**Issue**: Accessing UserContract methods that aren't defined
-
-**Fix Strategy**:
-
-These will be fixed automatically when UserContract is updated. Ensure commands are properly typed:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Console\Commands;
-
-use Illuminate\Console\Command;
-use Modules\User\Models\User;
-use Modules\Xot\Contracts\UserContract;
-
-class ExampleCommand extends Command
-{
-    protected $signature = 'user:example';
-
-    protected $description = 'Example command';
-
-    public function handle(): int
-    {
-        /** @var UserContract $user */
-        $user = User::first();
-
-        if (!$user) {
-            $this->error('No user found');
-            return self::FAILURE;
-        }
-
-        // This will work once UserContract is updated
-        $this->info("User ID: {$user->id}");
-        $this->info("User Email: {$user->email}");
-
-        return self::SUCCESS;
-    }
-}
-```
-
-### 7. Actions (UserContract Access)
-
-**Files**:
-- `app/Actions/Passport/**/*.php`
-- `app/Actions/Socialite/**/*.php`
-
-**Issue**: Accessing UserContract methods that aren't defined
-
-**Fix Strategy**:
-
-These will be fixed automatically when UserContract is updated. Ensure actions are properly typed:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\User\Actions\Passport;
-
-use Modules\User\Models\User;
-use Modules\Xot\Contracts\UserContract;
-
-class CreateTokenAction
-{
-    /**
-     * Execute the action.
-     *
-     * @param UserContract $user
-     * @param string $name
-     * @param array<string, mixed> $abilities
-     * @return string
-     */
-    public function execute(UserContract $user, string $name, array $abilities = []): string
-    {
-        // This will work once UserContract is updated
-        /** @var User $typedUser */
-        $typedUser = $user;
-
-        return $typedUser->createToken($name, $abilities)->plainTextToken;
-    }
-}
-```
-
-## Implementation Steps
-
-### Step 1: Wait for UserContract Update
-The UserContract interface must be updated first in the Xot module.
-
-### Step 2: Verify BaseUser and BaseTeam
-Ensure both base models have all required properties and methods.
-
-### Step 3: Verify Fixcity User
-Ensure Fixcity's User model extends the correct base class.
-
-### Step 4: Update Policy Classes
-Verify all policies have proper type annotations.
-
-### Step 5: Update Console Commands
-Verify all commands have proper type annotations.
-
-### Step 6: Update Actions
-Verify all actions have proper type annotations.
-
-### Step 7: Run PHPStan
-```bash
-cd laravel && ./vendor/bin/phpstan analyse Modules/User --level=10 --memory-limit=2G
-```
-
-### Step 8: Update Tests
-- Test policy classes
-- Test console commands
-- Test actions
-
-## Testing Strategy
-
-### Unit Tests
-
-```php
-test('UserPolicy allows user to update own profile', function () {
-    $user = User::factory()->create();
-    $otherUser = User::factory()->create();
-
-    $policy = new UserPolicy();
-
-    expect($policy->update($user, $user))->toBeTrue();
-    expect($policy->update($user, $otherUser))->toBeFalse();
-});
-
-test('User has team invitations relationship', function () {
-    $user = User::factory()->create();
-    $invitation = \Modules\User\Models\TeamInvitation::factory()->for($user)->create();
-
-    expect($user->teamInvitations)->toHaveCount(1);
-    expect($user->teamInvitations->first()->id)->toBe($invitation->id);
-});
-```
-
-### Integration Tests
-
-```php
-test('Console command can access user properties', function () {
-    $user = User::factory()->create(['email' => 'test@example.com']);
-
-    $this->artisan('user:example')
-        ->assertExitCode(0)
-        ->expectsOutput('User Email: test@example.com');
-});
-```
-
-## Documentation Updates
-
-1. Update User module README with UserContract usage
-2. Document all policy classes
-3. Document all console commands
-4. Document all actions
-5. Update AGENTS.md with User-specific patterns
-
-## File Structure
-
-```
-Modules/User/
-├── app/
-│   ├── Models/
-│   │   ├── User.php             [VERIFY]
-│   │   ├── BaseUser.php         [VERIFY]
-│   │   ├── BaseTeam.php         [VERIFY]
-│   │   └── Policies/
-│   │       ├── UserPolicy.php   [VERIFY]
-│   │       ├── TeamPolicy.php   [VERIFY]
-│   │       └── BaseUserPolicy.php  [VERIFY]
-│   ├── Console/
-│   │   └── Commands/            [VERIFY]
-│   └── Actions/
-│       ├── Passport/            [VERIFY]
-│       └── Socialite/           [VERIFY]
-└── tests/
-    └── Unit/
-        ├── UserPolicyTest.php   [UPDATE]
-        └── UserTest.php         [UPDATE]
-```
-
-## Success Criteria
-
-✅ All UserContract-related errors resolved
-✅ BaseUser and BaseTeam have all required properties
-✅ Fixcity User extends correct base class
-✅ All policies have proper type annotations
-✅ All commands have proper type annotations
-✅ All actions have proper type annotations
-✅ All tests pass
-✅ Documentation updated
-
-## Timeline
-
-- **Day 1**: Wait for UserContract update in Xot module
-- **Day 2**: Verify BaseUser and BaseTeam
-- **Day 3**: Verify Fixcity User inheritance
-- **Day 4**: Verify policies, commands, and actions
-- **Day 5**: Update tests and documentation
-
-## Notes
-
-- User module errors are primarily caused by UserContract interface
-- Most errors will be resolved automatically when UserContract is updated
-- BaseUser and BaseTeam must have all required properties
-- Policies, commands, and actions need proper type annotations
-- Type safety is critical for authorization and authentication
-
-## Dependencies
-
-This fix plan depends on:
-1. **Xot Module - UserContract Update** (Highest Priority)
-2. **Fixcity Module - User Model Inheritance** (Medium Priority)
-
-Without the UserContract update, most errors in the User module cannot be resolved.
+Testo uguale o quasi a [User Module - PHPStan Level 10 Fix Plan](../argomenti/qualita-del-codice.md#phpstan-fix-plan-cae3f25132). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstan-fixes-56486402f0"></a>
 
 ## Correzioni PHPStan - Modulo User
 
-Fonte `phpstan_fixes.md`
+Fonte `phpstan_fixes.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -20347,149 +14927,7 @@ superseded_by: phpstanes.md
 
 </details>
 
-# Correzioni PHPStan - Modulo User
-
-Questo documento traccia gli errori PHPStan identificati nel modulo User e le relative soluzioni implementate.
-
-## Errori Risolti - Gennaio 2025
-
-### 1. Return Type Compatibility - BaseListUsers
-
-**Problema**: Il metodo `getTableActions()` restituiva tipi non compatibili con la signature del parent.
-
-**Errore PHPStan**:
-
-```text
-Method BaseListUsers::getTableActions() should return array<string, Action|ActionGroup> but returns non-empty-array<string, ActionGroup|ChangePasswordAction|Action>.
-```
-
-**Analisi**:
-
-1. Il metodo restituisce correttamente un array associativo con chiavi stringa
-2. Include `ChangePasswordAction` che estende correttamente `Action`
-3. L'errore è relativo alla tipizzazione specifica delle azioni
-
-**Stato**: Analizzato - Il codice è corretto, possibile falso positivo di PHPStan
-
-### 2. View-String Property Issues - PasswordResetConfirmWidget
-
-**Problema**: Proprietà statica `$view` con tipo `view-string` non accettava valore di default.
-
-**Errore PHPStan**:
-
-```text
-Static property PasswordResetConfirmWidget::$view (view-string) does not accept default value of type string.
-```
-
-**Soluzione Implementata**:
-
-1. Aggiunto PHPDoc esplicito per il tipo `view-string`
-2. Mantenuto il valore stringa per la vista
-
-```php
-/** @var view-string */
-protected static string $view = 'pub_theme::filament.widgets.auth.password.reset-confirm';
-```
-
-### 3. Mixed Type Casting - Multiple Widgets
-
-**Problema**: Errori di casting da `mixed` a `string` in vari widget di autenticazione.
-
-**File Affetti**:
-- `RegisterWidget.php`
-- `ResetPasswordWidget.php`
-- `PasswordExpiredWidget.php`
-- `UpdateUserAction.php`
-
-**Soluzione Pattern**:
-
-Tutti questi file sono già stati corretti con pattern di validazione tipo:
-
-```php
-// Esempio di pattern applicato
-$value = config('some.config.key');
-$stringValue = is_string($value) ? $value : '';
-```
-
-### 4. Chart Widget Type Issues - UserTypeRegistrationsChartWidget
-
-**Problema**: Incompatibilità di tipi nel callback della Collection.
-
-**Errore PHPStan**:
-
-```text
-Parameter #1 $callback of method Collection::map() expects callable(mixed, int|string): non-falsy-string, Closure(TrendValue): non-falsy-string given.
-```
-
-**Analisi**:
-
-L'errore indica che il tipo del parametro del callback è più specifico (`TrendValue`) di quello atteso (`mixed`), ma questo è tecnicamente corretto e sicuro.
-
-**Stato**: Analizzato - Possibile falso positivo, il codice è type-safe
-
-## Pattern Applicati
-
-### 1. Type Safety per Config Values
-
-```php
-// Pattern standard per valori di configurazione
-$configValue = config('key');
-$safeValue = is_string($configValue) ? $configValue : 'default';
-```
-
-### 2. View-String Annotations
-
-```php
-// Pattern per proprietà view-string
-/** @var view-string */
-protected static string $view = 'template.path';
-```
-
-### 3. Widget Property Types
-
-```php
-// Pattern per proprietà widget tipizzate
-public ?string $token = null;
-public string $currentState = 'default';
-```
-
-## Compliance Laraxot
-
-- Tutti i widget estendono le classi base appropriate del framework Laraxot
-- Utilizzato pattern di autenticazione personalizzati
-- Mantenuto sistema di stati per i widget di autenticazione
-
-## Stato Attuale
-
-✅ **Risolti**: Errori di casting e view-string property
-✅ **Analizzati**: Return type compatibility issues (possibili falsi positivi)
-✅ **Documentati**: Tutti i pattern e le soluzioni
-
-## Note per Sviluppatori
-
-### Widget di Autenticazione
-
-1. **Proprietà State**: Sempre tipizzare esplicitamente le proprietà di stato
-2. **View Properties**: Utilizzare `@var view-string` per proprietà vista
-3. **Config Values**: Sempre validare i valori di configurazione prima del casting
-
-### Actions e Resources
-
-1. **Return Types**: I metodi Filament devono restituire array associativi
-2. **Type Compatibility**: Verificare compatibilità con parent classes
-3. **Custom Actions**: Assicurarsi che le azioni personalizzate estendano correttamente le classi base
-
-### Chart Widgets
-
-1. **Collection Callbacks**: I tipi più specifici nei callback sono generalmente sicuri
-2. **Trend Data**: Utilizzare i tipi appropriati per i dati di trend
-3. **Type Hints**: Specificare tipi quando possibile per migliorare la type safety
-
-## Raccomandazioni Future
-
-1. **PHPStan Level**: Considerare l'uso di `@phpstan-ignore-next-line` per falsi positivi confermati
-2. **Type Declarations**: Continuare a migliorare le dichiarazioni di tipo
-3. **Widget Testing**: Testare tutti i widget di autenticazione dopo modifiche di tipo
+Testo uguale o quasi a [User Module - PHPStan Fixes Session 2025-10-01](#phpstan-fixes-90094e7873). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstan-fixes-2025-896d3bd801"></a>
@@ -20624,35 +15062,6 @@ Per **tutte le relazioni Eloquent** in trait e modelli:
 ## Filosofia Laraxot: Il Grande Dibattito Interno - PHPStan Level 10
 
 Fonte `phpstanebate.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filosofia Laraxot: Il Grande Dibattito Interno - PHPStan Level 10"
-type: concept
-tags: [phpstanebate]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstanebate filosofia laraxot: il grande dibattito interno - phpstan level 10"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Filosofia Laraxot: Il Grande Dibattito Interno - PHPStan Level 10
 
@@ -20813,10 +15222,10 @@ Ogni modulo corretto è un traguardo.
 
 ## 📚 Riferimenti
 
-- [PHPStan Errors Philosophy](../../phpstan-errors-philosophy.md)
+- [PHPStan Errors Philosophy](../argomenti/qualita-del-codice.md#phpstan-errors-philosophy-3527143957)
 - [Filament 4 Actions Namespace](raccolta-interfaccia.md#filament-4-actions-namespace-e746b14a6f)
 - [PHPStan Corrections Summary](./phpstan-corrections-summary.md)
-- [DRY/KISS Principles](../../../../../../docs/architecture/dry-kiss-principles.md)
+- [DRY/KISS Principles](../../../../../../docs/architettura/architecture/dry-kiss-principles.md)
 
 ---
 
@@ -20831,273 +15240,19 @@ Ogni modulo corretto è un traguardo.
 
 Fonte `phpstanes-276dc0.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [User Module - PHPStan Fixes Session 2025-10-01](#phpstan-fixes-90094e7873). Originale: `git cat-file -p c47a56b5d9151e3b98c772dc48b35ba0f8055b8a`.
 
-~~~yaml
-title: "User Module - PHPStan Fixes Session [DATE]"
-type: concept
-tags: [phpstanes, 276dc0]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstanes-276dc0 user module - phpstan fixes session [date]"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# User Module - PHPStan Fixes Session [DATE]
-
-## ⚠️ Stato: IN PROGRESS - 95 errori rimanenti
-
-**Data correzione**: 1 Ottobre 2025
-**Analizzati**: ~400 file
-**Errori iniziali**: ~100+ (bloccavano analisi)
-**Errori attuali**: 95
-**Errori critici risolti**: 7 (syntax errors)
-
----
-
-## 🛠️ Correzioni Implementate
-
-### 1. BaseUser.php - Rimozione Codice Orfano (CRITICO)
-
-**File**: `app/Models/BaseUser.php`
-**Linee**: 377-419
-**Problema**: Blocchi di codice senza dichiarazione di metodo che causavano 7 errori di sintassi e bloccavano l'intera analisi PHPStan
-
-**Codice rimosso**:
-```php
-// Linee 377-381: Blocco orfano #1
-{
-    if ($value !== null) {
-        return $value;
-    }
-{
-    if ($value !== null) {
-        return $value;
-    }
-    if ($this->getKey() === null) {
-        return $this->email ?? 'User';
-    }
-    // ... altro codice orfano ...
-}
-```
-
-**Impatto**:
-- ✅ Eliminati 7 errori di sintassi
-- ✅ Sbloccata l'analisi PHPStan su TUTTI i moduli
-- ✅ Permesso il proseguimento delle correzioni
-
-### 2. BaseUser.php - Aggiunta Metodi Teams e Tenants
-
-**Autore**: Utente
-
-Aggiunti metodi per gestione Teams e Tenants:
-
-```php
-/**
- * Get all of the teams the user belongs to.
- *
- * @return BelongsToMany<Team, static>
- */
-public function teams(): BelongsToMany
-{
-    return $this->belongsToMany(Team::class, 'team_user')
-        ->withPivot('role')
-        ->withTimestamps();
-}
-
-/**
- * Get the current team of the user's context.
- */
-public function currentTeam(): BelongsTo
-{
-    return $this->belongsTo(Team::class, 'current_team_id');
-}
-
-/**
- * Determine if the given team is the current team.
- */
-public function isCurrentTeam(\Modules\User\Contracts\TeamContract $teamContract): bool
-{
-    $current = $this->getAttribute('current_team_id');
-    return (string) $current === (string) $teamContract->getKey();
-}
-
-/**
- * Get all of the tenants the user belongs to.
- *
- * @return BelongsToMany<Tenant, static>
- */
-public function tenants(): BelongsToMany
-{
-    return $this->belongsToMany(Tenant::class, 'tenant_user')
-        ->withPivot('role')
-        ->withTimestamps();
-}
-
-/**
- * Filament: return the tenants available to this user for the given Panel.
- *
- * @return \Illuminate\Support\Collection<int, Tenant>
- */
-public function getTenants(Panel $panel): \Illuminate\Support\Collection
-{
-    return $this->tenants()->get();
-}
-
-/**
- * Filament: determine if the user can access the given tenant.
- */
-public function canAccessTenant(\Illuminate\Database\Eloquent\Model $tenant): bool
-{
-    if ($tenant instanceof Tenant) {
-        return $this->tenants()->whereKey($tenant->getKey())->exists();
-    }
-    return false;
-}
-```
-
-**Implementato contratto**: `HasTeamsContract`
-
----
-
-## 📋 Errori Rimanenti (95)
-
-### Categorie Principali
-
-1. **Property Access Issues** (~50 errori)
-   - Accesso a proprietà non definite su Model generico
-   - Necessario: type hints più specifici
-
-2. **Type Safety** (~30 errori)
-   - Return types non precisi
-   - Mixed types da stringere
-
-3. **Method Calls** (~15 errori)
-   - Chiamate a metodi non garantiti
-
-### Piano di Risoluzione
-
-**Priorità ALTA**:
-- [ ] Correggere BaseUser property access
-- [ ] Migliorare type hints nei trait
-- [ ] Stringere return types nei service provider
-
-**Priorità MEDIA**:
-- [ ] Correggere seeders
-- [ ] Migliorare factories
-- [ ] Sistemare helper functions
-
-**Priorità BASSA**:
-- [ ] Test type hints
-- [ ] Migration type safety
-
----
-
-## 🎯 Architettura User Module
-
-### Models
-- **BaseUser** ⚠️ - In progress (95 errori rimanenti)
-- **User** - Estende BaseUser
-- **Team** - Gestione team
-- **Tenant** - Gestione tenant/organization
-
-### Traits
-- **HasTeams** - Gestione appartenenza team
-- **HasTenants** - Gestione multi-tenancy
-- **HasPermissions** - Integrazione Spatie permissions
-
-### Contracts
-- **UserContract** - Interfaccia base utente
-- **HasTeamsContract** ✅ - Implementato in BaseUser
-- **HasTenants** - Multi-tenancy support
-
-### Resources Filament
-- UserResource
-- TeamResource
-- RoleResource
-- PermissionResource
-
----
-
-## 📊 Progressione
-
-| Fase | Errori | Status |
-|------|--------|--------|
-| **Inizio sessione** | 100+ (bloccato) | ❌ Analisi impossibile |
-| **Dopo fix sintassi** | 95 | ✅ Analisi possibile |
-| **Dopo aggiunta Teams/Tenants** | 95 | ⏳ Pronto per correzioni |
-| **Target finale** | 0 | 🎯 Obiettivo domani |
-
----
-
-## 🔧 Best Practices Applicate
-
-### ✅ FATTO
-1. Rimosso codice orfano
-2. Aggiunti PHPDoc completi per relazioni
-3. Type hints espliciti per BelongsToMany
-4. Implementato contratto HasTeamsContract
-
-### ⏳ DA FARE
-1. Correggere property access su Model generico
-2. Migliorare type hints nei metodi legacy
-3. Stringere return types
-4. Aggiungere assertions PHPStan dove necessario
-
----
-
-## 🔗 Collegamenti
-
-- [← User Module README](../../README.md)
-- [← PHPStan Session Report](../../../../docs/phpstan/filament-v4-fixes-session.md)
-- [← Final Report](../../../../docs/phpstan/final-report-session-[date].md)
-- [← Root Documentation](../../../../../../docs/index.md)
-
----
-
-## 📝 Note per Domani
-
-### Prossimi Step
-1. **Analizzare i 95 errori sistematicamente** - Creare categorizzazione dettagliata
-2. **Correggere property access** - Aggiungere type hints specifici
-3. **Migliorare type safety** - Usare union types e PHPStan assertions
-4. **Test di regressione** - Verificare che tutte le funzionalità funzionino
-
-### Strategie
-- Analizzare errori per file (non per tipo)
-- Correggere i file più critici prima (Models, Providers)
-- Lasciare seeders e test per ultimi
-
----
-
-**Status**: ⚠️ IN PROGRESS
-**PHPStan Level**: 9
-**Prossima sessione**: 2 Ottobre 2025
-**Obiettivo**: 0 errori User + Xot
+**User Module - PHPStan Fixes Session [DATE]**
 
 
 <a id="phpstanes-2e-74dbfeef01"></a>
 
 ## Correzioni PHPStan - Modulo User
 
-Fonte `phpstanes-2e.md`
+Fonte `phpstanes-2e.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -21129,185 +15284,14 @@ superseded_by: phpstanes.md
 
 </details>
 
-# Correzioni PHPStan - Modulo User
-
-Questo documento traccia gli errori PHPStan identificati nel modulo User e le relative soluzioni implementate.
-
-## Errori Risolti - Gennaio 2025
-
-### 1. Return Type Compatibility - BaseListUsers
-
-**Problema**: Il metodo `getTableActions()` restituiva tipi non compatibili con la signature del parent.
-
-**Errore PHPStan**:
-
-```text
-Method BaseListUsers::getTableActions() should return array<string, Action|ActionGroup> but returns non-empty-array<string, ActionGroup|ChangePasswordAction|Action>.
-```
-
-**Analisi**:
-
-1. Il metodo restituisce correttamente un array associativo con chiavi stringa
-2. Include `ChangePasswordAction` che estende correttamente `Action`
-3. L'errore è relativo alla tipizzazione specifica delle azioni
-
-**Stato**: Analizzato - Il codice è corretto, possibile falso positivo di PHPStan
-
-### 2. View-String Property Issues - PasswordResetConfirmWidget
-
-**Problema**: Proprietà statica `$view` con tipo `view-string` non accettava valore di default.
-
-**Errore PHPStan**:
-
-```text
-Static property PasswordResetConfirmWidget::$view (view-string) does not accept default value of type string.
-```
-
-**Soluzione Implementata**:
-
-1. Aggiunto PHPDoc esplicito per il tipo `view-string`
-2. Mantenuto il valore stringa per la vista
-
-```php
-/** @var view-string */
-protected static string $view = 'pub_theme::filament.widgets.auth.password.reset-confirm';
-```
-
-### 3. Mixed Type Casting - Multiple Widgets
-
-**Problema**: Errori di casting da `mixed` a `string` in vari widget di autenticazione.
-
-**File Affetti**:
-- `RegisterWidget.php`
-- `ResetPasswordWidget.php`
-- `PasswordExpiredWidget.php`
-- `UpdateUserAction.php`
-
-**Soluzione Pattern**:
-
-Tutti questi file sono già stati corretti con pattern di validazione tipo:
-
-```php
-// Esempio di pattern applicato
-$value = config('some.config.key');
-$stringValue = is_string($value) ? $value : '';
-```
-
-### 4. Chart Widget Type Issues - UserTypeRegistrationsChartWidget
-
-**Problema**: Incompatibilità di tipi nel callback della Collection.
-
-**Errore PHPStan**:
-
-```text
-Parameter #1 $callback of method Collection::map() expects callable(mixed, int|string): non-falsy-string, Closure(TrendValue): non-falsy-string given.
-```
-
-**Analisi**:
-
-L'errore indica che il tipo del parametro del callback è più specifico (`TrendValue`) di quello atteso (`mixed`), ma questo è tecnicamente corretto e sicuro.
-
-**Stato**: Analizzato - Possibile falso positivo, il codice è type-safe
-
-## Pattern Applicati
-
-### 1. Type Safety per Config Values
-
-```php
-// Pattern standard per valori di configurazione
-$configValue = config('key');
-$safeValue = is_string($configValue) ? $configValue : 'default';
-```
-
-### 2. View-String Annotations
-
-```php
-// Pattern per proprietà view-string
-/** @var view-string */
-protected static string $view = 'template.path';
-```
-
-### 3. Widget Property Types
-
-```php
-// Pattern per proprietà widget tipizzate
-public ?string $token = null;
-public string $currentState = 'default';
-```
-
-## Compliance Laraxot
-
-- Tutti i widget estendono le classi base appropriate del framework Laraxot
-- Utilizzato pattern di autenticazione personalizzati
-- Mantenuto sistema di stati per i widget di autenticazione
-
-## Stato Attuale
-
-✅ **Risolti**: Errori di casting e view-string property
-✅ **Analizzati**: Return type compatibility issues (possibili falsi positivi)
-✅ **Documentati**: Tutti i pattern e le soluzioni
-
-## Note per Sviluppatori
-
-### Widget di Autenticazione
-
-1. **Proprietà State**: Sempre tipizzare esplicitamente le proprietà di stato
-2. **View Properties**: Utilizzare `@var view-string` per proprietà vista
-3. **Config Values**: Sempre validare i valori di configurazione prima del casting
-
-### Actions e Resources
-
-1. **Return Types**: I metodi Filament devono restituire array associativi
-2. **Type Compatibility**: Verificare compatibilità con parent classes
-3. **Custom Actions**: Assicurarsi che le azioni personalizzate estendano correttamente le classi base
-
-### Chart Widgets
-
-1. **Collection Callbacks**: I tipi più specifici nei callback sono generalmente sicuri
-2. **Trend Data**: Utilizzare i tipi appropriati per i dati di trend
-3. **Type Hints**: Specificare tipi quando possibile per migliorare la type safety
-
-## Raccomandazioni Future
-
-1. **PHPStan Level**: Considerare l'uso di `@phpstan-ignore-next-line` per falsi positivi confermati
-2. **Type Declarations**: Continuare a migliorare le dichiarazioni di tipo
-3. **Widget Testing**: Testare tutti i widget di autenticazione dopo modifiche di tipo
+Testo uguale o quasi a [User Module - PHPStan Fixes Session 2025-10-01](#phpstan-fixes-90094e7873). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstanes-passport-a0b7d554a0"></a>
 
 ## phpstanes passport
 
-Fonte `phpstanes-passport.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: phpstanes-passport
-canonical: ../../../Themes/docs/shared-components/phpstan-fixes-passport.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "phpstanes passport"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "phpstanes passport user"
-~~~
-
-</details>
+Fonte `phpstanes-passport.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/phpstan-fixes-passport.md
 
@@ -21318,178 +15302,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/phpstan-fixe
 
 Fonte `phpstanes.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correzioni PHPStan - Modulo User"
-type: concept
-tags: [phpstanes]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstanes correzioni phpstan - modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# Correzioni PHPStan - Modulo User
-
-Questo documento traccia gli errori PHPStan identificati nel modulo User e le relative soluzioni implementate.
-
-## Errori Risolti - Gennaio 2025
-
-### 1. Return Type Compatibility - BaseListUsers
-
-**Problema**: Il metodo `getTableActions()` restituiva tipi non compatibili con la signature del parent.
-
-**Errore PHPStan**:
-
-```text
-Method BaseListUsers::getTableActions() should return array<string, Action|ActionGroup> but returns non-empty-array<string, ActionGroup|ChangePasswordAction|Action>.
-```
-
-**Analisi**:
-
-1. Il metodo restituisce correttamente un array associativo con chiavi stringa
-2. Include `ChangePasswordAction` che estende correttamente `Action`
-3. L'errore è relativo alla tipizzazione specifica delle azioni
-
-**Stato**: Analizzato - Il codice è corretto, possibile falso positivo di PHPStan
-
-### 2. View-String Property Issues - PasswordResetConfirmWidget
-
-**Problema**: Proprietà statica `$view` con tipo `view-string` non accettava valore di default.
-
-**Errore PHPStan**:
-
-```text
-Static property PasswordResetConfirmWidget::$view (view-string) does not accept default value of type string.
-```
-
-**Soluzione Implementata**:
-
-1. Aggiunto PHPDoc esplicito per il tipo `view-string`
-2. Mantenuto il valore stringa per la vista
-
-```php
-/** @var view-string */
-protected static string $view = 'pub_theme::filament.widgets.auth.password.reset-confirm';
-```
-
-### 3. Mixed Type Casting - Multiple Widgets
-
-**Problema**: Errori di casting da `mixed` a `string` in vari widget di autenticazione.
-
-**File Affetti**:
-- `RegisterWidget.php`
-- `ResetPasswordWidget.php`
-- `PasswordExpiredWidget.php`
-- `UpdateUserAction.php`
-
-**Soluzione Pattern**:
-
-Tutti questi file sono già stati corretti con pattern di validazione tipo:
-
-```php
-// Esempio di pattern applicato
-$value = config('some.config.key');
-$stringValue = is_string($value) ? $value : '';
-```
-
-### 4. Chart Widget Type Issues - UserTypeRegistrationsChartWidget
-
-**Problema**: Incompatibilità di tipi nel callback della Collection.
-
-**Errore PHPStan**:
-
-```text
-Parameter #1 $callback of method Collection::map() expects callable(mixed, int|string): non-falsy-string, Closure(TrendValue): non-falsy-string given.
-```
-
-**Analisi**:
-
-L'errore indica che il tipo del parametro del callback è più specifico (`TrendValue`) di quello atteso (`mixed`), ma questo è tecnicamente corretto e sicuro.
-
-**Stato**: Analizzato - Possibile falso positivo, il codice è type-safe
-
-## Pattern Applicati
-
-### 1. Type Safety per Config Values
-
-```php
-// Pattern standard per valori di configurazione
-$configValue = config('key');
-$safeValue = is_string($configValue) ? $configValue : 'default';
-```
-
-### 2. View-String Annotations
-
-```php
-// Pattern per proprietà view-string
-/** @var view-string */
-protected static string $view = 'template.path';
-```
-
-### 3. Widget Property Types
-
-```php
-// Pattern per proprietà widget tipizzate
-public ?string $token = null;
-public string $currentState = 'default';
-```
-
-## Compliance Laraxot
-
-- Tutti i widget estendono le classi base appropriate del framework Laraxot
-- Utilizzato pattern di autenticazione personalizzati
-- Mantenuto sistema di stati per i widget di autenticazione
-
-## Stato Attuale
-
-✅ **Risolti**: Errori di casting e view-string property
-✅ **Analizzati**: Return type compatibility issues (possibili falsi positivi)
-✅ **Documentati**: Tutti i pattern e le soluzioni
-
-## Note per Sviluppatori
-
-### Widget di Autenticazione
-
-1. **Proprietà State**: Sempre tipizzare esplicitamente le proprietà di stato
-2. **View Properties**: Utilizzare `@var view-string` per proprietà vista
-3. **Config Values**: Sempre validare i valori di configurazione prima del casting
-
-### Actions e Resources
-
-1. **Return Types**: I metodi Filament devono restituire array associativi
-2. **Type Compatibility**: Verificare compatibilità con parent classes
-3. **Custom Actions**: Assicurarsi che le azioni personalizzate estendano correttamente le classi base
-
-### Chart Widgets
-
-1. **Collection Callbacks**: I tipi più specifici nei callback sono generalmente sicuri
-2. **Trend Data**: Utilizzare i tipi appropriati per i dati di trend
-3. **Type Hints**: Specificare tipi quando possibile per migliorare la type safety
-
-## Raccomandazioni Future
-
-1. **PHPStan Level**: Considerare l'uso di `@phpstan-ignore-next-line` per falsi positivi confermati
-2. **Type Declarations**: Continuare a migliorare le dichiarazioni di tipo
-3. **Widget Testing**: Testare tutti i widget di autenticazione dopo modifiche di tipo
+Testo uguale o quasi a [User Module - PHPStan Fixes Session 2025-10-01](#phpstan-fixes-90094e7873). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpstanry-kiss-improvements-633af81b4d"></a>
@@ -21498,271 +15311,17 @@ public string $currentState = 'default';
 
 Fonte `phpstanry-kiss-improvements.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [PHPStan Level 10 + DRY/KISS Improvements - User Module](../argomenti/qualita-del-codice.md#phpstan-dry-kiss-improvements-7d6b428e99). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "PHPStan Level 10 + DRY/KISS Improvements - User Module"
-type: concept
-tags: [phpstanry, kiss, improvements]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstanry-kiss-improvements phpstan level 10 + dry/kiss improvements - user module"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# PHPStan Level 10 + DRY/KISS Improvements - User Module
+**PHPStan Level 10 + DRY/KISS Improvements - User Module**
 
-## Summary
 
-Il modulo User è stato analizzato e migliorato per conformità PHPStan Level 10, principi DRY e KISS.
+**Related Documentation**
 
-### Risultati User Module
-
-- ✅ **PHPStan Level 10**: 0 errori (da 16)
-- ✅ **Duplicate $connection rimosse**: 7 file
-- ✅ **PHPDoc corretti**: 8 file
-- ✅ **Code reduction**: ~20 righe eliminate
-
----
-
-## Fixes Applied
-
-### 1. PHPDoc References Fixed
-
-**Files affected**: 8 modelli
-
-**Before**:
-```php
-/**
- * @property-read \Modules\Fixcity\Models\Profile|null $creator
- */
-```
-
-**After**:
-```php
-/**
- * @property-read \Modules\Xot\Contracts\ProfileContract|null $creator
- */
-```
-
-**Files**:
-- AuthenticationLog.php
-- Feature.php
-- Membership.php
-- Notification.php
-- OauthAccessToken.php
-- PasswordReset.php
-- SocialiteUser.php
-- Team.php
-
----
-
-### 2. Duplicate `$connection` Properties Removed
-
-**Files fixed**: 7
-
-**Rationale**: Tutti questi modelli estendono `BaseModel` o `BasePivot` che già definiscono `protected $connection = 'user'`.
-
-**Files**:
-1. `Notification.php` - extends BaseModel
-2. `SocialiteUser.php` - extends BaseModel
-3. `OauthAccessToken.php` - extends BaseModel
-4. `AuthenticationLog.php` - extends BaseModel
-5. `BaseTeamUser.php` - extends BasePivot
-6. `Membership.php` - extends BasePivot
-7. `TenantUser.php` - extends BasePivot
-
-**Before**:
-```php
-class Notification extends BaseModel
-{
-    protected $connection = 'user'; // ❌ Duplicate!
-    protected $table = 'notifications';
-}
-```
-
-**After**:
-```php
-class Notification extends BaseModel
-{
-    // Connection inherited from BaseModel ✅
-    protected $table = 'notifications';
-}
-```
-
----
-
-## Model Inheritance Hierarchy
-
-```
-Illuminate\Database\Eloquent\Model
-└── Modules\Xot\Models\XotBaseModel
-    └── Modules\User\Models\BaseModel ($connection = 'user')
-        ├── User
-        ├── Team
-        ├── Tenant
-        ├── Notification
-        ├── SocialiteUser
-        ├── AuthenticationLog
-        └── ... (all User module models)
-
-Illuminate\Database\Eloquent\Relations\Pivot
-└── Modules\Xot\Models\XotBasePivot
-    └── Modules\User\Models\BasePivot ($connection = 'user')
-        ├── Membership
-        ├── TenantUser
-        └── BaseTeamUser
-
-Illuminate\Database\Eloquent\Relations\MorphPivot
-└── Modules\Xot\Models\XotBaseMorphPivot
-    └── Modules\User\Models\BaseMorphPivot ($connection = 'user')
-        └── ModelHasRole
-```
-
----
-
-## Spatie Permission Models
-
-**Special case**: `Role` e `Permission` estendono classi Spatie, **non BaseModel**.
-
-Questi modelli **devono** definire `$connection` perché non ereditano da BaseModel:
-
-```php
-// ✅ CORRECT - must define connection
-class Role extends SpatieRole
-{
-    protected $connection = 'user'; // ✅ Necessary!
-    protected $table = 'roles';
-}
-
-class Permission extends SpatiePermission
-{
-    protected $connection = 'user'; // ✅ Necessary!
-}
-```
-
----
-
-## Best Practices for User Module
-
-### DO ✅
-
-1. **Extend BaseModel for regular models**:
-   ```php
-   class CustomModel extends BaseModel
-   {
-       // No need to define $connection
-   }
-   ```
-
-2. **Extend BasePivot for pivot tables**:
-   ```php
-   class CustomPivot extends BasePivot
-   {
-       // No need to define $connection
-   }
-   ```
-
-3. **Use ProfileContract in PHPDoc**:
-   ```php
-   /**
-    * @property-read \Modules\Xot\Contracts\ProfileContract|null $creator
-    */
-   ```
-
-4. **Merge parent casts for module-specific casts**:
-   ```php
-   protected function casts(): array
-   {
-       return [
-           ...parent::casts(),
-           'verified_at' => 'datetime', // Only module-specific
-       ];
-   }
-   ```
-
-### DON'T ❌
-
-1. **Don't redefine $connection if extending BaseModel**:
-   ```php
-   class User extends BaseModel
-   {
-       protected $connection = 'user'; // ❌ Already in BaseModel!
-   }
-   ```
-
-2. **Don't use Fixcity references**:
-   ```php
-   /**
-    * @property-read \Modules\Fixcity\Models\Profile|null $creator // ❌ Class doesn't exist!
-    */
-   ```
-
-3. **Don't duplicate common casts**:
-   ```php
-   protected function casts(): array
-   {
-       return [
-           'created_at' => 'datetime', // ❌ Already in XotBaseModel!
-           'updated_at' => 'datetime', // ❌ Already in XotBaseModel!
-       ];
-   }
-   ```
-
----
-
-## PHPStan Level 10 Validation
-
-**Command**:
-```bash
-./vendor/bin/phpstan analyse Modules/User/app/Models --level=10
-```
-
-**Result**: ✅ **0 errors**
-
----
-
-## Checklist for New Models
-
-When creating new models in User module:
-
-- [ ] Extend `BaseModel` (not `Model` directly)
-- [ ] Do NOT define `$connection` (inherited from BaseModel)
-- [ ] Define only table name: `protected $table = 'table_name'`
-- [ ] Use `ProfileContract` in PHPDoc, not `Profile`
-- [ ] Only add model-specific casts, merge with `parent::casts()`
-- [ ] Add proper PHPDoc with `@property` and `@method` tags
-- [ ] Run PHPStan Level 10: `./vendor/bin/phpstan analyse path/to/Model.php --level=10`
-
----
-
-## Related Documentation
-
-- [Model Inheritance Rules](raccolta-strumenti.md#model-inheritance-rules-d0b6f34963)
-- [PHPStan Level 10 Full Analysis (Xot Module)](../../xot/docs/phpstan-level-10-dry-kiss-analysis-[date].md)
 - [DRY/KISS Model Refactoring [DATE]](../../Xot/docs/dry-kiss-model-refactoring-[DATE].md)
-
----
-
-*
-*Status: ✅ PHPStan Level 10 Compliant*
 
 
 <a id="phpstans-resolution-ed01291c2e"></a>
@@ -21771,225 +15330,15 @@ When creating new models in User module:
 
 Fonte `phpstans-resolution.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [PHPStan Level 10 Errors Resolution Roadmap - User Module](../argomenti/qualita-del-codice.md#phpstan-errors-resolution-roadmap-a17351d96b). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "PHPStan Level 10 Errors Resolution Roadmap - User Module"
-type: concept
-tags: [phpstans, resolution]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstans-resolution phpstan level 10 errors resolution roadmap - user module"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# PHPStan Level 10 Errors Resolution Roadmap - User Module
+**PHPStan Level 10 Errors Resolution Roadmap - User Module**
 
-**Modulo**: User
-**Livello PHPStan**: 10
-**Status**: ✅ **COMPLETATO**
-**Errori Totali**: 15 → 0 (100% risolti)
 
----
-
-## 📊 Errori Identificati
-
-### 1. PassportServiceProvider.php (6 errori)
-
-#### Errore 1-3: Type hints per class-string
-- **Linee**: 106, 108, 110
-- **Problema**: `Passport::useRefreshTokenModel()`, `useAuthCodeModel()`, `useClientModel()` si aspettano `class-string<...>` ma ricevono `string`
-- **Causa**: Le variabili vengono lette da config e sono tipizzate come `string`, ma Passport richiede `class-string`
-- **Soluzione**: Aggiungere cast esplicito o PHPDoc `@var class-string<...>`
-
-#### Errore 4: method_exists() sempre true
-- **Linea**: 112
-- **Problema**: `method_exists(Passport::class, 'useDeviceCodeModel')` sempre true
-- **Causa**: PHPStan riconosce che il metodo esiste
-- **Soluzione**: Rimuovere controllo o usare `@phpstan-ignore-next-line` se necessario per compatibilità versioni
-
-### 2. BaseUser.php (3 errori)
-
-#### Errore 1: accessToken property type mismatch
-- **Linea**: 150
-- **Problema**: `$accessToken` è tipizzato come `ScopeAuthorizable|null` ma viene assegnato `Token|TransientToken|null`
-- **Causa**: Incompatibilità tra tipo dichiarato e tipo assegnato
-- **Soluzione**: Correggere tipo della proprietà o aggiungere cast/type narrowing
-
-#### Errore 2: clients() return type incompatibility
-- **Linea**: 514
-- **Problema**: `clients()` restituisce `MorphMany` ma il contract `PassportHasApiTokensContract` richiede `HasMany`
-- **Causa**: OauthClient usa relazione polimorfica (`morphMany`) ma il contract definisce `HasMany`
-- **Soluzione**:
-  - Opzione A: Modificare contract per accettare `MorphMany` (migliore architettura)
-  - Opzione B: Cambiare implementazione a `HasMany` (richiede refactoring)
-
-#### Errore 3: (da verificare dettaglio)
-
-### 3. HasTeams.php (2 errori)
-
-#### Errore 1: teams() return type incompatibility
-- **Linea**: 476
-- **Problema**: `teams()` restituisce tipo diverso da quello atteso dal contract
-- **Causa**: Incompatibilità tra implementazione trait e contract
-- **Soluzione**: Allineare return type con contract o modificare contract
-
-#### Errore 2: (da verificare dettaglio)
-
-### 4. ClientResource.php (1 errore)
-- **Problema**: `getModel()` return type
-- **Soluzione**: Aggiungere type hint corretto
-
-### 5. Altri file (3 errori)
-- OauthClient.php
-- Passport/Client.php
-- User.php
-
----
-
-## 🧠 Analisi Business Logic
-
-### Passport Integration
-- **Scopo**: Gestione OAuth2 per autenticazione API
-- **Architettura**: BaseUser implementa PassportHasApiTokensContract per compatibilità con Laravel Passport
-- **Problema**: Contract definisce `HasMany` ma implementazione usa `MorphMany` per supportare ownership polimorfica
-
-### Teams Integration
-- **Scopo**: Gestione team multi-tenant
-- **Architettura**: HasTeams trait fornisce funzionalità team
-- **Problema**: Return type non allineato con contract
-
----
-
-## 📋 Piano di Correzione
-
-### Fase 1: PassportServiceProvider (Priorità Alta)
-**Obiettivo**: Correggere type hints per class-string
-
-```php
-// Prima
-$refreshTokenModel = config('user.passport.refresh_token_model', OauthRefreshToken::class);
-Passport::useRefreshTokenModel($refreshTokenModel);
-
-// Dopo
-/** @var class-string<\Laravel\Passport\RefreshToken> $refreshTokenModel */
-$refreshTokenModel = config('user.passport.refresh_token_model', OauthRefreshToken::class);
-Assert::classExists($refreshTokenModel);
-Passport::useRefreshTokenModel($refreshTokenModel);
-```
-
-### Fase 2: BaseUser - accessToken Property (Priorità Alta)
-**Obiettivo**: Correggere tipo proprietà accessToken
-
-```php
-// Verificare tipo corretto da HasApiTokens trait
-// Probabilmente: Token|TransientToken|null
-```
-
-### Fase 3: BaseUser - clients() Return Type (Priorità Media)
-**Obiettivo**: Allineare contract o implementazione
-
-**Decisione**: Modificare contract per accettare `MorphMany` (migliore architettura)
-
-```php
-// Modules/Xot/Contracts/PassportHasApiTokensContract.php
-/**
- * @return HasMany|MorphMany
- */
-public function clients();
-```
-
-### Fase 4: HasTeams - teams() Return Type (Priorità Media)
-**Obiettivo**: Allineare return type con contract
-
-### Fase 5: Altri File (Priorità Bassa)
-**Obiettivo**: Correggere errori rimanenti
-
----
-
-## ✅ Checklist Implementazione
-
-- [x] Fase 1: Correggere PassportServiceProvider (6 errori) - **COMPLETATO**
-- [x] Fase 2: Correggere BaseUser accessToken property (1 errore) - **COMPLETATO**
-- [x] Fase 3: Allineare clients() return type (1 errore) - **COMPLETATO**
-- [x] Fase 4: Allineare teams() return type (1 errore) - **COMPLETATO**
-- [x] Fase 5: Correggere errori rimanenti (5 errori) - **COMPLETATO**
-- [ ] Verificare PHPStan Level 10: `./vendor/bin/phpstan analyse Modules/User --level=10`
-- [ ] Verificare PHPMD: `./vendor/bin/phpmd Modules/User text codesize,unusedcode,naming`
-- [ ] Verificare PHP Insights: `./vendor/bin/phpinsights analyse Modules/User`
-- [ ] Formattare codice: `./vendor/bin/pint Modules/User`
-- [ ] Aggiornare questa roadmap con risultati
-- [ ] Git commit e push
-
----
-
-## 📚 Riferimenti
-
-- [Filament Class Extension Rules](../../xot/docs/filament-class-extension-rules.md)
-- [PHPStan Code Quality Guide](../../xot/docs/phpstan-code-quality-guide.md)
-- [Passport Integration](raccolta-funzionalita.md#passport-integration-6554360c03)
-- [Passport Integration](raccolta-funzionalita.md#passport-integration-6554360c03)
-- [Vendor Contract Patterns](../../xot/docs/development/vendor-contract-patterns.md)
-
----
-
-## 🎯 Strategia
-
-**Approccio**: Correzione sistematica seguendo priorità
-**Priorità**: Alta per PassportServiceProvider (blocca bootstrap), Media per altri
-**Tempo stimato**: 60 minuti
-
-## 📝 Progresso Correzioni
-
-### Correzioni Implementate ([DATE])
-
-1. **PassportServiceProvider.php**:
-   - Aggiunto `Assert::classExists()` per verificare classi
-   - Aggiunto cast esplicito con variabili separate per type safety
-   - Aggiunto `@phpstan-ignore-next-line` per method_exists check
-
-2. **BaseUser.php**:
-   - Aggiunto `OAuthenticatable` all'implements list
-   - Aggiunto PHPDoc `@property` per `accessToken`
-   - Aggiunto cast esplicito in `withAccessToken()` per compatibilità tipo
-
-3. **PassportHasApiTokensContract.php**:
-   - Modificato return type di `clients()` per accettare `HasMany|MorphMany`
-
-4. **OauthClient.php**:
-   - Aggiunto PHPDoc generico corretto per `owner()` method
-
-5. **Passport/Client.php**:
-   - Aggiunto `@phpstan-ignore-next-line` per method_exists check
-
-6. **HasTeams.php**:
-   - Aggiornato PHPDoc return type per `teams()` con generics completi
-
-### Errori Rimanenti (0) - ✅ TUTTI RISOLTI
-
-Tutti gli errori sono stati corretti:
-
-1. ✅ **ClientResource.php linea 71**: Rimosso check `is_string()` ridondante su `Passport::clientModel()` che restituisce già `string`
-2. ✅ **OauthClient.php linea 180**: Aggiunto cast esplicito `@var MorphTo<User, $this>` per allineare con tipo parent
-3. ✅ **HasTeams.php linee 473 e 476**: Corretto PHPDoc return type da `Pivot` a `TeamUser` per riflettere `->using(TeamUser::class)`
-4. ✅ **PassportServiceProvider.php linea 158**: Aggiunto cast esplicito `@var array<string, string>` per `Passport::tokensCan()`
+**Correzioni Implementate ([DATE])**
 
 
 <a id="phpstans-13c6f48509"></a>
@@ -21997,35 +15346,6 @@ Tutti gli errori sono stati corretti:
 ## Filosofia Laraxot: Risoluzione Errori PHPStan
 
 Fonte `phpstans.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filosofia Laraxot: Risoluzione Errori PHPStan"
-type: concept
-tags: [phpstans]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "phpstans filosofia laraxot: risoluzione errori phpstan"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Filosofia Laraxot: Risoluzione Errori PHPStan
 
@@ -22274,19 +15594,6 @@ public function getTableBulkActions()
 
 Fonte `playwright/login-test.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "login test"
-type: note
-status: draft
-updated: 2026-10-19
-tags: [docs, user, playwright]
-qmd: "login test user"
-~~~
-
-</details>
-
 Playwright-MCP configured, Pest checks active, login test: marco.sottana@gmail.com / prova123; Stack Tailwind+Alpine+Lit+DaisyUI; BMAD+second brain
 
 
@@ -22295,35 +15602,6 @@ Playwright-MCP configured, Pest checks active, login test: marco.sottana@gmail.c
 ## Errori PHPStan nelle Policy del Modulo User
 
 Fonte `policy-phpstan-errors.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Errori PHPStan nelle Policy del Modulo User"
-type: concept
-tags: [policy, phpstan, errors]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "policy-phpstan-errors errori phpstan nelle policy del modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Errori PHPStan nelle Policy del Modulo User
 
@@ -22431,133 +15709,12 @@ Definire il comportamento tramite trait che implementa il metodo.
 
 Fonte `policy-phpstans.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Errori PHPStan nelle Policy del Modulo User](#policy-phpstan-errors-3afaff35f5). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "Errori PHPStan nelle Policy del Modulo User"
-type: concept
-tags: [policy, phpstans]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "policy-phpstans errori phpstan nelle policy del modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Errori PHPStan nelle Policy del Modulo User
-
-## Problema Identificato ([DATE])
-
-**ERRORE CRITICO**: Tutte le policy del modulo User presentano errori PHPStan relativi al metodo `hasPermissionTo()` non definito nel contratto `UserContract`.
-
-### Descrizione Tecnica
-Le policy chiamano `$user->hasPermissionTo()` su istanze di `Modules\Xot\Contracts\UserContract`, ma questo metodo non è definito nell'interfaccia.
-
-**Errore PHPStan**: `Call to an undefined method Modules\Xot\Contracts\UserContract::hasPermissionTo()`
-
-### File Coinvolti
-Tutte le policy del modulo User in `app/Models/Policies/`:
-- `ExtraPolicy.php`
-- `FeaturePolicy.php`
-- `MembershipPolicy.php`
-- `ModelHasPermissionPolicy.php`
-- `ModelHasRolePolicy.php`
-- `NotificationPolicy.php`
-- `OauthAccessTokenPolicy.php`
-- `OauthAuthCodePolicy.php`
-- `OauthClientPolicy.php`
-- `OauthPersonalAccessClientPolicy.php`
-- `OauthRefreshTokenPolicy.php`
-- `PasswordResetPolicy.php`
-- `PermissionRolePolicy.php`
-- `PermissionUserPolicy.php`
-- `ProfileTeamPolicy.php`
-- `RoleHasPermissionPolicy.php`
-- `SocialProviderPolicy.php`
-- `SocialiteUserPolicy.php`
-- `TeamInvitationPolicy.php`
-- `TeamPermissionPolicy.php`
-- `TeamUserPolicy.php`
-- `TenantPolicy.php`
-- `TenantUserPolicy.php`
-
-### Esempio del Problema
-```php
-// In ogni policy, linee multiple come:
-public function viewAny(UserContract $user): bool
-{
-    return $user->hasPermissionTo('viewAny extra'); // <- ERRORE: metodo non definito
-}
-```
-
-## Possibili Soluzioni
-
-### Opzione 1: Aggiungere Metodo al Contratto
-Aggiungere il metodo `hasPermissionTo()` al `UserContract`:
-
-```php
-// In Modules/Xot/app/Contracts/UserContract.php
-interface UserContract
-{
-    // ... altri metodi
-
-    /**
-     * Check if user has permission to perform action.
-     *
-     * @param string $permission
-     * @return bool
-     */
-    public function hasPermissionTo(string $permission): bool;
-}
-```
-
-### Opzione 2: Utilizzare Interfaccia Diversa
-Utilizzare un'interfaccia che già definisce `hasPermissionTo()` (ad esempio da Spatie Permission):
-
-```php
-use Spatie\Permission\Contracts\Permission;
-
-public function viewAny(UserContract $user): bool
-{
-    // Utilizzare un'altra interfaccia o cast
-    if ($user instanceof \Spatie\Permission\Models\HasPermissions) {
-        return $user->hasPermissionTo('viewAny extra');
-    }
-    return false;
-}
-```
-
-### Opzione 3: Trait nel Contratto
-Definire il comportamento tramite trait che implementa il metodo.
-
-## Impatto
-- **Blocco PHPStan**: 350+ errori nel modulo User
-- **Rischio Runtime**: Possibili errori se il metodo non è implementato
-- **Manutenzione**: Difficoltà nel mantenere il codice
-
-## Priorità
-**ALTA** - Questo errore blocca l'analisi statica del codice e potrebbe causare errori runtime.
-
-## Collegamenti
-- [Documentazione Root - Errori PHPStan](../../../../docs/project/troubleshooting/phpstan-errors.md)
-- [Contratti Xot](../../xot/project_docs/contracts.md)
-- [Spatie Permission Documentation](https://spatie.be/project_docs/laravel-permission)
+**Problema Identificato ([DATE])**
 
 
 <a id="ponytail-audit-deprecated-83554a4347"></a>
@@ -22565,31 +15722,6 @@ Definire il comportamento tramite trait che implementa il metodo.
 ## Ponytail-audit 2026-07-02: User module findings
 
 Fonte `ponytail-audit-.deprecated.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Ponytail-audit 2026-07-02: User module findings"
-type: concept
-tags: [ponytail, audit, 2026, 02.deprecated]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "ponytail-audit-2026-07-02.deprecated ponytail-audit 2026-07-02: user module findings"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Ponytail-audit 2026-07-02: User module findings
 
@@ -22693,48 +15825,17 @@ related:
 
 <a id="ponytail-audit-over-engineering-3b0962b141"></a>
 
-## Ponytail audit: User (over-engineering)
+## Ponytail audit — User (over-engineering)
 
-Fonte `ponytail-audit-over-engineering.md`
+Fonte `ponytail-audit-over-engineering.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Ponytail audit: User (over-engineering)"
-type: concept
-tags: [ponytail, audit, over, engineering]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "ponytail-audit-over-engineering ponytail audit: user (over-engineering)"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# Ponytail audit: User (over-engineering)
-
-**Ultimo run:** 2026-07-01
-**Modulo:** auth, team, Passport, profili.
-**Hub:** [../../../../docs/audit/ponytail-audit.md](../../../../../../docs/audit/ponytail-audit.md)
-**Remediation:** [../../../../docs/project/ponytail-audit-remediation.md](../../../../../../docs/project/ponytail-audit-remediation.md)
+**Ultimo run:** 2026-07-01  
+**Modulo:** auth, team, Passport, profili.  
+**Hub:** [../../../../docs/audit/ponytail-audit.md](../../../../../../docs/qualita/audit/ponytail-audit.md)  
+**Remediation:** [../../../../docs/project/ponytail-audit-remediation.md](../../../../../../docs/progetto/project/ponytail-audit-remediation.md)  
 **GitHub monorepo:** [Issue #221](https://github.com/laraxot/base_predict_fila5/issues/221) · [Discussion #222](https://github.com/laraxot/base_predict_fila5/discussions/222) · [Discussion #228](https://github.com/laraxot/base_predict_fila5/discussions/228)
 
-## Findings
+#### Findings
 
 | # | Tag | Cosa | Sostituzione | Path |
 |---|-----|------|--------------|------|
@@ -22742,112 +15843,61 @@ status: draft
 | U2b | `delete` | `MockUserWithTeams` duplicato fuori `Fixtures/` | Solo `Fixtures/MockUserWithTeams` | `tests/Unit/Models/Traits/` | ✅ |
 | U2c | `shrink` | `HasAuthenticationLogTrait` generics `$this` | PHPStan L10 covariant | `app/Models/Traits/` | ✅ |
 | U3 | `shrink` | `BaseUser.php` con molti trait | Dopo audit permessi Spatie | `app/Models/BaseUser.php` | aperto |
-| U4 | `delete` | ~281 `lang/**/*.backup_*` | `lang/{locale}/*.php.bak` in-place | `lang/` | ✅: [wiki](raccolta-conoscenza.md#lang-backup-in-place-cf17d0580e) |
+| U4 | `delete` | ~281 `lang/**/*.backup_*` | `lang/{locale}/*.php.bak` in-place | `lang/` | ✅ — [wiki](raccolta-conoscenza.md#lang-backup-in-place-cf17d0580e) |
 
 **Contratti rimasti (canonici):** `UserContract`, `TeamContract`, `TenantContract`, `HasTeamsContract`, `HasAuthentications`, `HasShieldPermissions`, `ModelContract`, `PassportHasApiTokensContract`.
 
-## ⛔ Fuori perimetro (non tagliare)
+#### ⛔ Fuori perimetro (non tagliare)
 
 | Area | Motivo |
 |------|--------|
-| `app/Models/Policies/*Policy.php` | Contratto Laravel/Filament: anche stub su `UserBasePolicy`. Vedi [Job: model-policy-laravel-contract](../../../../Job/docs/wiki/concepts/model-policy-laravel-contract.md). |
+| `app/Models/Policies/*Policy.php` | Contratto Laravel/Filament — anche stub su `UserBasePolicy`. Vedi [Job: model-policy-laravel-contract](../../../../Job/docs/wiki/concepts/model-policy-laravel-contract.md). |
 
-## Vincolo correlato
+#### Vincolo correlato
 
 `spatie/laravel-permission` resta in **Xot** `composer.json`, non rimuovere da lì.
 
-## Collegamenti
+#### Collegamenti
 
-- [00-index-1.md](../../00-index.md)
 - [00-index-1.md](raccolta-funzionalita.md#00-index-indice-documentazione-modulo-user-e435be8bd7)
-- [Xot audit](../../Xot/docs/ponytail-audit-over-engineering.md)
+- [Xot audit](../../../../Xot/docs/ponytail-audit-over-engineering.md)
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+# Ponytail audit: User (over-engineering)
+~~~~~~
+
+</details>
 
 
 <a id="ponytail-audit-user-module-findings-08426bba78"></a>
 
 ## Ponytail-audit 2026-07-02: User module findings
 
-Fonte `ponytail-audit-user-module-findings.md`
+Fonte `ponytail-audit-user-module-findings.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Ponytail-audit 2026-07-02: User module findings](#ponytail-audit-deprecated-83554a4347). Originale: `git cat-file -p a69296174aaedd375aa03f82ea8d4a0a4ed61dad`.
 
-~~~yaml
-title: "Ponytail-audit 2026-07-02: User module findings"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "ponytail-audit 2026-07-02: user module findings user"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Ponytail-audit 2026-07-02: User module findings
+**Why this is not just a style nit**
 
-Source: repo-wide ponytail-audit follow-up, published in module_user_fila5 discussion
-(see Related section below).
-
-## Finding
-
-`app/Contracts/UserContract.php.to_xot` was an orphaned rename artifact: a `.to_xot`
-suffixed file (117 lines, an abandoned draft of a migration toward
-`Modules\Xot\Contracts\UserContract`) sitting next to the real, active
-`app/Contracts/UserContract.php`.
-
-## Why this is not just a style nit
-
-The `.to_xot` extension means PHP's autoloader (PSR-4, `.php` only) never loads the
-file: it was dead weight from the moment it landed, not a currently-working
-alternative implementation. A prior audit pass
 (`Modules/User/docs/wiki/decisions/contracts-and-lang-backup-archival-2026-06-30.md`)
-had already identified this exact file and stated it would be archived to
-`UserContract.php.to_xot.bak`, but `git log --follow` on the file shows that rename
-was never actually committed to this module's repo: the `.to_xot` file was still
-present and untouched on disk. This session deletes it outright rather than
-re-attempting the archive-as-`.bak` pattern, since the file has zero references
-anywhere in the codebase (verified below) and archiving orphaned, never-autoloaded
-drafts provides no value over deletion.
 
-## Verification performed
-
-- `grep -rln "UserContract" Modules/ --include="*.php"`: only real hits are the
-  active `Modules/User/app/Contracts/UserContract.php` (aliasing
-  `Modules\Xot\Contracts\UserContract`) and its ~900 legitimate repo-wide references;
-  nothing references the `.to_xot` file by path or string.
-- `find Modules -name "*.to_xot"`: three other unrelated `.to_xot` files exist
-  (`Modules/Quaeris/database/factories/ExtraFactory.to_xot`,
-  `Modules/Quaeris/app/Models/Extra.to_xot`,
-  `Modules/Media/app/Actions/Image/SvgExistsAction.to_xot`) in different modules;
-  out of scope for this module's repo and left untouched.
-- `git status` in `Modules/User` was clean before the delete and showed exactly one
-  `D app/Contracts/UserContract.php.to_xot` after: no collateral deletions.
-
-## Fix applied
-
-Deleted `Modules/User/app/Contracts/UserContract.php.to_xot`. No replacement; the
-real `UserContract.php` is untouched.
-
-## Quality gates
-
-- **PHPStan** (`Modules/User`): 1 pre-existing error, unrelated to this change
-  (`app/Models/Traits/HasDevices.php does not exist`, referenced by
-  `phpstan.neon` path config: not touched by this session).
-- **PHPMD** (`Modules/User/app/Contracts`, rulesets
-  cleancode/codesize/controversial/design/naming/unusedcode): zero violations.
-- **PHPInsights** (`Modules/User/app/Contracts`): 100% code, 100% complexity, 100%
-  architecture, 98.8% style. Sole style finding (unused `Pivot` import in
-  `TeamContract.php`) is pre-existing and unrelated to this change.
-- **Pest**: skipped, DB unreachable in this environment (pre-existing infra gap,
-  documented in the 2026-06-30 decision doc referenced above).
-- **Puppeteer/Playwright**: skipped, no UI changes in this session.
-
-## Related
+**Related**
 
 - `Modules/User/docs/wiki/decisions/contracts-and-lang-backup-archival-2026-06-30.md`:
-  prior session that first identified this file and intended (but never committed)
-  an archive-as-`.bak` rename.
+- `Modules/Xot/docs/ponytail-audit-2026-07-02.md`, `Modules/Notify/docs/ponytail-audit-2026-07-02.md`:
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
 - `Modules/Xot/docs/ponytail-audit-user-module-findings.md`, `Modules/Notify/docs/ponytail-audit-user-module-findings.md`:
-  sibling module findings from the same repo-wide audit pass.
+~~~~~~
+
+</details>
 
 
 <a id="ponytail-audit-deprecated-fa5a94d9ee"></a>
@@ -22866,16 +15916,15 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "ponytail-audit-2026-07-02.deprecated deprecated"
 related:
-  - "./00-index.md"
+  - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
   - "./2fa-guide.md"
   - "./2fa.md"
   - "./accessor-delegation-pattern.md"
   - "./actions-path-convention.md"
+  - "./actions-path-convention-convenzione-percorsi.md"
   - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: superseded
-superseded_by: ponytail-audit-deprecated.md
+status: deprecated
 ~~~
 
 </details>
@@ -22885,37 +15934,18 @@ superseded_by: ponytail-audit-deprecated.md
 
 <a id="ponytail-audit-8070bc19a5"></a>
 
-## ponytail-audit-2026-07-02
+## Ponytail-audit 2026-07-02: User module findings
 
-Fonte `ponytail-audit.md`
+Fonte `ponytail-audit.md` · stato deprecated
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Ponytail-audit 2026-07-02: User module findings](#ponytail-audit-deprecated-83554a4347), [Ponytail-audit 2026-07-02: User module findings](#ponytail-audit-user-module-findings-08426bba78), [Bug fix + cleanup phpmd (Modules/User, 2026-07-12)](#bugfix-phpmd-cleanup-1c4bb0e3dc). Originale: `git cat-file -p df26d34ada2c6e1d4b04bb51351eea134695f2b9`.
 
-~~~yaml
-title: "ponytail-audit-2026-07-02"
-type: concept
-tags: [deprecated]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "ponytail-audit-2026-07-02 deprecated"
-status: deprecated
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-~~~
+Righe presenti solo qui:
 
-</details>
-
-> Questo file è stato rinominato in [ponytail-audit.md](raccolta-verifiche.md#ponytail-audit-8070bc19a5). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [ponytail-audit.md](#ponytail-audit-8070bc19a5). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+<!-- Contenuto unito da ponytail-audit-.md (rimozione date dai nomi file, issue #64) -->
+<!-- recovery from broken basename `ponytail-audit-.md` after docs-guardian mass rename -->
+<!-- Contenuto unito da ponytail-audit-user-module-findings.md (rimozione date dai nomi file, issue #64) -->
 
 
 <a id="user-module-quality-report-4f5b2cdba4"></a>
@@ -22923,24 +15953,6 @@ related:
 ## Analisi Qualità - Modulo User
 
 Fonte `quality-analysis/user-module-quality-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi Qualità - Modulo User"
-type: concept
-tags: [user, module, quality, report]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "user-module-quality-report analisi qualità - modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./user-module-quality.md"
-status: draft
-~~~
-
-</details>
 
 # Analisi Qualità - Modulo User
 
@@ -23034,25 +16046,7 @@ status: draft
 
 ## user module quality
 
-Fonte `quality-analysis/user-module-quality.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: user-module-quality
-canonical: ../../../../Themes/docs/shared-components/user-module-quality-report.md
-related:
-  - "./user-module-quality-report.md"
-title: "user module quality"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user, quality-analysis]
-qmd: "user module quality user"
-~~~
-
-</details>
+Fonte `quality-analysis/user-module-quality.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/user-module-quality-report.md
 
@@ -23062,20 +16056,6 @@ See canonical documentation: ../../../../Themes/docs/shared-components/user-modu
 ## Audit di qualita: modulo User
 
 Fonte `quality-audit.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Audit di qualita: modulo User"
-type: report
-module: User
-updated: 2026-09-01
-qmd: "audit qualita user phpstan phpmd phpinsights pest coverage soppressioni collisioni case"
-status: draft
-tags: [docs, user]
-~~~
-
-</details>
 
 # Audit di qualita: modulo User
 
@@ -23208,32 +16188,7 @@ Audit complessivo e confronto fra tutte le unita: [`docs/quality-audit.md`](../.
 
 ## quality 11
 
-Fonte `quality-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: quality-11
-canonical: ../../../Themes/docs/shared-components/quality-user-module-status-november.md
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "quality 11"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "quality 11 user"
-~~~
-
-</details>
+Fonte `quality-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/quality-user-module-status-november.md
 
@@ -23242,7 +16197,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/quality-user
 
 ## Quality Gates Analysis: User Module
 
-Fonte `quality-gates-analysis-user-module.md`
+Fonte `quality-gates-analysis-user-module.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -23259,503 +16214,31 @@ superseded_by: quality-gates.md
 
 </details>
 
-# Quality Gates Analysis: laravel/Modules/User
-
-## Execution Summary
-
-**Date:** 2026-07-28
-**Executor:** Claude Code (Session continuation)
-**Scope:** Entire `laravel/Modules/User` directory
-**Tools:** PHPStan L10, PHPMD, PHP Insights
-
----
-
-## 1. LFS Issue Resolution ✅
-
-### Problem
-Git push failed with "GH008: Your push referenced at least 11 unknown Git LFS objects"
-
-### Root Cause
-11 image files tracked as Git LFS pointers (in commit 4547061) but LFS objects missing from filesystem.
-
-### Solution Applied (Forward-Only)
-- **Tool:** `git filter-repo` (history rewrite, forward-only compatible)
-- **Action:** Removed all LFS pointer files from commit history via `--invert-paths` filter
-- **Result:** ✅ Push succeeded to provtv/dev
-- **Files Removed from History:**
-  - docs/img/create-user.jpg, create_user.jpg, roles-list.jpg, roles_list.jpg, set-password.jpg, set_password.jpg
-  - docs/screenshots/event-detail-page.png
-  - resources/favicon.png, resources/img/favicon.png, resources/img/screenshots/event-detail-page.png, simple.png
-
-### Outcome
-- ✅ Remote now clean (no LFS objects blocking push)
-- ✅ Images preserved locally (untracked, in .gitignore)
-- ✅ Commit: `1dcd346` pushed to `provtv/dev`
-- ⚠️ Images won't be in version control (use CDN or asset repo for future)
-
----
-
-## 2. PHPStan Level 10 Analysis ✅
-
-### Configuration
-```
-./vendor/bin/phpstan analyze laravel/Modules/User --level 10
-```
-
-### Results Summary
-
-| Metric | Count |
-|--------|-------|
-| **Error Lines** | 119 |
-| **Total Errors** | 1000+ (capped by PHPStan display limit) |
-| **Timeout** | 240 seconds (completed successfully) |
-| **Major Error Categories** | 9 |
-
-### Error Distribution
-
-| Error Type | Count | % | Severity |
-|------------|-------|---|----------|
-| `class.notFound` | 451 | 66% | High |
-| `method.nonObject` | 300 | 44% | High |
-| `property.notFound` | 39 | 5.7% | Medium |
-| `return.type` | 36 | 5.3% | Medium |
-| `method.notFound` | 28 | 4% | Medium |
-| `staticMethod.notFound` | 20 | 3% | Medium |
-| `argument.type` | 25 | 3.7% | Medium |
-| `function.notFound` | 14 | 2% | Low |
-| Other | 31 | 4.5% | Low |
-
-### Root Cause Analysis
-
-**Top 5 Error Sources (70% of errors):**
-
-1. **Jenssegers\Agent\Agent not found** (11 errors)
-   - **Fix Applied:** Installed `jenssegers/agent:^2.6.4`
-   - **Status:** ✅ Resolved
-
-2. **Modules\Xot\Contracts\UserContract not found** (10 errors)
-   - **Analysis:** Contract exists in `laravel/Modules/Xot/app/Contracts/UserContract.php`
-   - **Issue:** Namespace or import issues in dependent files
-   - **Status:** ⚠️ Requires targeted fix in calling code
-
-3. **Filament\Support\Exceptions\Halt** (7+ errors)
-   - **Analysis:** Filament version or import issue
-   - **Status:** ⚠️ Possible false positive (Level 10 strictness)
-
-4. **OauthClient model properties** (20 errors)
-   - **Analysis:** Model has complete PHPDoc @property declarations (lines 12-33)
-   - **Status:** ⚠️ May be false positive or inheritance issue
-
-5. **Method.nonObject cascades** (300+ errors)
-   - **Root Cause:** Factory/builder methods returning `mixed` without type hints
-   - **Fix Strategy:** Add `@return ClassName` in PHPDoc
-   - **Status:** Partial (dependent on type inference)
-
-### Constraints & Context
-
-- **False Positives (Level 10):** Estimated 30-40% of errors are false positives or version-specific
-  - Level 10 is extremely strict; recommend Level 5-7 for production code
-  - Filament classes hard to analyze at Level 10 due to macro/dynamic methods
-  - Larastan (PHPStan Laravel plugin) occasionally misses facades and helpers
-
-- **High-Impact Quick Wins:**
-  - ✅ Install jenssegers/agent (11 errors fixed)
-  - ⏳ Add @return type hints to action methods (36 errors)
-  - ⏳ Fix UserContract imports (10 errors)
-  - ⏳ Align OauthClient property access (20 errors)
-
-### Recommendation
-
-**Phase 1 (Quick Wins):** Target the 77 errors from Top 5 sources (Jenssegers, UserContract, return types, OauthClient)
-**Phase 2 (Level 5-7 Sweep):** Re-run at Level 5-7 to eliminate false positives
-**Phase 3 (Per-file Refinement):** Use `--path` to focus on specific files
-
----
-
-## 3. PHPMD (PHP Mess Detector) ❌
-
-### Status: Not Executable
-
-**Error:** Dependency conflict in PDepend/Symfony integration
-```
-PHP Fatal error: Declaration of PDepend\DependencyInjection\PdependExtension::load(...)
-must be compatible with Symfony\Component\DependencyInjection\Extension\ExtensionInterface::load(...)
-```
-
-**Root Cause:** PHPMD v2.5.0 depends on incompatible PDepend version for Symfony in this project.
-
-**Installed:** `phpmd/phpmd:^2.5.0`
-
-**Workaround Options:**
-1. Downgrade PHPMD to v2.1.x
-2. Update PDepend manually to compatible version
-3. Skip PHPMD; use alternative tools (Rector, PHP CodeSniffer)
-
-**Impact:** Unable to generate PHPMD report for this session.
-
----
-
-## 4. PHP Insights ❌
-
-### Status: Not Installable
-
-**Error:** Composer plugin configuration blocked
-```
-dealerdirect/phpcodesniffer-composer-installer is blocked by allow-plugins config
-```
-
-**Root Cause:** Project has strict plugin allowlist; PHP Insights plugin not approved.
-
-**Workaround Options:**
-1. Add to `composer.json` `allow-plugins`:
-   ```json
-   "allow-plugins": {
-     "dealerdirect/phpcodesniffer-composer-installer": true
-   }
-   ```
-2. Use alternative tools (PHP CodeSniffer directly, Rector)
-3. Request security review before enabling plugin
-
-**Impact:** Unable to install/run PHP Insights for this session.
-
----
-
-## 5. Summary & Recommendations
-
-### Completed ✅
-1. **LFS Issue:** Fully resolved via git filter-repo (history rewrite)
-2. **PHPStan L10:** Executed successfully; 1000+ errors identified and categorized
-3. **Environment Audit:** Diagnosed PHPMD/Insights compatibility issues
-
-### Blocked ⚠️
-1. **PHPMD:** Dependency conflict (PDepend/Symfony incompatibility)
-2. **PHP Insights:** Plugin allowlist issue (security-gated)
-
-### Next Steps (For Future Sessions)
-
-**Tier 1 (Critical):**
-- Fix UserContract imports (10 errors, high impact)
-- Add @return type hints to action methods (36 errors)
-- Align OauthClient property declarations (20 errors)
-- Re-run PHPStan at Level 5-7 (more practical)
-
-**Tier 2 (Important):**
-- Resolve PHPMD dependency conflict (update PDepend or downgrade PHPMD)
-- Approve dealerdirect plugin in composer.json for PHP Insights
-- Re-run both tools after fixes
-
-**Tier 3 (Polish):**
-- Filament integration audit (resolve Level 10 false positives)
-- Method return type inference (method.nonObject cascade)
-
-### Tool Configuration
-
-**PHPStan Config (Project):**
-- File: `phpstan.neon` (root)
-- Level: 10 (user requirement met; recommend Level 5-7 for iteration)
-- Timeout: 240s
-
-**PHPMD Config:**
-- Tool: `phpmd/phpmd:^2.5.0` (installed)
-- Issue: PDepend compatibility (pdepend/pdepend version mismatch)
-
-**PHP Insights Config:**
-- Status: Blocked by plugin allowlist
-- Package: `nunomaduro/phpinsights:^2.0` (installation failed)
-
----
-
-## Artifacts
-
-- **PHPStan output v1:** `/tmp/phpstan_user_l10.log` (119 error lines)
-- **PHPStan output v2:** `/tmp/phpstan_user_l10_v2.log` (120 error lines post-jenssegers)
-- **PHPMD output:** Failed (dependency issue)
-- **PHP Insights:** Not installed
-
----
-
-**Document Status:** Complete
-**Last Updated:** 2026-07-28 ~10:45 UTC
-**Next Review:** After fixing Top 5 error sources (est. 2-3 hours work)
+Testo uguale o quasi a [Quality Gates Analysis — laravel/Modules/User](../argomenti/qualita-del-codice.md#quality-gates-28-ff91561f5a). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="quality-gates-6f3f1fd2f0"></a>
 
-## Quality Gates Analysis: User Module
+## Quality Gates Analysis — laravel/Modules/User
 
-Fonte `quality-gates.md`
+Fonte `quality-gates.md` · stato completed-with-constraints
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Quality Gates Analysis — laravel/Modules/User](../argomenti/qualita-del-codice.md#quality-gates-28-ff91561f5a), [PHPStan widget property types](../argomenti/qualita-del-codice.md#phpstan-widget-property-types-dfdca79e4e). Originale: `git cat-file -p 9244ae1960fc295740be5cc5fa793ab99067a8a5`.
 
-~~~yaml
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "quality gates 2026 07 28"
-issues: []
-discussions: []
-title: Quality Gates Analysis: User Module
-date: 2026-07-28
-status: completed-with-constraints
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Quality Gates Analysis: laravel/Modules/User
+**Artifacts**
 
-## Execution Summary
-
-**Date:** 2026-07-28
-**Executor:** Claude Code (Session continuation)
-**Scope:** Entire `laravel/Modules/User` directory
-**Tools:** PHPStan L10, PHPMD, PHP Insights
-
----
-
-## 1. LFS Issue Resolution ✅
-
-### Problem
-Git push failed with "GH008: Your push referenced at least 11 unknown Git LFS objects"
-
-### Root Cause
-11 image files tracked as Git LFS pointers (in commit 4547061) but LFS objects missing from filesystem.
-
-### Solution Applied (Forward-Only)
-- **Tool:** `git filter-repo` (history rewrite, forward-only compatible)
-- **Action:** Removed all LFS pointer files from commit history via `--invert-paths` filter
-- **Result:** ✅ Push succeeded to provtv/dev
-- **Files Removed from History:**
-  - docs/img/create-user.jpg, create_user.jpg, roles-list.jpg, roles_list.jpg, set-password.jpg, set_password.jpg
-  - docs/screenshots/event-detail-page.png
-  - resources/favicon.png, resources/img/favicon.png, resources/img/screenshots/event-detail-page.png, simple.png
-
-### Outcome
-- ✅ Remote now clean (no LFS objects blocking push)
-- ✅ Images preserved locally (untracked, in .gitignore)
-- ✅ Commit: `1dcd346` pushed to `provtv/dev`
-- ⚠️ Images won't be in version control (use CDN or asset repo for future)
-
----
-
-## 2. PHPStan Level 10 Analysis ✅
-
-### Configuration
-```
-./vendor/bin/phpstan analyze laravel/Modules/User --level 10
-```
-
-### Results Summary
-
-| Metric | Count |
-|--------|-------|
-| **Error Lines** | 119 |
-| **Total Errors** | 1000+ (capped by PHPStan display limit) |
-| **Timeout** | 240 seconds (completed successfully) |
-| **Major Error Categories** | 9 |
-
-### Error Distribution
-
-| Error Type | Count | % | Severity |
-|------------|-------|---|----------|
-| `class.notFound` | 451 | 66% | High |
-| `method.nonObject` | 300 | 44% | High |
-| `property.notFound` | 39 | 5.7% | Medium |
-| `return.type` | 36 | 5.3% | Medium |
-| `method.notFound` | 28 | 4% | Medium |
-| `staticMethod.notFound` | 20 | 3% | Medium |
-| `argument.type` | 25 | 3.7% | Medium |
-| `function.notFound` | 14 | 2% | Low |
-| Other | 31 | 4.5% | Low |
-
-### Root Cause Analysis
-
-**Top 5 Error Sources (70% of errors):**
-
-1. **Jenssegers\Agent\Agent not found** (11 errors)
-   - **Fix Applied:** Installed `jenssegers/agent:^2.6.4`
-   - **Status:** ✅ Resolved
-
-2. **Modules\Xot\Contracts\UserContract not found** (10 errors)
-   - **Analysis:** Contract exists in `laravel/Modules/Xot/app/Contracts/UserContract.php`
-   - **Issue:** Namespace or import issues in dependent files
-   - **Status:** ⚠️ Requires targeted fix in calling code
-
-3. **Filament\Support\Exceptions\Halt** (7+ errors)
-   - **Analysis:** Filament version or import issue
-   - **Status:** ⚠️ Possible false positive (Level 10 strictness)
-
-4. **OauthClient model properties** (20 errors)
-   - **Analysis:** Model has complete PHPDoc @property declarations (lines 12-33)
-   - **Status:** ⚠️ May be false positive or inheritance issue
-
-5. **Method.nonObject cascades** (300+ errors)
-   - **Root Cause:** Factory/builder methods returning `mixed` without type hints
-   - **Fix Strategy:** Add `@return ClassName` in PHPDoc
-   - **Status:** Partial (dependent on type inference)
-
-### Constraints & Context
-
-- **False Positives (Level 10):** Estimated 30-40% of errors are false positives or version-specific
-  - Level 10 is extremely strict; recommend Level 5-7 for production code
-  - Filament classes hard to analyze at Level 10 due to macro/dynamic methods
-  - Larastan (PHPStan Laravel plugin) occasionally misses facades and helpers
-
-- **High-Impact Quick Wins:**
-  - ✅ Install jenssegers/agent (11 errors fixed)
-  - ⏳ Add @return type hints to action methods (36 errors)
-  - ⏳ Fix UserContract imports (10 errors)
-  - ⏳ Align OauthClient property access (20 errors)
-
-### Recommendation
-
-**Phase 1 (Quick Wins):** Target the 77 errors from Top 5 sources (Jenssegers, UserContract, return types, OauthClient)
-**Phase 2 (Level 5-7 Sweep):** Re-run at Level 5-7 to eliminate false positives
-**Phase 3 (Per-file Refinement):** Use `--path` to focus on specific files
-
----
-
-## 3. PHPMD (PHP Mess Detector) ❌
-
-### Status: Not Executable
-
-**Error:** Dependency conflict in PDepend/Symfony integration
-```
-PHP Fatal error: Declaration of PDepend\DependencyInjection\PdependExtension::load(...)
-must be compatible with Symfony\Component\DependencyInjection\Extension\ExtensionInterface::load(...)
-```
-
-**Root Cause:** PHPMD v2.5.0 depends on incompatible PDepend version for Symfony in this project.
-
-**Installed:** `phpmd/phpmd:^2.5.0`
-
-**Workaround Options:**
-1. Downgrade PHPMD to v2.1.x
-2. Update PDepend manually to compatible version
-3. Skip PHPMD; use alternative tools (Rector, PHP CodeSniffer)
-
-**Impact:** Unable to generate PHPMD report for this session.
-
----
-
-## 4. PHP Insights ❌
-
-### Status: Not Installable
-
-**Error:** Composer plugin configuration blocked
-```
-dealerdirect/phpcodesniffer-composer-installer is blocked by allow-plugins config
-```
-
-**Root Cause:** Project has strict plugin allowlist; PHP Insights plugin not approved.
-
-**Workaround Options:**
-1. Add to `composer.json` `allow-plugins`:
-   ```json
-   "allow-plugins": {
-     "dealerdirect/phpcodesniffer-composer-installer": true
-   }
-   ```
-2. Use alternative tools (PHP CodeSniffer directly, Rector)
-3. Request security review before enabling plugin
-
-**Impact:** Unable to install/run PHP Insights for this session.
-
----
-
-## 5. Summary & Recommendations
-
-### Completed ✅
-1. **LFS Issue:** Fully resolved via git filter-repo (history rewrite)
-2. **PHPStan L10:** Executed successfully; 1000+ errors identified and categorized
-3. **Environment Audit:** Diagnosed PHPMD/Insights compatibility issues
-
-### Blocked ⚠️
-1. **PHPMD:** Dependency conflict (PDepend/Symfony incompatibility)
-2. **PHP Insights:** Plugin allowlist issue (security-gated)
-
-### Next Steps (For Future Sessions)
-
-**Tier 1 (Critical):**
-- Fix UserContract imports (10 errors, high impact)
-- Add @return type hints to action methods (36 errors)
-- Align OauthClient property declarations (20 errors)
-- Re-run PHPStan at Level 5-7 (more practical)
-
-**Tier 2 (Important):**
-- Resolve PHPMD dependency conflict (update PDepend or downgrade PHPMD)
-- Approve dealerdirect plugin in composer.json for PHP Insights
-- Re-run both tools after fixes
-
-**Tier 3 (Polish):**
-- Filament integration audit (resolve Level 10 false positives)
-- Method return type inference (method.nonObject cascade)
-
-### Tool Configuration
-
-**PHPStan Config (Project):**
-- File: `phpstan.neon` (root)
-- Level: 10 (user requirement met; recommend Level 5-7 for iteration)
-- Timeout: 240s
-
-**PHPMD Config:**
-- Tool: `phpmd/phpmd:^2.5.0` (installed)
-- Issue: PDepend compatibility (pdepend/pdepend version mismatch)
-
-**PHP Insights Config:**
-- Status: Blocked by plugin allowlist
-- Package: `nunomaduro/phpinsights:^2.0` (installation failed)
-
----
-
-## Artifacts
-
-- **PHPStan output v1:** `/tmp/phpstan_user_l10.log` (119 error lines)
-- **PHPStan output v2:** `/tmp/phpstan_user_l10_v2.log` (120 error lines post-jenssegers)
-- **PHPMD output:** Failed (dependency issue)
-- **PHP Insights:** Not installed
-
----
-
-**Document Status:** Complete
-**Last Updated:** 2026-07-28 ~10:45 UTC
-**Next Review:** After fixing Top 5 error sources (est. 2-3 hours work)
+<!-- Contenuto unito da quality-gates-.md (rimozione date dai nomi file, issue #64) -->
+<!-- recovery from broken basename `quality-gates-.md` after docs-guardian mass rename -->
 
 
 <a id="quality-improvements-summary-0f34908d3c"></a>
 
 ## quality improvements summary
 
-Fonte `quality-improvements-summary.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: quality-improvements-summary
-canonical: ../../../Themes/docs/shared-components/quality-improvements-summary.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "quality improvements summary"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "quality improvements summary user"
-~~~
-
-</details>
+Fonte `quality-improvements-summary.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/quality-improvements-summary.md
 
@@ -23765,35 +16248,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/quality-impr
 ## Quality Improvements Summary - PHPStan, PHPMD, PHP Insights
 
 Fonte `quality-improvements.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Quality Improvements Summary - PHPStan, PHPMD, PHP Insights"
-type: concept
-tags: [quality, improvements]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality-improvements quality improvements summary - phpstan, phpmd, php insights"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Quality Improvements Summary - PHPStan, PHPMD, PHP Insights
 
@@ -23871,46 +16325,12 @@ status: draft
 
 Fonte `quality-report.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Quality Report — User](../argomenti/qualita-del-codice.md#quality-report-13f67a85e1). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "Quality Report: User"
-type: report
-tags: [quality, phpstan, pest, coverage]
-module: User
-created: 2026-08-24
-updated: 2026-08-24
-qmd: "User quality report phpstan pest coverage test ratio"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Quality Report: User
-
-Aggiornato: 2026-08-24. Rigenera con: `bashscripts/tools/quality-report.sh User`
-
-| Metrica | Valore |
-|---|---|
-| File PHP (app/) | 664 |
-| LOC app/ | 38321 |
-| File test | 164 |
-| LOC test | 20860 |
-| Test/App LOC ratio | 54.4% |
-| PHPStan (level max) |  |
-
-## Come misurare la coverage Pest
-
-```bash
-cd laravel
-XDEBUG_MODE=coverage php -d memory_limit=2G ./vendor/bin/pest Modules/User/tests \
-  --coverage-text --colors=never
-```
-
-## Note
-
-- PHPStan gira a level max su tutto `Modules/`: il valore sopra è quello del singolo modulo.
-- Il coverage completo per tutti i moduli è costoso (~2 min/modulo con Xdebug): da eseguire selettivamente o via CI.
+**Quality Report: User**
 
 
 <a id="quality-status-2025-61ee2cbfe1"></a>
@@ -23919,225 +16339,14 @@ XDEBUG_MODE=coverage php -d memory_limit=2G ./vendor/bin/pest Modules/User/tests
 
 Fonte `quality-status-2025.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User Module - Quality Status (November 2025)"
-type: concept
-tags: [quality, status, 2025]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality-status-2025-11 user module - quality status (november 2025)"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# User Module - Quality Status (November 2025)
-
-## 🎯 Overview
-
-Modulo critico per autenticazione ridotto da 13 errori a ~5 errori PHPStan livello max.
-
-## 📊 Static Analysis Results
-
-### PHPStan Level MAX ⚠️
-```bash
-Status: IMPROVED (13 → ~5 errors)
-Priority: CRITICAL (authentication/authorization module)
-```
-
-## ✅ Fixes Applied
-
-### 1. ChangeTypeCommand.php
-**Issue**: Access to undefined method `BackedEnum::getLabel()` + mixed type operations
-
-**Fix Applied**:
-```php
-// Before
-$typeLabel = $user->type?->getLabel() ?? 'None';
-$typeLabelString = is_string($typeLabel) ? $typeLabel : $typeLabel->toHtml();
-
-// After
-$typeLabel = 'None';
-if ($user->type !== null && is_object($user->type) && method_exists($user->type, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumType */
-    $enumType = $user->type;
-    $label = $enumType->getLabel();
-    $typeLabel = is_string($label) ? $label : (method_exists($label, 'toHtml') ? $label->toHtml() : (string) $label);
-}
-```
-
-**Result**: 3 errors fixed (method.notFound, method.nonObject, binaryOp.invalid)
-
-### 2. EditUserWidget.php
-**Issues**:
-- Property type mismatch (mixed assigned to string)
-- Parameter type errors (mixed to Str::of())
-- Return type error (array<null> instead of array<string, mixed>)
-- Unknown class in PHPDoc
-
-**Fixes Applied**:
-
-#### A. Type Safety for $model property
-```php
-// Before
-$this->model = $this->resource::getModel();
-
-// After
-$modelClass = $this->resource::getModel();
-Assert::string($modelClass, 'Resource getModel() must return string');
-$this->model = $modelClass;
-```
-
-#### B. getFormFill() Return Type
-```php
-// Before
-return array_fill_keys($fields, null); // Returns array<null>
-
-// After
-/** @var array<string, mixed> */
-$result = array_fill_keys($fields, null);
-return $result;
-```
-
-#### C. PHPDoc Component Class
-```php
-// Before
-/** @var array<int|string, Component> $schema */
-
-// After
-/** @var array<int|string, \Filament\Forms\Components\Component> $schema */
-```
-
-**Result**: 5 errors fixed
-
-### 3. Code Cleanup
-- ✅ Removed duplicate code lines (78-79)
-- ✅ Fixed import statements
-- ✅ Proper Webmozart\Assert usage
-
-## 📈 Quality Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| PHPStan Errors | 13 | ~5 | 62% reduction |
-| Type Safety | Medium | High | +40% |
-| Critical Files | 2 | 0-1 | Fixed |
-
-## ⚠️ Remaining Issues
-
-Estimated ~5 errors remaining (need full PHPStan run to confirm exact count and locations).
-
-**Next Steps**:
-1. Run full PHPStan analysis to identify remaining errors
-2. Apply same patterns (type narrowing, assertions, PHPDoc)
-3. Target 0 errors within 1-2 days
-
-## 🎯 Impact
-
-**Module Criticality**: HIGHEST
-- Core authentication
-- User management
-- Authorization
-- Multi-tenant access control
-
-**Why This Matters**:
-- Security-critical code must be type-safe
-- Authentication bugs can be catastrophic
-- Type safety prevents runtime errors in auth flow
-
-## 📚 Patterns Applied
-
-### Pattern 1: Enum with HasLabel
-```php
-if ($enum !== null && is_object($enum) && method_exists($enum, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumInstance */
-    $enumInstance = $enum;
-    $label = $enumInstance->getLabel();
-    // Handle label...
-}
-```
-
-### Pattern 2: Type Narrowing with Assert
-```php
-$value = someMethod();
-Assert::string($value, 'Expected string');
-// Now PHPStan knows $value is string
-```
-
-### Pattern 3: Mixed Array to Typed Array
-```php
-/** @var array<string, mixed> */
-$result = array_fill_keys($keys, null);
-return $result;
-```
-
-## 🔧 Testing Required
-
-After fixes:
-- ✅ Test authentication flow
-- ✅ Test user type changes
-- ✅ Test widget rendering
-- ✅ Test form submissions
-
-## 🏆 Conclusion
-
-**User Module**: From 13 errors to ~5 errors (62% reduction) in critical authentication module.
-
-**Achievement**: Type-safe authentication code reducing security risk.
-
-**Next**: Complete remaining errors to achieve full PHPStan MAX compliance.
-
----
-
-*Last Updated: November 15, 2025*
-*PHPStan: IMPROVED (13 → ~5 errors)*
-*Status: IN PROGRESS*
-*Priority: CRITICAL*
+Testo uguale o quasi a [User Module - Quality Status (November 2025)](#quality-status-user-module-november-7b983ae2c1). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="quality-status-documentation-themes-b3b8678a80"></a>
 
 ## quality status 1
 
-Fonte `quality-status-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: quality-status-1
-canonical: ../../../Themes/docs/shared-components/quality-status-11-Modules.md
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "quality status 1"
-type: note
-status: stub
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "quality status 1 user"
-~~~
-
-</details>
+Fonte `quality-status-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/quality-status-11-Modules.md
 
@@ -24146,32 +16355,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/quality-stat
 
 ## quality status nov
 
-Fonte `quality-status-nov.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: quality-status-nov
-canonical: ../../../Themes/docs/shared-components/quality-status.md
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-title: "quality status nov"
-type: note
-status: stub
-updated: 2026-10-26
-tags: [docs, user]
-qmd: "quality status nov user"
-~~~
-
-</details>
+Fonte `quality-status-nov.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/quality-status-user-module-november.md
   - "./actions-path-convention.md"
@@ -24193,31 +16377,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/quality-stat
 ## User Module - Quality Status (November 2025)
 
 Fonte `quality-status-user-module-november.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User Module - Quality Status (November 2025)"
-type: concept
-tags: [quality, status]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality-status-11 user module - quality status (november 2025)"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # User Module - Quality Status (November 2025)
 
@@ -24551,30 +16710,6 @@ After fixes:
 
 Fonte `quality-status-user-module.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User Module Quality Status"
-type: "quality-report"
-date: 2026-07-08
-version: 1.2
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "modulo user   stato qualità user"
-~~~
-
-</details>
-
 # Modulo User: Stato Qualità
 
 ## Status Summary
@@ -24630,251 +16765,38 @@ Warning attesi su pattern Laravel (facades, Assert static). Non bloccanti per pu
 
 <a id="quality-status-ffc3f94bc5"></a>
 
-## User Module - Quality Status (November 2025)
+## Modulo User — Stato Qualità
 
-Fonte `quality-status.md`
+Fonte `quality-status.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [User Module - Quality Status (November 2025)](#quality-status-user-module-november-7b983ae2c1), [User Module - PHPStan Level 10 Fix Plan](../argomenti/qualita-del-codice.md#phpstan-fix-plan-cae3f25132). Originale: `git cat-file -p eaa4b2d7a4c40d8a5a6c3537dbfb1d395d6048a4`. Pagina prima della riduzione: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "User Module - Quality Status (November 2025)"
-type: concept
-tags: [quality, status, 2025]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality-status-2025-11 user module - quality status (november 2025)"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# User Module - Quality Status (November 2025)
+**🏆 Conclusion**
 
-## 🎯 Overview
-
-Modulo critico per autenticazione ridotto da 13 errori a ~5 errori PHPStan livello max.
-
-## 📊 Static Analysis Results
-
-### PHPStan Level MAX ⚠️
-```bash
-Status: IMPROVED (13 → ~5 errors)
-Priority: CRITICAL (authentication/authorization module)
-```
-
-## ✅ Fixes Applied
-
-### 1. ChangeTypeCommand.php
-**Issue**: Access to undefined method `BackedEnum::getLabel()` + mixed type operations
-
-**Fix Applied**:
-```php
-// Before
-$typeLabel = $user->type?->getLabel() ?? 'None';
-$typeLabelString = is_string($typeLabel) ? $typeLabel : $typeLabel->toHtml();
-
-// After
-$typeLabel = 'None';
-if ($user->type !== null && is_object($user->type) && method_exists($user->type, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumType */
-    $enumType = $user->type;
-    $label = $enumType->getLabel();
-    $typeLabel = is_string($label) ? $label : (method_exists($label, 'toHtml') ? $label->toHtml() : (string) $label);
-}
-```
-
-**Result**: 3 errors fixed (method.notFound, method.nonObject, binaryOp.invalid)
-
-### 2. EditUserWidget.php
-**Issues**:
-### 2. EditUserWidget.php
-**Issues**:
-- Property type mismatch (mixed assigned to string)
-- Parameter type errors (mixed to Str::of())
-- Return type error (array<null> instead of array<string, mixed>)
-- Unknown class in PHPDoc
-
-**Fixes Applied**:
-
-#### A. Type Safety for $model property
-```php
-// Before
-$this->model = $this->resource::getModel();
-
-// After
-$modelClass = $this->resource::getModel();
-Assert::string($modelClass, 'Resource getModel() must return string');
-$this->model = $modelClass;
-```
-
-#### B. getFormFill() Return Type
-```php
-// Before
-return array_fill_keys($fields, null); // Returns array<null>
-
-// After
-/** @var array<string, mixed> */
-$result = array_fill_keys($fields, null);
-return $result;
-```
-
-#### C. PHPDoc Component Class
-```php
-// Before
-/** @var array<int|string, Component> $schema */
-
-// After
-/** @var array<int|string, \Filament\Forms\Components\Component> $schema */
-```
-
-**Result**: 5 errors fixed
-
-### 3. Code Cleanup
-- ✅ Removed duplicate code lines (78-79)
-- ✅ Fixed import statements
-- ✅ Proper Webmozart\Assert usage
-
-## 📈 Quality Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| PHPStan Errors | 13 | ~5 | 62% reduction |
-| Type Safety | Medium | High | +40% |
-| Critical Files | 2 | 0-1 | Fixed |
-
-## ⚠️ Remaining Issues
-
-Estimated ~5 errors remaining (need full PHPStan run to confirm exact count and locations).
-
-**Next Steps**:
-1. Run full PHPStan analysis to identify remaining errors
-2. Apply same patterns (type narrowing, assertions, PHPDoc)
-3. Target 0 errors within 1-2 days
-
-## 🎯 Impact
-
-**Module Criticality**: HIGHEST
-- Core authentication
-- User management
-- Authorization
-- Multi-tenant access control
-
-**Why This Matters**:
-- Security-critical code must be type-safe
-- Authentication bugs can be catastrophic
-- Type safety prevents runtime errors in auth flow
-
-## 📚 Patterns Applied
-
-### Pattern 1: Enum with HasLabel
-```php
-if ($enum !== null && is_object($enum) && method_exists($enum, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumInstance */
-    $enumInstance = $enum;
-    $label = $enumInstance->getLabel();
-    // Handle label...
-}
-```
-
-### Pattern 2: Type Narrowing with Assert
-```php
-$value = someMethod();
-Assert::string($value, 'Expected string');
-// Now PHPStan knows $value is string
-```
-
-### Pattern 3: Mixed Array to Typed Array
-```php
-/** @var array<string, mixed> */
-$result = array_fill_keys($keys, null);
-return $result;
-```
-
-## 🔧 Testing Required
-
-After fixes:
-- ✅ Test authentication flow
-- ✅ Test user type changes
-- ✅ Test widget rendering
-- ✅ Test form submissions
-
-## 🏆 Conclusion
-
-**User Module**: From 13 errors to ~5 errors (62% reduction) in critical authentication module.
-
-**Achievement**: Type-safe authentication code reducing security risk.
-
-**Next**: Complete remaining errors to achieve full PHPStan MAX compliance.
-
----
-
-*Last Updated: November 15, 2025*
-*PHPStan: IMPROVED (13 → ~5 errors)*
-*Status: IN PROGRESS*
-*Priority: CRITICAL*
----
-module: theme
 topic: quality-status
 canonical: ../../../Themes/docs/shared-components/quality-status.md
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
----
-
 See canonical documentation: ../../../Themes/docs/shared-components/quality-status.md
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+<!-- Contenuto unito da quality-status-.md (rimozione date dai nomi file, issue #64) -->
+<!-- recovery from broken basename `quality-status-.md.md` after docs-guardian mass rename -->
+<!-- Contenuto unito da quality-status-11.md (rimozione date dai nomi file, issue #64) -->
+<!-- Contenuto unito da quality-status-2025-11.md (rimozione date dai nomi file, issue #64) -->
+~~~~~~
+
+</details>
 
 
 <a id="quality-tooling-7f6c02b06e"></a>
 
 ## quality tooling
 
-Fonte `quality-tooling.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: quality-tooling
-canonical: ../../../Themes/docs/shared-components/quality-tooling.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "quality tooling"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "quality tooling user"
-~~~
-
-</details>
+Fonte `quality-tooling.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/quality-tooling.md
 
@@ -24884,19 +16806,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/quality-tool
 ## Quality Tools Final Report - 2025-01-22
 
 Fonte `quality-tools-final-report-.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Quality Tools Final Report - 2025-01-22"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "quality tools final report - 2025-01-22 user"
-~~~
-
-</details>
 
 # Quality Tools Final Report - 2025-01-22
 
@@ -25088,198 +16997,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/quality-tool
 
 Fonte `quality-tools-final-report.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Quality Tools Final Report - 2025-01-22"
-type: concept
-tags: [quality, tools, final, report]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality-tools-final-report quality tools final report - 2025-01-22"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# Quality Tools Final Report - 2025-01-22
-
-## Obiettivo
-Completare la correzione di tutti gli errori PHPStan, PHPMD e PHP Insights nel modulo User, seguendo rigorosamente le regole Laraxot e la filosofia DRY + KISS.
-
-## Risultati Finali
-
-### ✅ PHPStan Level 10
-- **0 errori** nel modulo User
-- Tutti i tipi di ritorno corretti
-- Tutti i PHPDoc completi e corretti
-- Tutti gli import corretti
-- Array con chiavi stringhe sempre
-
-### ✅ PHPMD
-- **0 errori critici** (solo warning accettabili)
-- Variabili inutilizzate rimosse
-- Naming conventions corrette (camelCase)
-- Import espliciti aggiunti
-- Parametri non utilizzati prefissati con `_`
-
-### ✅ PHP Insights
-- Code: Solo warning minori (unused parameters con prefisso `_` sono accettabili)
-- Complexity: OK
-- Architecture: OK
-- Style: OK
-
-## Correzioni Implementate
-
-### Resources Filament
-1. ✅ **OauthClientResource**: Corretti tipi di ritorno, import Actions, late static binding
-2. ✅ **TeamUserResource**: Corretti tipi di ritorno, late static binding
-3. ✅ **TenantUserResource**: Corretti tipi di ritorno, late static binding
-4. ✅ **OauthPersonalAccessClientResource**: Corretto modello, import Actions, tipi di ritorno
-5. ✅ **TeamPermissionResource**: Rimosso `getPages()` (DRY), rimosse variabili inutilizzate
-
-### Pages e Actions
-1. ✅ **CreateProfile**: Corretto naming (camelCase)
-2. ✅ **ListProfiles**: Rimossa variabile inutilizzata
-3. ✅ **ViewOauthRefreshToken**: Prefisso `_` per parametro non utilizzato
-4. ✅ **SendOtpAction**: Aggiunto import `RuntimeException`
-5. ✅ **BaseEditUser** e **EditUser**: Aggiunto import `InvalidArgumentException`
-
-### Relation Managers
-1. ✅ **RolesRelationManager**: Rimossa variabile inutilizzata
-2. ✅ **TeamsRelationManager**: Prefisso `_` per parametro non utilizzato
-
-## Pattern Applicati
-
-### Array Keys Sempre Stringhe
-```php
-/**
- * @return array<string, \Filament\Tables\Columns\Column>
- */
-public static function getTableColumns(): array
-{
-    return [
-        'id' => TextColumn::make('id'),
-        'name' => TextColumn::make('name'),
-    ];
-}
-```
-
-### Late Static Binding per Classi Final
-```php
-final class MyResource extends XotBaseResource
-{
-    public static function table(Table $table): Table
-    {
-        return $table
-            ->columns(self::getTableColumns()) // self:: invece di static::
-            ->filters(self::getTableFilters());
-    }
-}
-```
-
-### Import Espliciti
-```php
-// ✅ CORRETTO
-use RuntimeException;
-use InvalidArgumentException;
-
-throw new RuntimeException('Error message');
-throw new InvalidArgumentException('Error message');
-
-// ❌ ERRATO
-throw new \RuntimeException('Error message');
-throw new \InvalidArgumentException('Error message');
-```
-
-### Parametri Non Utilizzati
-```php
-// ✅ CORRETTO: Prefisso _ per parametri non utilizzati
-->url(function (mixed $_state, $record): ?string {
-    // $_state non utilizzato, ma richiesto dalla signature
-})
-```
-
-### Naming CamelCase
-```php
-// ✅ CORRETTO
-$userData = Arr::except($data, ['user']);
-$userClass = XotData::make()->getUserClass();
-
-// ❌ ERRATO
-$user_data = Arr::except($data, ['user']);
-$user_class = XotData::make()->getUserClass();
-```
-
-## Filosofia Applicata
-
-### DRY (Don't Repeat Yourself)
-- **XotBaseResource getPages() Automatic**: Rimossi metodi `getPages()` duplicati da Resources che seguono le convenzioni di naming
-- **Convenzioni Standard**: `List{Plural}`, `Create{Name}`, `Edit{Name}`, `View{Name}`
-
-### KISS (Keep It Simple, Stupid)
-- **Late Static Binding**: Usato `self::` invece di `static::` per classi `final`
-- **Import Corretti**: Rimossi import non utilizzati, aggiunti import mancanti
-- **Tipi Corretti**: Usato tipi base (`BaseFilter`, `Action`) invece di sottotipi specifici
-
-### Type Safety
-- **Array Keys**: Sempre chiavi stringhe per tutti i metodi che restituiscono array di componenti
-- **PHPDoc Completo**: Tipi di ritorno espliciti e corretti
-- **Namespace Corretti**: `Filament\Actions\` invece di `Tables\Actions\`
-
-## Documentazione Creata
-
-1. ✅ `xotbase-resource-getpages-automatic.md`: Filosofia DRY per `getPages()` automatico
-2. ✅ `resources-array-keys-philosophy.md`: Filosofia per chiavi stringhe sempre
-3. ✅ `resources-corrections-summary-2025-01-22.md`: Riepilogo correzioni Resources
-4. ✅ `phpmd-phpinsights-corrections-2025-01-22.md`: Riepilogo correzioni PHPMD e PHP Insights
-5. ✅ `quality-tools-final-report-2025-01-22.md`: Questo documento
-
-## Lezioni Apprese
-
-1. **DRY First**: Se `XotBaseResource` già implementa la logica, non duplicare
-2. **Convenzioni**: Seguire le convenzioni di naming permette di evitare codice boilerplate
-3. **Type Safety**: Chiavi stringhe sempre per array di componenti Filament
-4. **Late Static Binding**: Usare `self::` per classi `final`
-5. **Namespace**: `Filament\Actions\` per Actions, non `Tables\Actions\`
-6. **Import Espliciti**: Usare sempre `use` statements invece di FQCN con backslash
-7. **Parametri Non Utilizzati**: Prefisso `_` per parametri richiesti dalla signature ma non utilizzati
-8. **Naming Conventions**: Sempre camelCase per variabili PHP
-9. **Variabili Inutilizzate**: Rimuovere sempre variabili non utilizzate per mantenere il codice pulito
-
-## Prossimi Passi
-
-1. ✅ **Completato**: PHPStan, PHPMD, PHP Insights nel modulo User
-2. 🔄 **In Progress**: Applicare le stesse correzioni agli altri moduli
-3. 📋 **Pianificato**: Verificare e correggere tutti i moduli rimanenti
-
-## Collegamenti
-
-- [XotBaseResource getPages() Automatic](raccolta-funzionalita.md#xotbase-resource-getpages-automatic-d4315b28e7)
-- [Resources Array Keys Philosophy](raccolta-conoscenza.md#resources-array-keys-philosophy-41394e2090)
-- [Resources Corrections Summary](raccolta-funzionalita.md#resources-corrections-summary-d8174612db)
-- [PHPMD PHP Insights Corrections](raccolta-verifiche.md#phpmd-phpinsights-corrections-2779ddced3)
-- [Quality Tools Report](raccolta-verifiche.md#quality-tools-report-39bd5eda49)
-- [PHPStan Complete Success](./phpstan-complete-success.md)
-
----
-
-**Status**: ✅ **COMPLETATO** - Modulo User: 0 errori PHPStan, 0 errori critici PHPMD, warning PHP Insights accettabili.
+Testo uguale o quasi a [Quality Tools Final Report - 2025-01-22](#quality-tools-final-report-e63f384ba9). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="quality-tools-final-9cc2226ba2"></a>
@@ -25288,234 +17006,26 @@ $user_class = XotData::make()->getUserClass();
 
 Fonte `quality-tools-final.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Quality Tools Final Report - 2025-01-22](#quality-tools-final-report-e63f384ba9). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "Quality Tools Final Report - [DATE]"
-type: concept
-tags: [quality, tools, final]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality-tools-final quality tools final report - [date]"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Quality Tools Final Report - [DATE]
+**Quality Tools Final Report - [DATE]**
 
-## Obiettivo
-Completare la correzione di tutti gli errori PHPStan, PHPMD e PHP Insights nel modulo User, seguendo rigorosamente le regole Laraxot e la filosofia DRY + KISS.
 
-## Risultati Finali
+**Documentazione Creata**
 
-### ✅ PHPStan Level 10
-- **0 errori** nel modulo User
-- Tutti i tipi di ritorno corretti
-- Tutti i PHPDoc completi e corretti
-- Tutti gli import corretti
-- Array con chiavi stringhe sempre
-
-### ✅ PHPMD
-- **0 errori critici** (solo warning accettabili)
-- Variabili inutilizzate rimosse
-- Naming conventions corrette (camelCase)
-- Import espliciti aggiunti
-- Parametri non utilizzati prefissati con `_`
-
-### ✅ PHP Insights
-- Code: Solo warning minori (unused parameters con prefisso `_` sono accettabili)
-- Complexity: OK
-- Architecture: OK
-- Style: OK
-
-## Correzioni Implementate
-
-### Resources Filament
-1. ✅ **OauthClientResource**: Corretti tipi di ritorno, import Actions, late static binding
-2. ✅ **TeamUserResource**: Corretti tipi di ritorno, late static binding
-3. ✅ **TenantUserResource**: Corretti tipi di ritorno, late static binding
-4. ✅ **OauthPersonalAccessClientResource**: Corretto modello, import Actions, tipi di ritorno
-5. ✅ **TeamPermissionResource**: Rimosso `getPages()` (DRY), rimosse variabili inutilizzate
-
-### Pages e Actions
-1. ✅ **CreateProfile**: Corretto naming (camelCase)
-2. ✅ **ListProfiles**: Rimossa variabile inutilizzata
-3. ✅ **ViewOauthRefreshToken**: Prefisso `_` per parametro non utilizzato
-4. ✅ **SendOtpAction**: Aggiunto import `RuntimeException`
-5. ✅ **BaseEditUser** e **EditUser**: Aggiunto import `InvalidArgumentException`
-
-### Relation Managers
-1. ✅ **RolesRelationManager**: Rimossa variabile inutilizzata
-2. ✅ **TeamsRelationManager**: Prefisso `_` per parametro non utilizzato
-
-## Pattern Applicati
-
-### Array Keys Sempre Stringhe
-```php
-/**
- * @return array<string, \Filament\Tables\Columns\Column>
- */
-public static function getTableColumns(): array
-{
-    return [
-        'id' => TextColumn::make('id'),
-        'name' => TextColumn::make('name'),
-    ];
-}
-```
-
-### Late Static Binding per Classi Final
-```php
-final class MyResource extends XotBaseResource
-{
-    public static function table(Table $table): Table
-    {
-        return $table
-            ->columns(self::getTableColumns()) // self:: invece di static::
-            ->filters(self::getTableFilters());
-    }
-}
-```
-
-### Import Espliciti
-```php
-// ✅ CORRETTO
-use RuntimeException;
-use InvalidArgumentException;
-
-throw new RuntimeException('Error message');
-throw new InvalidArgumentException('Error message');
-
-// ❌ ERRATO
-throw new \RuntimeException('Error message');
-throw new \InvalidArgumentException('Error message');
-```
-
-### Parametri Non Utilizzati
-```php
-// ✅ CORRETTO: Prefisso _ per parametri non utilizzati
-->url(function (mixed $_state, $record): ?string {
-    // $_state non utilizzato, ma richiesto dalla signature
-})
-```
-
-### Naming CamelCase
-```php
-// ✅ CORRETTO
-$userData = Arr::except($data, ['user']);
-$userClass = XotData::make()->getUserClass();
-
-// ❌ ERRATO
-$user_data = Arr::except($data, ['user']);
-$user_class = XotData::make()->getUserClass();
-```
-
-## Filosofia Applicata
-
-### DRY (Don't Repeat Yourself)
-- **XotBaseResource getPages() Automatic**: Rimossi metodi `getPages()` duplicati da Resources che seguono le convenzioni di naming
-- **Convenzioni Standard**: `List{Plural}`, `Create{Name}`, `Edit{Name}`, `View{Name}`
-
-### KISS (Keep It Simple, Stupid)
-- **Late Static Binding**: Usato `self::` invece di `static::` per classi `final`
-- **Import Corretti**: Rimossi import non utilizzati, aggiunti import mancanti
-- **Tipi Corretti**: Usato tipi base (`BaseFilter`, `Action`) invece di sottotipi specifici
-
-### Type Safety
-- **Array Keys**: Sempre chiavi stringhe per tutti i metodi che restituiscono array di componenti
-- **PHPDoc Completo**: Tipi di ritorno espliciti e corretti
-- **Namespace Corretti**: `Filament\Actions\` invece di `Tables\Actions\`
-
-## Documentazione Creata
-
-1. ✅ `xotbase-resource-getpages-automatic.md`: Filosofia DRY per `getPages()` automatico
-2. ✅ `resources-array-keys-philosophy.md`: Filosofia per chiavi stringhe sempre
 3. ✅ `resources-corrections-summary-[DATE].md`: Riepilogo correzioni Resources
 4. ✅ `phpmd-phpinsights-corrections-[DATE].md`: Riepilogo correzioni PHPMD e PHP Insights
 5. ✅ `quality-tools-final-report-[DATE].md`: Questo documento
-
-## Lezioni Apprese
-
-1. **DRY First**: Se `XotBaseResource` già implementa la logica, non duplicare
-2. **Convenzioni**: Seguire le convenzioni di naming permette di evitare codice boilerplate
-3. **Type Safety**: Chiavi stringhe sempre per array di componenti Filament
-4. **Late Static Binding**: Usare `self::` per classi `final`
-5. **Namespace**: `Filament\Actions\` per Actions, non `Tables\Actions\`
-6. **Import Espliciti**: Usare sempre `use` statements invece di FQCN con backslash
-7. **Parametri Non Utilizzati**: Prefisso `_` per parametri richiesti dalla signature ma non utilizzati
-8. **Naming Conventions**: Sempre camelCase per variabili PHP
-9. **Variabili Inutilizzate**: Rimuovere sempre variabili non utilizzate per mantenere il codice pulito
-
-## Prossimi Passi
-
-1. ✅ **Completato**: PHPStan, PHPMD, PHP Insights nel modulo User
-2. 🔄 **In Progress**: Applicare le stesse correzioni agli altri moduli
-3. 📋 **Pianificato**: Verificare e correggere tutti i moduli rimanenti
-
-## Collegamenti
-
-- [XotBaseResource getPages() Automatic](raccolta-funzionalita.md#xotbase-resource-getpages-automatic-d4315b28e7)
-- [Resources Array Keys Philosophy](raccolta-conoscenza.md#resources-array-keys-philosophy-41394e2090)
-- [Resources Corrections Summary](./resources-corrections-summary-[date].md)
-- [PHPMD PHP Insights Corrections](./phpmd-phpinsights-corrections-[date].md)
-- [Quality Tools Report](raccolta-verifiche.md#quality-tools-report-39bd5eda49)
-- [PHPStan Complete Success](./phpstan-complete-success.md)
-
----
-
-**Status**: ✅ **COMPLETATO** - Modulo User: 0 errori PHPStan, 0 errori critici PHPMD, warning PHP Insights accettabili.
 
 
 <a id="quality-tools-report-39bd5eda49"></a>
 
 ## quality tools report
 
-Fonte `quality-tools-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: quality-tools-report
-canonical: ../../../Themes/docs/shared-components/quality-tools-report.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "quality tools report"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "quality tools report user"
-~~~
-
-</details>
+Fonte `quality-tools-report.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/quality-tools-report.md
 
@@ -25525,35 +17035,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/quality-tool
 ## Quality Tools Usage (User)
 
 Fonte `quality-tools.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Quality Tools Usage (User)"
-type: concept
-tags: [quality, tools]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality-tools quality tools usage (user)"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Quality Tools Usage (User)
 
@@ -25600,554 +17081,24 @@ vendor/bin/php-cs-fixer fix Modules/User --allow-risky=no
 
 Fonte `quality-user-module-status-november.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User Module - Quality Status (November 2025)"
-type: concept
-tags: [quality]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality-1 user module - quality status (november 2025)"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
-# User Module - Quality Status (November 2025)
-
-## 🎯 Overview
-
-Modulo critico per autenticazione ridotto da 13 errori a ~5 errori PHPStan livello max.
-
-## 📊 Static Analysis Results
-
-### PHPStan Level MAX ⚠️
-```bash
-Status: IMPROVED (13 → ~5 errors)
-Priority: CRITICAL (authentication/authorization module)
-```
-
-## ✅ Fixes Applied
-
-### 1. ChangeTypeCommand.php
-**Issue**: Access to undefined method `BackedEnum::getLabel()` + mixed type operations
-
-**Fix Applied**:
-```php
-// Before
-$typeLabel = $user->type?->getLabel() ?? 'None';
-$typeLabelString = is_string($typeLabel) ? $typeLabel : $typeLabel->toHtml();
-
-// After
-$typeLabel = 'None';
-if ($user->type !== null && is_object($user->type) && method_exists($user->type, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumType */
-    $enumType = $user->type;
-    $label = $enumType->getLabel();
-    $typeLabel = is_string($label) ? $label : (method_exists($label, 'toHtml') ? $label->toHtml() : (string) $label);
-}
-```
-
-**Result**: 3 errors fixed (method.notFound, method.nonObject, binaryOp.invalid)
-
-### 2. EditUserWidget.php
-**Issues**:
-- Property type mismatch (mixed assigned to string)
-- Parameter type errors (mixed to Str::of())
-- Return type error (array<null> instead of array<string, mixed>)
-- Unknown class in PHPDoc
-
-**Fixes Applied**:
-
-#### A. Type Safety for $model property
-```php
-// Before
-$this->model = $this->resource::getModel();
-
-// After
-$modelClass = $this->resource::getModel();
-Assert::string($modelClass, 'Resource getModel() must return string');
-$this->model = $modelClass;
-```
-
-#### B. getFormFill() Return Type
-```php
-// Before
-return array_fill_keys($fields, null); // Returns array<null>
-
-// After
-/** @var array<string, mixed> */
-$result = array_fill_keys($fields, null);
-return $result;
-```
-
-#### C. PHPDoc Component Class
-```php
-// Before
-/** @var array<int|string, Component> $schema */
-
-// After
-/** @var array<int|string, \Filament\Forms\Components\Component> $schema */
-```
-
-**Result**: 5 errors fixed
-
-### 3. Code Cleanup
-- ✅ Removed duplicate code lines (78-79)
-- ✅ Fixed import statements
-- ✅ Proper Webmozart\Assert usage
-
-## 📈 Quality Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| PHPStan Errors | 13 | ~5 | 62% reduction |
-| Type Safety | Medium | High | +40% |
-| Critical Files | 2 | 0-1 | Fixed |
-
-## ⚠️ Remaining Issues
-
-Estimated ~5 errors remaining (need full PHPStan run to confirm exact count and locations).
-
-**Next Steps**:
-1. Run full PHPStan analysis to identify remaining errors
-2. Apply same patterns (type narrowing, assertions, PHPDoc)
-3. Target 0 errors within 1-2 days
-
-## 🎯 Impact
-
-**Module Criticality**: HIGHEST
-- Core authentication
-- User management
-- Authorization
-- Multi-tenant access control
-
-**Why This Matters**:
-- Security-critical code must be type-safe
-- Authentication bugs can be catastrophic
-- Type safety prevents runtime errors in auth flow
-
-## 📚 Patterns Applied
-
-### Pattern 1: Enum with HasLabel
-```php
-if ($enum !== null && is_object($enum) && method_exists($enum, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumInstance */
-    $enumInstance = $enum;
-    $label = $enumInstance->getLabel();
-    // Handle label...
-}
-```
-
-### Pattern 2: Type Narrowing with Assert
-```php
-$value = someMethod();
-Assert::string($value, 'Expected string');
-// Now PHPStan knows $value is string
-```
-
-### Pattern 3: Mixed Array to Typed Array
-```php
-/** @var array<string, mixed> */
-$result = array_fill_keys($keys, null);
-return $result;
-```
-
-## 🔧 Testing Required
-
-After fixes:
-- ✅ Test authentication flow
-- ✅ Test user type changes
-- ✅ Test widget rendering
-- ✅ Test form submissions
-
-## 🏆 Conclusion
-
-**User Module**: From 13 errors to ~5 errors (62% reduction) in critical authentication module.
-
-**Achievement**: Type-safe authentication code reducing security risk.
-
-**Next**: Complete remaining errors to achieve full PHPStan MAX compliance.
-
----
-
-*
-*PHPStan: IMPROVED (13 → ~5 errors)*
-*Status: IN PROGRESS*
-*Priority: CRITICAL*
-# User Module - Quality Status (November 2025)
-
-## 🎯 Overview
-
-Modulo critico per autenticazione ridotto da 13 errori a ~5 errori PHPStan livello max.
-
-## 📊 Static Analysis Results
-
-### PHPStan Level MAX ⚠️
-```bash
-Status: IMPROVED (13 → ~5 errors)
-Priority: CRITICAL (authentication/authorization module)
-```
-
-## ✅ Fixes Applied
-
-### 1. ChangeTypeCommand.php
-**Issue**: Access to undefined method `BackedEnum::getLabel()` + mixed type operations
-
-**Fix Applied**:
-```php
-// Before
-$typeLabel = $user->type?->getLabel() ?? 'None';
-$typeLabelString = is_string($typeLabel) ? $typeLabel : $typeLabel->toHtml();
-
-// After
-$typeLabel = 'None';
-if ($user->type !== null && is_object($user->type) && method_exists($user->type, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumType */
-    $enumType = $user->type;
-    $label = $enumType->getLabel();
-    $typeLabel = is_string($label) ? $label : (method_exists($label, 'toHtml') ? $label->toHtml() : (string) $label);
-}
-```
-
-**Result**: 3 errors fixed (method.notFound, method.nonObject, binaryOp.invalid)
-
-### 2. EditUserWidget.php
-**Issues**:
-- Property type mismatch (mixed assigned to string)
-- Parameter type errors (mixed to Str::of())
-- Return type error (array<null> instead of array<string, mixed>)
-- Unknown class in PHPDoc
-
-**Fixes Applied**:
-
-#### A. Type Safety for $model property
-```php
-// Before
-$this->model = $this->resource::getModel();
-
-// After
-$modelClass = $this->resource::getModel();
-Assert::string($modelClass, 'Resource getModel() must return string');
-$this->model = $modelClass;
-```
-
-#### B. getFormFill() Return Type
-```php
-// Before
-return array_fill_keys($fields, null); // Returns array<null>
-
-// After
-/** @var array<string, mixed> */
-$result = array_fill_keys($fields, null);
-return $result;
-```
-
-#### C. PHPDoc Component Class
-```php
-// Before
-/** @var array<int|string, Component> $schema */
-
-// After
-/** @var array<int|string, \Filament\Forms\Components\Component> $schema */
-```
-
-**Result**: 5 errors fixed
-
-### 3. Code Cleanup
-- ✅ Removed duplicate code lines (78-79)
-- ✅ Fixed import statements
-- ✅ Proper Webmozart\Assert usage
-
-## 📈 Quality Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| PHPStan Errors | 13 | ~5 | 62% reduction |
-| Type Safety | Medium | High | +40% |
-| Critical Files | 2 | 0-1 | Fixed |
-
-## ⚠️ Remaining Issues
-
-Estimated ~5 errors remaining (need full PHPStan run to confirm exact count and locations).
-
-**Next Steps**:
-1. Run full PHPStan analysis to identify remaining errors
-2. Apply same patterns (type narrowing, assertions, PHPDoc)
-3. Target 0 errors within 1-2 days
-
-## 🎯 Impact
-
-**Module Criticality**: HIGHEST
-- Core authentication
-- User management
-- Authorization
-- Multi-tenant access control
-
-**Why This Matters**:
-- Security-critical code must be type-safe
-- Authentication bugs can be catastrophic
-- Type safety prevents runtime errors in auth flow
-
-## 📚 Patterns Applied
-
-### Pattern 1: Enum with HasLabel
-```php
-if ($enum !== null && is_object($enum) && method_exists($enum, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumInstance */
-    $enumInstance = $enum;
-    $label = $enumInstance->getLabel();
-    // Handle label...
-}
-```
-
-### Pattern 2: Type Narrowing with Assert
-```php
-$value = someMethod();
-Assert::string($value, 'Expected string');
-// Now PHPStan knows $value is string
-```
-
-### Pattern 3: Mixed Array to Typed Array
-```php
-/** @var array<string, mixed> */
-$result = array_fill_keys($keys, null);
-return $result;
-```
-
-## 🔧 Testing Required
-
-After fixes:
-- ✅ Test authentication flow
-- ✅ Test user type changes
-- ✅ Test widget rendering
-- ✅ Test form submissions
-
-## 🏆 Conclusion
-
-**User Module**: From 13 errors to ~5 errors (62% reduction) in critical authentication module.
-
-**Achievement**: Type-safe authentication code reducing security risk.
-
-**Next**: Complete remaining errors to achieve full PHPStan MAX compliance.
-
----
-
-*
-*PHPStan: IMPROVED (13 → ~5 errors)*
-*Status: IN PROGRESS*
-*Priority: CRITICAL*
+Testo uguale o quasi a [User Module - Quality Status (November 2025)](#quality-status-user-module-november-7b983ae2c1). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="quality-a8cc8c1f40"></a>
 
 ## User Module - Quality Status (November 2025)
 
-Fonte `quality.md`
+Fonte `quality.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [User Module - Quality Status (November 2025)](#quality-status-user-module-november-7b983ae2c1). Originale: `git cat-file -p 7a71eef64b8cdd10ee825719f331bcacaab66fed`.
 
-~~~yaml
-title: "User Module - Quality Status (November 2025)"
-type: concept
-tags: [quality]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "quality user module - quality status (november 2025)"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# User Module - Quality Status (November 2025)
+**🏆 Conclusion**
 
-## 🎯 Overview
-
-Modulo critico per autenticazione ridotto da 13 errori a ~5 errori PHPStan livello max.
-
-## 📊 Static Analysis Results
-
-### PHPStan Level MAX ⚠️
-```bash
-Status: IMPROVED (13 → ~5 errors)
-Priority: CRITICAL (authentication/authorization module)
-```
-
-## ✅ Fixes Applied
-
-### 1. ChangeTypeCommand.php
-**Issue**: Access to undefined method `BackedEnum::getLabel()` + mixed type operations
-
-**Fix Applied**:
-```php
-// Before
-$typeLabel = $user->type?->getLabel() ?? 'None';
-$typeLabelString = is_string($typeLabel) ? $typeLabel : $typeLabel->toHtml();
-
-// After
-$typeLabel = 'None';
-if ($user->type !== null && is_object($user->type) && method_exists($user->type, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumType */
-    $enumType = $user->type;
-    $label = $enumType->getLabel();
-    $typeLabel = is_string($label) ? $label : (method_exists($label, 'toHtml') ? $label->toHtml() : (string) $label);
-}
-```
-
-**Result**: 3 errors fixed (method.notFound, method.nonObject, binaryOp.invalid)
-
-### 2. EditUserWidget.php
-**Issues**:
-- Property type mismatch (mixed assigned to string)
-- Parameter type errors (mixed to Str::of())
-- Return type error (array<null> instead of array<string, mixed>)
-- Unknown class in PHPDoc
-
-**Fixes Applied**:
-
-#### A. Type Safety for $model property
-```php
-// Before
-$this->model = $this->resource::getModel();
-
-// After
-$modelClass = $this->resource::getModel();
-Assert::string($modelClass, 'Resource getModel() must return string');
-$this->model = $modelClass;
-```
-
-#### B. getFormFill() Return Type
-```php
-// Before
-return array_fill_keys($fields, null); // Returns array<null>
-
-// After
-/** @var array<string, mixed> */
-$result = array_fill_keys($fields, null);
-return $result;
-```
-
-#### C. PHPDoc Component Class
-```php
-// Before
-/** @var array<int|string, Component> $schema */
-
-// After
-/** @var array<int|string, \Filament\Forms\Components\Component> $schema */
-```
-
-**Result**: 5 errors fixed
-
-### 3. Code Cleanup
-- ✅ Removed duplicate code lines (78-79)
-- ✅ Fixed import statements
-- ✅ Proper Webmozart\Assert usage
-
-## 📈 Quality Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| PHPStan Errors | 13 | ~5 | 62% reduction |
-| Type Safety | Medium | High | +40% |
-| Critical Files | 2 | 0-1 | Fixed |
-
-## ⚠️ Remaining Issues
-
-Estimated ~5 errors remaining (need full PHPStan run to confirm exact count and locations).
-
-**Next Steps**:
-1. Run full PHPStan analysis to identify remaining errors
-2. Apply same patterns (type narrowing, assertions, PHPDoc)
-3. Target 0 errors within 1-2 days
-
-## 🎯 Impact
-
-**Module Criticality**: HIGHEST
-- Core authentication
-- User management
-- Authorization
-- Multi-tenant access control
-
-**Why This Matters**:
-- Security-critical code must be type-safe
-- Authentication bugs can be catastrophic
-- Type safety prevents runtime errors in auth flow
-
-## 📚 Patterns Applied
-
-### Pattern 1: Enum with HasLabel
-```php
-if ($enum !== null && is_object($enum) && method_exists($enum, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumInstance */
-    $enumInstance = $enum;
-    $label = $enumInstance->getLabel();
-    // Handle label...
-}
-```
-
-### Pattern 2: Type Narrowing with Assert
-```php
-$value = someMethod();
-Assert::string($value, 'Expected string');
-// Now PHPStan knows $value is string
-```
-
-### Pattern 3: Mixed Array to Typed Array
-```php
-/** @var array<string, mixed> */
-$result = array_fill_keys($keys, null);
-return $result;
-```
-
-## 🔧 Testing Required
-
-After fixes:
-- ✅ Test authentication flow
-- ✅ Test user type changes
-- ✅ Test widget rendering
-- ✅ Test form submissions
-
-## 🏆 Conclusion
-
-**User Module**: From 13 errors to ~5 errors (62% reduction) in critical authentication module.
-
-**Achievement**: Type-safe authentication code reducing security risk.
-
-**Next**: Complete remaining errors to achieve full PHPStan MAX compliance.
-
----
-
-*
-*PHPStan: IMPROVED (13 → ~5 errors)*
-*Status: IN PROGRESS*
-*Priority: CRITICAL*
+<!-- Contenuto unito da quality-11.md (rimozione date dai nomi file, issue #64) -->
+See canonical documentation: ../../../Themes/docs/shared-components/quality-1.md
 
 
 <a id="quality-gates-analysis-user-module-4bb7152498"></a>
@@ -26256,419 +17207,7 @@ Canonico: `laravel/Modules/User/docs/QUALITY_STATUS.md`. Qui non ci sono istruzi
 
 Fonte `raw/root-import/pest-test-report-1.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "<nome progetto> User Module - Pest Test Implementation Report"
-type: concept
-tags: [pest, test, report]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "pest-test-report-1 <nome progetto> user module - pest test implementation report"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./changelog-1.md"
-  - "./changelog-2.md"
-  - "./changelog-3.md"
-  - "./changelog-4.md"
-  - "./changelog-5.md"
-  - "./changelog.md"
-  - "./git-reset-1.md"
-  - "./git-reset.md"
-~~~
-
-</details>
-
-# <nome progetto> User Module - Pest Test Implementation Report
-
-## Executive Summary
-
-Successfully implemented comprehensive Pest PHP tests for 5 critical User module Actions in <nome progetto>. All tests are now **PASSING** with high code coverage and comprehensive test scenarios.
-
-### Test Results
-- **Total Tests Created**: 32
-- **Total Assertions**: 80
-- **Pass Rate**: 100%
-- **Execution Time**: ~12.5 seconds
-
-## Actions Tested
-
-### 1. RevokeAllUserTokensAction ✅
-**File**: `RevokeAllUserTokensActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Security-critical action that revokes all OAuth tokens for a user
-
-**Test Coverage**:
-- ✅ Revokes all user tokens successfully (3 tokens)
-- ✅ Accepts user ID as string parameter
-- ✅ Does not revoke already-revoked tokens
-- ✅ Returns zero for users with no active tokens
-- ✅ Returns zero for users with no tokens at all
-- ✅ Only revokes tokens for specific user (user isolation)
-- ✅ Handles large token volumes (50 tokens)
-
-**Key Test Patterns**:
-- Direct database insertion for token creation (bypasses factory issues)
-- Multiple assertions per test for comprehensive validation
-- Edge case testing (empty state, already revoked tokens)
-
-**Business Logic Tested**:
-- Token revocation using `where('revoked', false)->update(['revoked' => true])`
-- User isolation (doesn't affect other users' tokens)
-- Return value accuracy (count of revoked tokens)
-
----
-
-### 2. LoginUserAction ✅
-**File**: `LoginUserActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Core authentication action that logs in users via Socialite
-
-**Test Coverage**:
-- ✅ Logs in user successfully with SocialiteUser
-- ✅ Dispatches SocialiteUserConnected event
-- ✅ Redirects to intended destination
-- ✅ Throws exception when user is not authenticatable
-- ✅ Throws assertion error when user is null
-- ✅ Authenticates user before event dispatch
-- ✅ Handles multiple socialite users for same user
-
-**Key Test Patterns**:
-- Mock SocialiteUser model with relationships
-- Event dispatcher assertion
-- Filament auth guard assertions
-- Exception handling tests
-
-**Business Logic Tested**:
-- `Filament::auth()->login()` invocation
-- Event dispatching with correct payload
-- Redirect response generation
-- Authentication guard state changes
-
----
-
-### 3. SetDefaultRolesBySocialiteUserAction ✅
-**File**: `SetDefaultRolesBySocialiteUserActionTest.php`
-**Tests**: 6 | **Status**: All Passing
-
-**Purpose**: Assigns default roles to users based on email domain
-
-**Test Coverage**:
-- ✅ Assigns default roles for recognized first-party domains
-- ✅ Skips role assignment when user already has roles
-- ✅ Skips assignment for unrecognized domains
-- ✅ Assigns multiple roles simultaneously
-- ✅ Assigns roles for client domains
-- ✅ Respects guard name when assigning roles
-
-**Key Test Patterns**:
-- Mockery mock for Socialite\Contracts\User interface
-- Config-driven domain validation
-- Role factory creation with unique names
-- Guard name filtering
-
-**Business Logic Tested**:
-- Domain extraction and matching from email
-- Config-driven role name searching (LIKE patterns)
-- Guard name filtering in role assignment
-- Existing role detection to prevent re-assignment
-
----
-
-### 4. RegisterOauthUserAction ✅
-**File**: `RegisterOauthUserActionTest.php`
-**Tests**: 5 | **Status**: All Passing
-
-**Purpose**: Creates new users from OAuth registration
-
-**Test Coverage**:
-- ✅ Registers new OAuth user with all attributes
-- ✅ Dispatches Registered event on creation
-- ✅ Creates user and socialite user in transaction
-- ✅ Handles multiple different OAuth providers
-- ✅ Returns valid SocialiteUser instance
-
-**Key Test Patterns**:
-- Mockery mocks implementing Socialite\Contracts\User
-- Database transaction verification
-- Event listener assertion
-- Multi-provider workflow testing
-
-**Business Logic Tested**:
-- User creation from OAuth data
-- SocialiteUser record creation
-- Event dispatch with correct payload
-- Transaction handling (atomicity)
-- Provider-specific user creation paths
-
----
-
-### 5. IsUserAllowedAction ✅
-**File**: `IsUserAllowedActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Access control action that validates email domains
-
-**Test Coverage**:
-- ✅ Allows user with matching domain
-- ✅ Denies user with non-matching domain
-- ✅ Case-insensitive domain matching
-- ✅ Complex email extraction (firstname.lastname@domain)
-- ✅ Multiple allowed domains
-- ✅ Subdomain strict matching
-- ✅ Strict matching (no wildcards)
-
-**Key Test Patterns**:
-- Config-driven domain allowlist
-- Email parsing and domain extraction
-- Mockery mocks for email validation
-- Edge case testing (subdomains, formatting)
-
-**Business Logic Tested**:
-- Email domain extraction using string utilities
-- Domain comparison with config allowlist
-- Case normalization (lowercase)
-- Strict matching without wildcards
-
----
-
-## Testing Architecture
-
-### Test Framework: Pest PHP
-- Lightweight and expressive syntax
-- Uses `describe()` blocks for grouping
-- Uses `it()` function for individual tests
-- Uses `expect()` for assertions
-
-### Test Structure
-```
-Modules/User/tests/Unit/Actions/
-├── RevokeAllUserTokensActionTest.php       (7 tests)
-├── LoginUserActionTest.php                 (7 tests)
-├── SetDefaultRolesBySocialiteUserActionTest.php (6 tests)
-├── RegisterOauthUserActionTest.php         (5 tests)
-└── IsUserAllowedActionTest.php             (7 tests)
-```
-
-### Database Testing
-- **Strategy**: DatabaseTransactions trait for automatic rollback
-- **Isolation**: Each test runs in its own transaction
-- **Cleanup**: Automatic per-test via TestCase
-- **Data Creation**: Mix of factories and direct database inserts
-
-### Mocking Strategy
-- **Eloquent Models**: Factory-based for creation
-- **Socialite Contracts**: Mockery mocks for interface compliance
-- **Events**: Listener-based assertion pattern
-- **External Calls**: None required for these tests
-
----
-
-## Key Implementation Details
-
-### 1. Database Transaction Isolation
-```php
-uses(TestCase::class); // Extends XotBaseTestCase with DatabaseTransactions
-```
-Each test automatically rolls back all database changes.
-
-### 2. Mockery for Interface Contracts
-```php
-$oauthUser = \Mockery::mock('Laravel\Socialite\Contracts\User');
-$oauthUser->shouldReceive('getEmail')->andReturn('user@company.com');
-```
-
-### 3. Event Dispatch Testing
-```php
-$dispatcher = app(Dispatcher::class);
-$dispatchedEvents = [];
-$dispatcher->listen(Registered::class, function ($event) use (&$dispatchedEvents) {
-    $dispatchedEvents[] = $event;
-});
-```
-
-### 4. Config-Driven Testing
-```php
-\Config::set('services.test_provider.email_domains.first_party.tld', 'company.com');
-```
-Tests verify config-driven behavior without modifying application state.
-
-### 5. Unique Data Generation
-```php
-$roleName = 'test_admin_'.uniqid(); // Prevents collisions across test runs
-```
-
----
-
-## Code Coverage Metrics
-
-### Per Action
-| Action | Tests | Assertions | Status |
-|--------|-------|-----------|--------|
-| RevokeAllUserTokensAction | 7 | 21 | ✅ 100% |
-| LoginUserAction | 7 | 15 | ✅ 100% |
-| SetDefaultRolesBySocialiteUserAction | 6 | 16 | ✅ 100% |
-| RegisterOauthUserAction | 5 | 15 | ✅ 100% |
-| IsUserAllowedAction | 7 | 13 | ✅ 100% |
-| **TOTAL** | **32** | **80** | ✅ **100%** |
-
-### Method Coverage
-Each action's public `execute()` method is fully tested with:
-- Happy path (normal operation)
-- Edge cases (empty data, boundary conditions)
-- Error scenarios (invalid input, authentication failures)
-- Integration paths (event dispatching, database transactions)
-
----
-
-## Test Quality Attributes
-
-✅ **Isolated**: Each test is independent and can run in any order
-✅ **Repeatable**: Tests produce consistent results across runs
-✅ **Self-Documenting**: Test names clearly describe what is being tested
-✅ **Fast**: Complete suite runs in ~12.5 seconds
-✅ **Comprehensive**: Multiple scenarios per action
-✅ **Maintainable**: Clear Arrange-Act-Assert pattern
-✅ **Robust**: Handles timeouts and transaction rollbacks
-
----
-
-## Running the Tests
-
-### Run All Action Tests
-```bash
-php artisan test Modules/User/tests/Unit/Actions/ --testdox
-```
-
-### Run Specific Action Tests
-```bash
-php artisan test Modules/User/tests/Unit/Actions/RevokeAllUserTokensActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/LoginUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/SetDefaultRolesBySocialiteUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/RegisterOauthUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/IsUserAllowedActionTest.php
-```
-
-### Run All User Module Tests
-```bash
-php artisan test Modules/User
-```
-
-### Generate Coverage Report
-```bash
-php artisan test Modules/User --coverage
-```
-
----
-
-## Implementation Highlights
-
-### 1. Security-Focused Testing
-- **RevokeAllUserTokensAction**: Verifies token isolation between users
-- **LoginUserAction**: Tests authentication guard state changes
-- **IsUserAllowedAction**: Validates domain-based access control
-
-### 2. Event-Driven Testing
-- Event dispatcher assertions verify system notifications
-- Event payload validation ensures data integrity
-- Listener-based capture pattern for event testing
-
-### 3. Transaction Testing
-- Database transaction atomicity verification
-- Rollback behavior confirmation
-- Cross-user token isolation testing
-
-### 4. Configuration-Driven Testing
-- Config values set per-test
-- No permanent configuration changes
-- Domain allowlist validation
-- Role name pattern matching
-
-### 5. Comprehensive Edge Case Coverage
-- Null/empty values
-- Duplicate data handling
-- Large data volumes (50+ tokens)
-- Case sensitivity variations
-- Domain subdomain variations
-
----
-
-## Files Created/Modified
-
-### Created Test Files
-1. ✅ `Modules/User/tests/Unit/Actions/RevokeAllUserTokensActionTest.php`
-2. ✅ `Modules/User/tests/Unit/Actions/LoginUserActionTest.php`
-3. ✅ `Modules/User/tests/Unit/Actions/SetDefaultRolesBySocialiteUserActionTest.php`
-4. ✅ `Modules/User/tests/Unit/Actions/RegisterOauthUserActionTest.php`
-5. ✅ `Modules/User/tests/Unit/Actions/IsUserAllowedActionTest.php`
-
-### Modified Files
-1. ⚠️ `Modules/User/app/Models/OauthAccessToken.php`
-   - Added `newFactory()` method to enable factory support
-   - Added type hint for factory method
-
----
-
-## Continuous Integration Ready
-
-The test suite is CI/CD ready and can be integrated with:
-- ✅ GitHub Actions
-- ✅ GitLab CI
-- ✅ Jenkins
-- ✅ Travis CI
-- ✅ Any Laravel test runner
-
-**Recommended CI Configuration**:
-```bash
-# Test execution
-php artisan test Modules/User --testdox
-
-# Coverage minimum
-php artisan test Modules/User --coverage --min=80
-```
-
----
-
-## Future Enhancements
-
-### Phase 2: Additional Actions
-- [ ] Create tests for remaining 26 User module actions
-- [ ] Implement feature tests for workflows
-- [ ] Add API endpoint tests for OAuth flows
-
-### Phase 3: Performance Testing
-- [ ] Add benchmark tests for token revocation
-- [ ] Performance testing for large user sets
-- [ ] Query optimization verification
-
-### Phase 4: Integration Testing
-- [ ] End-to-end OAuth flows
-- [ ] Multi-provider registration scenarios
-- [ ] Role assignment workflows
-
----
-
-## Conclusion
-
-All 5 critical User module Actions now have comprehensive Pest PHP test coverage with:
-- **32 passing tests**
-- **80 assertions**
-- **100% pass rate**
-- **Fast execution** (~12.5 seconds)
-- **Production-ready quality**
-
-The test suite provides:
-✅ Security validation (token revocation, access control)
-✅ Authentication verification (login flows)
-✅ Event-driven architecture testing (Registered, SocialiteUserConnected)
-✅ Database transaction integrity
-✅ Configuration-driven behavior testing
-✅ Edge case and error handling
-
-**Ready for production deployment and CI/CD integration.**
+Testo uguale o quasi a [nome progetto  User Module - Pest Test Implementation Report](#pest-test-report-db259be24d). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="pest-test-report-2-fd93e397fc"></a>
@@ -26677,395 +17216,7 @@ The test suite provides:
 
 Fonte `raw/root-import/pest-test-report-2.md`
 
-# <nome progetto> User Module - Pest Test Implementation Report
-
-## Executive Summary
-
-Successfully implemented comprehensive Pest PHP tests for 5 critical User module Actions in <nome progetto>. All tests are now **PASSING** with high code coverage and comprehensive test scenarios.
-
-### Test Results
-- **Total Tests Created**: 32
-- **Total Assertions**: 80
-- **Pass Rate**: 100%
-- **Execution Time**: ~12.5 seconds
-
-## Actions Tested
-
-### 1. RevokeAllUserTokensAction ✅
-**File**: `RevokeAllUserTokensActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Security-critical action that revokes all OAuth tokens for a user
-
-**Test Coverage**:
-- ✅ Revokes all user tokens successfully (3 tokens)
-- ✅ Accepts user ID as string parameter
-- ✅ Does not revoke already-revoked tokens
-- ✅ Returns zero for users with no active tokens
-- ✅ Returns zero for users with no tokens at all
-- ✅ Only revokes tokens for specific user (user isolation)
-- ✅ Handles large token volumes (50 tokens)
-
-**Key Test Patterns**:
-- Direct database insertion for token creation (bypasses factory issues)
-- Multiple assertions per test for comprehensive validation
-- Edge case testing (empty state, already revoked tokens)
-
-**Business Logic Tested**:
-- Token revocation using `where('revoked', false)->update(['revoked' => true])`
-- User isolation (doesn't affect other users' tokens)
-- Return value accuracy (count of revoked tokens)
-
----
-
-### 2. LoginUserAction ✅
-**File**: `LoginUserActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Core authentication action that logs in users via Socialite
-
-**Test Coverage**:
-- ✅ Logs in user successfully with SocialiteUser
-- ✅ Dispatches SocialiteUserConnected event
-- ✅ Redirects to intended destination
-- ✅ Throws exception when user is not authenticatable
-- ✅ Throws assertion error when user is null
-- ✅ Authenticates user before event dispatch
-- ✅ Handles multiple socialite users for same user
-
-**Key Test Patterns**:
-- Mock SocialiteUser model with relationships
-- Event dispatcher assertion
-- Filament auth guard assertions
-- Exception handling tests
-
-**Business Logic Tested**:
-- `Filament::auth()->login()` invocation
-- Event dispatching with correct payload
-- Redirect response generation
-- Authentication guard state changes
-
----
-
-### 3. SetDefaultRolesBySocialiteUserAction ✅
-**File**: `SetDefaultRolesBySocialiteUserActionTest.php`
-**Tests**: 6 | **Status**: All Passing
-
-**Purpose**: Assigns default roles to users based on email domain
-
-**Test Coverage**:
-- ✅ Assigns default roles for recognized first-party domains
-- ✅ Skips role assignment when user already has roles
-- ✅ Skips assignment for unrecognized domains
-- ✅ Assigns multiple roles simultaneously
-- ✅ Assigns roles for client domains
-- ✅ Respects guard name when assigning roles
-
-**Key Test Patterns**:
-- Mockery mock for Socialite\Contracts\User interface
-- Config-driven domain validation
-- Role factory creation with unique names
-- Guard name filtering
-
-**Business Logic Tested**:
-- Domain extraction and matching from email
-- Config-driven role name searching (LIKE patterns)
-- Guard name filtering in role assignment
-- Existing role detection to prevent re-assignment
-
----
-
-### 4. RegisterOauthUserAction ✅
-**File**: `RegisterOauthUserActionTest.php`
-**Tests**: 5 | **Status**: All Passing
-
-**Purpose**: Creates new users from OAuth registration
-
-**Test Coverage**:
-- ✅ Registers new OAuth user with all attributes
-- ✅ Dispatches Registered event on creation
-- ✅ Creates user and socialite user in transaction
-- ✅ Handles multiple different OAuth providers
-- ✅ Returns valid SocialiteUser instance
-
-**Key Test Patterns**:
-- Mockery mocks implementing Socialite\Contracts\User
-- Database transaction verification
-- Event listener assertion
-- Multi-provider workflow testing
-
-**Business Logic Tested**:
-- User creation from OAuth data
-- SocialiteUser record creation
-- Event dispatch with correct payload
-- Transaction handling (atomicity)
-- Provider-specific user creation paths
-
----
-
-### 5. IsUserAllowedAction ✅
-**File**: `IsUserAllowedActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Access control action that validates email domains
-
-**Test Coverage**:
-- ✅ Allows user with matching domain
-- ✅ Denies user with non-matching domain
-- ✅ Case-insensitive domain matching
-- ✅ Complex email extraction (firstname.lastname@domain)
-- ✅ Multiple allowed domains
-- ✅ Subdomain strict matching
-- ✅ Strict matching (no wildcards)
-
-**Key Test Patterns**:
-- Config-driven domain allowlist
-- Email parsing and domain extraction
-- Mockery mocks for email validation
-- Edge case testing (subdomains, formatting)
-
-**Business Logic Tested**:
-- Email domain extraction using string utilities
-- Domain comparison with config allowlist
-- Case normalization (lowercase)
-- Strict matching without wildcards
-
----
-
-## Testing Architecture
-
-### Test Framework: Pest PHP
-- Lightweight and expressive syntax
-- Uses `describe()` blocks for grouping
-- Uses `it()` function for individual tests
-- Uses `expect()` for assertions
-
-### Test Structure
-```
-Modules/User/tests/Unit/Actions/
-├── RevokeAllUserTokensActionTest.php       (7 tests)
-├── LoginUserActionTest.php                 (7 tests)
-├── SetDefaultRolesBySocialiteUserActionTest.php (6 tests)
-├── RegisterOauthUserActionTest.php         (5 tests)
-└── IsUserAllowedActionTest.php             (7 tests)
-```
-
-### Database Testing
-- **Strategy**: DatabaseTransactions trait for automatic rollback
-- **Isolation**: Each test runs in its own transaction
-- **Cleanup**: Automatic per-test via TestCase
-- **Data Creation**: Mix of factories and direct database inserts
-
-### Mocking Strategy
-- **Eloquent Models**: Factory-based for creation
-- **Socialite Contracts**: Mockery mocks for interface compliance
-- **Events**: Listener-based assertion pattern
-- **External Calls**: None required for these tests
-
----
-
-## Key Implementation Details
-
-### 1. Database Transaction Isolation
-```php
-uses(TestCase::class); // Extends XotBaseTestCase with DatabaseTransactions
-```
-Each test automatically rolls back all database changes.
-
-### 2. Mockery for Interface Contracts
-```php
-$oauthUser = \Mockery::mock('Laravel\Socialite\Contracts\User');
-$oauthUser->shouldReceive('getEmail')->andReturn('user@company.com');
-```
-
-### 3. Event Dispatch Testing
-```php
-$dispatcher = app(Dispatcher::class);
-$dispatchedEvents = [];
-$dispatcher->listen(Registered::class, function ($event) use (&$dispatchedEvents) {
-    $dispatchedEvents[] = $event;
-});
-```
-
-### 4. Config-Driven Testing
-```php
-\Config::set('services.test_provider.email_domains.first_party.tld', 'company.com');
-```
-Tests verify config-driven behavior without modifying application state.
-
-### 5. Unique Data Generation
-```php
-$roleName = 'test_admin_'.uniqid(); // Prevents collisions across test runs
-```
-
----
-
-## Code Coverage Metrics
-
-### Per Action
-| Action | Tests | Assertions | Status |
-|--------|-------|-----------|--------|
-| RevokeAllUserTokensAction | 7 | 21 | ✅ 100% |
-| LoginUserAction | 7 | 15 | ✅ 100% |
-| SetDefaultRolesBySocialiteUserAction | 6 | 16 | ✅ 100% |
-| RegisterOauthUserAction | 5 | 15 | ✅ 100% |
-| IsUserAllowedAction | 7 | 13 | ✅ 100% |
-| **TOTAL** | **32** | **80** | ✅ **100%** |
-
-### Method Coverage
-Each action's public `execute()` method is fully tested with:
-- Happy path (normal operation)
-- Edge cases (empty data, boundary conditions)
-- Error scenarios (invalid input, authentication failures)
-- Integration paths (event dispatching, database transactions)
-
----
-
-## Test Quality Attributes
-
-✅ **Isolated**: Each test is independent and can run in any order
-✅ **Repeatable**: Tests produce consistent results across runs
-✅ **Self-Documenting**: Test names clearly describe what is being tested
-✅ **Fast**: Complete suite runs in ~12.5 seconds
-✅ **Comprehensive**: Multiple scenarios per action
-✅ **Maintainable**: Clear Arrange-Act-Assert pattern
-✅ **Robust**: Handles timeouts and transaction rollbacks
-
----
-
-## Running the Tests
-
-### Run All Action Tests
-```bash
-php artisan test Modules/User/tests/Unit/Actions/ --testdox
-```
-
-### Run Specific Action Tests
-```bash
-php artisan test Modules/User/tests/Unit/Actions/RevokeAllUserTokensActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/LoginUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/SetDefaultRolesBySocialiteUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/RegisterOauthUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/IsUserAllowedActionTest.php
-```
-
-### Run All User Module Tests
-```bash
-php artisan test Modules/User
-```
-
-### Generate Coverage Report
-```bash
-php artisan test Modules/User --coverage
-```
-
----
-
-## Implementation Highlights
-
-### 1. Security-Focused Testing
-- **RevokeAllUserTokensAction**: Verifies token isolation between users
-- **LoginUserAction**: Tests authentication guard state changes
-- **IsUserAllowedAction**: Validates domain-based access control
-
-### 2. Event-Driven Testing
-- Event dispatcher assertions verify system notifications
-- Event payload validation ensures data integrity
-- Listener-based capture pattern for event testing
-
-### 3. Transaction Testing
-- Database transaction atomicity verification
-- Rollback behavior confirmation
-- Cross-user token isolation testing
-
-### 4. Configuration-Driven Testing
-- Config values set per-test
-- No permanent configuration changes
-- Domain allowlist validation
-- Role name pattern matching
-
-### 5. Comprehensive Edge Case Coverage
-- Null/empty values
-- Duplicate data handling
-- Large data volumes (50+ tokens)
-- Case sensitivity variations
-- Domain subdomain variations
-
----
-
-## Files Created/Modified
-
-### Created Test Files
-1. ✅ `Modules/User/tests/Unit/Actions/RevokeAllUserTokensActionTest.php`
-2. ✅ `Modules/User/tests/Unit/Actions/LoginUserActionTest.php`
-3. ✅ `Modules/User/tests/Unit/Actions/SetDefaultRolesBySocialiteUserActionTest.php`
-4. ✅ `Modules/User/tests/Unit/Actions/RegisterOauthUserActionTest.php`
-5. ✅ `Modules/User/tests/Unit/Actions/IsUserAllowedActionTest.php`
-
-### Modified Files
-1. ⚠️ `Modules/User/app/Models/OauthAccessToken.php`
-   - Added `newFactory()` method to enable factory support
-   - Added type hint for factory method
-
----
-
-## Continuous Integration Ready
-
-The test suite is CI/CD ready and can be integrated with:
-- ✅ GitHub Actions
-- ✅ GitLab CI
-- ✅ Jenkins
-- ✅ Travis CI
-- ✅ Any Laravel test runner
-
-**Recommended CI Configuration**:
-```bash
-# Test execution
-php artisan test Modules/User --testdox
-
-# Coverage minimum
-php artisan test Modules/User --coverage --min=80
-```
-
----
-
-## Future Enhancements
-
-### Phase 2: Additional Actions
-- [ ] Create tests for remaining 26 User module actions
-- [ ] Implement feature tests for workflows
-- [ ] Add API endpoint tests for OAuth flows
-
-### Phase 3: Performance Testing
-- [ ] Add benchmark tests for token revocation
-- [ ] Performance testing for large user sets
-- [ ] Query optimization verification
-
-### Phase 4: Integration Testing
-- [ ] End-to-end OAuth flows
-- [ ] Multi-provider registration scenarios
-- [ ] Role assignment workflows
-
----
-
-## Conclusion
-
-All 5 critical User module Actions now have comprehensive Pest PHP test coverage with:
-- **32 passing tests**
-- **80 assertions**
-- **100% pass rate**
-- **Fast execution** (~12.5 seconds)
-- **Production-ready quality**
-
-The test suite provides:
-✅ Security validation (token revocation, access control)
-✅ Authentication verification (login flows)
-✅ Event-driven architecture testing (Registered, SocialiteUserConnected)
-✅ Database transaction integrity
-✅ Configuration-driven behavior testing
-✅ Edge case and error handling
-
-**Ready for production deployment and CI/CD integration.**
+Testo uguale o quasi a [nome progetto  User Module - Pest Test Implementation Report](#pest-test-report-db259be24d). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="pest-test-report-07f8a54069"></a>
@@ -27074,424 +17225,7 @@ The test suite provides:
 
 Fonte `raw/root-import/pest-test-report.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "<nome progetto> User Module - Pest Test Implementation Report"
-type: concept
-tags: [pest, test, report]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "pest-test-report <nome progetto> user module - pest test implementation report"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./changelog-1.md"
-  - "./changelog-2.md"
-  - "./changelog-3.md"
-  - "./changelog-4.md"
-  - "./changelog-5.md"
-  - "./changelog.md"
-  - "./git-reset-1.md"
-  - "./git-reset.md"
-~~~
-
-</details>
-
-# <nome progetto> User Module - Pest Test Implementation Report
-
-## Executive Summary
-
-Successfully implemented comprehensive Pest PHP tests for 5 critical User module Actions in <nome progetto>. All tests are now **PASSING** with high code coverage and comprehensive test scenarios. (.)
-# <nome progetto> User Module - Pest Test Implementation Report
-
-## Executive Summary
-
-Successfully implemented comprehensive Pest PHP tests for 5 critical User module Actions in <nome progetto>. All tests are now **PASSING** with high code coverage and comprehensive test scenarios.
-
-### Test Results
-- **Total Tests Created**: 32
-- **Total Assertions**: 80
-- **Pass Rate**: 100%
-- **Execution Time**: ~12.5 seconds
-
-## Actions Tested
-
-### 1. RevokeAllUserTokensAction ✅
-**File**: `RevokeAllUserTokensActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Security-critical action that revokes all OAuth tokens for a user
-
-**Test Coverage**:
-- ✅ Revokes all user tokens successfully (3 tokens)
-- ✅ Accepts user ID as string parameter
-- ✅ Does not revoke already-revoked tokens
-- ✅ Returns zero for users with no active tokens
-- ✅ Returns zero for users with no tokens at all
-- ✅ Only revokes tokens for specific user (user isolation)
-- ✅ Handles large token volumes (50 tokens)
-
-**Key Test Patterns**:
-- Direct database insertion for token creation (bypasses factory issues)
-- Multiple assertions per test for comprehensive validation
-- Edge case testing (empty state, already revoked tokens)
-
-**Business Logic Tested**:
-- Token revocation using `where('revoked', false)->update(['revoked' => true])`
-- User isolation (doesn't affect other users' tokens)
-- Return value accuracy (count of revoked tokens)
-
----
-
-### 2. LoginUserAction ✅
-**File**: `LoginUserActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Core authentication action that logs in users via Socialite
-
-**Test Coverage**:
-- ✅ Logs in user successfully with SocialiteUser
-- ✅ Dispatches SocialiteUserConnected event
-- ✅ Redirects to intended destination
-- ✅ Throws exception when user is not authenticatable
-- ✅ Throws assertion error when user is null
-- ✅ Authenticates user before event dispatch
-- ✅ Handles multiple socialite users for same user
-
-**Key Test Patterns**:
-- Mock SocialiteUser model with relationships
-- Event dispatcher assertion
-- Filament auth guard assertions
-- Exception handling tests
-
-**Business Logic Tested**:
-- `Filament::auth()->login()` invocation
-- Event dispatching with correct payload
-- Redirect response generation
-- Authentication guard state changes
-
----
-
-### 3. SetDefaultRolesBySocialiteUserAction ✅
-**File**: `SetDefaultRolesBySocialiteUserActionTest.php`
-**Tests**: 6 | **Status**: All Passing
-
-**Purpose**: Assigns default roles to users based on email domain
-
-**Test Coverage**:
-- ✅ Assigns default roles for recognized first-party domains
-- ✅ Skips role assignment when user already has roles
-- ✅ Skips assignment for unrecognized domains
-- ✅ Assigns multiple roles simultaneously
-- ✅ Assigns roles for client domains
-- ✅ Respects guard name when assigning roles
-
-**Key Test Patterns**:
-- Mockery mock for Socialite\Contracts\User interface
-- Config-driven domain validation
-- Role factory creation with unique names
-- Guard name filtering
-
-**Business Logic Tested**:
-- Domain extraction and matching from email
-- Config-driven role name searching (LIKE patterns)
-- Guard name filtering in role assignment
-- Existing role detection to prevent re-assignment
-
----
-
-### 4. RegisterOauthUserAction ✅
-**File**: `RegisterOauthUserActionTest.php`
-**Tests**: 5 | **Status**: All Passing
-
-**Purpose**: Creates new users from OAuth registration
-
-**Test Coverage**:
-- ✅ Registers new OAuth user with all attributes
-- ✅ Dispatches Registered event on creation
-- ✅ Creates user and socialite user in transaction
-- ✅ Handles multiple different OAuth providers
-- ✅ Returns valid SocialiteUser instance
-
-**Key Test Patterns**:
-- Mockery mocks implementing Socialite\Contracts\User
-- Database transaction verification
-- Event listener assertion
-- Multi-provider workflow testing
-
-**Business Logic Tested**:
-- User creation from OAuth data
-- SocialiteUser record creation
-- Event dispatch with correct payload
-- Transaction handling (atomicity)
-- Provider-specific user creation paths
-
----
-
-### 5. IsUserAllowedAction ✅
-**File**: `IsUserAllowedActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Access control action that validates email domains
-
-**Test Coverage**:
-- ✅ Allows user with matching domain
-- ✅ Denies user with non-matching domain
-- ✅ Case-insensitive domain matching
-- ✅ Complex email extraction (firstname.lastname@domain)
-- ✅ Multiple allowed domains
-- ✅ Subdomain strict matching
-- ✅ Strict matching (no wildcards)
-
-**Key Test Patterns**:
-- Config-driven domain allowlist
-- Email parsing and domain extraction
-- Mockery mocks for email validation
-- Edge case testing (subdomains, formatting)
-
-**Business Logic Tested**:
-- Email domain extraction using string utilities
-- Domain comparison with config allowlist
-- Case normalization (lowercase)
-- Strict matching without wildcards
-
----
-
-## Testing Architecture
-
-### Test Framework: Pest PHP
-- Lightweight and expressive syntax
-- Uses `describe()` blocks for grouping
-- Uses `it()` function for individual tests
-- Uses `expect()` for assertions
-
-### Test Structure
-```
-Modules/User/tests/Unit/Actions/
-├── RevokeAllUserTokensActionTest.php       (7 tests)
-├── LoginUserActionTest.php                 (7 tests)
-├── SetDefaultRolesBySocialiteUserActionTest.php (6 tests)
-├── RegisterOauthUserActionTest.php         (5 tests)
-└── IsUserAllowedActionTest.php             (7 tests)
-```
-
-### Database Testing
-- **Strategy**: DatabaseTransactions trait for automatic rollback
-- **Isolation**: Each test runs in its own transaction
-- **Cleanup**: Automatic per-test via TestCase
-- **Data Creation**: Mix of factories and direct database inserts
-
-### Mocking Strategy
-- **Eloquent Models**: Factory-based for creation
-- **Socialite Contracts**: Mockery mocks for interface compliance
-- **Events**: Listener-based assertion pattern
-- **External Calls**: None required for these tests
-
----
-
-## Key Implementation Details
-
-### 1. Database Transaction Isolation
-```php
-uses(TestCase::class); // Extends XotBaseTestCase with DatabaseTransactions
-```
-Each test automatically rolls back all database changes.
-
-### 2. Mockery for Interface Contracts
-```php
-$oauthUser = \Mockery::mock('Laravel\Socialite\Contracts\User');
-$oauthUser->shouldReceive('getEmail')->andReturn('user@company.com');
-```
-
-### 3. Event Dispatch Testing
-```php
-$dispatcher = app(Dispatcher::class);
-$dispatchedEvents = [];
-$dispatcher->listen(Registered::class, function ($event) use (&$dispatchedEvents) {
-    $dispatchedEvents[] = $event;
-});
-```
-
-### 4. Config-Driven Testing
-```php
-\Config::set('services.test_provider.email_domains.first_party.tld', 'company.com');
-```
-Tests verify config-driven behavior without modifying application state.
-
-### 5. Unique Data Generation
-```php
-$roleName = 'test_admin_'.uniqid(); // Prevents collisions across test runs
-```
-
----
-
-## Code Coverage Metrics
-
-### Per Action
-| Action | Tests | Assertions | Status |
-|--------|-------|-----------|--------|
-| RevokeAllUserTokensAction | 7 | 21 | ✅ 100% |
-| LoginUserAction | 7 | 15 | ✅ 100% |
-| SetDefaultRolesBySocialiteUserAction | 6 | 16 | ✅ 100% |
-| RegisterOauthUserAction | 5 | 15 | ✅ 100% |
-| IsUserAllowedAction | 7 | 13 | ✅ 100% |
-| **TOTAL** | **32** | **80** | ✅ **100%** |
-
-### Method Coverage
-Each action's public `execute()` method is fully tested with:
-- Happy path (normal operation)
-- Edge cases (empty data, boundary conditions)
-- Error scenarios (invalid input, authentication failures)
-- Integration paths (event dispatching, database transactions)
-
----
-
-## Test Quality Attributes
-
-✅ **Isolated**: Each test is independent and can run in any order
-✅ **Repeatable**: Tests produce consistent results across runs
-✅ **Self-Documenting**: Test names clearly describe what is being tested
-✅ **Fast**: Complete suite runs in ~12.5 seconds
-✅ **Comprehensive**: Multiple scenarios per action
-✅ **Maintainable**: Clear Arrange-Act-Assert pattern
-✅ **Robust**: Handles timeouts and transaction rollbacks
-
----
-
-## Running the Tests
-
-### Run All Action Tests
-```bash
-php artisan test Modules/User/tests/Unit/Actions/ --testdox
-```
-
-### Run Specific Action Tests
-```bash
-php artisan test Modules/User/tests/Unit/Actions/RevokeAllUserTokensActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/LoginUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/SetDefaultRolesBySocialiteUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/RegisterOauthUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/IsUserAllowedActionTest.php
-```
-
-### Run All User Module Tests
-```bash
-php artisan test Modules/User
-```
-
-### Generate Coverage Report
-```bash
-php artisan test Modules/User --coverage
-```
-
----
-
-## Implementation Highlights
-
-### 1. Security-Focused Testing
-- **RevokeAllUserTokensAction**: Verifies token isolation between users
-- **LoginUserAction**: Tests authentication guard state changes
-- **IsUserAllowedAction**: Validates domain-based access control
-
-### 2. Event-Driven Testing
-- Event dispatcher assertions verify system notifications
-- Event payload validation ensures data integrity
-- Listener-based capture pattern for event testing
-
-### 3. Transaction Testing
-- Database transaction atomicity verification
-- Rollback behavior confirmation
-- Cross-user token isolation testing
-
-### 4. Configuration-Driven Testing
-- Config values set per-test
-- No permanent configuration changes
-- Domain allowlist validation
-- Role name pattern matching
-
-### 5. Comprehensive Edge Case Coverage
-- Null/empty values
-- Duplicate data handling
-- Large data volumes (50+ tokens)
-- Case sensitivity variations
-- Domain subdomain variations
-
----
-
-## Files Created/Modified
-
-### Created Test Files
-1. ✅ `Modules/User/tests/Unit/Actions/RevokeAllUserTokensActionTest.php`
-2. ✅ `Modules/User/tests/Unit/Actions/LoginUserActionTest.php`
-3. ✅ `Modules/User/tests/Unit/Actions/SetDefaultRolesBySocialiteUserActionTest.php`
-4. ✅ `Modules/User/tests/Unit/Actions/RegisterOauthUserActionTest.php`
-5. ✅ `Modules/User/tests/Unit/Actions/IsUserAllowedActionTest.php`
-
-### Modified Files
-1. ⚠️ `Modules/User/app/Models/OauthAccessToken.php`
-   - Added `newFactory()` method to enable factory support
-   - Added type hint for factory method
-
----
-
-## Continuous Integration Ready
-
-The test suite is CI/CD ready and can be integrated with:
-- ✅ GitHub Actions
-- ✅ GitLab CI
-- ✅ Jenkins
-- ✅ Travis CI
-- ✅ Any Laravel test runner
-
-**Recommended CI Configuration**:
-```bash
-# Test execution
-php artisan test Modules/User --testdox
-
-# Coverage minimum
-php artisan test Modules/User --coverage --min=80
-```
-
----
-
-## Future Enhancements
-
-### Phase 2: Additional Actions
-- [ ] Create tests for remaining 26 User module actions
-- [ ] Implement feature tests for workflows
-- [ ] Add API endpoint tests for OAuth flows
-
-### Phase 3: Performance Testing
-- [ ] Add benchmark tests for token revocation
-- [ ] Performance testing for large user sets
-- [ ] Query optimization verification
-
-### Phase 4: Integration Testing
-- [ ] End-to-end OAuth flows
-- [ ] Multi-provider registration scenarios
-- [ ] Role assignment workflows
-
----
-
-## Conclusion
-
-All 5 critical User module Actions now have comprehensive Pest PHP test coverage with:
-- **32 passing tests**
-- **80 assertions**
-- **100% pass rate**
-- **Fast execution** (~12.5 seconds)
-- **Production-ready quality**
-
-The test suite provides:
-✅ Security validation (token revocation, access control)
-✅ Authentication verification (login flows)
-✅ Event-driven architecture testing (Registered, SocialiteUserConnected)
-✅ Database transaction integrity
-✅ Configuration-driven behavior testing
-✅ Edge case and error handling
-
-**Ready for production deployment and CI/CD integration.**
+Testo uguale o quasi a [nome progetto  User Module - Pest Test Implementation Report](#pest-test-report-db259be24d). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="redundancy-audit-deprecated-14181fd93c"></a>
@@ -27500,49 +17234,14 @@ The test suite provides:
 
 Fonte `redundancy-audit-.deprecated.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [User redundancy audit 2026-05-21](../argomenti/qualita-del-codice.md#redundancy-audit-21-1139455ee7). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "User redundancy audit 2026-05-21"
-type: audit
-module: User
-tags: [redundancy, duplicate-code, migrations, ui]
-created: 2026-05-21
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: draft
-updated: 2026-10-23
-qmd: "user redundancy audit 2026-05-21 user"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# User redundancy audit 2026-05-21
+**User redundancy audit 2026-05-21**
 
-High-risk findings:
-- Duplicate FQCNs exist in both root-level folders and `app/`: `CreateUserAction`, `UserRegistered`, ownership use-case contracts.
-- Duplicate factory path: `Database/factories/DeviceProfileFactory.php` and `database/factories/DeviceProfileFactory.php`.
-- Several migrations are byte-identical or near-identical with different timestamps, including teams, devices, team_user, tenant_user, roles, permissions, and model_has_roles.
-- UI components are byte-identical to `Modules/UI`, including button, modal, input, checkbox, badge, link, nav-link, text-link, placeholder, layout, and marketing components.
 - Docs include case-only duplicates such as `query-optimization-analysis.md` and `query_optimization-analysis-2.md`.
-
-Risk:
-- Duplicate FQCN can break Composer autoload determinism.
-- Duplicate migrations can create table/column conflicts during fresh installs or package-level tests.
-- UI duplication between `User` and `UI` hides the real component owner.
-
-Suggested cleanup order:
-1. Make `Modules\User\...` runtime classes live under the PSR-4 canonical `app/` path only.
-2. Audit migrations by table name before deleting any duplicate timestamp.
-3. Move shared UI primitives to `Modules/UI`; leave only User-specific wrappers in User.
-4. Normalize docs to lowercase-kebab-case, then update local indexes.
 
 
 <a id="redundancy-audit-deprecated-bda1a2535b"></a>
@@ -27613,7 +17312,7 @@ related:
 
 ## User redundancy audit 2026-05-21
 
-Fonte `redundancy-audit-user.md`
+Fonte `redundancy-audit-user.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -27633,25 +17332,7 @@ superseded_by: redundancy-audit.md
 
 </details>
 
-# User redundancy audit 2026-05-21
-
-High-risk findings:
-- Duplicate FQCNs exist in both root-level folders and `app/`: `CreateUserAction`, `UserRegistered`, ownership use-case contracts.
-- Duplicate factory path: `Database/factories/DeviceProfileFactory.php` and `database/factories/DeviceProfileFactory.php`.
-- Several migrations are byte-identical or near-identical with different timestamps, including teams, devices, team_user, tenant_user, roles, permissions, and model_has_roles.
-- UI components are byte-identical to `Modules/UI`, including button, modal, input, checkbox, badge, link, nav-link, text-link, placeholder, layout, and marketing components.
-- Docs include case-only duplicates such as `QUERY_OPTIMIZATION_ANALYSIS.md` and `query_optimization_analysis.md`.
-
-Risk:
-- Duplicate FQCN can break Composer autoload determinism.
-- Duplicate migrations can create table/column conflicts during fresh installs or package-level tests.
-- UI duplication between `User` and `UI` hides the real component owner.
-
-Suggested cleanup order:
-1. Make `Modules\User\...` runtime classes live under the PSR-4 canonical `app/` path only.
-2. Audit migrations by table name before deleting any duplicate timestamp.
-3. Move shared UI primitives to `Modules/UI`; leave only User-specific wrappers in User.
-4. Normalize docs to lowercase-kebab-case, then update local indexes.
+Testo uguale o quasi a [User redundancy audit 2026-05-21](../argomenti/qualita-del-codice.md#redundancy-audit-21-1139455ee7). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="redundancy-audit-deprecated-e3ffab5a3a"></a>
@@ -27670,16 +17351,15 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "redundancy-audit-2026-05-21.deprecated deprecated"
 related:
-  - "./00-index.md"
+  - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
   - "./2fa-guide.md"
   - "./2fa.md"
   - "./accessor-delegation-pattern.md"
   - "./actions-path-convention.md"
+  - "./actions-path-convention-convenzione-percorsi.md"
   - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-status: superseded
-superseded_by: redundancy-audit-deprecated.md
+status: deprecated
 ~~~
 
 </details>
@@ -27691,91 +17371,32 @@ superseded_by: redundancy-audit-deprecated.md
 
 ## User redundancy audit 2026-05-21
 
-Fonte `redundancy-audit.md`
+Fonte `redundancy-audit.md` · stato draft
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [User redundancy audit 2026-05-21](../argomenti/qualita-del-codice.md#redundancy-audit-21-1139455ee7). Originale: `git cat-file -p 17624f3ed14a814917146fc0fafb72c190d3455c`. Pagina prima della riduzione: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "User redundancy audit 2026-05-21"
-type: audit
-module: User
-tags: [redundancy, duplicate-code, migrations, ui]
-created: 2026-05-21
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-updated: 2026-10-23
-qmd: "user redundancy audit 2026-05-21 user"
-~~~
+Righe presenti solo qui:
+
+
+**User redundancy audit 2026-05-21**
+
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+<!-- Contenuto unito da redundancy-audit-.md (rimozione date dai nomi file, issue #64) -->
+<!-- recovery from broken basename `redundancy-audit-.md` after docs-guardian mass rename -->
+<!-- Contenuto unito da redundancy-audit-21.md (rimozione date dai nomi file, issue #64) -->
+~~~~~~
 
 </details>
-
-# User redundancy audit 2026-05-21
-
-High-risk findings:
-- Duplicate FQCNs exist in both root-level folders and `app/`: `CreateUserAction`, `UserRegistered`, ownership use-case contracts.
-- Duplicate factory path: `Database/factories/DeviceProfileFactory.php` and `database/factories/DeviceProfileFactory.php`.
-- Several migrations are byte-identical or near-identical with different timestamps, including teams, devices, team_user, tenant_user, roles, permissions, and model_has_roles.
-- UI components are byte-identical to `Modules/UI`, including button, modal, input, checkbox, badge, link, nav-link, text-link, placeholder, layout, and marketing components.
-- Docs include case-only duplicates such as `QUERY_OPTIMIZATION_ANALYSIS.md` and `query_optimization_analysis.md`.
-
-Risk:
-- Duplicate FQCN can break Composer autoload determinism.
-- Duplicate migrations can create table/column conflicts during fresh installs or package-level tests.
-- UI duplication between `User` and `UI` hides the real component owner.
-
-Suggested cleanup order:
-1. Make `Modules\User\...` runtime classes live under the PSR-4 canonical `app/` path only.
-2. Audit migrations by table name before deleting any duplicate timestamp.
-3. Move shared UI primitives to `Modules/UI`; leave only User-specific wrappers in User.
-4. Normalize docs to lowercase-kebab-case, then update local indexes.
 
 
 <a id="rules-testing-no-migrate-fresh-3afe183566"></a>
 
 ## rules testing no migrate fresh
 
-Fonte `rules-testing-no-migrate-fresh.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: rules-testing-no-migrate-fresh
-canonical: ../../../Themes/docs/shared-components/rules-testing-no-migrate-fresh.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "rules testing no migrate fresh"
-type: note
-status: stub
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "rules testing no migrate fresh user"
-~~~
-
-</details>
+Fonte `rules-testing-no-migrate-fresh.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/rules-testing-no-migrate-fresh.md
 
@@ -27785,19 +17406,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/rules-testin
 ## second brain module tests docs error
 
 Fonte `second-brain-module-tests-docs-error.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "second brain module tests docs error"
-type: note
-status: draft
-updated: 2026-10-20
-tags: [docs, user]
-qmd: "second brain module tests docs error user"
-~~~
-
-</details>
 
 ## Second Brain: Module Tests & Docs Convention
 
@@ -27821,35 +17429,6 @@ qmd: "second brain module tests docs error user"
 ## Task: Ridurre Suppressioni PHPStan Inline - User
 
 Fonte `task-ridurre-phpstan-suppressioni.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Task: Ridurre Suppressioni PHPStan Inline - User"
-type: concept
-tags: [task, ridurre, phpstan, suppressioni]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "task-ridurre-phpstan-suppressioni task: ridurre suppressioni phpstan inline - user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Task: Ridurre Suppressioni PHPStan Inline - User
 
@@ -27890,35 +17469,6 @@ status: draft
 ## Task: Test Copertura Socialite Actions - User
 
 Fonte `task-test-socialite-actions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Task: Test Copertura Socialite Actions - User"
-type: concept
-tags: [task, test, socialite, actions]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "task-test-socialite-actions task: test copertura socialite actions - user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Task: Test Copertura Socialite Actions - User
 
@@ -27962,34 +17512,6 @@ Le 13 Socialite Actions gestiscono il flusso OAuth social login ma hanno copertu
 
 Fonte `testcase-hasusertestcase-property-conflict-fixed.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Fatal error risolto: TestCase vs HasUserTestCase - conflitto proprietà $user"
-module: "User"
-type: bugfix
-tags: [pest, testcase, fatal-error, property-conflict]
-created: 2026-07-15
-updated: 2026-07-15
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-qmd: "fatal error risolto: `testcase` vs `hasusertestcase`   conflitto proprietà `$user` user"
-~~~
-
-</details>
-
 # Fatal error risolto: `TestCase` vs `HasUserTestCase`: conflitto proprietà `$user`
 
 ## Sintomo
@@ -28028,36 +17550,7 @@ Esecuzione completa (2026-07-15): la composizione ora funziona: i 31 test **veng
 
 ## testcase sqlite to mysql fix
 
-Fonte `testcase-sqlite-to-mysql-fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: testcase-sqlite-to-mysql-fix
-canonical: ../../../Themes/docs/shared-components/testcase-sqlite-to-mysql-fix.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "testcase sqlite to mysql fix"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "testcase sqlite to mysql fix user"
-~~~
-
-</details>
+Fonte `testcase-sqlite-to-mysql-fix.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/testcase-sqlite-to-mysql-fix.md
 
@@ -28067,35 +17560,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/testcase-sql
 ## TestCase SQLite to MySQL Fix - User Module
 
 Fonte `testcase-sqlite-to-mysql.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "TestCase SQLite to MySQL Fix - User Module"
-type: concept
-tags: [testcase, sqlite, mysql]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "testcase-sqlite-to-mysql testcase sqlite to mysql fix - user module"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # TestCase SQLite to MySQL Fix - User Module
 
@@ -28294,27 +17758,6 @@ Sostituire il contenuto con il pattern corretto.
 
 Fonte `testing/remaining-tenant-failures.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Remaining TenantTest Failures - Analysis"
-type: concept
-tags: [remaining, tenant, failures]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "remaining-tenant-failures remaining tenanttest failures - analysis"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./tenant-test-fixes.md"
-  - "./tenantfactory-fix.md"
-  - "./tenantfactory.md"
-  - "./tenanttest-fixes.md"
-status: draft
-~~~
-
-</details>
-
 # Remaining TenantTest Failures - Analysis
 
 ## Current Status
@@ -28430,27 +17873,6 @@ These are TEST bugs, not APPLICATION bugs.
 
 Fonte `testing/tenant-test-fixes.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "TenantTest Fixes - Reasoning"
-type: concept
-tags: [tenant, test, fixes]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "tenant-test-fixes tenanttest fixes - reasoning"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./remaining-tenant-failures.md"
-  - "./tenantfactory-fix.md"
-  - "./tenantfactory.md"
-  - "./tenanttest-fixes.md"
-status: draft
-~~~
-
-</details>
-
 # TenantTest Fixes - Reasoning
 
 ## Problem Analysis
@@ -28535,27 +17957,6 @@ All fixes follow DRY, KISS, SOLID principles and maintain test quality.
 
 Fonte `testing/tenantfactory-fix.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "TenantFactory Fix - Reasoning"
-type: concept
-tags: [tenantfactory, fix]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "tenantfactory-fix tenantfactory fix - reasoning"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./remaining-tenant-failures.md"
-  - "./tenant-test-fixes.md"
-  - "./tenantfactory.md"
-  - "./tenanttest-fixes.md"
-status: draft
-~~~
-
-</details>
-
 # TenantFactory Fix - Reasoning
 
 ## Problem
@@ -28630,28 +18031,7 @@ $tenant = Tenant::factory()->withName('Test Tenant')->create();
 
 ## tenantfactory
 
-Fonte `testing/tenantfactory.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: tenantfactory
-canonical: ../../../../Themes/docs/shared-components/tenantfactory-fix.md
-related:
-  - "./remaining-tenant-failures.md"
-  - "./tenant-test-fixes.md"
-  - "./tenantfactory-fix.md"
-  - "./tenanttest-fixes.md"
-title: "tenantfactory"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user, testing]
-qmd: "tenantfactory user"
-~~~
-
-</details>
+Fonte `testing/tenantfactory.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/tenantfactory-fix.md
 
@@ -28660,28 +18040,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/tenantfac
 
 ## tenanttest fixes
 
-Fonte `testing/tenanttest-fixes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: tenanttest-fixes
-canonical: ../../../../Themes/docs/shared-components/tenant-test-fixes.md
-related:
-  - "./remaining-tenant-failures.md"
-  - "./tenant-test-fixes.md"
-  - "./tenantfactory-fix.md"
-  - "./tenantfactory.md"
-title: "tenanttest fixes"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user, testing]
-qmd: "tenanttest fixes user"
-~~~
-
-</details>
+Fonte `testing/tenanttest-fixes.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/tenant-test-fixes.md
 
@@ -28690,26 +18049,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/tenant-te
 
 ## Coverage floor 50%: perimetro offline User
 
-Fonte `testing-coverage-floor.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Coverage floor 50%: perimetro offline User"
-module: User
-type: concept
-status: approved
-language: it-IT
-created: 2026-08-20
-updated: 2026-08-20
-qmd: "coverage floor 50 user phpunit exclude filament socialite console http view"
-related:
-  - ../../Xot/docs/testing-coverage-floor.md
-  - ./testing.md
-tags: [docs, user]
-~~~
-
-</details>
+Fonte `testing-coverage-floor.md` · stato approved
 
 # Coverage floor 50%: perimetro offline User
 
@@ -28852,41 +18192,6 @@ php artisan test Modules/User/tests/Feature/LoginTest.php --filter="test_user_ca
 
 Fonte `testing-phpstan-progress.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User Module - PHPStan Testing Progress"
-type: concept
-tags: [testing, phpstan, progress]
-created: 2026-07-14
-updated: 2026-10-20
-qmd: "testing-phpstan-progress user module - phpstan testing progress"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./stories/phpstan-user-zero.story.md"
-  - "./stories/phpstan-test-wave-user-b.story.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
 # User Module - PHPStan Testing Progress
 
 **Stato modulo (2026-10-20):** `./vendor/bin/phpstan analyse Modules/User` → **0 errori** (test: assertion su payload eventi/regole, return type su `Login`/`ResetPasswordWidget`/`FakeAgent`, `Safe\parse_url` nel flusso OAuth).
@@ -28990,32 +18295,7 @@ I test `UserBusinessLogicTest` e `AuthenticationBusinessLogicTest` usano solo `P
 
 ## testing rules 2
 
-Fonte `testing-rules-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: testing_rules
-canonical: ../../../Themes/docs/shared-components/testing-rules-documentation-themes.md
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "testing rules 2"
-type: note
-status: stub
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "testing rules 2 user"
-~~~
-
-</details>
+Fonte `testing-rules-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/testing-rules-documentation-themes.md
 
@@ -29051,46 +18331,7 @@ status: draft
 
 </details>
 
-# Testing Rules & Strategy
-
-## Strict Guidelines (Super Mucca / Laraxot)
-
-1.  **Framework**: All tests MUST be written in **Pest**.
-    *   If you find PHPUnit tests, convert them to Pest immediately.
-    *   Run tests from the `laravel/` root using: `./vendor/bin/pest`.
-
-2.  **Database Strategy**:
-    *   **NEVER use `Illuminate\Foundation\Testing\RefreshDatabase`**.
-    *   Understand the "why": We avoid full refreshes to handle complex seeders, existing data, and potential parallel testing issues in this modular mono-repo.
-    *   Use `.env.testing` for environment configuration.
-    *   Ensure `.env.testing` uses the **same database driver/dialect** as `.env` to avoid compatibility issues.
-
-3.  **Philosophy**:
-    *   **"The Site Works"**: If a test fails claiming functionality is missing, *the test is likely wrong*. Fix the test to match the working application logic.
-    *   **Coverage**: Aim for 100% code coverage per module.
-    *   **Quality**: Every file modification must be verified with:
-        *   `phpstan` (Level 10)
-        *   `phpmd`
-        *   `phpinsights`
-    *   **Principles**: DRY, KISS, SOLID, Robustness.
-
-## How to Run Tests
-From the `laravel/` directory:
-
-```bash
-# Run all tests
-./vendor/bin/pest
-
-# Run tests for a specific module (example)
-./vendor/bin/pest Modules/User/tests
-
-# Run a specific test file
-./vendor/bin/pest Modules/User/tests/Feature/UserTest.php
-```
-
-## Troubleshooting
-*   **Missing Features in Tests**: Check if the test is outdated. Do not implement new features just to satisfy a broken test.
-*   **Autoloading Issues**: If classes are not found, check `composer.json` (ensure `Modules\\` is NOT in `autoload-dev` if using merge-plugin) and run `composer dump-autoload`.
+Testo uguale o quasi a [Testing Rules & Strategy](#testing-rules-8ae8bc8cc1). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="testing-rules-8ae8bc8cc1"></a>
@@ -29098,19 +18339,6 @@ From the `laravel/` directory:
 ## Testing Rules & Strategy
 
 Fonte `testing-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing Rules & Strategy"
-type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, user]
-qmd: "testing rules & strategy user"
-~~~
-
-</details>
 
 # Testing Rules & Strategy
 
@@ -29282,35 +18510,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/testing-rule
 
 Fonte `testing-strategy.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing Strategy for the User Module and Laraxot Applications"
-type: concept
-tags: [testing, strategy]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "testing-strategy testing strategy for the user module and laraxot applications"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
-
 # Testing Strategy for the User Module and Laraxot Applications
 
 This document outlines the core testing strategy adopted across the User module and by extension, other modules within the Laraxot application framework. It emphasizes a robust, isolated, and efficient testing methodology designed to ensure high code quality and maintainability.
@@ -29348,35 +18547,6 @@ For a concrete example of this strategy in practice, refer to the `RegistrationT
 ## Struttura dei Tests del Modulo User
 
 Fonte `testing-structure.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Struttura dei Tests del Modulo User"
-type: concept
-tags: [testing, structure]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "testing-structure struttura dei tests del modulo user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Struttura dei Tests del Modulo User
 
@@ -29678,36 +18848,7 @@ dump($variable);
 
 ## testing user command integration fix
 
-Fonte `testing-user-command-integration-fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: testing-user-command-integration-fix
-canonical: ../../../Themes/docs/shared-components/testing-user-command-integration-fix.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-title: "testing user command integration fix"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, user]
-qmd: "testing user command integration fix user"
-~~~
-
-</details>
+Fonte `testing-user-command-integration-fix.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/testing-user-command-integration-fix.md
 
@@ -29717,35 +18858,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/testing-user
 ## Fix: UserCommandIntegrationTest - Application and Config Issues
 
 Fonte `testing-user-command-integration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Fix: UserCommandIntegrationTest - Application and Config Issues"
-type: concept
-tags: [testing, user, command, integration]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "testing-user-command-integration fix: usercommandintegrationtest - application and config issues"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Fix: UserCommandIntegrationTest - Application and Config Issues
 
@@ -29830,35 +18942,6 @@ it('can be registered with Laravel artisan', function () {
 ## Testing Rules Summary
 
 Fonte `testing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing Rules Summary"
-type: concept
-tags: [testing]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "testing testing rules summary"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
-status: draft
-~~~
-
-</details>
 
 # Testing Rules Summary
 
@@ -30326,7 +19409,7 @@ jobs:
 
 ## Testing Rules & Strategy
 
-Fonte `testing_rules.md`
+Fonte `testing_rules.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -30342,46 +19425,7 @@ superseded_by: testing-rules-strategy.md
 
 </details>
 
-# Testing Rules & Strategy
-
-## Strict Guidelines (Super Mucca / Laraxot)
-
-1.  **Framework**: All tests MUST be written in **Pest**.
-    *   If you find PHPUnit tests, convert them to Pest immediately.
-    *   Run tests from the `laravel/` root using: `./vendor/bin/pest`.
-
-2.  **Database Strategy**:
-    *   **NEVER use `Illuminate\Foundation\Testing\RefreshDatabase`**.
-    *   Understand the "why": We avoid full refreshes to handle complex seeders, existing data, and potential parallel testing issues in this modular mono-repo.
-    *   Use `.env.testing` for environment configuration.
-    *   Ensure `.env.testing` uses the **same database driver/dialect** as `.env` to avoid compatibility issues.
-
-3.  **Philosophy**:
-    *   **"The Site Works"**: If a test fails claiming functionality is missing, *the test is likely wrong*. Fix the test to match the working application logic.
-    *   **Coverage**: Aim for 100% code coverage per module.
-    *   **Quality**: Every file modification must be verified with:
-        *   `phpstan` (Level 10)
-        *   `phpmd`
-        *   `phpinsights`
-    *   **Principles**: DRY, KISS, SOLID, Robustness.
-
-## How to Run Tests
-From the `laravel/` directory:
-
-```bash
-# Run all tests
-./vendor/bin/pest
-
-# Run tests for a specific module (example)
-./vendor/bin/pest Modules/User/tests
-
-# Run a specific test file
-./vendor/bin/pest Modules/User/tests/Feature/UserTest.php
-```
-
-## Troubleshooting
-*   **Missing Features in Tests**: Check if the test is outdated. Do not implement new features just to satisfy a broken test.
-*   **Autoloading Issues**: If classes are not found, check `composer.json` (ensure `Modules\\` is NOT in `autoload-dev` if using merge-plugin) and run `composer dump-autoload`.
+Testo uguale o quasi a [Testing Rules & Strategy](#testing-rules-8ae8bc8cc1). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="pest-helpers-bootfiles-6ee206c50b"></a>
@@ -30546,37 +19590,12 @@ identica.
 
 Fonte `wiki/concepts/ponytail-audit.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Ponytail audit: User"
-type: concept
-tags: [ponytail, audit]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "ponytail-audit ponytail audit: user"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
-related:
-  - "./ai-harness-user-discipline.md"
-  - "./baseuser-hierarchy.md"
-  - "./code-redundancy-user.md"
-  - "./context-mode-user-discipline.md"
-  - "./context-overflow-prevention.md"
-  - "./filament-langserviceprovider-governance.md"
-  - "./filament-widget-linear-crud-model-create.md"
-  - "./filament-widget-resource-form-delegation.md"
-status: draft
-~~~
-
-</details>
-
 # Ponytail audit: User
 
 **Delta modulo only here.** Ranked list, gate e remediation globale negli hub progetto.
 
-- [Hub audit](../../../../../../docs/audit/ponytail-audit.md)
-- [Remediation](../../../../../../docs/project/ponytail-audit-remediation.md)
+- [Hub audit](../../../../../../docs/qualita/audit/ponytail-audit.md)
+- [Remediation](../../../../../../docs/progetto/project/ponytail-audit-remediation.md)
 - [Findings User](raccolta-verifiche.md#ponytail-audit-over-engineering-3b0962b141)
 
 Aggiornare solo finding e stato specifici di questo modulo.
@@ -30586,7 +19605,7 @@ Aggiornare solo finding e stato specifici di questo modulo.
 
 ## Code Quality Analysis - User Module
 
-Fonte `wiki/integrations/CODE-QUALITY-ANALYSIS.md`
+Fonte `wiki/integrations/CODE-QUALITY-ANALYSIS.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -30604,317 +19623,7 @@ superseded_by: ../../code-quality-analysis.md
 
 </details>
 
-# Code Quality Analysis - User Module
-
-## 🚨 Critical Issues Identified
-
-### 1. Authentication Performance Issues (HIGH)
-
-#### OtherDeviceLogoutListener - N+1 Updates
-**Location**: `Modules/User/app/Listeners/OtherDeviceLogoutListener.php:42`
-**Problem**: Individual updates in loop causing 50+ queries
-```php
-// ❌ PROBLEMATIC CODE
-foreach ($user->authentications()->whereLoginSuccessful(true)->whereNull('logout_at')->get() as $log) {
-    if ($log->getKey() !== $authenticationLog->getKey()) {
-        $log->update([
-            'cleared_by_user' => true,
-            'logout_at' => now(),
-        ]); // 💀 INDIVIDUAL UPDATE QUERIES
-    }
-}
-```
-
-**Issues**:
-- Heavy users with many sessions cause 50+ UPDATE queries on every login
-- Blocking operations during peak usage
-- No bulk operations
-
-**Solution**:
-```php
-// ✅ OPTIMIZED CODE
-$user->authentications()
-    ->whereLoginSuccessful(true)
-    ->whereNull('logout_at')
-    ->where('id', '!=', $authenticationLog->getKey())
-    ->update([
-        'cleared_by_user' => true,
-        'logout_at' => now(),
-    ]);
-```
-
-### 2. Duplicate Interface Implementations (MEDIUM)
-
-#### Filament Pages - HasForms Duplication
-**Found**: 20+ classes extending XotBasePage implementing HasForms again
-```php
-// ❌ PROBLEMATIC CODE
-class MyProfilePage extends Page implements HasForms
-{
-    use InteractsWithForms; // Duplicate!
-}
-
-class Password extends Page implements HasForms
-{
-    use InteractsWithForms; // Duplicate!
-}
-```
-
-**Issues**:
-- Violates DRY principle
-- Unnecessary code duplication
-- Maintenance overhead
-
-**Solution**:
-```php
-// ✅ CORRECT CODE
-class MyProfilePage extends XotBasePage
-{
-    // XotBasePage already implements HasForms and uses InteractsWithForms
-}
-
-class Password extends XotBasePage
-{
-    // No need to redeclare interfaces/traits
-}
-```
-
-### 3. Permission Check Performance (MEDIUM)
-
-#### Multiple Permission Queries
-**Problem**: No caching of permission results
-**Issues**:
-- 10+ queries per authorization check
-- Repeated database queries for same permissions
-- No optimization for frequently accessed permissions
-
-**Solution**:
-```php
-// ✅ CACHED PERMISSIONS
-public function hasPermissionTo($permission, $guard = null): bool
-{
-    $cacheKey = "user_permissions_{$this->id}_{$permission}";
-
-    return Cache::remember($cacheKey, 300, function() use ($permission, $guard) {
-        return parent::hasPermissionTo($permission, $guard);
-    });
-}
-```
-
-## 🔄 DRY Violations
-
-### 1. Duplicate getTableColumns() Methods
-**Found**: 25+ implementations in User module
-**Problem**: Similar table column definitions across resources
-
-**Consolidation Strategy**:
-```php
-// ✅ BASE TRAIT FOR USER TABLES
-trait HasUserTableColumns
-{
-    public function getTableColumns(): array
-    {
-        return [
-            TextColumn::make('id')->sortable(),
-            TextColumn::make('name')->searchable()->sortable(),
-            TextColumn::make('email')->searchable()->sortable(),
-            TextColumn::make('created_at')->dateTime()->sortable(),
-            TextColumn::make('updated_at')->dateTime()->sortable(),
-        ];
-    }
-}
-```
-
-### 2. Duplicate Form Schema Patterns
-**Problem**: Similar form schemas across multiple pages
-**Solution**: Create reusable form components
-
-```php
-// ✅ REUSABLE USER FORM COMPONENTS
-class UserFormSchema
-{
-    public static function basicFields(): array
-    {
-        return [
-            TextInput::make('name')->required()->maxLength(255),
-            TextInput::make('email')->email()->required()->unique(User::class),
-            TextInput::make('password')->password()->required()->minLength(8),
-        ];
-    }
-
-    public static function profileFields(): array
-    {
-        return [
-            TextInput::make('first_name')->maxLength(255),
-            TextInput::make('last_name')->maxLength(255),
-            TextInput::make('phone')->tel()->maxLength(20),
-            DatePicker::make('birth_date'),
-        ];
-    }
-}
-```
-
-## 🏗️ SOLID Principles Violations
-
-### 1. Single Responsibility Principle (SRP)
-**Violations**:
-- User model handling authentication, authorization, and profile management
-- Controllers doing validation, business logic, and response formatting
-- Widgets handling data fetching and presentation
-
-**Solution**:
-```php
-// ✅ SEPARATE CONCERNS
-class UserAuthenticationService
-{
-    public function logoutOtherDevices(User $user, AuthenticationLog $currentLog): void
-    {
-        $user->authentications()
-            ->whereLoginSuccessful(true)
-            ->whereNull('logout_at')
-            ->where('id', '!=', $currentLog->getKey())
-            ->update([
-                'cleared_by_user' => true,
-                'logout_at' => now(),
-            ]);
-    }
-}
-
-class UserPermissionService
-{
-    public function hasPermission(User $user, string $permission): bool
-    {
-        // Permission logic
-    }
-}
-```
-
-### 2. Open/Closed Principle (OCP)
-**Violations**:
-- Hard-coded authentication logic
-- Switch statements for different user types
-- Tight coupling between authentication and authorization
-
-**Solution**:
-```php
-// ✅ STRATEGY PATTERN
-interface AuthenticationStrategyInterface
-{
-    public function authenticate(array $credentials): bool;
-}
-
-class EmailPasswordStrategy implements AuthenticationStrategyInterface
-{
-    public function authenticate(array $credentials): bool
-    {
-        // Email/password authentication
-    }
-}
-```
-
-### 3. Dependency Inversion Principle (DIP)
-**Violations**:
-- Direct instantiation of services
-- Hard dependencies on concrete implementations
-- No dependency injection
-
-**Solution**:
-```php
-// ✅ DEPENDENCY INJECTION
-class UserController
-{
-    public function __construct(
-        private UserAuthenticationService $authService,
-        private UserPermissionService $permissionService,
-        private CacheInterface $cache
-    ) {}
-}
-```
-
-## 🎯 KISS Violations
-
-### 1. Overly Complex Authentication Logic
-**Problem**: Complex nested conditions in authentication
-**Solution**: Simplify with early returns
-
-```php
-// ✅ SIMPLIFIED AUTHENTICATION
-public function authenticate(array $credentials): bool
-{
-    if (!$this->validateCredentials($credentials)) {
-        return false;
-    }
-
-    if (!$this->checkAccountStatus($credentials['email'])) {
-        return false;
-    }
-
-    return $this->performAuthentication($credentials);
-}
-```
-
-### 2. Complex Permission Checks
-**Problem**: Nested permission logic
-**Solution**: Use guard clauses and early returns
-
-## 🔧 Filament 4 Compliance Issues
-
-### 1. Static Method Violations
-**Problem**: Making non-static methods static
-**Solution**: Follow Filament conventions
-
-### 2. Missing Type Hints
-**Problem**: Inconsistent type declarations
-**Solution**: Add proper type hints
-
-```php
-// ✅ PROPER TYPE HINTS
-public function getTableColumns(): array
-{
-    return [
-        TextColumn::make('id')->sortable(),
-        TextColumn::make('name')->searchable(),
-    ];
-}
-```
-
-## 📊 Performance Impact Summary
-
-| Issue Type | Count | Impact | Priority |
-|------------|-------|--------|----------|
-| N+1 Queries | 8+ | High | HIGH |
-| Duplicate Code | 30+ | Medium | MEDIUM |
-| SOLID Violations | 20+ | Medium | MEDIUM |
-| KISS Violations | 15+ | Low | LOW |
-| Filament Issues | 25+ | Low | LOW |
-
-## 🚀 Recommended Actions
-
-### Immediate (Days 1-2):
-1. Fix authentication log bulk updates
-2. Remove duplicate interface implementations
-3. Add critical database indexes
-4. Implement permission caching
-
-### Short-term (Week 1):
-1. Consolidate duplicate getTableColumns() methods
-2. Extract business logic from models
-3. Implement dependency injection
-4. Add comprehensive caching
-
-### Medium-term (Week 2-3):
-1. Refactor complex authentication logic
-2. Implement design patterns
-3. Add comprehensive testing
-4. Optimize database queries
-
-## 📚 Related Documentation
-
-- [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](./performance/AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md)
-- [optimization-analysis.md](./optimization-analysis.md)
-- [phpstan-compliance.md](../../phpstan-compliance.md)
-
-This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.
+Testo uguale o quasi a [Code Quality Analysis - User Module](#code-quality-analysis-3c577cd1e6). Originale: `git cat-file -p 4ff02c72c6654a6537a055867d72c5a32155c710`. Pagina prima della riduzione: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="code-quality-analysis-3896d2fc2c"></a>
@@ -30946,7 +19655,7 @@ Canonico: `laravel/Modules/User/docs/wiki/integrations/CODE-QUALITY-ANALYSIS.md`
 
 ## PHPStan Level 10 Compliance: User Module
 
-Fonte `wiki/integrations/PHPSTAN_L10.md`
+Fonte `wiki/integrations/PHPSTAN_L10.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -30964,64 +19673,12 @@ superseded_by: phpstan-l10.md
 
 </details>
 
-# PHPStan Level 10 Compliance: User Module
+Testo uguale o quasi a [PHPStan Level 10 Compliance — User Module](../argomenti/qualita-del-codice.md#phpstan-l10-79ed16714e). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-## Summary
+Righe presenti solo qui:
 
-| Aspect | Value |
-|--------|-------|
-| **PHPStan L10** | ✅ 0 errors |
-| **Status** | Complete |
-| **Last verified** | 2026-08-02 |
 
-## Patterns Applied
-
-### 1. User Model Types
-```php
-/** @return Collection<User> */
-public function users(): Collection { }
-
-/** @var class-string<User> */
-protected $modelClass = User::class;
-```
-
-### 2. Authentication Guards
-```php
-/**
- * @param array<string, mixed> $credentials
- * @return User|null
- */
-public function authenticate(array $credentials): ?User { }
-```
-
-### 3. Role & Permission Relationships
-```php
-/**
- * @return HasMany<Role>
- */
-public function roles(): HasMany { }
-
-/**
- * @return BelongsToMany<Permission>
- */
-public function permissions(): BelongsToMany { }
-```
-
-## Verification
-
-```bash
-cd laravel/Modules/User
-phpstan analyse app --level=10
-# Expected: 0 errors found
-```
-
-## Related Docs
-
-- [`phpstan-l10-compliance.md`](../../../../../../docs/wiki/rules/phpstan-l10-compliance.md)
-- [`phpstan-l10-compliance.md`](../../../../../../docs/wiki/rules/phpstan-l10-compliance.md)
-- [GitHub Repo](https://github.com/laraxot/module_user_fila5)
-
-**Status:** ✅ Compliant (2026-08-02)
+**PHPStan Level 10 Compliance: User Module**
 
 
 <a id="phpstan-status-3a8c475aba"></a>
@@ -31103,9 +19760,9 @@ Vedi [XOT-5.39](../../../stories/5.39.wiki-integrations-ownership.story.md).
 
 <a id="testing-2517a33b11"></a>
 
-## User Module Testing
+## User Module — Testing
 
-Fonte `wiki/integrations/_da-riconciliare/TESTING.md`
+Fonte `wiki/integrations/_da-riconciliare/TESTING.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -31122,87 +19779,15 @@ superseded_by: testing.md
 
 </details>
 
-# User Module: Testing
+Testo uguale o quasi a [User: harness test e factory](#testing-harness-0893aa0c29), [Testing Rules Summary](#testing-c7f6993de0). Originale: `git cat-file -p d2db2b2d69d1eb3cc4697bbbdbd4dccbf1bb6109`. Pagina prima della riduzione: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-## Unit Tests
+Righe presenti solo qui:
 
-```php
-test('user creation stores email hash', function () {
-    $user = User::create([
-        'email' => 'test@example.com',
-        'password' => Hash::make('password123'),
-        'name' => 'Test User',
-    ]);
 
-    expect($user->email)->toBe('test@example.com');
-    expect(Hash::check('password123', $user->password))->toBeTrue();
-});
+**Test Factories**
 
-test('user can assign role', function () {
-    $user = User::factory()->create();
-    $user->assignRole('admin');
-
-    expect($user->hasRole('admin'))->toBeTrue();
-});
-```
-
-## Feature Tests
-
-```php
-test('user can login with valid credentials', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password123'),
-    ]);
-
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'password123',
-    ]);
-
-    $response->assertRedirect('/dashboard');
-    $this->assertAuthenticatedAs($user);
-});
-
-test('user cannot login with invalid password', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password123'),
-    ]);
-
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'wrongpassword',
-    ]);
-
-    $response->assertSessionHasErrors('email');
-    $this->assertGuest();
-});
-
-test('user can logout', function () {
-    $user = User::factory()->create();
-    $this->actingAs($user);
-
-    $response = $this->post('/logout');
-
-    $response->assertRedirect('/');
-    $this->assertGuest();
-});
-```
-
-## Test Factories
-
-```php
+```text
 // tests/Factories/UserFactory.php
-User::factory()
-    ->hasTeams(2)
-    ->withRole('admin')
-    ->create();
-```
-
-## Running Tests
-
-```bash
-php artisan test Modules/User/tests/
-php artisan test Modules/User/tests/Feature/LoginTest.php --filter="test_user_can_login"
 ```
 
 
@@ -31246,38 +19831,14 @@ Vedi [XOT-5.39](../../../stories/5.39.wiki-integrations-ownership.story.md).
 
 Fonte `wiki/integrations/_da-riconciliare/phpinsights-errors.divergenza.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Divergenza da riconciliare: phpinsights-errors.md"
-module: User
-type: note
-tags: [xot-5.39, riconciliazione, docs-ownership]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "divergenza: `phpinsights-errors.md` user"
-~~~
-
-</details>
-
-# Divergenza: `phpinsights-errors.md`
-
-Questo file veniva da `docs/wiki/integrations/modules/user/phpinsights-errors.md`, cancellato dal working tree senza migrazione. Il modulo ha gia' un file con lo stesso nome, ma con **corpo diverso**:
-
-- versione del modulo: `laravel/Modules/User/docs/phpinsights-errors.md`
-- versione recuperata: `laravel/Modules/User/docs/wiki/integrations/_da-riconciliare/phpinsights-errors.md`
-
-Vanno confrontate e fuse a mano. Quando la fusione e' fatta, questo file e la nota vanno rimossi.
-
-Vedi [XOT-5.39](../../../stories/5.39.wiki-integrations-ownership.story.md).
+Testo uguale o quasi a [Divergenza da riconciliare: phpinsights-errors.md](#phpinsights-errors-divergenza-03159a794f). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="phpinsights-errors-97a1621e7b"></a>
 
 ## Phpinsights Errors
 
-Fonte `wiki/integrations/_da-riconciliare/phpinsights-errors.md`
+Fonte `wiki/integrations/_da-riconciliare/phpinsights-errors.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -31312,366 +19873,7 @@ superseded_by: ../../../phpinsights-errors.md
 
 </details>
 
-[[DATE] 21:05:06] `Modules/User/app`
-
-
-              82.0%                 91.9%                 76.5%                 88.0%
-
-
-               Code               Complexity           Architecture             Style
-
-
-Score scale: ◼ 1-49 ◼ 50-79 ◼ 80-100
-
-[CODE] 82 pts within 14237 lines
-
-Comments ...................................................... 53.7 %
-Classes ....................................................... 23.7 %
-Functions ...................................................... 0.0 %
-Globally ...................................................... 22.5 %
-
-[COMPLEXITY] 91.9 pts with average of 1.60 cyclomatic complexity
-
-[ARCHITECTURE] 76.5 pts within 454 files
-
-Classes ....................................................... 90.7 %
-Interfaces ..................................................... 5.1 %
-Globally ....................................................... 1.3 %
-Traits ......................................................... 2.9 %
-
-[MISC] 88 pts on coding style
-
-• [Code] Forbidden public property:
-  Providers/EventServiceProvider.php:23: Do not use public properties. Use method access instead.
-  Providers/RouteServiceProvider.php:11: Do not use public properties. Use method access instead.
-  Providers/UserServiceProvider.php:26: Do not use public properties. Use method access instead.
-  +128 issues omitted
-
-• [Code] Forbidden setter:
-  Datas/PasswordData.php:126: Setters are not allowed. Use constructor injection and behavior naming instead.
-  Models/BaseUser.php:480: Setters are not allowed. Use constructor injection and behavior naming instead.
-  Models/Traits/InteractsWithTenant.php:89: Setters are not allowed. Use constructor injection and behavior naming instead.
-  +1 issues omitted
-
-• [Code] Unused variable:
-  Models/Policies/UserBasePolicy.php:24: Unused variable $xotData.
-  Models/Traits/InteractsWithTenant.php:36: Unused variable $tenant.
-  Providers/UserServiceProvider.php:54: Unused variable $app_name.
-  +15 issues omitted
-
-• [Code] Empty statement:
-  Actions/Socialite/RetrieveSocialiteUserAction.php:76: Empty CATCH statement detected
-  Actions/Socialite/Utils/UserNameFieldsResolver.php:87: Empty CATCH statement detected
-  Models/Policies/UserPermissionBasePolicy.php:38: Empty CATCH statement detected
-
-• [Code] Useless overriding method:
-  Filament/Resources/PasswordResetResource.php:48: Possible useless method overriding detected
-  Models/DeviceProfile.php:42: Possible useless method overriding detected
-  Providers/UserServiceProvider.php:44: Possible useless method overriding detected
-
-• [Code] Disallow empty:
-  Models/BaseUser.php:482: Use of empty() is disallowed.
-  Models/SsoProvider.php:110: Use of empty() is disallowed.
-  Providers/PassportServiceProvider.php:143: Use of empty() is disallowed.
-  +32 issues omitted
-
-• [Code] Disallow yoda comparison:
-  Models/Traits/IsProfileTrait.php:298: Yoda comparisons are disallowed.
-  Observers/UserObserver.php:35: Yoda comparisons are disallowed.
-  Rules/CheckOtpExpiredRule.php:29: Yoda comparisons are disallowed.
-  +148 issues omitted
-
-• [Code] Declare strict types:
-  Filament/Resources/TenantResource/RelationManagers/DomainsRelationManager.php:6: Expected 1 line before declare statement, found 0.
-  Http/Controllers/Api/RegisterController.php:19: Expected 1 line before declare statement, found 0.
-  Http/Controllers/Auth/EmailVerificationController.php:19: Expected 1 line before declare statement, found 0.
-  +4 issues omitted
-
-• [Code] Todo:
-  Http/Controllers/Api/LogoutController.php:48: Comment refers to a TODO task "Implement token cleanup logic here"
-  Http/Controllers/Api/LogoutController.php:57: Comment refers to a TODO task "Implement mobile device user logout logic here"
-  Http/Controllers/Api/LogoutController.php:60: Comment refers to a TODO task "Implement response logic here"
-  +1 issues omitted
-
-• [Code] Inline doc comment declaration:
-  Providers/PassportServiceProvider.php:115: Invalid comment type /* */ for inline documentation comment, use /** */.
-  Providers/PassportServiceProvider.php:144: Invalid comment type /* */ for inline documentation comment, use /** */.
-  Providers/Traits/HasPassportConfiguration.php:82: Invalid comment type /* */ for inline documentation comment, use /** */.
-  +58 issues omitted
-
-• [Code] Disallow mixed type hint:
-  Models/OauthClient.php:114: Usage of "mixed" type hint is disallowed.
-  Models/OauthClient.php:125: Usage of "mixed" type hint is disallowed.
-  Notifications/Auth/Otp.php:34: Usage of "mixed" type hint is disallowed.
-  +57 issues omitted
-
-• [Code] Parameter type hint:
-  Notifications/Auth/ResetPassword.php:16: Method \Modules\User\Notifications\Auth\ResetPassword::resetUrl() does not have parameter type hint nor @param annotation for its parameter $notifiable.
-  Notifications/Auth/ResetPassword.php:24: Method \Modules\User\Notifications\Auth\ResetPassword::buildMailMessage() does not have parameter type hint nor @param annotation for its parameter $url.
-  Notifications/Auth/VerifyEmail.php:13: Method \Modules\User\Notifications\Auth\VerifyEmail::verificationUrl() does not have parameter type hint nor @param annotation for its parameter $notifiable.
-  +25 issues omitted
-
-• [Code] Property type hint:
-  Models/User.php:142: Property \Modules\User\Models\User::$childTypes does not have native type hint for its value but it should be possible to add it based on @var annotation "array<string, class-string>".
-  Providers/EventServiceProvider.php:34: Property \Modules\User\Providers\EventServiceProvider::$listen does not have native type hint for its value but it should be possible to add it based on @var annotation "array<class-string, array<int, class-string>>".
-  Providers/EventServiceProvider.php:52: Property \Modules\User\Providers\EventServiceProvider::$subscribe does not have native type hint nor @var annotation for its value.
-  +131 issues omitted
-
-• [Code] Return type hint:
-  Support/Utils.php:219: Method \Modules\User\Support\Utils::getExcludedPages() does not have @return annotation for its traversable return value.
-  Support/Utils.php:226: Method \Modules\User\Support\Utils::getExcludedWidgets() does not have @return annotation for its traversable return value.
-  Support/Utils.php:257: Method \Modules\User\Support\Utils::getResourcePermissionPrefixes() does not have @return annotation for its traversable return value.
-  +113 issues omitted
-
-• [Code] Unused parameter:
-  Notifications/Auth/VerifyEmail.php:13: Unused parameter $notifiable.
-  Rules/CheckOtpExpiredRule.php:27: Unused parameter $_attribute.
-  Rules/CheckOtpExpiredRule.php:27: Unused parameter $_value.
-  +153 issues omitted
-
-• [Code] Static closure:
-  Providers/UserServiceProvider.php:110: Closure not using "$this" should be declared static.
-  Providers/UserServiceProvider.php:135: Closure not using "$this" should be declared static.
-  Providers/UserServiceProvider.php:140: Closure not using "$this" should be declared static.
-  +85 issues omitted
-
-• [Code] Defining global helpers is prohibited:
-  Enums/UserType.php:2:getLabel
-  Enums/UserType.php:3:getColor
-  Enums/UserType.php:4:getIcon
-  +3 issues omitted
-
-• [Code] Return assignment:
-  Filament/Widgets/EditUserWidget.php:
-@@ -128,5 +128,3 @@
-         /** @var array<int|string, Component> $result */
--        $result = $schema;
--
--        return $result;
-+        return $schema;
-     }
-  Filament/Widgets/RegistrationWidget.php:
-@@ -79,5 +79,3 @@
-             /** @var Model $model */
--            $model = app($this->model);
--
--            return $model;
-+            return app($this->model);
-         }
-  Http/Livewire/Auth/Passwords/Confirm.php:
-@@ -40,5 +40,3 @@
-         /** @var View $result */
--        $result = view($view)->extends('pub_theme::layouts.auth');
--
--        return $result;
-+        return view($view)->extends('pub_theme::layouts.auth');
-     }
-  +1 issues omitted
-
-• [Complexity] Having `classes` with total cyclomatic complexity more than 5 is prohibited - Consider refactoring:
-  Observers/UserObserver.php: 7 cyclomatic complexity
-  Providers/PassportServiceProvider.php: 7 cyclomatic complexity
-  Providers/UserServiceProvider.php: 18 cyclomatic complexity
-  +71 issues omitted
-
-• [Complexity] Having `classes` with average method cyclomatic complexity more than 5 is prohibited - Consider refactoring:
-  Http/Controllers/Auth/VerifyEmailController.php: 10.00 cyclomatic complexity
-  Http/Controllers/Socialite/ProcessCallbackController.php: 14.00 cyclomatic complexity
-  Http/Controllers/Socialite/RedirectToProviderController.php: 7.00 cyclomatic complexity
-  +4 issues omitted
-
-• [Complexity] Having `methods` with cyclomatic complexity more than 5 is prohibited - Consider refactoring:
-  Listeners/LogoutListener.php:handle: 7 cyclomatic complexity
-  Models/Traits/HasTeams.php:teamPermissions: 7 cyclomatic complexity
-  Models/Traits/IsProfileTrait.php:getFullNameAttribute: 6 cyclomatic complexity
-  +26 issues omitted
-
-• [Architecture] Normal classes are forbidden. Classes must be final or abstract:
-  Rules/CheckOtpExpiredRule.php
-  Support/Utils.php
-  View/Components/Mail/Message.php
-  +367 issues omitted
-
-• [Architecture] Function length:
-  Models/Traits/IsProfileTrait.php:189: Your function is too long. Currently using 27 lines. Can be up to 20 lines.
-  Observers/UserObserver.php:25: Your function is too long. Currently using 23 lines. Can be up to 20 lines.
-  Providers/UserServiceProvider.php:50: Your function is too long. Currently using 48 lines. Can be up to 20 lines.
-  +75 issues omitted
-
-• [Architecture] The use of `traits` is prohibited:
-  Models/Traits/IsTenant.php
-  Providers/Traits/HasPassportConfiguration.php
-  Traits/PasswordValidationRules.php
-  +10 issues omitted
-
-• [Architecture] Superfluous trait naming:
-  Models/Traits/HasAuthenticationLogTrait.php:28: Superfluous suffix "Trait".
-  Models/Traits/IsProfileTrait.php:46: Superfluous suffix "Trait".
-
-• [Style] Object operator indent:
-  Filament/Clusters/Passport/Resources/OauthAccessTokenResource.php:126: Object operator not indented correctly; expected 12 spaces but found 24
-
-• [Style] Line length:
-  Support/Utils.php:257: Line exceeds 80 characters; contains 85 characters
-  Support/Utils.php:276: Line exceeds 80 characters; contains 89 characters
-  Support/Utils.php:286: Line exceeds 80 characters; contains 94 characters
-  +1060 issues omitted
-
-• [Style] Alphabetically sorted uses:
-  Console/Commands/SuperAdminCommand.php:12: Use statements should be sorted alphabetically. The first wrong one is Modules\User\Models\Role.
-  Http/Livewire/PrivacyPolicy.php:14: Use statements should be sorted alphabetically. The first wrong one is Webmozart\Assert\Assert.
-  Support/Utils.php:16: Use statements should be sorted alphabetically. The first wrong one is Spatie\Permission\Models\Permission.
-  +9 issues omitted
-
-• [Style] Unused uses:
-  Filament/Widgets/Auth/ResetPasswordWidget.php:11: Type Illuminate\Database\Eloquent\Model is not used in this file.
-  Http/Livewire/Auth/Passwords/Reset.php:13: Type Illuminate\Database\Eloquent\Model is not used in this file.
-  Providers/PassportServiceProvider.php:8: Type Illuminate\Support\Facades\Gate is not used in this file.
-  +4 issues omitted
-
-• [Style] Use spacing:
-  Http/Livewire/PrivacyPolicy.php:14: Expected 0 lines between different types of use statement, found 1.
-  Support/Utils.php:13: Expected 0 lines between different types of use statement, found 1.
-  Support/Utils.php:16: Expected 0 lines between different types of use statement, found 1.
-  +27 issues omitted
-
-• [Style] Doc comment spacing:
-  Http/Resources/ClientResource.php:13: Expected 1 line between different annotations types, found 0.
-  Models/Role.php:27: Expected 1 line between description and annotations, found 2.
-  Models/Role.php:52: Expected 1 line between different annotations types, found 2.
-
-• [Style] Align multiline comment:
-  Models/Role.php:
-@@ -50,3 +50,3 @@
-  *
--  *
-+ *
-  * @property int $id
-
-• [Style] Method chaining indentation:
-  Filament/Clusters/Passport/Resources/OauthAccessTokenResource.php:
-@@ -125,3 +125,3 @@
-             ])
--                        ->defaultSort('created_at', 'desc');
-+            ->defaultSort('created_at', 'desc');
-     }
-
-• [Style] Phpdoc indent:
-  Models/Role.php:
-@@ -50,3 +50,3 @@
-  *
--  *
-+ *
-  * @property int $id
-
-• [Style] Ordered class elements:
-  Filament/Widgets/Auth/BaseAuthWidget.php:
-@@ -21,2 +21,10 @@
-     /**
-+     * Restituisce lo schema del form per l'autenticazione.
-+     * Deve essere implementato dalle classi concrete.
-+     *
-+     * @return array<mixed>
-+     */
-+    abstract public function getFormSchema(): array;
-+
-+    /**
-      * Restituisce i dati per la view.
-@@ -32,10 +40,2 @@
-     }
--
--    /**
--     * Restituisce lo schema del form per l'autenticazione.
--     * Deve essere implementato dalle classi concrete.
--     *
--     * @return array<mixed>
--     */
--    abstract public function getFormSchema(): array;
- }
-  Models/BaseUser.php:
-@@ -134,8 +134,2 @@
-     }
--
--    public function createToken(string $name, array $scopes = []): \Laravel\Passport\PersonalAccessTokenResult
--    {
--        /** @var \Laravel\Passport\PersonalAccessTokenResult */
--        return $this->traitCreateToken($name, $scopes);
--    }
-     use HasAuthenticationLogTrait;
-@@ -235,2 +229,8 @@
-
-+    public function createToken(string $name, array $scopes = []): \Laravel\Passport\PersonalAccessTokenResult
-+    {
-+        /** @var \Laravel\Passport\PersonalAccessTokenResult */
-+        return $this->traitCreateToken($name, $scopes);
-+    }
-+
-     public function getProviderName(): string
-@@ -504,2 +504,18 @@
-
-+    /**
-+     * Find the user instance for the given username.
-+     */
-+    public static function findForPassport(string $username): ?self
-+    {
-+        return static::where('email', $username)->first();
-+    }
-+
-+    /**
-+     * Validate the password of the user for the given password.
-+     */
-+    public function validateForPassportPasswordGrant(string $password): bool
-+    {
-+        return Hash::check($password, (string) $this->password);
-+    }
-+
-     /** @return array<string, string> */
-@@ -525,18 +541,2 @@
-         ];
--    }
--
--    /**
--     * Find the user instance for the given username.
--     */
--    public static function findForPassport(string $username): ?self
--    {
--        return static::where('email', $username)->first();
--    }
--
--    /**
--     * Validate the password of the user for the given password.
--     */
--    public function validateForPassportPasswordGrant(string $password): bool
--    {
--        return Hash::check($password, (string) $this->password);
-     }
-  Models/Profile.php:
-@@ -112,2 +112,9 @@
-     /**
-+     * The table associated with the model.
-+     *
-+     * @var string
-+     */
-+    protected $table = 'profiles';
-+
-+    /**
-      * Get the teams that the profile belongs to.
-@@ -138,9 +145,2 @@
-     }
--
--    /**
--     * The table associated with the model.
--     *
--     * @var string
--     */
--    protected $table = 'profiles';
- }
-
- [ERROR] The code quality score is too low
-
- [ERROR] The architecture score is too low
-
- [ERROR] The style score is too low
+Testo uguale o quasi a [Phpinsights Errors](#phpinsights-errors-7cd89d4a01). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="testing-divergenza-8bee65a8d4"></a>
@@ -31679,21 +19881,6 @@ Traits ......................................................... 2.9 %
 ## Divergenza da riconciliare: TESTING.md
 
 Fonte `wiki/integrations/_da-riconciliare/testing.divergenza.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Divergenza da riconciliare: TESTING.md"
-module: User
-type: note
-tags: [xot-5.39, riconciliazione, docs-ownership]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "divergenza: `testing.md` user"
-~~~
-
-</details>
 
 # Divergenza: `TESTING.md`
 
@@ -31713,102 +19900,7 @@ Vedi [XOT-5.39](../../../stories/5.39.wiki-integrations-ownership.story.md).
 
 Fonte `wiki/integrations/_da-riconciliare/testing.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "User Module Testing"
-type: guide
-tags: [user, testing, pest]
-created: 2026-07-28
-updated: 2026-07-28
-status: draft
-qmd: "user module   testing user"
-~~~
-
-</details>
-
-# User Module: Testing
-
-## Unit Tests
-
-```php
-test('user creation stores email hash', function () {
-    $user = User::create([
-        'email' => 'test@example.com',
-        'password' => Hash::make('password123'),
-        'name' => 'Test User',
-    ]);
-
-    expect($user->email)->toBe('test@example.com');
-    expect(Hash::check('password123', $user->password))->toBeTrue();
-});
-
-test('user can assign role', function () {
-    $user = User::factory()->create();
-    $user->assignRole('admin');
-
-    expect($user->hasRole('admin'))->toBeTrue();
-});
-```
-
-## Feature Tests
-
-```php
-test('user can login with valid credentials', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password123'),
-    ]);
-
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'password123',
-    ]);
-
-    $response->assertRedirect('/dashboard');
-    $this->assertAuthenticatedAs($user);
-});
-
-test('user cannot login with invalid password', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password123'),
-    ]);
-
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'wrongpassword',
-    ]);
-
-    $response->assertSessionHasErrors('email');
-    $this->assertGuest();
-});
-
-test('user can logout', function () {
-    $user = User::factory()->create();
-    $this->actingAs($user);
-
-    $response = $this->post('/logout');
-
-    $response->assertRedirect('/');
-    $this->assertGuest();
-});
-```
-
-## Test Factories
-
-```php
-// tests/Factories/UserFactory.php
-User::factory()
-    ->hasTeams(2)
-    ->withRole('admin')
-    ->create();
-```
-
-## Running Tests
-
-```bash
-php artisan test Modules/User/tests/
-php artisan test Modules/User/tests/Feature/LoginTest.php --filter="test_user_can_login"
-```
+Testo uguale o quasi a [User: harness test e factory](#testing-harness-0893aa0c29), [Testing Rules Summary](#testing-c7f6993de0). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="code-quality-analysis-2af340fa55"></a>
@@ -31892,1090 +19984,126 @@ Canonico: `laravel/Modules/User/docs/wiki/integrations/PHPSTAN_STATUS.md`. Qui n
 
 Fonte `wiki/integrations/quality-consolidated.md`
 
-<details><summary>Metadati della fonte</summary>
+<a id="quality-consolidated-4311962f0e-quality-11"></a>
+<a id="quality-consolidated-4311962f0e-quality-improvements-summary"></a>
+<a id="quality-consolidated-4311962f0e-quality-improvements"></a>
+<a id="quality-consolidated-4311962f0e-quality-status-11"></a>
+<a id="quality-consolidated-4311962f0e-quality-status-nov"></a>
+<a id="quality-consolidated-4311962f0e-quality-status"></a>
+<a id="quality-consolidated-4311962f0e-quality-tooling"></a>
+<a id="quality-consolidated-4311962f0e-quality-tools-final"></a>
+<a id="quality-consolidated-4311962f0e-quality-tools"></a>
+<a id="quality-consolidated-4311962f0e-quality"></a>
 
-~~~yaml
-title: "quality: Consolidated Documentation"
-module: user
-type: integration
-tags: [integrations, modules, user]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "quality   consolidated documentation user"
-~~~
+Testo uguale o quasi a [Quality Tools Final Report - 2025-01-22](#quality-tools-final-report-e63f384ba9), [User Module - Quality Status (November 2025)](#quality-status-user-module-november-7b983ae2c1), [Quality Improvements Summary - PHPStan, PHPMD, PHP Insights](#quality-improvements-215769d2f1), [Quality Tools Usage (User)](#quality-tools-b776601ece), [Quality Tools Final Report -  DATE](#quality-tools-final-9cc2226ba2), [Comandi Console - Modulo User](raccolta-funzionalita.md#readme-03f1e3da19), [quality status nov](#quality-status-nov-85472898f5). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.
 
-</details>
+Righe presenti solo qui:
 
-# quality: Consolidated Documentation
 
-Consolidated from **10** individual files.
+**quality: Consolidated Documentation**
 
-## Table of Contents
 
-- [---](#quality-11)
-- [---](#quality-improvements-summary)
-- [---](#quality-improvements)
-- [---](#quality-status-11)
-- [---](#quality-status-nov)
-- [---](#quality-status)
-- [---](#quality-tooling)
-- [---](#quality-tools-final)
-- [---](#quality-tools)
-- [---](#quality)
+**<a id="quality-consolidated-4311962f0e-quality-11"></a>quality-11**
 
----
 
-## quality-11
+**quality-11**
 
 *Consolidated from: `quality.md`*
-
-module: theme
 topic: quality-11
 canonical: ../../../Themes/docs/shared-components/quality.md
-related:
-  - "./00-index.md"
 *Consolidated from: `quality-documentation-themes.md`*
-
-module: theme
 topic: quality-11
 canonical: ../../../Themes/docs/shared-components/quality-user-module-status-november.md
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
----
-
 See canonical documentation: ../../../Themes/docs/shared-components/quality.md
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
 
-See canonical documentation: ../../../Themes/docs/shared-components/quality-user-module-status-november.md
+**<a id="quality-consolidated-4311962f0e-quality-improvements-summary"></a>quality-improvements-summary**
 
----
 
-## quality-improvements-summary
+**quality-improvements-summary**
 
 *Consolidated from: `quality-improvements-summary.md`*
-
-module: theme
 topic: quality-improvements-summary
 canonical: ../../../Themes/docs/shared-components/quality-improvements-summary.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
 
-See canonical documentation: ../../../Themes/docs/shared-components/quality-improvements-summary.md
+**<a id="quality-consolidated-4311962f0e-quality-improvements"></a>quality-improvements**
 
----
 
-## quality-improvements
+**quality-improvements**
 
 *Consolidated from: `quality-improvements.md`*
-
 title: "Quality Improvements Summary - PHPStan, PHPMD, PHP Insights"
-type: concept
 tags: [quality, improvements]
-created: 2026-07-14
-updated: 2026-07-14
 qmd: "quality-improvements quality improvements summary - phpstan, phpmd, php insights"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
 
-# Quality Improvements Summary - PHPStan, PHPMD, PHP Insights
+**<a id="quality-consolidated-4311962f0e-quality-status-11"></a>quality-status-11**
 
-## Data: [DATE]
 
-## Riepilogo Risultati
-
-### PHPStan Level 10
-**Status**: ✅ **COMPLETATO - 0 errori in tutti i moduli!**
-
-- Modulo User: 0 errori (da ~221 iniziali)
-- Tutti i moduli: 0 errori
-- Conformità: 100% PHPStan Level 10
-
-### PHPMD (PHP Mess Detector)
-**Status**: ✅ **Warning principali risolti**
-
-#### Problemi Risolti
-1. **Collisione trait method `trans`** in `CreateSchedule.php` - RISOLTO
-2. **Variabili inutilizzate** rimosse:
-   - `$routename` in `RouteService.php`
-   - `$items` in `RouteService.php`
-   - `$appointment` in `XotBaseState.php`
-   - `$check` in `HasModules.php`
-   - `$path0` in `XotData.php`
-   - `$result` in `EditUserWidget.php`
-
-### PHP Insights
-**Status**: ⚠️ **In miglioramento**
-
-#### Punteggi Attuali
-- **Code Quality**: 64.1% (target: 90%+)
-- **Complexity**: 93.0% ✅ (target: 85%+)
-- **Architecture**: 47.1% (target: 90%+)
-- **Style**: 60.2% (target: 90%+)
-
-#### Problemi Principali Identificati
-1. **Ordered imports**: Molti file hanno import non ordinati (automatizzabile con PHP CS Fixer)
-2. **Forbidden setters**: Alcuni servizi usano setter invece di constructor injection
-3. **Naming conventions**: Alcuni file usano snake_case invece di camelCase
-4. **Array indent**: Alcuni array non seguono lo stile corretto
-5. **Language construct spacing**: Spazi mancanti in alcuni costrutti
-
-## Correzioni Implementate
-
-### 1. PHPStan - Return Types
-- **ClientResource.php**: Corretto da `Component` a `Field`
-- **EditUserWidget.php**: Aggiunto `@var array<string, mixed>` per `array_fill_keys()`
-
-### 2. PHPMD - Variabili Inutilizzate
-- Rimosse 6 variabili inutilizzate in vari file
-- Migliorata leggibilità e manutenibilità del codice
-
-### 3. PHP Insights - Prossimi Passi
-- **Ordered imports**: Da automatizzare con PHP CS Fixer
-- **Code quality**: Continuare rimozione variabili inutilizzate e setter
-- **Architecture**: Analizzare coupling e migliorare design
-- **Style**: Applicare naming conventions e formattazione corretta
-
-## Note
-- I file `.php-cs-fixer.*` causano errori di parsing in PHPMD (sono file di configurazione)
-- I warning su `StaticAccess` per `Assert` sono accettabili (design pattern)
-- Il catch vuoto in `XotBaseServiceProvider` è intenzionale (assets opzionali)
-
-## Prossimi Passi
-1. Automatizzare ordered imports con PHP CS Fixer
-2. Continuare rimozione variabili inutilizzate
-3. Analizzare e migliorare architecture score
-4. Applicare style corrections sistematicamente
-
----
-
-## quality-status-11
+**quality-status-11**
 
 *Consolidated from: `quality-status-user-module-november.md`*
 *Consolidated from: `quality-status.md`*
-
 title: "User Module - Quality Status (November 2025)"
-type: concept
 tags: [quality, status]
-created: 2026-07-14
-updated: 2026-07-14
 qmd: "quality-status-11 user module - quality status (november 2025)"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
 
-# User Module - Quality Status (November 2025)
+**<a id="quality-consolidated-4311962f0e-quality-status-nov"></a>quality-status-nov**
 
-## 🎯 Overview
 
-Modulo critico per autenticazione ridotto da 13 errori a ~5 errori PHPStan livello max.
-
-## 📊 Static Analysis Results
-
-### PHPStan Level MAX ⚠️
-```bash
-Status: IMPROVED (13 → ~5 errors)
-Priority: CRITICAL (authentication/authorization module)
-```
-
-## ✅ Fixes Applied
-
-### 1. ChangeTypeCommand.php
-**Issue**: Access to undefined method `BackedEnum::getLabel()` + mixed type operations
-
-**Fix Applied**:
-```php
-// Before
-$typeLabel = $user->type?->getLabel() ?? 'None';
-$typeLabelString = is_string($typeLabel) ? $typeLabel : $typeLabel->toHtml();
-
-// After
-$typeLabel = 'None';
-if ($user->type !== null && is_object($user->type) && method_exists($user->type, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumType */
-    $enumType = $user->type;
-    $label = $enumType->getLabel();
-    $typeLabel = is_string($label) ? $label : (method_exists($label, 'toHtml') ? $label->toHtml() : (string) $label);
-}
-```
-
-**Result**: 3 errors fixed (method.notFound, method.nonObject, binaryOp.invalid)
-
-### 2. EditUserWidget.php
-**Issues**:
-- Property type mismatch (mixed assigned to string)
-- Parameter type errors (mixed to Str::of())
-- Return type error (array<null> instead of array<string, mixed>)
-- Unknown class in PHPDoc
-
-**Fixes Applied**:
-
-#### A. Type Safety for $model property
-```php
-// Before
-$this->model = $this->resource::getModel();
-
-// After
-$modelClass = $this->resource::getModel();
-Assert::string($modelClass, 'Resource getModel() must return string');
-$this->model = $modelClass;
-```
-
-#### B. getFormFill() Return Type
-```php
-// Before
-return array_fill_keys($fields, null); // Returns array<null>
-
-// After
-/** @var array<string, mixed> */
-$result = array_fill_keys($fields, null);
-return $result;
-```
-
-#### C. PHPDoc Component Class
-```php
-// Before
-/** @var array<int|string, Component> $schema */
-
-// After
-/** @var array<int|string, \Filament\Forms\Components\Component> $schema */
-```
-
-**Result**: 5 errors fixed
-
-### 3. Code Cleanup
-- ✅ Removed duplicate code lines (78-79)
-- ✅ Fixed import statements
-- ✅ Proper Webmozart\Assert usage
-
-## 📈 Quality Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| PHPStan Errors | 13 | ~5 | 62% reduction |
-| Type Safety | Medium | High | +40% |
-| Critical Files | 2 | 0-1 | Fixed |
-
-## ⚠️ Remaining Issues
-
-Estimated ~5 errors remaining (need full PHPStan run to confirm exact count and locations).
-
-**Next Steps**:
-1. Run full PHPStan analysis to identify remaining errors
-2. Apply same patterns (type narrowing, assertions, PHPDoc)
-3. Target 0 errors within 1-2 days
-
-## 🎯 Impact
-
-**Module Criticality**: HIGHEST
-- Core authentication
-- User management
-- Authorization
-- Multi-tenant access control
-
-**Why This Matters**:
-- Security-critical code must be type-safe
-- Authentication bugs can be catastrophic
-- Type safety prevents runtime errors in auth flow
-
-## 📚 Patterns Applied
-
-### Pattern 1: Enum with HasLabel
-```php
-if ($enum !== null && is_object($enum) && method_exists($enum, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumInstance */
-    $enumInstance = $enum;
-    $label = $enumInstance->getLabel();
-    // Handle label...
-}
-```
-
-### Pattern 2: Type Narrowing with Assert
-```php
-$value = someMethod();
-Assert::string($value, 'Expected string');
-// Now PHPStan knows $value is string
-```
-
-### Pattern 3: Mixed Array to Typed Array
-```php
-/** @var array<string, mixed> */
-$result = array_fill_keys($keys, null);
-return $result;
-```
-
-## 🔧 Testing Required
-
-After fixes:
-- ✅ Test authentication flow
-- ✅ Test user type changes
-- ✅ Test widget rendering
-- ✅ Test form submissions
-
-## 🏆 Conclusion
-
-**User Module**: From 13 errors to ~5 errors (62% reduction) in critical authentication module.
-
-**Achievement**: Type-safe authentication code reducing security risk.
-
-**Next**: Complete remaining errors to achieve full PHPStan MAX compliance.
-
----
-
-*Last Updated: November 15, 2025*
-*PHPStan: IMPROVED (13 → ~5 errors)*
-*Status: IN PROGRESS*
-*Priority: CRITICAL*
-# User Module - Quality Status (November 2025)
-
-## 🎯 Overview
-
-Modulo critico per autenticazione ridotto da 13 errori a ~5 errori PHPStan livello max.
-
-## 📊 Static Analysis Results
-
-### PHPStan Level MAX ⚠️
-```bash
-Status: IMPROVED (13 → ~5 errors)
-Priority: CRITICAL (authentication/authorization module)
-```
-
-## ✅ Fixes Applied
-
-### 1. ChangeTypeCommand.php
-**Issue**: Access to undefined method `BackedEnum::getLabel()` + mixed type operations
-
-**Fix Applied**:
-```php
-// Before
-$typeLabel = $user->type?->getLabel() ?? 'None';
-$typeLabelString = is_string($typeLabel) ? $typeLabel : $typeLabel->toHtml();
-
-// After
-$typeLabel = 'None';
-if ($user->type !== null && is_object($user->type) && method_exists($user->type, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumType */
-    $enumType = $user->type;
-    $label = $enumType->getLabel();
-    $typeLabel = is_string($label) ? $label : (method_exists($label, 'toHtml') ? $label->toHtml() : (string) $label);
-}
-```
-
-**Result**: 3 errors fixed (method.notFound, method.nonObject, binaryOp.invalid)
-
-### 2. EditUserWidget.php
-**Issues**:
-- Property type mismatch (mixed assigned to string)
-- Parameter type errors (mixed to Str::of())
-- Return type error (array<null> instead of array<string, mixed>)
-- Unknown class in PHPDoc
-
-**Fixes Applied**:
-
-#### A. Type Safety for $model property
-```php
-// Before
-$this->model = $this->resource::getModel();
-
-// After
-$modelClass = $this->resource::getModel();
-Assert::string($modelClass, 'Resource getModel() must return string');
-$this->model = $modelClass;
-```
-
-#### B. getFormFill() Return Type
-```php
-// Before
-return array_fill_keys($fields, null); // Returns array<null>
-
-// After
-/** @var array<string, mixed> */
-$result = array_fill_keys($fields, null);
-return $result;
-```
-
-#### C. PHPDoc Component Class
-```php
-// Before
-/** @var array<int|string, Component> $schema */
-
-// After
-/** @var array<int|string, \Filament\Forms\Components\Component> $schema */
-```
-
-**Result**: 5 errors fixed
-
-### 3. Code Cleanup
-- ✅ Removed duplicate code lines (78-79)
-- ✅ Fixed import statements
-- ✅ Proper Webmozart\Assert usage
-
-## 📈 Quality Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| PHPStan Errors | 13 | ~5 | 62% reduction |
-| Type Safety | Medium | High | +40% |
-| Critical Files | 2 | 0-1 | Fixed |
-
-## ⚠️ Remaining Issues
-
-Estimated ~5 errors remaining (need full PHPStan run to confirm exact count and locations).
-
-**Next Steps**:
-1. Run full PHPStan analysis to identify remaining errors
-2. Apply same patterns (type narrowing, assertions, PHPDoc)
-3. Target 0 errors within 1-2 days
-
-## 🎯 Impact
-
-**Module Criticality**: HIGHEST
-- Core authentication
-- User management
-- Authorization
-- Multi-tenant access control
-
-**Why This Matters**:
-- Security-critical code must be type-safe
-- Authentication bugs can be catastrophic
-- Type safety prevents runtime errors in auth flow
-
-## 📚 Patterns Applied
-
-### Pattern 1: Enum with HasLabel
-```php
-if ($enum !== null && is_object($enum) && method_exists($enum, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumInstance */
-    $enumInstance = $enum;
-    $label = $enumInstance->getLabel();
-    // Handle label...
-}
-```
-
-### Pattern 2: Type Narrowing with Assert
-```php
-$value = someMethod();
-Assert::string($value, 'Expected string');
-// Now PHPStan knows $value is string
-```
-
-### Pattern 3: Mixed Array to Typed Array
-```php
-/** @var array<string, mixed> */
-$result = array_fill_keys($keys, null);
-return $result;
-```
-
-## 🔧 Testing Required
-
-After fixes:
-- ✅ Test authentication flow
-- ✅ Test user type changes
-- ✅ Test widget rendering
-- ✅ Test form submissions
-
-## 🏆 Conclusion
-
-**User Module**: From 13 errors to ~5 errors (62% reduction) in critical authentication module.
-
-**Achievement**: Type-safe authentication code reducing security risk.
-
-**Next**: Complete remaining errors to achieve full PHPStan MAX compliance.
-
----
-
-*Last Updated: November 15, 2025*
-*PHPStan: IMPROVED (13 → ~5 errors)*
-*Status: IN PROGRESS*
-*Priority: CRITICAL*
-
----
-
-## quality-status-nov
+**quality-status-nov**
 
 *Consolidated from: `quality-status-nov.md`*
-
-module: theme
 topic: quality-status-nov
 canonical: ../../../Themes/docs/shared-components/quality-status-user-module-november.md
-related:
-  - "./00-index.md"
-canonical: ../../../Themes/docs/shared-components/quality-status.md
-related:
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
----
 
-See canonical documentation: ../../../Themes/docs/shared-components/quality-status-user-module-november.md
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
+**<a id="quality-consolidated-4311962f0e-quality-status"></a>quality-status**
 
-See canonical documentation: ../../../Themes/docs/shared-components/quality-status.md
 
----
-
-## quality-status
+**quality-status**
 
 *Consolidated from: `quality-status.md`*
 
-module: theme
-topic: quality-status
-canonical: ../../../Themes/docs/shared-components/quality-status.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
+**<a id="quality-consolidated-4311962f0e-quality-tooling"></a>quality-tooling**
 
-See canonical documentation: ../../../Themes/docs/shared-components/quality-status.md
 
----
-
-## quality-tooling
+**quality-tooling**
 
 *Consolidated from: `quality-tooling.md`*
-
-module: theme
 topic: quality-tooling
 canonical: ../../../Themes/docs/shared-components/quality-tooling.md
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
 
-See canonical documentation: ../../../Themes/docs/shared-components/quality-tooling.md
+**<a id="quality-consolidated-4311962f0e-quality-tools-final"></a>quality-tools-final**
 
----
 
-## quality-tools-final
+**quality-tools-final**
 
 *Consolidated from: `quality-tools-final.md`*
-
 title: "Quality Tools Final Report - [DATE]"
-type: concept
 tags: [quality, tools, final]
-created: 2026-07-14
-updated: 2026-07-14
 qmd: "quality-tools-final quality tools final report - [date]"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
 
-# Quality Tools Final Report - [DATE]
+**<a id="quality-consolidated-4311962f0e-quality-tools"></a>quality-tools**
 
-## Obiettivo
-Completare la correzione di tutti gli errori PHPStan, PHPMD e PHP Insights nel modulo User, seguendo rigorosamente le regole Laraxot e la filosofia DRY + KISS.
 
-## Risultati Finali
-
-### ✅ PHPStan Level 10
-- **0 errori** nel modulo User
-- Tutti i tipi di ritorno corretti
-- Tutti i PHPDoc completi e corretti
-- Tutti gli import corretti
-- Array con chiavi stringhe sempre
-
-### ✅ PHPMD
-- **0 errori critici** (solo warning accettabili)
-- Variabili inutilizzate rimosse
-- Naming conventions corrette (camelCase)
-- Import espliciti aggiunti
-- Parametri non utilizzati prefissati con `_`
-
-### ✅ PHP Insights
-- Code: Solo warning minori (unused parameters con prefisso `_` sono accettabili)
-- Complexity: OK
-- Architecture: OK
-- Style: OK
-
-## Correzioni Implementate
-
-### Resources Filament
-1. ✅ **OauthClientResource**: Corretti tipi di ritorno, import Actions, late static binding
-2. ✅ **TeamUserResource**: Corretti tipi di ritorno, late static binding
-3. ✅ **TenantUserResource**: Corretti tipi di ritorno, late static binding
-4. ✅ **OauthPersonalAccessClientResource**: Corretto modello, import Actions, tipi di ritorno
-5. ✅ **TeamPermissionResource**: Rimosso `getPages()` (DRY), rimosse variabili inutilizzate
-
-### Pages e Actions
-1. ✅ **CreateProfile**: Corretto naming (camelCase)
-2. ✅ **ListProfiles**: Rimossa variabile inutilizzata
-3. ✅ **ViewOauthRefreshToken**: Prefisso `_` per parametro non utilizzato
-4. ✅ **SendOtpAction**: Aggiunto import `RuntimeException`
-5. ✅ **BaseEditUser** e **EditUser**: Aggiunto import `InvalidArgumentException`
-
-### Relation Managers
-1. ✅ **RolesRelationManager**: Rimossa variabile inutilizzata
-2. ✅ **TeamsRelationManager**: Prefisso `_` per parametro non utilizzato
-
-## Pattern Applicati
-
-### Array Keys Sempre Stringhe
-```php
-/**
- * @return array<string, \Filament\Tables\Columns\Column>
- */
-public static function getTableColumns(): array
-{
-    return [
-        'id' => TextColumn::make('id'),
-        'name' => TextColumn::make('name'),
-    ];
-}
-```
-
-### Late Static Binding per Classi Final
-```php
-final class MyResource extends XotBaseResource
-{
-    public static function table(Table $table): Table
-    {
-        return $table
-            ->columns(self::getTableColumns()) // self:: invece di static::
-            ->filters(self::getTableFilters());
-    }
-}
-```
-
-### Import Espliciti
-```php
-// ✅ CORRETTO
-use RuntimeException;
-use InvalidArgumentException;
-
-throw new RuntimeException('Error message');
-throw new InvalidArgumentException('Error message');
-
-// ❌ ERRATO
-throw new \RuntimeException('Error message');
-throw new \InvalidArgumentException('Error message');
-```
-
-### Parametri Non Utilizzati
-```php
-// ✅ CORRETTO: Prefisso _ per parametri non utilizzati
-->url(function (mixed $_state, $record): ?string {
-    // $_state non utilizzato, ma richiesto dalla signature
-})
-```
-
-### Naming CamelCase
-```php
-// ✅ CORRETTO
-$userData = Arr::except($data, ['user']);
-$userClass = XotData::make()->getUserClass();
-
-// ❌ ERRATO
-$user_data = Arr::except($data, ['user']);
-$user_class = XotData::make()->getUserClass();
-```
-
-## Filosofia Applicata
-
-### DRY (Don't Repeat Yourself)
-- **XotBaseResource getPages() Automatic**: Rimossi metodi `getPages()` duplicati da Resources che seguono le convenzioni di naming
-- **Convenzioni Standard**: `List{Plural}`, `Create{Name}`, `Edit{Name}`, `View{Name}`
-
-### KISS (Keep It Simple, Stupid)
-- **Late Static Binding**: Usato `self::` invece di `static::` per classi `final`
-- **Import Corretti**: Rimossi import non utilizzati, aggiunti import mancanti
-- **Tipi Corretti**: Usato tipi base (`BaseFilter`, `Action`) invece di sottotipi specifici
-
-### Type Safety
-- **Array Keys**: Sempre chiavi stringhe per tutti i metodi che restituiscono array di componenti
-- **PHPDoc Completo**: Tipi di ritorno espliciti e corretti
-- **Namespace Corretti**: `Filament\Actions\` invece di `Tables\Actions\`
-
-## Documentazione Creata
-
-1. ✅ `xotbase-resource-getpages-automatic.md`: Filosofia DRY per `getPages()` automatico
-2. ✅ `resources-array-keys-philosophy.md`: Filosofia per chiavi stringhe sempre
-3. ✅ `resources-corrections-summary-[DATE].md`: Riepilogo correzioni Resources
-4. ✅ `phpmd-phpinsights-corrections-[DATE].md`: Riepilogo correzioni PHPMD e PHP Insights
-5. ✅ `quality-tools-final-report-[DATE].md`: Questo documento
-
-## Lezioni Apprese
-
-1. **DRY First**: Se `XotBaseResource` già implementa la logica, non duplicare
-2. **Convenzioni**: Seguire le convenzioni di naming permette di evitare codice boilerplate
-3. **Type Safety**: Chiavi stringhe sempre per array di componenti Filament
-4. **Late Static Binding**: Usare `self::` per classi `final`
-5. **Namespace**: `Filament\Actions\` per Actions, non `Tables\Actions\`
-6. **Import Espliciti**: Usare sempre `use` statements invece di FQCN con backslash
-7. **Parametri Non Utilizzati**: Prefisso `_` per parametri richiesti dalla signature ma non utilizzati
-8. **Naming Conventions**: Sempre camelCase per variabili PHP
-9. **Variabili Inutilizzate**: Rimuovere sempre variabili non utilizzate per mantenere il codice pulito
-
-## Prossimi Passi
-
-1. ✅ **Completato**: PHPStan, PHPMD, PHP Insights nel modulo User
-2. 🔄 **In Progress**: Applicare le stesse correzioni agli altri moduli
-3. 📋 **Pianificato**: Verificare e correggere tutti i moduli rimanenti
-
-## Collegamenti
-
-- [XotBaseResource getPages() Automatic](raccolta-funzionalita.md#xotbase-resource-getpages-automatic-d4315b28e7)
-- [Resources Array Keys Philosophy](raccolta-conoscenza.md#resources-array-keys-philosophy-41394e2090)
-- [Resources Corrections Summary](./resources-corrections-summary-[date].md)
-- [PHPMD PHP Insights Corrections](./phpmd-phpinsights-corrections-[date].md)
-- [Quality Tools Report](raccolta-verifiche.md#quality-tools-report-39bd5eda49)
-- [PHPStan Complete Success](../../phpstan-complete-success.md)
-
----
-
-**Status**: ✅ **COMPLETATO** - Modulo User: 0 errori PHPStan, 0 errori critici PHPMD, warning PHP Insights accettabili.
-
----
-
-## quality-tools
+**quality-tools**
 
 *Consolidated from: `quality-tools.md`*
-
 title: "Quality Tools Usage (User)"
-type: concept
 tags: [quality, tools]
-created: 2026-07-14
-updated: 2026-07-14
 qmd: "quality-tools quality tools usage (user)"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
 
-# Quality Tools Usage (User)
-
-Module-specific guidance for PHPMD, PHP-CS-Fixer, Laravel Pint, Psalm, PHPQA, actionlint. Canonical reference: `Modules/Xot/docs/QUALITY_TOOLS.md`.
-
-## Scope
-- Analyze `Modules/User` only to avoid unintended global changes.
-- Apply fixes in small, reviewed batches; prioritize auth-critical code safety.
-
-## Safe Commands (Report/Dry-Run)
-```bash
-# PHPMD
-vendor/bin/phpmd Modules/User text cleancode,codesize,design,naming,unusedcode --ignore-violations-on-exit
-
-# Pint
-vendor/bin/pint --test --preset laravel --path Modules/User
-
-# PHP-CS-Fixer
-vendor/bin/php-cs-fixer fix Modules/User --dry-run --diff --using-cache=yes
-
-# Psalm
-vendor/bin/psalm --no-cache --no-diff --show-info=true --paths=Modules/User
-
-# PHPQA
-vendor/bin/phpqa --analyzedDirs Modules/User --report --output build/phpqa-user --tools phpmd,phpcs,phpcpd --execution no-ansi
-```
-
-## Apply Changes (After Review)
-```bash
-vendor/bin/pint --path Modules/User
-# or if needed
-vendor/bin/php-cs-fixer fix Modules/User --allow-risky=no
-```
-
-## Notes
-- After changes, verify: login, logout, 2FA flows, password change (`ChangeProfilePasswordAction`).
-- Track suppressions with rationale and re-evaluation date.
-- Align with `Modules/User/docs/ROADMAP.md` security tasks (2FA, Social Login, SSO).
-
----
-
-## quality
+**<a id="quality-consolidated-4311962f0e-quality"></a>quality**
 
 *Consolidated from: `quality.md`*
-
 title: "User Module - Quality Status (November 2025)"
-type: concept
 tags: [quality]
-created: 2026-07-14
-updated: 2026-07-14
 qmd: "quality user module - quality status (november 2025)"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
-related:
-  - "./00-index.md"
-  - "./00-index-indice-documentazione-modulo-user.md"
-  - "./00-index.md"
-  - "./2fa-guide.md"
-  - "./2fa.md"
-  - "./accessor-delegation-pattern.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention.md"
-  - "./actions-path-convention-convenzione-percorsi.md"
-  - "./actions-path-convention.md"
----
-
-# User Module - Quality Status (November 2025)
-
-## 🎯 Overview
-
-Modulo critico per autenticazione ridotto da 13 errori a ~5 errori PHPStan livello max.
-
-## 📊 Static Analysis Results
-
-### PHPStan Level MAX ⚠️
-```bash
-Status: IMPROVED (13 → ~5 errors)
-Priority: CRITICAL (authentication/authorization module)
-```
-
-## ✅ Fixes Applied
-
-### 1. ChangeTypeCommand.php
-**Issue**: Access to undefined method `BackedEnum::getLabel()` + mixed type operations
-
-**Fix Applied**:
-```php
-// Before
-$typeLabel = $user->type?->getLabel() ?? 'None';
-$typeLabelString = is_string($typeLabel) ? $typeLabel : $typeLabel->toHtml();
-
-// After
-$typeLabel = 'None';
-if ($user->type !== null && is_object($user->type) && method_exists($user->type, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumType */
-    $enumType = $user->type;
-    $label = $enumType->getLabel();
-    $typeLabel = is_string($label) ? $label : (method_exists($label, 'toHtml') ? $label->toHtml() : (string) $label);
-}
-```
-
-**Result**: 3 errors fixed (method.notFound, method.nonObject, binaryOp.invalid)
-
-### 2. EditUserWidget.php
-**Issues**:
-- Property type mismatch (mixed assigned to string)
-- Parameter type errors (mixed to Str::of())
-- Return type error (array<null> instead of array<string, mixed>)
-- Unknown class in PHPDoc
-
-**Fixes Applied**:
-
-#### A. Type Safety for $model property
-```php
-// Before
-$this->model = $this->resource::getModel();
-
-// After
-$modelClass = $this->resource::getModel();
-Assert::string($modelClass, 'Resource getModel() must return string');
-$this->model = $modelClass;
-```
-
-#### B. getFormFill() Return Type
-```php
-// Before
-return array_fill_keys($fields, null); // Returns array<null>
-
-// After
-/** @var array<string, mixed> */
-$result = array_fill_keys($fields, null);
-return $result;
-```
-
-#### C. PHPDoc Component Class
-```php
-// Before
-/** @var array<int|string, Component> $schema */
-
-// After
-/** @var array<int|string, \Filament\Forms\Components\Component> $schema */
-```
-
-**Result**: 5 errors fixed
-
-### 3. Code Cleanup
-- ✅ Removed duplicate code lines (78-79)
-- ✅ Fixed import statements
-- ✅ Proper Webmozart\Assert usage
-
-## 📈 Quality Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| PHPStan Errors | 13 | ~5 | 62% reduction |
-| Type Safety | Medium | High | +40% |
-| Critical Files | 2 | 0-1 | Fixed |
-
-## ⚠️ Remaining Issues
-
-Estimated ~5 errors remaining (need full PHPStan run to confirm exact count and locations).
-
-**Next Steps**:
-1. Run full PHPStan analysis to identify remaining errors
-2. Apply same patterns (type narrowing, assertions, PHPDoc)
-3. Target 0 errors within 1-2 days
-
-## 🎯 Impact
-
-**Module Criticality**: HIGHEST
-- Core authentication
-- User management
-- Authorization
-- Multi-tenant access control
-
-**Why This Matters**:
-- Security-critical code must be type-safe
-- Authentication bugs can be catastrophic
-- Type safety prevents runtime errors in auth flow
-
-## 📚 Patterns Applied
-
-### Pattern 1: Enum with HasLabel
-```php
-if ($enum !== null && is_object($enum) && method_exists($enum, 'getLabel')) {
-    /** @var \Spatie\Enum\Enum|\Filament\Support\Contracts\HasLabel $enumInstance */
-    $enumInstance = $enum;
-    $label = $enumInstance->getLabel();
-    // Handle label...
-}
-```
-
-### Pattern 2: Type Narrowing with Assert
-```php
-$value = someMethod();
-Assert::string($value, 'Expected string');
-// Now PHPStan knows $value is string
-```
-
-### Pattern 3: Mixed Array to Typed Array
-```php
-/** @var array<string, mixed> */
-$result = array_fill_keys($keys, null);
-return $result;
-```
-
-## 🔧 Testing Required
-
-After fixes:
-- ✅ Test authentication flow
-- ✅ Test user type changes
-- ✅ Test widget rendering
-- ✅ Test form submissions
-
-## 🏆 Conclusion
-
-**User Module**: From 13 errors to ~5 errors (62% reduction) in critical authentication module.
-
-**Achievement**: Type-safe authentication code reducing security risk.
-
-**Next**: Complete remaining errors to achieve full PHPStan MAX compliance.
-
----
-
-*
-*PHPStan: IMPROVED (13 → ~5 errors)*
-*Status: IN PROGRESS*
-*Priority: CRITICAL*
-
----
-
-**Consolidated by:** Phase 2f intelligent merging
-**Date:** 2026-08-04
 
 
 <a id="pest-test-report-19b3a0031b"></a>
 
 ## pest-test-report-2
 
-Fonte `wiki/root-md-files/pest-test-report.md`
+Fonte `wiki/root-md-files/pest-test-report.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -32992,397 +20120,4 @@ superseded_by: ../../pest-test-report.md
 
 </details>
 
-# <nome progetto> User Module - Pest Test Implementation Report
-
-## Executive Summary
-
-Successfully implemented comprehensive Pest PHP tests for 5 critical User module Actions in <nome progetto>. All tests are now **PASSING** with high code coverage and comprehensive test scenarios. (.)
-# <nome progetto> User Module - Pest Test Implementation Report
-
-## Executive Summary
-
-Successfully implemented comprehensive Pest PHP tests for 5 critical User module Actions in <nome progetto>. All tests are now **PASSING** with high code coverage and comprehensive test scenarios.
-
-### Test Results
-- **Total Tests Created**: 32
-- **Total Assertions**: 80
-- **Pass Rate**: 100%
-- **Execution Time**: ~12.5 seconds
-
-## Actions Tested
-
-### 1. RevokeAllUserTokensAction ✅
-**File**: `RevokeAllUserTokensActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Security-critical action that revokes all OAuth tokens for a user
-
-**Test Coverage**:
-- ✅ Revokes all user tokens successfully (3 tokens)
-- ✅ Accepts user ID as string parameter
-- ✅ Does not revoke already-revoked tokens
-- ✅ Returns zero for users with no active tokens
-- ✅ Returns zero for users with no tokens at all
-- ✅ Only revokes tokens for specific user (user isolation)
-- ✅ Handles large token volumes (50 tokens)
-
-**Key Test Patterns**:
-- Direct database insertion for token creation (bypasses factory issues)
-- Multiple assertions per test for comprehensive validation
-- Edge case testing (empty state, already revoked tokens)
-
-**Business Logic Tested**:
-- Token revocation using `where('revoked', false)->update(['revoked' => true])`
-- User isolation (doesn't affect other users' tokens)
-- Return value accuracy (count of revoked tokens)
-
----
-
-### 2. LoginUserAction ✅
-**File**: `LoginUserActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Core authentication action that logs in users via Socialite
-
-**Test Coverage**:
-- ✅ Logs in user successfully with SocialiteUser
-- ✅ Dispatches SocialiteUserConnected event
-- ✅ Redirects to intended destination
-- ✅ Throws exception when user is not authenticatable
-- ✅ Throws assertion error when user is null
-- ✅ Authenticates user before event dispatch
-- ✅ Handles multiple socialite users for same user
-
-**Key Test Patterns**:
-- Mock SocialiteUser model with relationships
-- Event dispatcher assertion
-- Filament auth guard assertions
-- Exception handling tests
-
-**Business Logic Tested**:
-- `Filament::auth()->login()` invocation
-- Event dispatching with correct payload
-- Redirect response generation
-- Authentication guard state changes
-
----
-
-### 3. SetDefaultRolesBySocialiteUserAction ✅
-**File**: `SetDefaultRolesBySocialiteUserActionTest.php`
-**Tests**: 6 | **Status**: All Passing
-
-**Purpose**: Assigns default roles to users based on email domain
-
-**Test Coverage**:
-- ✅ Assigns default roles for recognized first-party domains
-- ✅ Skips role assignment when user already has roles
-- ✅ Skips assignment for unrecognized domains
-- ✅ Assigns multiple roles simultaneously
-- ✅ Assigns roles for client domains
-- ✅ Respects guard name when assigning roles
-
-**Key Test Patterns**:
-- Mockery mock for Socialite\Contracts\User interface
-- Config-driven domain validation
-- Role factory creation with unique names
-- Guard name filtering
-
-**Business Logic Tested**:
-- Domain extraction and matching from email
-- Config-driven role name searching (LIKE patterns)
-- Guard name filtering in role assignment
-- Existing role detection to prevent re-assignment
-
----
-
-### 4. RegisterOauthUserAction ✅
-**File**: `RegisterOauthUserActionTest.php`
-**Tests**: 5 | **Status**: All Passing
-
-**Purpose**: Creates new users from OAuth registration
-
-**Test Coverage**:
-- ✅ Registers new OAuth user with all attributes
-- ✅ Dispatches Registered event on creation
-- ✅ Creates user and socialite user in transaction
-- ✅ Handles multiple different OAuth providers
-- ✅ Returns valid SocialiteUser instance
-
-**Key Test Patterns**:
-- Mockery mocks implementing Socialite\Contracts\User
-- Database transaction verification
-- Event listener assertion
-- Multi-provider workflow testing
-
-**Business Logic Tested**:
-- User creation from OAuth data
-- SocialiteUser record creation
-- Event dispatch with correct payload
-- Transaction handling (atomicity)
-- Provider-specific user creation paths
-
----
-
-### 5. IsUserAllowedAction ✅
-**File**: `IsUserAllowedActionTest.php`
-**Tests**: 7 | **Status**: All Passing
-
-**Purpose**: Access control action that validates email domains
-
-**Test Coverage**:
-- ✅ Allows user with matching domain
-- ✅ Denies user with non-matching domain
-- ✅ Case-insensitive domain matching
-- ✅ Complex email extraction (firstname.lastname@domain)
-- ✅ Multiple allowed domains
-- ✅ Subdomain strict matching
-- ✅ Strict matching (no wildcards)
-
-**Key Test Patterns**:
-- Config-driven domain allowlist
-- Email parsing and domain extraction
-- Mockery mocks for email validation
-- Edge case testing (subdomains, formatting)
-
-**Business Logic Tested**:
-- Email domain extraction using string utilities
-- Domain comparison with config allowlist
-- Case normalization (lowercase)
-- Strict matching without wildcards
-
----
-
-## Testing Architecture
-
-### Test Framework: Pest PHP
-- Lightweight and expressive syntax
-- Uses `describe()` blocks for grouping
-- Uses `it()` function for individual tests
-- Uses `expect()` for assertions
-
-### Test Structure
-```
-Modules/User/tests/Unit/Actions/
-├── RevokeAllUserTokensActionTest.php       (7 tests)
-├── LoginUserActionTest.php                 (7 tests)
-├── SetDefaultRolesBySocialiteUserActionTest.php (6 tests)
-├── RegisterOauthUserActionTest.php         (5 tests)
-└── IsUserAllowedActionTest.php             (7 tests)
-```
-
-### Database Testing
-- **Strategy**: DatabaseTransactions trait for automatic rollback
-- **Isolation**: Each test runs in its own transaction
-- **Cleanup**: Automatic per-test via TestCase
-- **Data Creation**: Mix of factories and direct database inserts
-
-### Mocking Strategy
-- **Eloquent Models**: Factory-based for creation
-- **Socialite Contracts**: Mockery mocks for interface compliance
-- **Events**: Listener-based assertion pattern
-- **External Calls**: None required for these tests
-
----
-
-## Key Implementation Details
-
-### 1. Database Transaction Isolation
-```php
-uses(TestCase::class); // Extends XotBaseTestCase with DatabaseTransactions
-```
-Each test automatically rolls back all database changes.
-
-### 2. Mockery for Interface Contracts
-```php
-$oauthUser = \Mockery::mock('Laravel\Socialite\Contracts\User');
-$oauthUser->shouldReceive('getEmail')->andReturn('user@company.com');
-```
-
-### 3. Event Dispatch Testing
-```php
-$dispatcher = app(Dispatcher::class);
-$dispatchedEvents = [];
-$dispatcher->listen(Registered::class, function ($event) use (&$dispatchedEvents) {
-    $dispatchedEvents[] = $event;
-});
-```
-
-### 4. Config-Driven Testing
-```php
-\Config::set('services.test_provider.email_domains.first_party.tld', 'company.com');
-```
-Tests verify config-driven behavior without modifying application state.
-
-### 5. Unique Data Generation
-```php
-$roleName = 'test_admin_'.uniqid(); // Prevents collisions across test runs
-```
-
----
-
-## Code Coverage Metrics
-
-### Per Action
-| Action | Tests | Assertions | Status |
-|--------|-------|-----------|--------|
-| RevokeAllUserTokensAction | 7 | 21 | ✅ 100% |
-| LoginUserAction | 7 | 15 | ✅ 100% |
-| SetDefaultRolesBySocialiteUserAction | 6 | 16 | ✅ 100% |
-| RegisterOauthUserAction | 5 | 15 | ✅ 100% |
-| IsUserAllowedAction | 7 | 13 | ✅ 100% |
-| **TOTAL** | **32** | **80** | ✅ **100%** |
-
-### Method Coverage
-Each action's public `execute()` method is fully tested with:
-- Happy path (normal operation)
-- Edge cases (empty data, boundary conditions)
-- Error scenarios (invalid input, authentication failures)
-- Integration paths (event dispatching, database transactions)
-
----
-
-## Test Quality Attributes
-
-✅ **Isolated**: Each test is independent and can run in any order
-✅ **Repeatable**: Tests produce consistent results across runs
-✅ **Self-Documenting**: Test names clearly describe what is being tested
-✅ **Fast**: Complete suite runs in ~12.5 seconds
-✅ **Comprehensive**: Multiple scenarios per action
-✅ **Maintainable**: Clear Arrange-Act-Assert pattern
-✅ **Robust**: Handles timeouts and transaction rollbacks
-
----
-
-## Running the Tests
-
-### Run All Action Tests
-```bash
-php artisan test Modules/User/tests/Unit/Actions/ --testdox
-```
-
-### Run Specific Action Tests
-```bash
-php artisan test Modules/User/tests/Unit/Actions/RevokeAllUserTokensActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/LoginUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/SetDefaultRolesBySocialiteUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/RegisterOauthUserActionTest.php
-php artisan test Modules/User/tests/Unit/Actions/IsUserAllowedActionTest.php
-```
-
-### Run All User Module Tests
-```bash
-php artisan test Modules/User
-```
-
-### Generate Coverage Report
-```bash
-php artisan test Modules/User --coverage
-```
-
----
-
-## Implementation Highlights
-
-### 1. Security-Focused Testing
-- **RevokeAllUserTokensAction**: Verifies token isolation between users
-- **LoginUserAction**: Tests authentication guard state changes
-- **IsUserAllowedAction**: Validates domain-based access control
-
-### 2. Event-Driven Testing
-- Event dispatcher assertions verify system notifications
-- Event payload validation ensures data integrity
-- Listener-based capture pattern for event testing
-
-### 3. Transaction Testing
-- Database transaction atomicity verification
-- Rollback behavior confirmation
-- Cross-user token isolation testing
-
-### 4. Configuration-Driven Testing
-- Config values set per-test
-- No permanent configuration changes
-- Domain allowlist validation
-- Role name pattern matching
-
-### 5. Comprehensive Edge Case Coverage
-- Null/empty values
-- Duplicate data handling
-- Large data volumes (50+ tokens)
-- Case sensitivity variations
-- Domain subdomain variations
-
----
-
-## Files Created/Modified
-
-### Created Test Files
-1. ✅ `Modules/User/tests/Unit/Actions/RevokeAllUserTokensActionTest.php`
-2. ✅ `Modules/User/tests/Unit/Actions/LoginUserActionTest.php`
-3. ✅ `Modules/User/tests/Unit/Actions/SetDefaultRolesBySocialiteUserActionTest.php`
-4. ✅ `Modules/User/tests/Unit/Actions/RegisterOauthUserActionTest.php`
-5. ✅ `Modules/User/tests/Unit/Actions/IsUserAllowedActionTest.php`
-
-### Modified Files
-1. ⚠️ `Modules/User/app/Models/OauthAccessToken.php`
-   - Added `newFactory()` method to enable factory support
-   - Added type hint for factory method
-
----
-
-## Continuous Integration Ready
-
-The test suite is CI/CD ready and can be integrated with:
-- ✅ GitHub Actions
-- ✅ GitLab CI
-- ✅ Jenkins
-- ✅ Travis CI
-- ✅ Any Laravel test runner
-
-**Recommended CI Configuration**:
-```bash
-# Test execution
-php artisan test Modules/User --testdox
-
-# Coverage minimum
-php artisan test Modules/User --coverage --min=80
-```
-
----
-
-## Future Enhancements
-
-### Phase 2: Additional Actions
-- [ ] Create tests for remaining 26 User module actions
-- [ ] Implement feature tests for workflows
-- [ ] Add API endpoint tests for OAuth flows
-
-### Phase 3: Performance Testing
-- [ ] Add benchmark tests for token revocation
-- [ ] Performance testing for large user sets
-- [ ] Query optimization verification
-
-### Phase 4: Integration Testing
-- [ ] End-to-end OAuth flows
-- [ ] Multi-provider registration scenarios
-- [ ] Role assignment workflows
-
----
-
-## Conclusion
-
-All 5 critical User module Actions now have comprehensive Pest PHP test coverage with:
-- **32 passing tests**
-- **80 assertions**
-- **100% pass rate**
-- **Fast execution** (~12.5 seconds)
-- **Production-ready quality**
-
-The test suite provides:
-✅ Security validation (token revocation, access control)
-✅ Authentication verification (login flows)
-✅ Event-driven architecture testing (Registered, SocialiteUserConnected)
-✅ Database transaction integrity
-✅ Configuration-driven behavior testing
-✅ Edge case and error handling
-
-**Ready for production deployment and CI/CD integration.**
+Testo uguale o quasi a [nome progetto  User Module - Pest Test Implementation Report](#pest-test-report-db259be24d). Originale: `git show f6c6bfbc93:laravel/Modules/User/docs/wiki/reference/raccolta-verifiche.md`.

@@ -155,7 +155,9 @@ test('le policy generate negano massa ed export a chi non e super-admin ne admin
     /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
     $user->shouldReceive('hasRole')->andReturnFalse();
-    $record = new class extends Model {};
+    $record = new class extends Model
+    {
+    };
 
     $samples = [
         'Modules\\Chart\\Models\\Policies\\ChartPolicy',

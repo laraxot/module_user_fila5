@@ -7,7 +7,7 @@ return [
         'name' => 'Token',
         'plural' => 'Tokens',
         'group' => [
-            'name' => 'Gestione Utenti',
+            'name' => 'Gestione utenti',
             'description' => 'Gestione dei token di accesso',
         ],
         'label' => 'Token',
@@ -46,6 +46,10 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'scopes' => ['label' => 'Ambiti (scope)'],
+        'revoked' => ['label' => 'Revocato'],
+        'created_at' => ['label' => 'Creato il'],
+        'expires_at' => ['label' => 'Scade il'],
     ],
     'actions' => [
         'reorderRecords' => [
@@ -53,5 +57,5 @@ return [
         ],
     ],
     'label' => 'Token',
-    'plural_label' => 'Token (Plurale)',
+    'plural_label' => 'Token',
 ];

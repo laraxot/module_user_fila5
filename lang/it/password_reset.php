@@ -6,13 +6,13 @@ return [
     'navigation' => [
         'name' => 'Reset Password',
         'plural' => 'Reset Password',
-        'label' => 'Reset Password',
+        'label' => 'Reimpostazioni password',
         'group' => ['name' => 'Sicurezza', 'description' => 'Gestione dei reset password e recupero credenziali'],
         'sort' => 4,
         'icon' => 'heroicon-o-key',
     ],
-    'label' => 'Password Reset',
-    'plural_label' => 'Password Reset (Plurale)',
+    'label' => 'Reimpostazione password',
+    'plural_label' => 'Reimpostazioni password',
     'fields' => [
         'edit' => ['label' => 'Modifica Password Reset'],
         'delete' => ['label' => 'Elimina Password Reset'],

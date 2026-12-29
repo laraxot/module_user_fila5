@@ -33,5 +33,10 @@ return [
         'id' => [
             'label' => 'ID',
         ],
+        'client' => ['name' => ['label' => 'Client']],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun client di accesso personale',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
     ],
 ];

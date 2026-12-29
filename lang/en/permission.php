@@ -49,4 +49,7 @@ return [
         'icon' => 'heroicon-o-key',
         'sort' => 32,
     ],
+    'label' => 'Permission',
+    'plural_label' => 'Permissions',
+    'actions' => ['create' => ['label' => 'New permission']],
 ];

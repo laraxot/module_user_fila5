@@ -32,7 +32,7 @@ $maxWidth = [
             x-show="slideOverOpen"
             @keydown.window.escape="slideOverOpen=false"
             class="relative z-[99]">
-            <div x-show="slideOverOpen" x-transition.opacity.duration.600ms @click="slideOverOpen = false" class="fixed inset-0 bg-black bg-opacity-40 dark:bg-opacity-70"></div>
+            <div x-show="slideOverOpen" x-transition.opacity.duration.600ms @click="slideOverOpen = false" aria-hidden="true" class="fixed inset-0 bg-black bg-opacity-40 dark:bg-opacity-70"></div>
             <div class="fixed inset-0 overflow-hidden">
                 <div class="absolute inset-0 overflow-hidden">
                     <div class="fixed inset-y-0 right-0 flex max-w-full pl-10">

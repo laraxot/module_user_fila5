@@ -75,7 +75,7 @@ describe('Login User Action', function (): void {
             app(LoginUserAction::class)->execute($socialiteUser);
             $this->fail('Expected LogicException was not thrown');
         } catch (\LogicException $exception) {
-            Assert::assertSame('User instance must implement Authenticatable.', $exception->getMessage());
+            Assert::assertSame('User instance must implement Authenticatable and UserContract.', $exception->getMessage());
         }
     });
 });

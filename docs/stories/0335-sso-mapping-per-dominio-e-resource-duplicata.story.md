@@ -1,9 +1,11 @@
 ---
+created: 2026-12-16
+updated: 2026-12-28
 title: "SSO: mapping dei ruoli per dominio provato in memoria e Resource duplicata ritirata"
 status: review
 date: 2026-12-10
 module: User
-epic: docs/planning-artifacts/epics/epic-module-quaeris-open-issues.md
+epic: docs/progetto/planning-artifacts/epics/epic-module-quaeris-open-issues.md
 related:
   - ../../../Quaeris/docs/adr/0249-module-shared-surface-no-orphan-delete.md
   - ../../../../../docs/planning-artifacts/triage-issue-module-quaeris/verifica-auth.md

@@ -19,13 +19,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -42,16 +42,45 @@ return [
         'is_active' => [
             'label' => 'Attivo',
         ],
+        'entity_id' => [
+            'label' => 'Identificativo SAML (entity ID)',
+        ],
+        'client_id' => [
+            'label' => 'ID client',
+        ],
+        'client_secret' => [
+            'label' => 'Segreto client',
+            'placeholder' => 'Lascia vuoto per non cambiarlo',
+            'helper_text' => 'Il segreto salvato non viene mostrato. Scrivilo solo per sostituirlo.',
+        ],
+        'redirect_url' => [
+            'label' => 'Indirizzo di ritorno',
+        ],
+        'metadata_url' => [
+            'label' => 'Indirizzo dei metadati',
+        ],
+        'scopes' => [
+            'label' => 'Permessi richiesti',
+        ],
+        'settings' => [
+            'label' => 'Altre impostazioni',
+        ],
+        'domain_whitelist' => [
+            'label' => 'Domini email ammessi',
+        ],
+        'role_mapping' => [
+            'label' => 'Ruoli per gruppo o dominio',
+        ],
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Sso Provider',
+            'label' => 'Crea provider SSO',
         ],
         'edit' => [
-            'label' => 'Modifica Sso Provider',
+            'label' => 'Modifica provider SSO',
         ],
         'delete' => [
-            'label' => 'Elimina Sso Provider',
+            'label' => 'Elimina provider SSO',
         ],
     ],
 ];

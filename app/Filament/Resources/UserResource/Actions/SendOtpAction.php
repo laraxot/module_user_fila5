@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources\UserResource\Actions;
 
 use Modules\User\Actions\Otp\SendOtpByUserAction;
-use Modules\User\Models\User;
+use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Actions\XotBaseAction;
 
 /**
@@ -19,13 +19,12 @@ class SendOtpAction extends XotBaseAction
 
         $this->tooltip(trans('user::otp.actions.send_otp'))
             ->icon('heroicon-o-key')
-            ->action(function (User $record): void {
-                // User already implements UserContract, no need for assertion
+            ->action(function (UserContract $record): void {
+                // Il record e' il model utente canonico di progetto: contratto, mai classe concreta del modulo.
                 $action = app(SendOtpByUserAction::class);
                 if ($action === null) {
                     throw new \RuntimeException('Impossibile istanziare SendOtpByUserAction');
                 }
-                // PHPStan Level 10: User extends BaseUser which implements UserContract
                 $action->execute($record);
             })
             ->requiresConfirmation()

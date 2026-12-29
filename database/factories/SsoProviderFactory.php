@@ -25,6 +25,11 @@ class SsoProviderFactory extends Factory
      */
     public function definition(): array
     {
-        return [];
+        return [
+            'name' => fake()->unique()->slug(2),
+            'display_name' => fake()->randomElement(['Provider di prova A', 'Provider di prova B']),
+            'type' => 'oidc',
+            'is_active' => false,
+        ];
     }
 }

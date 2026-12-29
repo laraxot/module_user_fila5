@@ -11,7 +11,7 @@ return [
             'label' => 'UUID',
         ],
         'mobile_id' => [
-            'label' => 'mobile_id',
+            'label' => 'ID del dispositivo mobile',
         ],
         'name' => [
             'label' => 'Nome',
@@ -35,7 +35,7 @@ return [
             'label' => 'Robot',
         ],
         'robot' => [
-            'label' => 'robot',
+            'label' => 'Nome del robot',
         ],
         'is_desktop' => [
             'label' => 'Desktop',
@@ -50,7 +50,7 @@ return [
             'label' => 'Telefono',
         ],
         'languages' => [
-            'label' => 'languages',
+            'label' => 'Lingue',
         ],
         'created_at' => [
             'label' => 'Creato il',

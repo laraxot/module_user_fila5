@@ -1,4 +1,6 @@
 ---
+created: 2026-11-30
+updated: 2026-12-28
 title: "Manuale super admin — User"
 type: user-manual
 status: active
@@ -26,11 +28,14 @@ schermate [manuale-utente.md](./manuale-utente.md).
 
 ## 1. Client OAuth (Passport)
 
-Risorse Filament: `ClientResource`, `OauthClientResource`,
+Risorse Filament del cluster Passport
+(`app/Filament/Clusters/Passport/Resources/`): `OauthClientResource`,
 `OauthAccessTokenResource`, `OauthAuthCodeResource`,
-`OauthPersonalAccessClientResource`, `OauthRefreshTokenResource`,
-`PersonalAccessTokenResource`. Corrispondono ai gruppi **OAuth** e
-**Sicurezza > Passport** della sidebar.
+`OauthDeviceCodeResource`, `OauthPersonalAccessClientResource`,
+`OauthRefreshTokenResource`. Le classi con lo stesso nome in
+`app/Filament/Resources/`, insieme a `ClientResource` e
+`PersonalAccessTokenResource`, restano nel codice ma l'accesso è negato
+(`canAccess()` restituisce `false`): non compaiono nel menu.
 
 Le Action di base (contratti in `docs/contracts/`):
 
@@ -45,17 +50,30 @@ Le Action di base (contratti in `docs/contracts/`):
   `RevokeAllUserTokensAction`, `RevokeUserAccessAction`: revoca di token
   e accessi.
 
+Flusso «device» (codice digitato su un altro schermo): **spento**.
+`PassportServiceProvider` imposta `Passport::$deviceCodeGrantEnabled =
+false` perché `/oauth/device` rispondeva 500 e il progetto non ha una
+pagina per quel flusso (fix `a2620aaf21`, #1315). Non prometterlo a
+nessun utente e non riaccenderlo senza pagina e collaudo dedicati. Le
+risorse `OauthDeviceCodeResource` restano per consultare i codici
+storici, non per avviare nuovi flussi.
+
 Password grant: l'interruttore **«Abilita il password grant di Passport»**
 nella pagina Impostazioni (`/user/admin/setting`,
 `app/Filament/Pages/SettingPage.php`) abilita/disabilita il grant; la
 modifica si applica al prossimo avvio dell'applicazione.
 ![Impostazioni](assets/user-admin-setting.webp)
 
+*Figura: Impostazioni — screenshot reale del 28 dicembre 2026 (`/user/admin/setting`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
+
 ## 2. Provider sociali (Socialite)
 
 - **Impostazioni provider socialite** — pagina
-  `SocialiteProviderSettingsPage` (menu «Socialite Provider Settings Page»,
-  ancora in inglese): consente di configurare i provider OAuth
+  `SocialiteProviderSettingsPage` (menu «Credenziali dei
+  provider social»).
+  **Esiste solo in ambiente locale** (`canAccess()` richiede
+  `app()->isLocal()`): in produzione le credenziali si mettono nella
+  configurazione del server. In locale consente di configurare i provider OAuth
   (Google, GitHub, ecc.) dalla UI senza toccare `.env`. La configurazione
   viene salvata in `storage/app/private/socialite-config.php` e caricata da
   `SocialiteServiceProvider` al boot; il redirect URI è fornito da
@@ -64,7 +82,7 @@ modifica si applica al prossimo avvio dell'applicazione.
   (`SocialProviderResource`, `SocialiteUserResource`) gestiscono i provider
   e gli utenti social collegati.
 - Rotte frontoffice: `/{lang}/auth/login/{provider}` con provider
-  `google|microsoft|github` (vedi
+  `google|microsoft|github|auth0` (vedi
   [manuale-utente-frontoffice.md](./manuale-utente-frontoffice.md)).
 
 Provider sociali supportati dalle dipendenze (`composer.json`):
@@ -79,19 +97,19 @@ scartati). Il confronto in `IsUserAllowedAction` è sensibile alle
 maiuscole/minuscole e non normalizza spazi: la lista va scritta esattamente
 come i domini email. Lista vuota = nessun vincolo (la logica di default
 sta in `IsUserAllowedAction`; vedi
-[contratto domain-allow-list](../contracts/get-domain-allow-list-action.md)).
+[contratto domain-allow-list](../contracts/socialite.md#get-domain-allow-list-action-a8c8ce2c58)).
 
 ## 4. Template mail di reset password
 
 `EnsureResetPasswordMailTemplateAction`
-([contratto](../contracts/ensure-reset-password-mail-template-action.md))
+([contratto](../contracts/auth.md#ensure-reset-password-mail-template-action-2d7fd8b23c))
 garantisce il template `reset-password` (mailable `SpatieEmail`, slug
 `reset-password`, layout `base.html`) in tutte le lingue `it`, `en`, `de`,
 `es`. Un testo personalizzato **non viene mai sovrascritto**; il sistema
 scrive solo se il campo è vuoto o contiene ancora il default legacy.
 
 Il link inserito nella mail è costruito da `BuildPasswordResetUrlAction`
-([contratto](../contracts/build-password-reset-url-action.md)):
+([contratto](../contracts/auth.md#build-password-reset-url-action-d24d03fc0b)):
 radice da `config('app.url')` (mai dall'header `Host`, SEC-007), prefisso
 di lingua della richiesta, `?email=` opzionale.
 
@@ -104,11 +122,11 @@ Dalla dashboard/sidebar (gruppi e voci verificate in
 [manuale-utente.md](./manuale-utente.md)):
 
 - **Impostazioni** (`SettingPage`): team personale automatico, password
-  grant Passport.
+  grant Passport, un solo gestore per il login SSO.
 - **Password** (`Password` page): regole/rotazione password del pannello.
-- **Aspetto**, **Feature** (`FeatureResource`) e **Client**
-  (`ClientResource`): feature flag e client applicativi.
-- **Dispositivi** e **Authentication Logs**: vedi sezione audit in
+- **Funzionalità** (`FeatureResource`): feature flag. Il gruppo **Aspetto** è
+  nel codice ma l'accesso è negato a tutti. I client applicativi stanno in **Passport / API**.
+- **Dispositivi** e **Registro accessi**: vedi sezione audit in
   [manuale-admin.md](./manuale-admin.md).
 
 ## 6. Sicurezza — note operative
@@ -116,8 +134,7 @@ Dalla dashboard/sidebar (gruppi e voci verificate in
 - Le API login hanno rate limiting via `build-api-login-limit-action`;
   sul pannello web il login è Filament standard.
 - Tutti i token OAuth/Passport emessi sono elencati e revocabili dalle
-  risorse OAuth: audit periodico consigliato su `OauthAccessTokenResource`
-  e `PersonalAccessTokenResource`.
+  risorse OAuth: audit periodico consigliato su `OauthAccessTokenResource`.
 - Gli eventi di autenticazione sono in `AuthenticationLogResource`
   (solo lettura per l'audit; l'Action di registrazione è
   `RecordAuthenticationLogAction`).
@@ -142,10 +159,8 @@ Dalla dashboard/sidebar (gruppi e voci verificate in
 @see laravel/Modules/User/app/Filament/Pages/SettingPage.php
 @see laravel/Modules/User/app/Providers/SocialiteServiceProvider.php
 @see laravel/Modules/User/app/Providers/PassportServiceProvider.php
-@see laravel/Modules/User/app/Filament/Resources/ClientResource
-@see laravel/Modules/User/app/Filament/Resources/OauthClientResource
-@see laravel/Modules/User/app/Filament/Resources/OauthAccessTokenResource
-@see laravel/Modules/User/app/Filament/Resources/PersonalAccessTokenResource
+@see laravel/Modules/User/app/Filament/Clusters/Passport/Resources
+@see laravel/Modules/User/app/Filament/Clusters/Socialite/Resources
 @see laravel/Modules/User/lang/it/setting.php
 @see laravel/Modules/User/docs/manuals/screenshots.json
 @see laravel/Modules/User/docs/manuals/manuale-admin.md

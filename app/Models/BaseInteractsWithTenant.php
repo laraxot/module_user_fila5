@@ -11,7 +11,7 @@ use Modules\User\Models\Traits\InteractsWithTenant;
  *
  * @method \Illuminate\Database\Eloquent\Relations\BelongsTo<\Illuminate\Database\Eloquent\Model, $this> tenant()
  *
- * @see Modules/User/docs/architecture/architecture.md
+ * @see Modules/User/docs/dominio/architecture/architecture.md
  */
 abstract class BaseInteractsWithTenant extends BaseModel
 {

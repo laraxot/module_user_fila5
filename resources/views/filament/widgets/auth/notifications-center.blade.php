@@ -2,73 +2,53 @@
 
 declare(strict_types=1);
 ?>
-<div class="cmp-notifications-center">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <p class="mb-0 text-muted">
-            {{ __('user::notifications_center.summary.unread.text', ['count' => $unreadCount]) }}
+{{-- Classi Tailwind del tema: prima erano Bootstrap e il front office Zero non le ha (#1293). --}}
+<div>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <p role="status" class="text-gray-700">
+            {{ trans_choice('user::notifications_center.summary.unread.text', $unreadCount, ['count' => $unreadCount]) }}
         </p>
         @if ($unreadCount > 0)
-            <x-filament::button
-                type="button"
-                color="gray"
-                wire:click="markAllAsRead"
-            >
+            <button type="button" wire:click="markAllAsRead" class="min-h-[44px] rounded-lg border border-gray-500 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-50">
                 {{ __('user::notifications_center.actions.mark_all_read.label') }}
-            </x-filament::button>
+            </button>
         @endif
     </div>
 
-    <div class="cmp-list">
-        <ul class="list-unstyled mb-0">
-            @forelse ($notifications as $notification)
+    @if ($notifications->isEmpty())
+        <p class="py-8 text-center text-gray-700">{{ __('user::notifications_center.empty.text.label') }}</p>
+    @else
+        <ul class="mt-6 divide-y divide-gray-200">
+            @foreach ($notifications as $notification)
                 @php
                     $payload = is_array($notification->data) ? $notification->data : [];
                     $title = (string) ($payload['title'] ?? $payload['subject'] ?? class_basename((string) $notification->type));
                     $body = (string) ($payload['body'] ?? $payload['message'] ?? '');
                     $actionUrl = $payload['action_url'] ?? $payload['url'] ?? null;
-                    $isUnread = $notification->read_at === null;
+                    // Solo collegamenti web o interni: niente `javascript:` da un payload.
+                    $actionUrl = is_string($actionUrl) && preg_match('#^(https?://|/(?!/))#i', $actionUrl) === 1 ? $actionUrl : null;
                 @endphp
-                <li
-                    class="cmp-list__item border-bottom py-3 {{ $isUnread ? 'bg-light' : '' }}"
-                    wire:key="notification-{{ $notification->id }}"
-                >
-                    <div class="d-flex justify-content-between align-items-start gap-3">
-                        <div class="flex-grow-1">
-                            <h3 class="title-small-semi-bold mb-1">{{ $title }}</h3>
-                            @if ($body !== '')
-                                <p class="text-paragraph-small mb-2">{{ $body }}</p>
+                <li wire:key="notification-{{ $notification->id }}" class="flex flex-wrap items-start justify-between gap-3 py-4">
+                    <div class="min-w-0 flex-1 basis-60">
+                        <h2 class="break-words font-semibold text-gray-900">
+                            {{ $title }}
+                            @if ($notification->read_at === null)
+                                <span class="ml-2 inline-block rounded-full bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-900">{{ __('user::notifications_center.badge.unread.label') }}</span>
                             @endif
-                            <p class="text-paragraph-small text-muted mb-0">
-                                {{ $notification->created_at?->diffForHumans() }}
-                            </p>
-                            @if (is_string($actionUrl) && $actionUrl !== '')
-                                <a href="{{ $actionUrl }}" class="text-paragraph-small fw-semibold mt-2 d-inline-block">
-                                    {{ __('user::notifications_center.actions.open_link.label') }}
-                                </a>
-                            @endif
-                        </div>
-                        <div class="d-flex flex-column align-items-end gap-2">
-                            @if ($isUnread)
-                                <span class="badge bg-primary">
-                                    {{ __('user::notifications_center.badge.unread.label') }}
-                                </span>
-                                <x-filament::button
-                                    type="button"
-                                    size="sm"
-                                    color="gray"
-                                    wire:click="markAsRead('{{ $notification->id }}')"
-                                >
-                                    {{ __('user::notifications_center.actions.mark_read.label') }}
-                                </x-filament::button>
-                            @endif
-                        </div>
+                        </h2>
+                        @if ($body !== '')
+                            <p class="mt-1 break-words text-gray-700">{{ $body }}</p>
+                        @endif
+                        <p class="mt-1 text-sm text-gray-600">{{ $notification->created_at?->diffForHumans() }}</p>
+                        @if ($actionUrl !== null)
+                            <a href="{{ $actionUrl }}" class="inline-flex min-h-[44px] items-center font-medium text-primary-800 underline underline-offset-4">{{ __('user::notifications_center.actions.open_link.label') }}<span class="sr-only">: {{ $title }}</span></a>
+                        @endif
                     </div>
+                    @if ($notification->read_at === null)
+                        <button type="button" wire:click="markAsRead('{{ $notification->id }}')" class="min-h-[44px] rounded-lg border border-gray-500 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-50">{{ __('user::notifications_center.actions.mark_read.label') }}<span class="sr-only">: {{ $title }}</span></button>
+                    @endif
                 </li>
-            @empty
-                <li class="py-5 text-center text-muted">
-                    <p class="mb-0">{{ __('user::notifications_center.empty.text.label') }}</p>
-                </li>
-            @endforelse
+            @endforeach
         </ul>
-    </div>
+    @endif
 </div>

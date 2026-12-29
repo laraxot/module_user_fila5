@@ -28,19 +28,24 @@ return [
             'label' => 'Provider',
         ],
         'grant_types' => [
-            'label' => 'grant_types',
+            'label' => 'Tipi di autorizzazione',
         ],
         'redirect_uris' => [
-            'label' => 'redirect_uris',
+            'label' => 'Indirizzi di ritorno',
         ],
         'revoked' => [
             'label' => 'Revocato',
         ],
+        'owner' => [
+            'name' => [
+                'label' => 'Proprietario',
+            ],
+        ],
         'owner_id' => [
-            'label' => 'owner_id',
+            'label' => 'ID del proprietario',
         ],
         'owner_type' => [
-            'label' => 'owner_type',
+            'label' => 'Tipo di proprietario',
         ],
         'created_at' => [
             'label' => 'Creato il',
@@ -62,6 +67,15 @@ return [
         ],
         'password_client' => [
             'label' => 'Client password',
+        ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun client OAuth',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'revoked' => [
+            'label' => 'Revocato',
         ],
     ],
 ];

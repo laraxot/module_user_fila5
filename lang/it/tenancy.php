@@ -9,9 +9,9 @@ return [
     ],
     'actions' => [
         'register_tenant' => [
-            'label' => 'Aggiungi Studio',
+            'label' => 'Aggiungi studio',
         ],
     ],
     'label' => 'Tenancy',
-    'plural_label' => 'Tenancy (Plurale)',
+    'plural_label' => 'Tenancy',
 ];

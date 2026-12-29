@@ -8,7 +8,7 @@ related:
   - ../../app/Actions/Auth/UpsertUserFromDigitalIdentityAction.php
   - ../../app/Actions/Auth/HasVerifiedIdentityAction.php
   - ../stories/dcp-144-accesso-del-cittadino-con-spid-cie-o-decisione-motivata.story.md
-  - ../contracts/upsert-user-from-digital-identity-action.md
+  - ../contracts/auth.md
 superseded_by: ./0005-digital-identity-upsert-by-fiscal-code.md
 ---
 

@@ -15,9 +15,9 @@ use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
 /**
- * @see docs/contracts/redirect-to-login-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/redirect-to-login-action.md
+ * @contract docs/contracts/socialite.md
  */
 class RedirectToLoginAction
 {
@@ -29,8 +29,8 @@ class RedirectToLoginAction
     public function execute(string $message, array $replace = []): RedirectResponse
     {
         // Folio `login` se montato; altrimenti il login del pannello, che in PTVX è l'unica pagina servita.
-        $loginUrl = app(GetLoginUrlAction::class)->execute();
-        Assert::string($loginUrl);
+        $login = app(GetLoginUrlAction::class);
+        $loginUrl = $login->execute();
         $translated = __('user::'.$message);
         if (is_array($translated)) {
             $translated = $translated['text'] ?? $message;
@@ -41,11 +41,15 @@ class RedirectToLoginAction
             $pairs[':'.$key] = $value;
         }
         $translated = trim(strtr($translated, $pairs));
-        Notification::make()
-            ->title($translated)
-            ->danger()
-            ->persistent()
-            ->send();
+        // Il sito mostra l'errore nella pagina e non ha le notifiche Filament: accodata qui, uscirebbe nel pannello dopo
+        // un accesso riuscito.
+        if (! $login->isSiteLogin()) {
+            Notification::make()
+                ->title($translated)
+                ->danger()
+                ->persistent()
+                ->send();
+        }
 
         // Redirect back to the login page with an error message attached
         return redirect()

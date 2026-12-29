@@ -27,6 +27,8 @@ return [
             'placeholder' => 'Introduce una contraseña segura',
             'helper_text' => 'Mínimo 12 caracteres, una mayúscula, una minúscula, un número y un símbolo.',
             'description' => 'Contraseña de acceso',
+            'create_help' => 'Contraseña temporal: el usuario deberá cambiarla en el primer acceso. Usa al menos 12 caracteres, con mayúsculas, minúsculas, números y símbolos.',
+            'edit_help' => 'Déjalo vacío para no cambiar la contraseña.',
         ],
         'password_confirmation' => [
             'label' => 'Confirmar contraseña',
@@ -40,6 +42,7 @@ return [
             'helper_text' => 'Sesión prolongada en un dispositivo de confianza',
             'description' => 'Mantener la sesión iniciada en este dispositivo',
         ],
+        'roles' => ['not_assignable' => 'Roles que no puedes asignar: :roles'],
     ],
     'actions' => [
         'showPassword' => [
@@ -53,4 +56,5 @@ return [
             'tooltip' => 'Ocultar contraseña',
         ],
     ],
+    'sections' => ['signin' => ['heading' => 'Inicio de sesión'], 'access' => ['heading' => 'Roles y acceso'], 'status' => ['heading' => 'Estado'], 'record_info' => ['heading' => 'Información del registro']],
 ];

@@ -6,6 +6,11 @@ return [
     'label' => 'Autenticazione a due fattori (2FA)',
     'plural_label' => 'Autenticazione a due fattori (2FA)',
     'fields' => [
+        'ticket' => [
+            'label' => 'Riferimento della richiesta',
+            'helper_text' => 'Numero o codice della richiesta in cui è registrata la verifica dell\'identità. Senza nomi né email.',
+            'invalid' => 'Da 3 a 64 caratteri fra lettere, cifre, punto, trattino, trattino basso e barra. Senza spazi né email.',
+        ],
         'status' => [
             'label' => '2FA',
             'placeholder' => '—',

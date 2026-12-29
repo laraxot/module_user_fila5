@@ -90,6 +90,6 @@ return [
         'sort' => 1,
         'icon' => 'heroicon-o-collection',
     ],
-    'label' => 'Oauth Token',
-    'plural_label' => 'Oauth Token (Plurale)',
+    'label' => 'Token OAuth',
+    'plural_label' => 'Token OAuth',
 ];

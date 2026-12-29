@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Passport',
+        'label' => 'Passport / API',
         'group' => 'Sicurezza',
         'icon' => 'heroicon-o-shield-check',
         'sort' => 35,
@@ -73,7 +73,7 @@ return [
             'modal_description' => 'Verrà eseguito passport:install --uuids. Verranno generate le chiavi e creati i client predefiniti.',
         ],
         'generate_keys' => [
-            'label' => 'Genera Chiavi',
+            'label' => 'Genera chiavi',
         ],
         'purge_tokens' => [
             'label' => 'Pulisci Token',
@@ -84,15 +84,15 @@ return [
             'modal_description' => 'Verrà eseguito l\'hashing di tutti i secret dei client esistenti. Questa è un\'operazione a senso unico.',
         ],
         'create_personal' => [
-            'label' => 'Crea Client Personale',
+            'label' => 'Crea client personale',
             'success' => 'Client di accesso personale creato.',
         ],
         'create_password' => [
-            'label' => 'Crea Client Password',
+            'label' => 'Crea client password',
             'success' => 'Client con grant password creato.',
         ],
         'create_client_credentials' => [
-            'label' => 'Crea Client Credentials',
+            'label' => 'Crea client credentials',
             'success' => 'Client con grant client credentials creato.',
         ],
     ],

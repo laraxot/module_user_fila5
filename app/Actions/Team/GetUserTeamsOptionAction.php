@@ -8,9 +8,9 @@ use Modules\User\Models\TeamUser;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/get-user-teams-option-action.md
+ * @see docs/contracts/operazioni-generali.md
  *
- * @contract docs/contracts/get-user-teams-option-action.md
+ * @contract docs/contracts/operazioni-generali.md
  */
 class GetUserTeamsOptionAction
 {

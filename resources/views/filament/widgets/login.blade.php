@@ -25,7 +25,7 @@ declare(strict_types=1);
         </button>
     </form>
     <div class="text-center text-sm text-gray-500 mt-2">
-        @if (Route::has('password.request'))
+        @if (app(\Modules\Xot\Actions\Route\HasNamedRouteAction::class)->execute('password.request'))
             <a href="{{ route('password.request') }}" class="underline hover:text-blue-700">{{ __('user::login_widget.ui.forgot_password') }}</a>
         @endif
     </div>

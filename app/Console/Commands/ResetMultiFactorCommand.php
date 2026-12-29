@@ -33,7 +33,7 @@ class ResetMultiFactorCommand extends Command
     {
         $ticketOption = $this->option('ticket');
         $ticket = is_string($ticketOption) ? trim($ticketOption) : '';
-        if (preg_match('/\A[A-Za-z0-9][A-Za-z0-9._\/-]{2,63}\z/', $ticket) !== 1) {
+        if (preg_match(ResetAppAuthenticationAction::TICKET_PATTERN, $ticket) !== 1) {
             $this->error('Riferimento della richiesta mancante o non valido (--ticket): da 3 a 64 caratteri fra lettere, cifre, . _ - /, senza email ne\' spazi.');
 
             return self::FAILURE;

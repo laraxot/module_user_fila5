@@ -24,9 +24,9 @@ use function Safe\parse_url;
 use function Safe\preg_match;
 
 /**
- * @see docs/contracts/login-user-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/login-user-action.md
+ * @contract docs/contracts/socialite.md
  */
 class LoginUserAction
 {

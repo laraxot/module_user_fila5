@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Actions\Socialite;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 use Modules\User\Models\Role;
 use Modules\User\Models\SsoProvider;
@@ -16,9 +16,9 @@ use Spatie\QueueableAction\QueueableAction;
 use function Safe\preg_split;
 
 /**
- * @see docs/contracts/set-default-roles-by-socialite-user-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/set-default-roles-by-socialite-user-action.md
+ * @contract docs/contracts/socialite.md
  */
 class SetDefaultRolesBySocialiteUserAction
 {
@@ -229,9 +229,9 @@ class SetDefaultRolesBySocialiteUserAction
      * anche chi amministra gli utenti, e il super-admin lo assegna solo un super-admin (#104).
      *
      * @param  list<string>  $roleNames
-     * @return Collection<int, Role>
+     * @return EloquentCollection<int, Role>
      */
-    private function existingRoles(array $roleNames, string $guard): Collection
+    private function existingRoles(array $roleNames, string $guard): EloquentCollection
     {
         return Role::restrictAssignableBy(Role::query(), null)
             // Role names are identifiers, not LIKE patterns: configuration must not broaden access.

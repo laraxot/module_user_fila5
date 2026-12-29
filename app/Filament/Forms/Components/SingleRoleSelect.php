@@ -21,7 +21,7 @@ class SingleRoleSelect extends XotBaseSelect
 
         // Stessa lista della colonna gemella: senza `super-admin` per chi non lo e'.
         $this->options(static fn (): array => SingleRoleSelectColumn::roleOptions())
-            ->placeholder('Select a role');
+            ->placeholder(__('user::hardcoded_ui.select_role'));
     }
 
     public function getOptionValueProperty(): string

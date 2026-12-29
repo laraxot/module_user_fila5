@@ -39,7 +39,7 @@ declare(strict_types=1);
 
             window.customToastHTML = `
                 <div class='relative flex items-start justify-center p-4'>
-                    <img src='https://cdn.devdojo.com/images/august2023/headshot-new.jpeg' class='w-10 h-10 mr-2 rounded-full'>
+                    <img src='https://cdn.devdojo.com/images/august2023/headshot-new.jpeg' alt='' class='w-10 h-10 mr-2 rounded-full'>
                     <div class='flex flex-col'>
                         <p class='text-sm font-medium text-gray-800'>New Friend Request</p>
                         <p class='mt-1 text-xs leading-none text-gray-800'>Friend request from John Doe.</p>
@@ -424,13 +424,13 @@ declare(strict_types=1);
                         <template x-if="toast.html">
                             <div x-html="toast.html"></div>
                         </template>
-                        <span 
+                        <button type="button" aria-label="{{ __('ui::components.actions.close.label') }}"
                             @click="burnToast(toast.id)"
                             class="absolute right-0 p-1.5 mr-2.5 text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800 duration-100 ease-in-out rounded-full opacity-0 cursor-pointer hover:bg-gray-50 hover:text-gray-500"
                             :class="{ 'top-1/2 -translate-y-1/2' : !toast.description && !toast.html, 'top-0 mt-2.5' : (toast.description || toast.html), 'opacity-100' : toastHovered, 'opacity-0' : !toastHovered }"
                         >
                             <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                        </span>
+                        </button>
                     </span>
                 </li>
             </template>

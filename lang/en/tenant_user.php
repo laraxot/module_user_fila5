@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Tenant Users',
-        'group' => 'Tenants',
+        'label' => 'Tenant users',
+        'group' => 'User management',
         'icon' => 'heroicon-o-building-office',
         'sort' => 99,
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Tenant user',
+    'plural_label' => 'Tenant users',
+    'actions' => ['create' => ['label' => 'New tenant user']],
 ];

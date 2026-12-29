@@ -3,12 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\OauthRefreshToken;
 use Modules\User\Models\OauthToken;
+use Modules\User\Tests\Support\DatabaseSessionRevocationFixture;
 use Modules\User\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -67,34 +66,21 @@ test('il reset password revoca token Passport, refresh, remember e sessioni altr
         'expires_at' => now()->addDay(),
     ]);
 
-    $sessionsTable = config('session.table', 'sessions');
-    $hasSessions = is_string($sessionsTable) && Schema::hasTable($sessionsTable)
-        && Schema::hasColumn($sessionsTable, 'user_id');
-    $currentSessionId = Str::random(40);
-    if ($hasSessions) {
-        config(['session.driver' => 'database']);
-        session()->setId($currentSessionId);
-        foreach ([$currentSessionId, Str::random(40)] as $sessionId) {
-            DB::table($sessionsTable)->insert([
-                'id' => $sessionId,
-                'user_id' => $user->getKey(),
-                'ip_address' => '127.0.0.1',
-                'user_agent' => 'test',
-                'payload' => '',
-                'last_activity' => now()->timestamp,
-            ]);
-        }
-    }
-
-    event(new PasswordReset($user));
+    DatabaseSessionRevocationFixture::assertRemainingAfter(
+        $user,
+        $other,
+        static function () use ($user): void {
+            event(new PasswordReset($user));
+        },
+        [
+            DatabaseSessionRevocationFixture::CURRENT,
+            DatabaseSessionRevocationFixture::OTHER,
+            DatabaseSessionRevocationFixture::ANONYMOUS,
+        ],
+    );
 
     Assert::assertTrue((bool) OauthToken::query()->findOrFail($tokenId)->revoked);
     Assert::assertTrue((bool) OauthRefreshToken::query()->findOrFail($refreshId)->revoked);
     Assert::assertFalse((bool) OauthToken::query()->findOrFail($otherTokenId)->revoked);
     Assert::assertNotSame($oldRememberToken, $user->fresh()?->remember_token);
-
-    if ($hasSessions) {
-        $remaining = DB::table($sessionsTable)->where('user_id', $user->getKey())->pluck('id')->all();
-        Assert::assertSame([$currentSessionId], $remaining);
-    }
-});
+})->group('USER-REVOKE-INV-5');

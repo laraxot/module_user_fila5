@@ -74,7 +74,10 @@ return [
     'navigation' => [
         'label' => 'Password expired',
         'plural_label' => 'Password expired',
-        'group' => 'Missing Group',
+        'group' => [
+            'name' => 'Account',
+            'description' => 'Account',
+        ],
         'icon' => 'heroicon-o-key',
         'sort' => 99,
         'name' => 'Password expired',

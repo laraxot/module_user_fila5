@@ -10,10 +10,10 @@ use Filament\Support\Contracts\HasLabel;
 use Modules\Xot\Traits\EnumTrait;
 
 /**
- * Moduli di autenticazione aperti agli anonimi che si limitano per IP e per email (SEC-012).
+ * Moduli di autenticazione che si limitano per IP e per email (SEC-012).
  *
  * Il login ha il suo freno (`LoginWidget`, conta solo i tentativi errati); qui ci sono i moduli che si limitano a ogni invio,
- * valido o no: registrazione (crea utenti) e recupero password (manda email).
+ * valido o no: registrazione (crea utenti), recupero password e reinvio della verifica (mandano email).
  */
 enum AuthThrottleScope: string implements HasColor, HasIcon, HasLabel
 {
@@ -27,13 +27,14 @@ enum AuthThrottleScope: string implements HasColor, HasIcon, HasLabel
 
     case Register = 'register';
     case ForgotPassword = 'forgot-password';
+    case VerifyEmail = 'verify-email';
 
     /** Invii consentiti per indirizzo email nella finestra: frena chi riempie una casella altrui da molti IP. */
     public function maxPerEmail(): int
     {
         return match ($this) {
             self::Register => 5,
-            self::ForgotPassword => 3,
+            self::ForgotPassword, self::VerifyEmail => 3,
         };
     }
 }

@@ -10,6 +10,9 @@
     @if (session('resent'))
         <p role="status" aria-live="polite">{{ __('user::auth_pages.verify.resent.message') }}</p>
     @endif
+    @error('resend')
+        <p role="alert" class="text-red-800">{{ $message }}</p>
+    @enderror
 
     <p>
         {{ __('user::auth_pages.verify.not_received.message') }}

@@ -6,6 +6,7 @@ namespace Modules\User\Filament\Widgets\Profile;
 
 use Illuminate\Http\RedirectResponse;
 use Livewire\Features\SupportRedirects\Redirector;
+use Modules\User\Actions\Auth\EnsureRecentIdentityConfirmationAction;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
@@ -35,6 +36,7 @@ class SuperAdminWidget extends XotBaseWidget
 
     public function toggleSuperAdmin(): RedirectResponse|Redirector
     {
+        app(EnsureRecentIdentityConfirmationAction::class)->execute();
         XotData::make()->getProfileModel()->toggleSuperAdmin();
 
         return redirect($this->url, 303);

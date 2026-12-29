@@ -9,7 +9,7 @@ declare(strict_types=1);
 return [
     'tenancy' => [
         'navigation' => [
-            'edit' => 'Modifica Profilo Team',
+            'edit' => 'Modifica profilo team',
         ],
     ],
 ];

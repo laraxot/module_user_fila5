@@ -7,7 +7,7 @@ return [
         'name' => 'Team',
         'plural' => 'Teams',
         'group' => [
-            'name' => 'Gestione Utenti',
+            'name' => 'Team',
             'description' => 'Gestione dei team e delle loro autorizzazioni',
         ],
         'label' => 'Team',
@@ -147,7 +147,7 @@ return [
         ],
         'create' => [
             'icon' => 'create',
-            'label' => 'create',
+            'label' => 'Crea team',
         ],
         'reorderRecords' => [
             'icon' => 'reorderRecords',
@@ -210,5 +210,5 @@ return [
         'label' => 'team.model',
     ],
     'label' => 'Team',
-    'plural_label' => 'Team (Plurale)',
+    'plural_label' => 'Team',
 ];

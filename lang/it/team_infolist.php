@@ -14,7 +14,7 @@ return [
             'label' => 'Utente',
         ],
         'owner_id' => [
-            'label' => 'owner_id',
+            'label' => 'ID del proprietario',
         ],
         'name' => [
             'label' => 'Nome',
@@ -40,5 +40,6 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'owner' => ['name' => ['label' => 'Proprietario']],
     ],
 ];

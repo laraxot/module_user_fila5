@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Volt\Component;
+use Modules\User\Http\Middleware\EnsureVerifiedIdentity;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Modules\Fixcity\Actions\BuildAuthenticatedUserTicketsQueryAction;
 use function Laravel\Folio\middleware;
@@ -11,25 +12,25 @@ use function Laravel\Folio\name;
 
 name('area-personale.pratiche');
 // PTVX: Cms assente — auth standard, nessun middleware del modulo Cms.
-middleware(['auth']);
+middleware(['auth', EnsureVerifiedIdentity::class]);
 
 new class extends Component {
-    /** @var LengthAwarePaginator<int, \Modules\Fixcity\Models\Ticket> */
-    public LengthAwarePaginator $tickets;
-
-    public function mount(): void
+    /**
+     * Il paginatore passa alla vista, non resta una proprieta' pubblica: Livewire non sa serializzarlo e la pagina
+     * rispondeva 500 a ogni utente (#1295).
+     *
+     * @return array{tickets: LengthAwarePaginator<int, \Modules\Fixcity\Models\Ticket>, canCreateTicket: bool}
+     */
+    public function with(): array
     {
-        if (! auth()->check()) {
-            $this->redirect(LaravelLocalization::localizeURL('/auth/login'));
+        $hasTickets = class_exists(BuildAuthenticatedUserTicketsQueryAction::class);
 
-            return;
-        }
-
-        $this->tickets = class_exists(BuildAuthenticatedUserTicketsQueryAction::class)
-            ? app(BuildAuthenticatedUserTicketsQueryAction::class)
-                ->execute()
-                ->paginate(15)
-            : new LengthAwarePaginator([], 0, 15);
+        return [
+            'tickets' => $hasTickets
+                ? app(BuildAuthenticatedUserTicketsQueryAction::class)->execute()->paginate(15)
+                : new LengthAwarePaginator([], 0, 15),
+            'canCreateTicket' => $hasTickets,
+        ];
     }
 };
 ?>
@@ -39,7 +40,7 @@ new class extends Component {
         {{ __('pub_theme::ui.header_area_personale.my_practices.label') }}
     </x-slot>
 
-    <main id="main-container" class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div id="main-container" class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <header class="mb-8 max-w-3xl">
             <h1 class="text-3xl font-bold tracking-tight text-slate-950">{{ __('pub_theme::ui.header_area_personale.my_practices.label') }}</h1>
             <p class="mt-2 text-lg text-slate-700">{{ __('pub_theme::ui.header_area_personale.my_practices.description', ['default' => 'List of open requests']) }}</p>
@@ -48,7 +49,9 @@ new class extends Component {
             @if ($tickets->isEmpty())
                 <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
                     <p class="text-slate-700">{{ __('pub_theme::ui.header_area_personale.my_practices.empty', ['default' => 'You have not submitted any reports yet.']) }}</p>
+                    @if ($canCreateTicket)
                     <a href="{{ LaravelLocalization::localizeURL('/tickets/create') }}" class="mt-5 inline-flex min-h-11 items-center rounded-lg bg-sky-900 px-5 py-3 font-semibold text-white hover:bg-sky-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-800 focus-visible:ring-offset-2">{{ __('pub_theme::ui.header_area_personale.my_practices.new_report', ['default' => 'Submit a new report']) }}</a>
+                    @endif
                 </div>
             @else
                 <div class="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" role="list">
@@ -63,5 +66,5 @@ new class extends Component {
                 <div class="mt-6">{{ $tickets->links() }}</div>
             @endif
         @endvolt
-    </main>
+    </div>
 </x-layouts.app>

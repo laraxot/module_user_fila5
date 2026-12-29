@@ -5,11 +5,11 @@ declare(strict_types=1);
 return [
     'fields' => [
         'edit' => [
-            'label' => 'Modifica Socialite Users',
+            'label' => 'Modifica Socialite users',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Socialite Users',
+            'label' => 'Elimina Socialite users',
             'icon' => 'delete',
         ],
         'layout' => [
@@ -19,25 +19,34 @@ return [
             'icon' => 'view',
         ],
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
         'email' => [
             'label' => 'email',
         ],
         'provider' => [
-            'label' => 'provider',
+            'label' => 'Fornitore',
         ],
         'provider_id' => [
-            'label' => 'provider_id',
+            'label' => 'ID presso il fornitore',
         ],
         'user_id' => [
-            'label' => 'user_id',
+            'label' => 'Utente',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Aggiornato il',
+        ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun utente social',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'provider' => [
+            'label' => 'Provider',
         ],
     ],
 ];

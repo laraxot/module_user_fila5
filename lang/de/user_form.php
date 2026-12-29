@@ -27,6 +27,8 @@ return [
             'placeholder' => 'Sicheres Passwort eingeben',
             'helper_text' => 'Mindestens 12 Zeichen, ein Großbuchstabe, ein Kleinbuchstabe, eine Zahl und ein Sonderzeichen.',
             'description' => 'Zugangspasswort',
+            'create_help' => 'Temporäres Passwort: Es muss bei der ersten Anmeldung geändert werden. Mindestens 12 Zeichen mit Groß- und Kleinbuchstaben, Ziffern und Symbolen.',
+            'edit_help' => 'Leer lassen, um das Passwort beizubehalten.',
         ],
         'password_confirmation' => [
             'label' => 'Passwort bestätigen',
@@ -40,6 +42,7 @@ return [
             'helper_text' => 'Verlängerte Sitzung auf einem vertrauenswürdigen Gerät',
             'description' => 'Auf diesem Gerät angemeldet bleiben',
         ],
+        'roles' => ['not_assignable' => 'Rollen, die du nicht vergeben kannst: :roles'],
     ],
     'actions' => [
         'showPassword' => [
@@ -53,4 +56,5 @@ return [
             'tooltip' => 'Passwort verbergen',
         ],
     ],
+    'sections' => ['signin' => ['heading' => 'Anmeldung'], 'access' => ['heading' => 'Rollen und Zugriff'], 'status' => ['heading' => 'Status'], 'record_info' => ['heading' => 'Datensatz']],
 ];

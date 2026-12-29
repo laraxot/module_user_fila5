@@ -302,6 +302,8 @@ it('declares every plain hasPermissionTo check outside generated policies', func
 it('creates permissions from seeders only in the declared catalogs', function (): void {
     $allowed = [
         'Quaeris/database/seeders/RoleMatrixSeeder.php',
+        // Seconda matrice dichiarata (#1279): nomi da `config/viveracqua-r4.php`, si lancia per nome.
+        'Quaeris/database/seeders/ViveracquaCatiRoleMatrixSeeder.php',
         'User/database/seeders/PermissionSeeder.php',
     ];
     $found = [];
@@ -330,6 +332,8 @@ it('uses only literal or declared-dynamic plain hasPermissionTo names outside ge
         // Matrice ruolo-permesso Quaeris: nome da policy+abilita', nomi
         // seminati da RoleMatrixSeeder e guardati dalla matrice (#120).
         'Quaeris/app/Actions/Authorization/GetRoleMatrixVerdictByAbilityAction.php',
+        // Regole sugli indirizzi (#1284): il nome viene dalla matrice; uno assente nega, non lancia.
+        'Quaeris/app/Http/Middleware/EnforceArt6RoleMatrixOnRequestMiddleware.php',
         // Il trait stesso: riceve il nome dal chiamante letterale.
         'User/app/Models/Traits/HasSpatiePermission.php',
         // Wrapper di pagina: riceve il nome dal chiamante; nessun

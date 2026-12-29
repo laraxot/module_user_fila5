@@ -10,6 +10,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\PageRegistration;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -40,7 +41,8 @@ class OauthDeviceCodeResource extends XotBaseResource
                     ->searchable()
                     ->sortable()
                     ->copyable()
-                    ->limit(20),
+                    ->limit(20)
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('user_code')
                     ->searchable()
@@ -84,6 +86,8 @@ class OauthDeviceCodeResource extends XotBaseResource
                 Action::make('revoke')
                     ->label(static::trans('actions.revoke.label'))
                     ->icon('heroicon-o-x-circle')
+                    ->iconButton()
+                    ->tooltip(static fn (): string => static::trans('actions.revoke.label'))
                     ->color('danger')
                     ->requiresConfirmation()
                     ->modalHeading(static::trans('actions.revoke.label'))
@@ -98,8 +102,8 @@ class OauthDeviceCodeResource extends XotBaseResource
                         }
                     })
                     ->visible(fn (Model|array|null $record) => $record instanceof OauthDeviceCode && ! $record->revoked),
-                DeleteAction::make(),
-            ])
+                DeleteAction::make()->iconButton(),
+            ], position: RecordActionsPosition::BeforeColumns)
             ->defaultSort('expires_at', 'desc');
     }
 
@@ -121,6 +125,6 @@ class OauthDeviceCodeResource extends XotBaseResource
     #[\Override]
     public static function getEloquentQuery(): Builder
     {
-        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id'])->with(['user', 'client']);
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id']);
     }
 }

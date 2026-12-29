@@ -10,12 +10,17 @@ use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class TeamInvitationsRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'teamInvitations';
 
     protected static ?string $recordTitleAttribute = 'email';
@@ -52,8 +57,8 @@ class TeamInvitationsRelationManager extends XotBaseRelationManager
     public function getTableActions(): array
     {
         return [
-            'edit' => EditAction::make(),
-            'delete' => DeleteAction::make(),
+            'edit' => EditAction::make()->iconButton(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
     }
 
@@ -65,6 +70,20 @@ class TeamInvitationsRelationManager extends XotBaseRelationManager
     {
         return [
             'delete' => DeleteBulkAction::make(),
+        ];
+    }
+
+    /**
+     * Senza questo metodo si apriva il modulo della squadra (nome, descrizione), che un invito non ha (#1315).
+     *
+     * @return array<string, Component>
+     */
+    #[\Override]
+    public function getFormSchema(): array
+    {
+        return [
+            'email' => TextInput::make('email')->email()->required()->maxLength(255),
+            'role' => TextInput::make('role')->maxLength(255),
         ];
     }
 }

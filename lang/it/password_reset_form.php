@@ -5,8 +5,8 @@ declare(strict_types=1);
 return [
     'sections' => [
         'Password Reset Information' => [
-            'label' => 'Password Reset Information',
-            'heading' => 'Password Reset Information',
+            'label' => 'Reimpostazione password',
+            'heading' => 'Reimpostazione password',
         ],
     ],
     'fields' => [

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Token Accesso OAuth',
+        'label' => 'Token di accesso',
         'plural_label' => 'Token Accesso OAuth',
         'group' => 'OAuth',
         'icon' => 'heroicon-o-key',
         'sort' => 33,
     ],
-    'label' => 'Token Accesso OAuth',
+    'label' => 'Token di accesso',
     'plural_label' => 'Token Accesso OAuth',
     'fields' => [
         'id' => [
@@ -62,7 +62,7 @@ return [
         ],
         'user' => [
             'name' => [
-                'label' => 'Nome Utente',
+                'label' => 'Nome utente',
                 'tooltip' => 'Nome dell\'utente',
                 'helper_text' => 'Nome dell\'utente proprietario',
                 'description' => 'Nome utente',
@@ -74,7 +74,7 @@ return [
         ],
         'client' => [
             'name' => [
-                'label' => 'Nome Client',
+                'label' => 'Nome client',
                 'tooltip' => 'Nome del client',
                 'helper_text' => 'Nome del client OAuth',
                 'description' => 'Nome client',
@@ -138,7 +138,7 @@ return [
             'icon' => 'heroicon-o-trash',
         ],
         'create' => [
-            'label' => 'Crea',
+            'label' => 'Crea token',
             'tooltip' => 'Crea un nuovo token',
             'helper_text' => 'Crea un nuovo token',
             'description' => 'Azione per creare',

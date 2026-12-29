@@ -40,6 +40,6 @@ class OauthAuthCodeResource extends XotBaseResource
     #[\Override]
     public static function getEloquentQuery(): Builder
     {
-        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id'])->with(['user', 'client']);
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id']);
     }
 }

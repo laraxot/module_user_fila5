@@ -7,7 +7,7 @@ return [
         'name' => 'Utenti',
         'plural' => 'Utenti',
         'group' => [
-            'name' => 'Gestione Utenti',
+            'name' => 'Gestione utenti',
             'description' => 'Gestione degli utenti e dei loro permessi',
         ],
         'label' => 'Utenti',
@@ -60,7 +60,7 @@ return [
             'helper_text' => '',
         ],
         'password_confirmation' => [
-            'label' => 'Conferma Password',
+            'label' => 'Conferma password',
             'placeholder' => 'Conferma la password',
             'help' => 'Ripeti la password per conferma',
             'tooltip' => 'Conferma della password',
@@ -76,7 +76,7 @@ return [
             'description' => '',
         ],
         'new_password' => [
-            'label' => 'Nuova Password',
+            'label' => 'Nuova password',
             'placeholder' => 'Inserisci la nuova password',
             'help' => 'Nuova password desiderata',
             'tooltip' => 'Nuova password',
@@ -138,21 +138,21 @@ return [
             'description' => '',
         ],
         'last_login' => [
-            'label' => 'Ultimo Accesso',
+            'label' => 'Ultimo accesso',
             'help' => 'Data e ora dell\'ultimo accesso',
             'tooltip' => 'Ultimo login',
             'helper_text' => '',
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'help' => 'Data di creazione dell\'account',
             'tooltip' => 'Quando è stato creato',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'help' => 'Data dell\'ultimo aggiornamento',
             'tooltip' => 'Ultimo aggiornamento',
             'helper_text' => '',
@@ -211,7 +211,7 @@ return [
             'description' => '',
         ],
         'email_verified_at' => [
-            'label' => 'Email Verificata il',
+            'label' => 'Email verificata il',
             'help' => 'Data di verifica dell\'email',
             'tooltip' => 'Data verifica email',
             'helper_text' => '',
@@ -234,7 +234,7 @@ return [
             'description' => '',
         ],
         'provider_name' => [
-            'label' => 'Nome Provider',
+            'label' => 'Nome provider',
             'placeholder' => 'Inserisci il nome associato al provider',
             'help' => 'Nome dell\'utente nel provider',
             'tooltip' => 'Nome nel provider',
@@ -242,7 +242,7 @@ return [
             'description' => '',
         ],
         'provider_email' => [
-            'label' => 'Email Provider',
+            'label' => 'Email provider',
             'placeholder' => 'Inserisci l\'email del provider',
             'help' => 'Email associata al provider',
             'tooltip' => 'Email nel provider',
@@ -354,25 +354,27 @@ return [
         'x' => [
             'label' => 'x',
         ],
+        'browser' => ['label' => 'Browser'],
+        'robot' => ['label' => 'Nome del robot'],
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Utente',
+            'label' => 'Crea utente',
             'icon' => 'heroicon-o-plus',
             'tooltip' => 'Crea un nuovo utente',
         ],
         'edit' => [
-            'label' => 'Modifica Utente',
+            'label' => 'Modifica utente',
             'icon' => 'heroicon-o-pencil',
             'tooltip' => 'Modifica l\'utente',
         ],
         'delete' => [
-            'label' => 'Elimina Utente',
+            'label' => 'Elimina utente',
             'icon' => 'heroicon-o-trash',
             'tooltip' => 'Elimina l\'utente',
         ],
         'view' => [
-            'label' => 'Visualizza Utente',
+            'label' => 'Visualizza utente',
             'icon' => 'heroicon-o-eye',
             'tooltip' => 'Visualizza i dettagli dell\'utente',
         ],
@@ -397,7 +399,7 @@ return [
             'tooltip' => 'Sblocca l\'utente',
         ],
         'send_reset_link' => [
-            'label' => 'Invia Link Reset Password',
+            'label' => 'Invia link reset password',
             'icon' => 'heroicon-o-envelope',
             'tooltip' => 'Invia link per reset password',
         ],
@@ -466,7 +468,7 @@ return [
         ],
         'export_xls' => [
             'icon' => 'export_xls',
-            'label' => 'export_xls',
+            'label' => 'Esporta in Excel',
         ],
         'cancel' => [
             'icon' => 'cancel',
@@ -613,7 +615,7 @@ return [
                 'last_name' => 'Cognome',
                 'email' => 'Email',
                 'password' => 'Password',
-                'password_confirmation' => 'Conferma Password',
+                'password_confirmation' => 'Conferma password',
             ],
             'help' => [
                 'email' => 'Inserisci un indirizzo email valido',
@@ -632,7 +634,7 @@ return [
         'password_reset' => [
             'title' => 'Reset Password',
             'subtitle' => 'Reimposta la tua password',
-            'button' => 'Invia Link Reset',
+            'button' => 'Invia link reset',
             'confirm_button' => 'Reimposta Password',
             'email_sent' => [
                 'title' => 'Email inviata',
@@ -659,23 +661,23 @@ return [
         'password_current_incorrect' => 'La password attuale non è corretta',
         'logout_success' => 'Logout effettuato con successo',
         'logout_error' => 'Errore durante il logout',
-        'logout_title' => 'Conferma Logout',
+        'logout_title' => 'Conferma logout',
         'logout_confirmation' => 'Sei sicuro di voler uscire?',
     ],
     'profile' => [
         'profile' => 'Profilo',
         'my_profile' => 'Il Mio Profilo',
         'subheading' => 'Gestisci le informazioni del tuo profilo',
-        'edit_profile' => 'Modifica Profilo',
+        'edit_profile' => 'Modifica profilo',
         'change_password' => 'Cambia Password',
-        'personal_info' => 'Informazioni Personali',
+        'personal_info' => 'Informazioni personali',
         'security' => 'Sicurezza',
         'notifications' => 'Notifiche',
         'preferences' => 'Preferenze',
     ],
     'tenancy' => [
         'navigation' => [
-            'edit' => 'Modifica Profilo Team',
+            'edit' => 'Modifica profilo team',
         ],
     ],
     'otp' => [
@@ -731,21 +733,21 @@ return [
             'tooltip' => 'Filtra per ruolo',
         ],
         'verified' => [
-            'label' => 'Email Verificata',
+            'label' => 'Email verificata',
             'tooltip' => 'Mostra solo utenti con email verificata',
         ],
     ],
     'bulk_actions' => [
         'activate_selected' => [
-            'label' => 'Attiva Selezionati',
+            'label' => 'Attiva selezionati',
             'icon' => 'heroicon-o-check',
         ],
         'deactivate_selected' => [
-            'label' => 'Disattiva Selezionati',
+            'label' => 'Disattiva selezionati',
             'icon' => 'heroicon-o-x-circle',
         ],
         'delete_selected' => [
-            'label' => 'Elimina Selezionati',
+            'label' => 'Elimina selezionati',
             'icon' => 'heroicon-o-trash',
         ],
         'block_selected' => [
@@ -776,7 +778,7 @@ return [
         ],
     ],
     'label' => 'Utente',
-    'plural_label' => 'User (Plurale)',
+    'plural_label' => 'Utenti',
     'sections' => [
         'empty' => [
             'heading' => '',

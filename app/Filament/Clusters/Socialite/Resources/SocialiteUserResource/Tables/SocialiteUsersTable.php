@@ -6,9 +6,13 @@ namespace Modules\User\Filament\Clusters\Socialite\Resources\SocialiteUserResour
 
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Models\SocialiteUser;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 class SocialiteUsersTable extends XotBaseResourceTable
 {
@@ -32,5 +36,27 @@ class SocialiteUsersTable extends XotBaseResourceTable
             'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->placeholder('—'),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
         ];
+    }
+
+    /**
+     * @return array<string, BaseFilter>
+     */
+    public function getTableFilters(): array
+    {
+        return [
+            'provider' => SelectFilter::make('provider')
+                ->label(__('user::socialite_users.filters.provider.label'))
+                ->options(static fn (): array => SocialiteUser::query()->whereNotNull('provider')->where('provider', '!=', '')->distinct()->orderBy('provider')->pluck('provider', 'provider')->all())
+                ->multiple(),
+        ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('user::socialite_users.table.empty_heading'))
+            ->emptyStateDescription(__('user::socialite_users.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

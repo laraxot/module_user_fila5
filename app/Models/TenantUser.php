@@ -23,6 +23,7 @@ use Modules\Xot\Datas\XotData;
  * @property string $id
  * @property string|null $tenant_id
  * @property string|null $user_id
+ * @property string|null $role
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property string|null $created_by
@@ -69,6 +70,7 @@ class TenantUser extends BasePivot
     protected $fillable = [
         'tenant_id',
         'user_id',
+        'role',
     ];
 
     /** @return array<string, string> */

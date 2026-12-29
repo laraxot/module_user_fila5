@@ -20,9 +20,9 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * Legge solo la configurazione: non apre la connessione.
  *
- * @see docs/contracts/is-user-database-configured-action.md
+ * @see docs/contracts/operazioni-generali.md
  *
- * @contract docs/contracts/is-user-database-configured-action.md
+ * @contract docs/contracts/operazioni-generali.md
  */
 final class IsUserDatabaseConfiguredAction
 {

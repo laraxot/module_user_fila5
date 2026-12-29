@@ -8,13 +8,18 @@ use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
 use Modules\User\Models\AuthenticationLog;
 use Modules\Xot\Filament\Widgets\XotBaseTableWidget;
 
 final class RecentLoginsWidget extends XotBaseTableWidget
 {
-    protected static ?string $heading = null;
+    /** Registro accessi gia ristretto allo scope del viewer (propri/colleghi gestore): mai ospite (#1315). */
+    public static function canView(): bool
+    {
+        return Auth::check();
+    }
 
     protected int|string|array $columnSpan = 'full';
 
@@ -30,7 +35,7 @@ final class RecentLoginsWidget extends XotBaseTableWidget
         return AuthenticationLog::class;
     }
 
-    public function getHeading(): string
+    protected function getTableHeading(): string
     {
         return __('user::widgets.recent_logins.heading');
     }
@@ -41,10 +46,10 @@ final class RecentLoginsWidget extends XotBaseTableWidget
     public function getTableColumns(): array
     {
         return [
-            'user' => TextColumn::make('user')
+            // `user` non e' una colonna del registro: la cella era sempre vuota e cercare o ordinare dava errore SQL.
+            'user' => TextColumn::make('authenticatable.name')
                 ->label(__('user::widgets.recent_logins.columns.user'))
-                ->searchable()
-                ->sortable(),
+                ->placeholder('—'),
             'login_at' => TextColumn::make('login_at')
                 ->label(__('user::widgets.recent_logins.columns.login_at'))
                 ->dateTime()
@@ -75,6 +80,16 @@ final class RecentLoginsWidget extends XotBaseTableWidget
     }
 
     /**
+     * Il registro lo scrive l'accesso: nessun «Crea».
+     *
+     * @return array<string, Action|ActionGroup>
+     */
+    public function getTableHeaderActions(): array
+    {
+        return [];
+    }
+
+    /**
      * Define the query to fetch recent logins.
      *
      * @return Builder<AuthenticationLog>
@@ -84,6 +99,8 @@ final class RecentLoginsWidget extends XotBaseTableWidget
         return app(ScopeAuthenticationLogsToViewerAction::class)
             ->execute()
             ->where('login_successful', true)
+            // Un'uscita senza il suo accesso non e' un accesso recente.
+            ->whereNotNull('login_at')
             ->orderBy('login_at', 'desc')
             ->limit(10);
     }

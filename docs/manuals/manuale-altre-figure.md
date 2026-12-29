@@ -32,9 +32,13 @@ riusabili; il progetto ospitante decide quali ruoli e permessi assegnare.
 
 ## Attività operative
 
+![Pagina Il mio profilo nel pannello User](assets/user-admin-my-profile.webp)
+
+*Figura: Il mio profilo — screenshot reale del 28 dicembre 2026 (`/user/admin/my-profile-page`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
+
 Gli operatori lavorano sulle risorse che il progetto rende disponibili nel
 pannello. Supporto e auditor possono usare, quando autorizzati,
-**Authentication Logs** e **Dispositivi** per diagnosticare accessi senza
+**Registro accessi** e **Dispositivi** per diagnosticare accessi senza
 modificare la configurazione. Il gestore team opera su Team, Team
 Invitations e utenti del team.
 

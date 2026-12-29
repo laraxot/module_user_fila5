@@ -19,14 +19,13 @@ class TenantUserInfolist extends XotBaseResourceInfolist
     public function getInfolistSchema(): array
     {
         return [
-            'id' => TextEntry::make('id'),
-            'uuid' => TextEntry::make('uuid'),
-            'tenant_id' => TextEntry::make('tenant_id'),
-            'user_id' => TextEntry::make('user_id'),
+            'tenant.name' => TextEntry::make('tenant.name')->placeholder('—'),
+            'user.name' => TextEntry::make('user.name')->placeholder('—'),
             'created_at' => TextEntry::make('created_at')
                 ->dateTime(),
             'updated_at' => TextEntry::make('updated_at')
                 ->dateTime(),
+            'id' => TextEntry::make('id')->copyable(),
         ];
     }
 }

@@ -14,7 +14,7 @@ return [
     'plural_label' => 'Header Password',
     'fields' => [
         'new_password_confirmation' => [
-            'label' => 'Conferma Nuova Password',
+            'label' => 'Conferma nuova password',
             'tooltip' => 'Ripeti la nuova password per sicurezza',
             'placeholder' => 'Conferma la tua nuova password',
             'helper_text' => 'Devi inserire la stessa password per conferma',
@@ -25,19 +25,19 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Header',
+            'label' => 'Crea header',
             'tooltip' => 'Crea un nuovo header per la password',
             'helper_text' => 'Crea un nuovo header',
             'description' => 'Azione per creare',
         ],
         'edit' => [
-            'label' => 'Modifica Header',
+            'label' => 'Modifica header',
             'tooltip' => 'Modifica il header',
             'helper_text' => 'Modifica il header esistente',
             'description' => 'Azione per modificare',
         ],
         'delete' => [
-            'label' => 'Elimina Header',
+            'label' => 'Elimina header',
             'tooltip' => 'Elimina il header',
             'helper_text' => 'Elimina il header',
             'description' => 'Azione per eliminare',

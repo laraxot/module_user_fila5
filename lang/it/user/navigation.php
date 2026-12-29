@@ -10,7 +10,7 @@ return [
     'name' => 'Utenti',
     'plural' => 'Utenti',
     'group' => [
-        'name' => 'Gestione Utenti',
+        'name' => 'Gestione utenti',
         'description' => 'Gestione degli utenti e dei loro permessi',
     ],
     'label' => 'Utenti',

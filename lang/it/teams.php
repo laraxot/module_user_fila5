@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'name' => 'Teams',
+    'name' => 'Team',
     'fields' => [
         'name' => [
             'label' => 'Nome',
@@ -13,7 +13,7 @@ return [
             'tooltip' => '',
         ],
         'personal_team' => [
-            'label' => 'Team Personale',
+            'label' => 'Team personale',
             'helper_text' => 'Indica se questo è un team personale',
             'description' => 'Un team personale è associato a un singolo utente',
             'tooltip' => '',
@@ -23,15 +23,16 @@ return [
             'helper_text' => 'Utente proprietario del team',
             'description' => 'L\'utente che ha creato e gestisce questo team',
             'tooltip' => '',
+            'name' => ['label' => 'Proprietario'],
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'helper_text' => 'Data di creazione del team',
             'description' => 'Data e ora in cui è stato creato il team',
             'tooltip' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'helper_text' => 'Data dell\'ultima modifica',
             'description' => 'Data e ora dell\'ultima modifica al team',
             'tooltip' => '',
@@ -57,7 +58,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Nuovo Team',
+            'label' => 'Nuovo team',
             'tooltip' => 'Crea un nuovo team',
             'icon' => 'create',
         ],
@@ -105,16 +106,25 @@ return [
         ],
     ],
     'navigation' => [
-        'name' => 'Teams',
-        'plural' => 'Teams',
+        'name' => 'Team',
+        'plural' => 'Team',
         'group' => [
-            'name' => 'General',
-            'description' => 'General Settings',
+            'name' => 'Generale',
+            'description' => 'Impostazioni generali',
         ],
-        'label' => 'Teams',
+        'label' => 'Team',
         'sort' => 1,
         'icon' => 'heroicon-o-collection',
     ],
-    'label' => 'Teams',
-    'plural_label' => 'Teams (Plurale)',
+    'label' => 'Team',
+    'plural_label' => 'Team',
+    'table' => [
+        'empty_heading' => 'Nessun team',
+        'empty_description' => 'Non ci sono team da mostrare: crea il primo team o rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'personal_team' => [
+            'label' => 'Team personale',
+        ],
+    ],
 ];

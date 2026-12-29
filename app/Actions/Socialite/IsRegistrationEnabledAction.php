@@ -11,9 +11,9 @@ use Modules\User\Models\SsoProvider;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/is-registration-enabled-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/is-registration-enabled-action.md
+ * @contract docs/contracts/socialite.md
  */
 class IsRegistrationEnabledAction
 {

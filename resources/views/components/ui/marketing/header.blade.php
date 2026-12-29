@@ -14,13 +14,13 @@ declare(strict_types=1);
                 </a>
                 
                 <!-- Hamburger Menu Mobile -->
-                <div @click="mobileMenuOpen=!mobileMenuOpen" class="relative flex items-center justify-center w-10 h-10 ml-4 overflow-hidden text-white bg-blue-700 rounded-full cursor-pointer md:hidden hover:bg-blue-600 transition-colors duration-200">
+                <button type="button" @click="mobileMenuOpen=!mobileMenuOpen" :aria-expanded="mobileMenuOpen" aria-label="{{ __('ui::components.header.toggle_menu.label') }}" class="relative flex items-center justify-center w-10 h-10 ml-4 overflow-hidden text-white bg-blue-700 rounded-full cursor-pointer md:hidden hover:bg-blue-600 transition-colors duration-200">
                     <div :class="{ 'rotate-0' : mobileMenuOpen }" class="flex flex-col items-center justify-center w-5 h-5 duration-300 ease-in-out">
                         <span :class="{ '-rotate-[135deg] translate-y-[5px]' : mobileMenuOpen }" class="block ease-in-out duration-300 w-full h-0.5 bg-white rounded-full"></span>
                         <span :class="{ 'opacity-0' : mobileMenuOpen, 'opacity-100' : !mobileMenuOpen }" class="block ease-in-out duration-300 w-full h-0.5 my-[3px] bg-white rounded-full"></span>
                         <span :class="{ '-rotate-45 -translate-y-[5px]' : mobileMenuOpen }" class="block ease-in-out duration-300 w-full h-0.5 bg-white rounded-full"></span>
                     </div>
-                </div>
+                </button>
             </div>
             
             <!-- Menu Desktop e Mobile -->

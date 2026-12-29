@@ -23,7 +23,10 @@ class ListTeamInvitations extends XotBaseListRecords
     protected function getHeaderActions(): array
     {
         return [
-            'create' => CreateAction::make(),
+            // Senza pagina di creazione l'invito si crea in una finestra: la base mostra il pulsante solo se la pagina esiste.
+            'create' => CreateAction::make()
+                ->label(__('user::team_invitation.actions.create.label'))
+                ->icon('heroicon-o-plus'),
         ];
     }
 }

@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Resources\UserResource\Pages;
 
+use Modules\User\Filament\Concerns\ConfirmsIdentityOnRolePages;
 use Modules\User\Filament\Resources\UserResource;
 use Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord;
 
 class CreateUser extends XotBaseCreateRecord
 {
+    use ConfirmsIdentityOnRolePages;
+
     protected static string $resource = UserResource::class;
 
     /**

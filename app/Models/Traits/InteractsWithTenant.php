@@ -34,7 +34,7 @@ trait InteractsWithTenant
      *
      * @return BelongsTo<Model&TenantContract, $this>
      *
-     * @see Modules/User/docs/architecture/architecture.md
+     * @see Modules/User/docs/dominio/architecture/architecture.md
      */
     public function tenant(): BelongsTo
     {

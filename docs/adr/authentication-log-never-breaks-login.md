@@ -7,7 +7,7 @@ updated: 2026-11-24
 related:
   - ../../app/Actions/Auth/RecordAuthenticationLogAction.php
   - ../../app/Models/BaseModel.php
-  - ../contracts/record-authentication-log-action.md
+  - ../contracts/registro-accessi.md
 superseded_by: ./0002-authentication-log-never-breaks-login.md
 ---
 

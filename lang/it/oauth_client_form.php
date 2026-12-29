@@ -52,6 +52,7 @@ return [
             'helper_text' => 'revoked',
             'description' => 'revoked',
         ],
+        'redirect_uris' => ['label' => 'URL di ritorno'],
     ],
     'sections' => [
         'empty' => [

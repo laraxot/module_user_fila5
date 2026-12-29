@@ -8,9 +8,9 @@ use Modules\User\Models\User;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/log-registration-action.md
+ * @see docs/contracts/operazioni-generali.md
  *
- * @contract docs/contracts/log-registration-action.md
+ * @contract docs/contracts/operazioni-generali.md
  */
 class LogRegistrationAction
 {

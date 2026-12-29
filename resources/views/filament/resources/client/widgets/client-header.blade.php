@@ -34,7 +34,7 @@ declare(strict_types=1);
                             <span x-show="show" x-cloak>{{ $getRecord()->secret }}</span>
                         </button>
                     @else
-                        <span class="text-gray-400">{{ __('user::client_header.basic.no_secret.message') }}</span>
+                        <span class="text-gray-600 dark:text-gray-400">{{ __('user::client_header.basic.no_secret.message') }}</span>
                     @endif
                 </dd>
             </div>

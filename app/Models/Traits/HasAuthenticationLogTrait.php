@@ -75,7 +75,7 @@ trait HasAuthenticationLogTrait
     public function lastSuccessfulLoginAt(): ?Carbon
     {
         /** @var AuthenticationLog|null $auth */
-        $auth = $this->authentications()->where('login_successful', true)->latest('login_at')->first();
+        $auth = $this->authentications()->where('login_successful', true)->whereNotNull('login_at')->latest('login_at')->first();
 
         return $auth !== null ? $auth->login_at : null;
     }
@@ -101,7 +101,7 @@ trait HasAuthenticationLogTrait
     public function lastSuccessfulLoginIp(): ?string
     {
         /** @var AuthenticationLog|null $auth */
-        $auth = $this->authentications()->where('login_successful', true)->latest('login_at')->first();
+        $auth = $this->authentications()->where('login_successful', true)->whereNotNull('login_at')->latest('login_at')->first();
 
         return $auth !== null ? $auth->ip_address : null;
     }

@@ -11,7 +11,7 @@ return [
             'label' => 'Notifiche',
         ],
         'description' => [
-            'label' => 'Aggiornamenti sulle tue segnalazioni e sulle comunicazioni del Comune.',
+            'label' => 'Gli avvisi che riguardano il tuo account.',
         ],
     ],
     'summary' => [

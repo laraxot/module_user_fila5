@@ -7,7 +7,7 @@ return [
         'name' => 'Client',
         'plural' => 'Clients',
         'group' => [
-            'name' => 'Gestione Utenti',
+            'name' => 'Gestione utenti',
             'description' => 'Gestione dei client e delle loro autorizzazioni',
         ],
         'label' => 'Client',
@@ -49,7 +49,7 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'Gestisci Colonne',
+            'label' => 'Gestisci colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -73,7 +73,7 @@ return [
             'description' => '',
         ],
         'openFilters' => [
-            'label' => 'Apri Filtri',
+            'label' => 'Apri filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -169,5 +169,5 @@ return [
         ],
     ],
     'label' => 'Client',
-    'plural_label' => 'Client (Plurale)',
+    'plural_label' => 'Client',
 ];

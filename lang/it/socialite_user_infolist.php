@@ -23,7 +23,7 @@ return [
             'label' => 'Provider',
         ],
         'provider_id' => [
-            'label' => 'provider_id',
+            'label' => 'ID presso il fornitore',
         ],
         'email' => [
             'label' => 'E-mail',

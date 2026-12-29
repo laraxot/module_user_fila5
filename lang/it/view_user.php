@@ -35,7 +35,7 @@ return [
         'icon' => 'heroicon-o-collection',
     ],
     'label' => 'View User',
-    'plural_label' => 'View User (Plurale)',
+    'plural_label' => 'View User',
     'sections' => [
         'empty' => [
             'heading' => '',

@@ -62,5 +62,21 @@ return [
         'deleted_by' => [
             'label' => 'Eliminato da',
         ],
+        'user' => ['name' => ['label' => 'Utente']],
+        'tenant' => ['name' => ['label' => 'Tenant']],
+        'name' => ['label' => 'Nome'],
+        'email' => ['label' => 'E-mail'],
+        'email_verified_at' => ['label' => 'E-mail verificata il'],
     ],
+    'table' => [
+        'empty_heading' => 'Nessun utente del tenant',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'role' => [
+            'label' => 'Ruolo',
+        ],
+    ],
+    'navigation' => ['label' => 'Utenti'],
+    'title' => 'Utenti',
 ];

@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Modules\User\Actions\Activity\AuthenticationLogQueryAction;
 use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\User\Models\AuthenticationLog;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
@@ -29,6 +30,8 @@ use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
  */
 class AuthenticationLogsRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'authentications';
 
     protected static ?string $recordTitleAttribute = 'ip_address';
@@ -172,5 +175,16 @@ class AuthenticationLogsRelationManager extends XotBaseRelationManager
             ->whereIn('authenticatable_type', ScopeAuthenticationLogsToViewerAction::authenticatableTypes($ownerRecord))
             ->where('authenticatable_id', $ownerId)
             ->exists();
+    }
+
+    /**
+     * Il registro lo scrive l'accesso: «Nuovo» apriva il modulo dell'utente, password compresa (#1315).
+     *
+     * @return array<string, Action>
+     */
+    #[\Override]
+    public function getTableHeaderActions(): array
+    {
+        return [];
     }
 }

@@ -8,7 +8,7 @@ return [
             'label' => 'ID',
         ],
         'name' => [
-            'label' => 'Nome',
+            'label' => 'Nome visualizzato',
         ],
         'first_name' => [
             'label' => 'Nome',
@@ -26,7 +26,7 @@ return [
             'label' => 'Team attuale',
         ],
         'profile_photo_path' => [
-            'label' => 'profile_photo_path',
+            'label' => 'Foto del profilo',
         ],
         'lang' => [
             'label' => 'Lingua',
@@ -52,5 +52,6 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'currentTeam' => ['name' => ['label' => 'Team attuale']],
     ],
 ];

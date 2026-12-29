@@ -87,14 +87,14 @@ final class ScopeAuthenticationLogsToViewerAction
             if ($target === $model::class
                 || is_subclass_of($target, $model::class)
                 || is_subclass_of($model::class, $target)
-                || ($model instanceof BaseUser && is_subclass_of($target, BaseUser::class))) {
+                || ($model instanceof UserContract && is_subclass_of($target, BaseUser::class))) {
                 $types[] = $alias;
                 $types[] = $target;
                 $types[] = '\\'.$target;
             }
         }
 
-        if ($model instanceof BaseUser) {
+        if ($model instanceof UserContract) {
             $types[] = 'user';
             $types[] = User::class;
             $types[] = '\\'.User::class;

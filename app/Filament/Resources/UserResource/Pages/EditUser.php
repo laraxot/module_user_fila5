@@ -10,6 +10,7 @@ namespace Modules\User\Filament\Resources\UserResource\Pages;
 
 use Filament\Actions\DeleteAction;
 use Illuminate\Support\Facades\Hash;
+use Modules\User\Filament\Concerns\ConfirmsIdentityOnRolePages;
 use Modules\User\Filament\Resources\UserResource;
 use Modules\User\Filament\Resources\UserResource\Actions\VerifyEmailAction;
 use Modules\Xot\Contracts\UserContract;
@@ -21,6 +22,8 @@ use Webmozart\Assert\Assert;
  */
 class EditUser extends XotBaseEditRecord
 {
+    use ConfirmsIdentityOnRolePages;
+
     protected static string $resource = UserResource::class;
 
     protected function mutateFormDataBeforeSave(array $data): array

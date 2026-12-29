@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Tests\Feature;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -160,7 +160,7 @@ describe('User Business Logic', function (): void {
     test('enforces team membership limits', function (): void {
         /** @var TestCase $this */
         $user = createTestUser();
-        /** @var Collection<int, Team> $teams */
+        /** @var EloquentCollection<int, Team> $teams */
         $teams = TeamFactory::new()->count(5)->create();
 
         foreach ($teams as $team) {

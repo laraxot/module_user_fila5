@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources\UserResource\Pages;
 
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Modules\User\Filament\Resources\UserResource;
 use Modules\Xot\Filament\Actions\Header\ExportXlsAction;
 use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
@@ -16,13 +17,16 @@ abstract class BaseListUsers extends XotBaseListRecords
     /**
      * Get the header actions.
      *
-     * @return array<string, Action>
+     * @return array<string, Action|ActionGroup>
      */
     #[\Override]
     protected function getHeaderActions(): array
     {
         return [
-            'export_xls' => ExportXlsAction::make('export_xls'),
+            'export_xls' => ExportXlsAction::make('export_xls')
+                ->hiddenLabel(false)
+                ->color('gray'),
+            ...parent::getHeaderActions(),
         ];
     }
 

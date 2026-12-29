@@ -15,7 +15,7 @@ return [
     'plural_label' => 'Permessi',
     'actions' => [
         'create' => [
-            'label' => 'create',
+            'label' => 'Crea permesso',
         ],
         'applyFilters' => [
             'label' => 'applyFilters',
@@ -35,7 +35,7 @@ return [
     ],
     'fields' => [
         'values' => [
-            'label' => 'values',
-        ],
+            'label' => 'Valori',
+        ], 'name' => ['label' => 'Nome'],
     ],
 ];

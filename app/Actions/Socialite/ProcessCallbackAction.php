@@ -20,9 +20,9 @@ use function Safe\preg_match;
 use function Safe\preg_replace;
 
 /**
- * @see docs/contracts/process-callback-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/process-callback-action.md
+ * @contract docs/contracts/socialite.md
  */
 final class ProcessCallbackAction
 {

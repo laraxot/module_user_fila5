@@ -15,25 +15,25 @@ return [
         'icon' => 'heroicon-o-collection',
     ],
     'label' => 'My Profile',
-    'plural_label' => 'My Profile (Plurale)',
+    'plural_label' => 'My Profile',
     'fields' => [
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
         'email' => [
             'label' => 'email',
         ],
         'current_password' => [
-            'label' => 'current_password',
+            'label' => 'Password attuale',
         ],
         'password_confirmation' => [
-            'label' => 'password_confirmation',
+            'label' => 'Conferma password',
         ],
         'password' => [
             'label' => 'password',
         ],
         'code' => [
-            'label' => 'code',
+            'label' => 'Codice',
         ],
         'recoveryCode' => [
             'label' => 'recoveryCode',
@@ -41,10 +41,10 @@ return [
     ],
     'actions' => [
         'updateProfileAction' => [
-            'label' => 'updateProfileAction',
+            'label' => 'Aggiorna profilo',
         ],
         'updatePasswordAction' => [
-            'label' => 'updatePasswordAction',
+            'label' => 'Aggiorna password',
         ],
         'showPassword' => [
             'label' => 'showPassword',

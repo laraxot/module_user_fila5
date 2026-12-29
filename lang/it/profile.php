@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Profilo',
+        'label' => 'Profili',
         'plural' => 'Profili',
         'group' => [
-            'label' => 'Gestione Utenti',
+            'label' => 'Gestione utenti',
             'description' => 'Gestione dei profili utente',
         ],
         'icon' => 'user-profile-animated',
@@ -47,7 +47,7 @@ return [
             'description' => '',
         ],
         'birth_date' => [
-            'label' => 'Data di Nascita',
+            'label' => 'Data di nascita',
             'placeholder' => 'Seleziona la data di nascita',
             'help' => 'Data di nascita dell\'utente',
             'tooltip' => '',
@@ -115,13 +115,13 @@ return [
             'description' => 'password',
         ],
         'passwordConfirmation' => [
-            'label' => 'passwordConfirmation',
+            'label' => 'Conferma password',
             'placeholder' => 'passwordConfirmation',
             'helper_text' => 'passwordConfirmation',
             'description' => 'passwordConfirmation',
         ],
         'currentPassword' => [
-            'label' => 'currentPassword',
+            'label' => 'Password attuale',
             'placeholder' => 'currentPassword',
             'helper_text' => 'currentPassword',
             'description' => 'currentPassword',
@@ -142,7 +142,7 @@ return [
             'label' => 'Modificato il',
         ],
         'code' => [
-            'label' => 'code',
+            'label' => 'Codice',
         ],
         'recoveryCode' => [
             'label' => 'recoveryCode',
@@ -166,7 +166,7 @@ return [
         ],
         'create' => [
             'icon' => 'create',
-            'label' => 'Crea',
+            'label' => 'Crea profilo',
         ],
         'showPassword' => [
             'icon' => 'showPassword',
@@ -246,7 +246,7 @@ return [
             'label' => 'disableAppAuthentication',
         ],
         'download' => [
-            'label' => 'download',
+            'label' => 'Scarica',
         ],
         'next' => [
             'label' => 'next',
@@ -268,9 +268,10 @@ return [
     'privacy_policy' => [
         'title' => 'Informativa sulla privacy',
         'description' => 'Come trattiamo i tuoi dati personali.',
+        'not_configured' => 'L\'informativa sulla privacy non è ancora stata configurata per questo sito.',
     ],
-    'label' => 'Profile',
-    'plural_label' => 'Profile (Plurale)',
+    'label' => 'Profilo',
+    'plural_label' => 'Profili',
     'delete_account' => [
         'title' => 'Elimina account',
         'description' => 'Una volta eliminato l\'account, tutte le sue risorse e i suoi dati verranno eliminati definitivamente. Prima di procedere, scarica i dati che desideri conservare.',
@@ -288,4 +289,5 @@ return [
             'label' => 'recovery',
         ],
     ],
+    'sections' => ['profile_information' => ['heading' => 'Informazioni del profilo'], 'update_password' => ['heading' => 'Cambia password']],
 ];

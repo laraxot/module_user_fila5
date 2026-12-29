@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'fields' => [
         'access_token_id' => [
-            'label' => 'access_token_id',
+            'label' => 'ID del token di accesso',
             'placeholder' => 'access_token_id',
             'helper_text' => 'access_token_id',
             'description' => 'access_token_id',

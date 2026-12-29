@@ -7,6 +7,7 @@ declare(strict_types=1);
     'id' => null,
     'name' => null,
     'type' => 'text',
+    'required' => true,
 ])
 
 @php
@@ -25,10 +26,10 @@ declare(strict_types=1);
     @endif
 
     <div data-model="{{ $wireModel }}" class="mt-1.5 rounded-md shadow-sm">
-        <input {{ $attributes->whereStartsWith('wire:model') }} id="{{ $id ?? '' }}" name="{{ $name ?? '' }}" type="{{ $type ?? '' }}" required autofocus @if($errorKey !== '' && $errors->has($errorKey)) aria-invalid="true" @if($errorId) aria-describedby="{{ $errorId }}" @endif @endif class="appearance-none flex w-full h-10 px-3 py-2 text-sm bg-white dark:text-gray-300 dark:bg-white/[4%] border rounded-md border-gray-300 dark:border-white/10 ring-offset-background placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-gray-300 dark:focus:border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-200/60 dark:focus:ring-white/20 disabled:cursor-not-allowed disabled:opacity-50 @error($errorKey) border-red-300 text-red-900 placeholder-red-300 focus:border-red-300 focus:ring-red @enderror" />
+        <input {{ $attributes->except('class') }} id="{{ $id ?? '' }}" name="{{ $name ?? '' }}" type="{{ $type ?? '' }}" @required($required) @if($errorKey !== '' && $errors->has($errorKey)) aria-invalid="true" @if($errorId) aria-describedby="{{ $errorId }}" @endif @endif class="appearance-none flex w-full min-h-[44px] px-3 py-2 text-sm bg-white dark:text-gray-300 dark:bg-white/[4%] border rounded-md border-gray-500 dark:border-white/10 ring-offset-background placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-primary-700 dark:focus:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-700 dark:focus:ring-white/20 disabled:cursor-not-allowed disabled:opacity-50 @error($errorKey) border-red-700 text-red-900 @enderror" />
     </div>
 
     @error($errorKey)
-        <p @if($errorId) id="{{ $errorId }}" @endif class="mt-2 text-sm text-red-600">{{ $message }}</p>
+        <p @if($errorId) id="{{ $errorId }}" @endif class="mt-2 text-sm text-red-700">{{ $message }}</p>
     @enderror
 </div>

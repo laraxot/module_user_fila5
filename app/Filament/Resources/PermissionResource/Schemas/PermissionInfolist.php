@@ -14,7 +14,7 @@ class PermissionInfolist extends XotBaseResourceInfolist
     /**
      * @return array<string, Component|Htmlable|string>
      *
-     * Campi basati sul Model Permission.php -> id, name, guard_name, display_name, description
+     * Campi basati sul Model Permission.php -> id, name, guard_name
      */
     public function getInfolistSchema(): array
     {
@@ -22,8 +22,6 @@ class PermissionInfolist extends XotBaseResourceInfolist
             'id' => TextEntry::make('id'),
             'name' => TextEntry::make('name'),
             'guard_name' => TextEntry::make('guard_name'),
-            'display_name' => TextEntry::make('display_name'),
-            'description' => TextEntry::make('description'),
             'created_at' => TextEntry::make('created_at')
                 ->dateTime(),
             'updated_at' => TextEntry::make('updated_at')

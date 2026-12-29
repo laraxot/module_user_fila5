@@ -9,17 +9,19 @@ use Modules\User\Tests\TestCase;
 uses(TestCase::class);
 
 /*
- * Ingresso al pannello admin: la root e /home portano al pannello, il pannello
+ * Ingresso al pannello admin: la root e' la vetrina pubblica (D1, Marco 2026-12-25), il pannello
  * richiede login, il logout chiude la sessione. Spostato da laravel/tests
  * (story Xot/5.302): ogni test vive nella tests/ del modulo proprietario.
  */
 
-test('root redirects to admin', function (): void {
-    $this->get('/')->assertRedirect('/admin');
+test('root sends a guest to the localized showcase, not the admin login', function (): void {
+    config(['app.locale' => 'it']);
+
+    $this->get('/')->assertRedirect('/it');
 });
 
-test('home redirects to admin', function (): void {
-    $this->get('/home')->assertRedirect('/admin');
+test('home is a public page and only gets its language prefix', function (): void {
+    $this->get('/home')->assertRedirectContains('/home');
 });
 
 test('admin panel requires authentication', function (): void {

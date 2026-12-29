@@ -48,7 +48,7 @@ related:
 
 ## [2026-05-21] docs | inventario Markdown legacy redundancy/phpstan-duplicati
 
-- Nuova pagina [`concepts/ridondanze-docs-legacy-cluster.md`](concepts/ridondanze-docs-legacy-cluster.md): elenco file `redundancy-fixes*.md`, cluster `phpstan-dry-kiss-improvements*`, typo `redundancyes.md`; link verso hub Xot [`ridondanze-cross-cutting-codebase`](../../../Xot/docs/wiki/concepts/ridondanze-cross-cutting-codebase.md).
+- Nuova pagina [`concepts/ridondanze-docs-legacy-cluster.md`](reference/raccolta-conoscenza.md#ridondanze-docs-legacy-cluster-958dba499e): elenco file `redundancy-fixes*.md`, cluster `phpstan-dry-kiss-improvements*`, typo `redundancyes.md`; link verso hub Xot [`ridondanze-cross-cutting-codebase`](../../../Xot/docs/wiki/concepts/ridondanze-cross-cutting-codebase.md).
 
 ## [2026-05-06] phpstan | widget property types e schema normalization
 - risolti errori PHPStan mirati su `PassportDashboard`, `EditUserWidget` e `RegistrationWidget`.

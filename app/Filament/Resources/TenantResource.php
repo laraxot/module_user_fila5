@@ -17,9 +17,9 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\User\Filament\Resources\TenantResource\Pages\CreateTenant;
 use Modules\User\Filament\Resources\TenantResource\Pages\EditTenant;
 use Modules\User\Filament\Resources\TenantResource\Pages\ListTenants;
-use Modules\User\Filament\Resources\TenantResource\Pages\ManageTenantProfiles;
 use Modules\User\Filament\Resources\TenantResource\Pages\ManageTenantUsers;
 use Modules\User\Filament\Resources\TenantResource\Pages\ViewTenant;
+use Modules\User\Filament\Resources\TenantResource\Tables\TenantsTable;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
@@ -38,6 +38,17 @@ class TenantResource extends XotBaseResource
         $xot = XotData::make();
 
         return $xot->getTenantClass();
+    }
+
+    /**
+     * Una sola tabella per ogni modello di tenant: il nome non si ricava dal modello, che cambia col progetto.
+     *
+     * @return class-string<TenantsTable>
+     */
+    #[\Override]
+    public static function getTableClass(): string
+    {
+        return TenantsTable::class;
     }
 
     /**
@@ -74,7 +85,6 @@ class TenantResource extends XotBaseResource
             ViewTenant::class,
             EditTenant::class,
             ManageTenantUsers::class,
-            ManageTenantProfiles::class,
         ]);
 
         return array_values($items);
@@ -89,7 +99,6 @@ class TenantResource extends XotBaseResource
             'view' => ViewTenant::route('/{record}'),
             'edit' => EditTenant::route('/{record}/edit'),
             'users' => ManageTenantUsers::route('/{record}/users'),
-            'profiles' => ManageTenantProfiles::route('/{record}/profiles'),
         ];
     }
 }

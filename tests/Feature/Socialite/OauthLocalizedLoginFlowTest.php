@@ -16,6 +16,9 @@ use function Safe\parse_url;
 
 uses(TestCase::class);
 
+beforeEach(fn () => setPublicTheme(true));
+afterEach(fn () => setPublicTheme(false));
+
 /*
  * Le pagine di login e callback sono pagine Folio del tema pubblico, montate dal modulo Cms. Nei progetti senza
  * Folio montato (PTVX: niente Cms, app/Providers/FolioServiceProvider.php) non esistono: il test non ha oggetto.
@@ -35,21 +38,6 @@ beforeEach(function (): void {
  * Folio+Volt `pages/auth/login/[provider]/callback.blade.php` (DCP-360). Una *vista* con redirect al livello superiore risponde
  * 200 vuoto e un abort() li' rompe route('login'): il redirect sta in mount() (OauthCallbackFolioPageTest).
  */
-
-/**
- * Il modulo User e' condiviso: una lingua che il progetto non offre (es. de su Trade) si salta, non fallisce.
- *
- * `Assert::markTestSkipped()` (statico) e non `test()->markTestSkipped()`: `test()` e' tipizzato
- * `TestCall|HigherOrderTapProxy` e nessuno dei due dichiara il metodo, anche se a runtime il proxy
- * lo gira al TestCase. Lancia la stessa `SkippedWithMessageException`.
- */
-function oauthSkipUnsupportedLocale(string $lang): void
-{
-    $supported = config('laravellocalization.supportedLocales');
-    if (! is_array($supported) || ! array_key_exists($lang, $supported)) {
-        Assert::markTestSkipped('Lingua '.$lang.' non offerta da questo progetto');
-    }
-}
 
 dataset('oauth_locales', [
     'it' => ['it', 'Login fallito, riprova.'],
@@ -90,6 +78,7 @@ test('the localized OAuth entry point sends the citizen to Google', function (st
 })->with('oauth_locales');
 
 test('a refused Google consent returns to the login page of the same language', function (string $lang, string $message): void {
+    skipUnlessView('pub_theme::components.layouts.main'); // la pagina di ritorno e' del tema pubblico
     // DCP-271: senza credenziali il callback risponde «provider non configurato»; un consenso negato presuppone un giro vero con Google.
     config(['services.google' => ['client_id' => 'test-client', 'client_secret' => 'test-secret', 'redirect' => 'http://localhost/it/auth/login/google/callback']]);
 
@@ -100,6 +89,7 @@ test('a refused Google consent returns to the login page of the same language', 
 })->with('oauth_locales');
 
 test('the language of the page that started the flow survives the fixed Google callback', function (): void {
+    skipUnlessView('pub_theme::components.layouts.main'); // la pagina di ritorno e' del tema pubblico
     // GOOGLE_REDIRECT_URI e' unico (/it/...): chi parte da /en/ rientra su /it/.../callback.
     config(['services.google' => ['client_id' => 'test-client', 'client_secret' => 'test-secret', 'redirect' => 'http://localhost/it/auth/login/google/callback']]);
 
@@ -133,13 +123,13 @@ test('the login page shows the social login error to the citizen', function (): 
 
     // Una sola volta, nel blocco del widget (non un secondo riquadro) e senza il titolo fisso «Invalid credentials».
     expect($html)
-        ->toContain('class="auth-login-alert" role="alert"')
+        ->toContain('role="alert"')
         ->and(substr_count((string) $html, $message))->toBe(1)
         ->and($html)->not->toContain('Invalid credentials');
 });
 
 test('the login page shows no error block when there is none', function (): void {
-    get('/en/auth/login')->assertOk()->assertDontSee('auth-login-alert" role', false);
+    get('/en/auth/login')->assertOk()->assertDontSee('role="alert"', false);
 });
 
 test('Folio named routes resolve, so no page aborts during the route-name scan', function (): void {

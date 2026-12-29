@@ -141,8 +141,6 @@ class LoginWidget extends ChartWidget
                 [
                     'label' => 'Accessi',
                     'data' => $data,
-                    'borderColor' => '#9333ea',
-                    'backgroundColor' => 'rgba(147, 51, 234, 0.1)',
                     'fill' => true,
                     'tension' => 0.2,
                     'spanGaps' => false,

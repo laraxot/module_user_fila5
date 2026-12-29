@@ -18,6 +18,9 @@ use Modules\Xot\Filament\Widgets\XotBaseWidget;
  * futuro), senza portare il checkbox `wire:click="testfunction"` -> `dddx('wip')`
  * del vecchio componente: era codice morto/debug, mai raggiungibile (il blocco che lo
  * conteneva era condizionato allo stesso testo sempre assente).
+ *
+ * Con il testo assente la vista mostra «termini non configurati», tradotto, come fa PrivacyPolicyWidget quando
+ * manca il policy.md del tenant: un riquadro vuoto sembrava un errore di caricamento.
  */
 final class TermsOfServiceWidget extends XotBaseWidget
 {

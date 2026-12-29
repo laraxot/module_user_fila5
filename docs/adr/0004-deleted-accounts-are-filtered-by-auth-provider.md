@@ -44,7 +44,7 @@ Scelta: **filtro `deleted_at IS NULL` in un `EloquentUserProvider` dedicato**, p
 - Test Pest: `cd laravel && vendor/bin/pest --group=USER-PROVIDER-INV-1` (e `-INV-2`, `-INV-3`, `-INV-4`; revoca: `--group=USER-REVOKE-INV-1`, `-INV-2`, `-INV-3`)
   esegue `Modules/User/tests/Feature/Auth/DeletedAccountAccessTest.php`. Copre provider, ricerca per id/credenziali/remember token, login web e API,
   grant password Passport e revoca dei token; i test che creano utenti richiedono un database di test migrato.
-- Contract: [build-active-user-provider-action](../contracts/build-active-user-provider-action.md), [revoke-user-access-action](../contracts/oauth-client-e-token.md).
+- Contract: [build-active-user-provider-action](../contracts/auth.md#build-active-user-provider-action-9352f3d836), [revoke-user-access-action](../contracts/oauth-client-e-token.md).
 - Non dimostrato oggi: il comportamento con un provider custom o un driver diverso da `eloquent` (aggira il filtro); resta revisione del codice.
 
 ## Stato attuale
@@ -54,5 +54,5 @@ esiste, valorizza `deleted_at` (riga 80) e chiama `RevokeUserAccessAction` (riga
 
 Resta un secondo percorso di cancellazione nel modulo User, che non rispetta questa decisione: `Modules/User/app/Actions/User/DeleteUserAction.php` esegue
 `$user->delete()` (riga 43, cancellazione fisica, nessuna revoca di token), chiamata da `Http/Livewire/Profile/DeleteAccount.php:49` e
-`Filament/Widgets/Profile/DeleteAccountWidget.php:52`. Vedi [delete-user-action](../contracts/delete-user-action.md). Decisione aperta, da prendere con un
+`Filament/Widgets/Profile/DeleteAccountWidget.php:52`. Vedi [delete-user-action](../contracts/user.md#delete-user-action-9cbc29bbf7). Decisione aperta, da prendere con un
 umano: unificare i due percorsi o dichiarare quale è quello del front office.

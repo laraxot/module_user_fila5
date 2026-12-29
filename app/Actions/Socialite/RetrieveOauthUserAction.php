@@ -17,9 +17,9 @@ use Modules\User\Events\InvalidState;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/retrieve-oauth-user-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/retrieve-oauth-user-action.md
+ * @contract docs/contracts/socialite.md
  */
 class RetrieveOauthUserAction
 {
@@ -27,7 +27,8 @@ class RetrieveOauthUserAction
 
     public function __construct(
         private readonly Dispatcher $eventDispatcher,
-    ) {}
+    ) {
+    }
 
     /**
      * Scambio del `code` col provider (ritorno SSO, module_quaeris_fila5#122).

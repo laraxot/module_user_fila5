@@ -16,5 +16,6 @@ final readonly class GuestAccessLinkResult
     public function __construct(
         public GuestAccessLink $link,
         public string $plainToken,
-    ) {}
+    ) {
+    }
 }

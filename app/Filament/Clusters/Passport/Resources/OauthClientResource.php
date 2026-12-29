@@ -4,12 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Clusters\Passport\Resources;
 
-use Filament\Actions\DeleteBulkAction;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 use Laravel\Passport\Passport as LaravelPassport;
 use Modules\User\Actions\Passport\ScopeOauthClientsToViewerAction;
 use Modules\User\Filament\Clusters\Passport;
@@ -26,28 +22,6 @@ class OauthClientResource extends XotBaseResource
     protected static ?string $cluster = Passport::class;
 
     // use HasResourceFormComponents;
-
-    /**
-     * Build the table for the resource.
-     */
-    public static function table(Table $table): Table
-    {
-        return $table
-            ->columns([
-                TextColumn::make('name')
-                    ->formatStateUsing(fn (string $state): string => Str::headline($state))
-                    ->searchable(),
-                TextColumn::make('owner.name')
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime(),
-                TextColumn::make('updated_at')
-                    ->dateTime(),
-            ])
-            ->toolbarActions([
-                DeleteBulkAction::make(),
-            ]);
-    }
 
     /**
      * Get the model class for the resource from Passport.

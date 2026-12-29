@@ -14,21 +14,25 @@ uses(TestCase::class);
 
 test('an unknown provider is refused and the allowed ones are listed', function (): void {
     $exit = Artisan::call('user:sso-preflight', ['provider' => 'facebook']);
+    // `Artisan::output()` si svuota alla prima lettura.
+    $output = Artisan::output();
 
     expect($exit)->toBe(1)
-        ->and(Artisan::output())->toContain('non ammesso')
-        ->and(Artisan::output())->toContain('microsoft');
+        ->and($output)->toContain('non ammesso')
+        ->and($output)->toContain('microsoft');
 });
 
 test('missing settings are named and the preflight fails', function (): void {
     config(['services.microsoft' => ['client_id' => null, 'client_secret' => null, 'redirect' => null]]);
 
     $exit = Artisan::call('user:sso-preflight', ['provider' => 'microsoft']);
+    // `Artisan::output()` si svuota alla prima lettura.
+    $output = Artisan::output();
 
     expect($exit)->toBe(1)
-        ->and(Artisan::output())->toContain('MICROSOFT_CLIENT_ID')
-        ->and(Artisan::output())->toContain('MICROSOFT_CLIENT_SECRET')
-        ->and(Artisan::output())->toContain('MICROSOFT_REDIRECT_URI');
+        ->and($output)->toContain('MICROSOFT_CLIENT_ID')
+        ->and($output)->toContain('MICROSOFT_CLIENT_SECRET')
+        ->and($output)->toContain('MICROSOFT_REDIRECT_URI');
 });
 
 test('a configured provider reports complete settings and never prints the secret', function (): void {
@@ -39,9 +43,10 @@ test('a configured provider reports complete settings and never prints the secre
     ]]);
 
     Artisan::call('user:sso-preflight', ['provider' => 'microsoft']);
+    $output = Artisan::output();
 
-    expect(Artisan::output())->toContain('impostazioni: complete')
-        ->and(Artisan::output())->toContain('/auth/login/microsoft/callback')
-        ->and(Artisan::output())->not->toContain('preflight-secret-value')
-        ->and(Artisan::output())->not->toContain('preflight-client-id');
+    expect($output)->toContain('impostazioni: complete')
+        ->and($output)->toContain('/auth/login/microsoft/callback')
+        ->and($output)->not->toContain('preflight-secret-value')
+        ->and($output)->not->toContain('preflight-client-id');
 });

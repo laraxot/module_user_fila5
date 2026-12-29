@@ -14,14 +14,22 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Tenant\Actions\Config\SaveTenantConfigAction;
 use Modules\User\Datas\PasswordData;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * Pagina per la gestione delle impostazioni delle password.
+ *
+ * Scrive la configurazione tenant `password` (lunghezza, complessita',
+ * scadenza OTP): solo super-admin, come le altre pagine di impostazioni
+ * (BaseSettingPage). Senza il trait qualunque utente del pannello poteva
+ * indebolire la policy delle password (corsia B BO permessi, #1315).
  *
  * @property Schema $form
  */
 class Password extends XotBasePage
 {
+    use SuperAdminOnlyTrait;
+
     /**
      * Dati del form per la gestione delle password.
      *
@@ -77,6 +85,9 @@ class Password extends XotBasePage
      */
     public function updateData(): void
     {
+        // canAccess() protegge l'apertura, non la chiamata Livewire gia' montata.
+        abort_unless(static::canAccess(), 403);
+
         try {
             /** @var array<string, mixed> $data */
             $data = $this->form->getState();

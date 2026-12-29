@@ -8,10 +8,10 @@ return [
         'plural' => 'Team permissions',
         'label' => 'Team permissions',
         'group' => [
-            'name' => 'User management',
+            'name' => 'Teams',
             'description' => 'Team-specific permissions',
         ],
         'sort' => 15,
         'icon' => 'heroicon-o-shield-check',
-    ],
+    ], 'label' => 'Team permission', 'plural_label' => 'Team permissions', 'actions' => ['create' => ['label' => 'New team permission']],
 ];

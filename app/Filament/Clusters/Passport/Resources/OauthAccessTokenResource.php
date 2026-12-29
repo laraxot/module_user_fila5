@@ -13,12 +13,12 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Actions\Passport\RevokeAllUserTokensAction;
@@ -44,7 +44,8 @@ class OauthAccessTokenResource extends XotBaseResource
                 IDColumn::make('id')
                     ->searchable()
                     ->sortable()
-                    ->copyable(),
+                    ->copyable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('user.name')
                     ->searchable()
@@ -90,18 +91,8 @@ class OauthAccessTokenResource extends XotBaseResource
                 TextColumn::make('expires_at')
                     ->dateTime()
                     ->sortable()
-                    ->formatStateUsing(function (Carbon|string|null $state): string {
-                        if ($state instanceof Carbon) {
-                            $now = Carbon::now();
-                            if ($state->lt($now)) {
-                                return $state->format('Y-m-d H:i:s').' (Expired)';
-                            }
-
-                            return $state->format('Y-m-d H:i:s');
-                        }
-
-                        return 'N/A';
-                    }),
+                    ->placeholder('—')
+                    ->color(static fn (mixed $state): ?string => $state instanceof \DateTimeInterface && $state < now() ? 'danger' : null),
             ])
             ->filters([
                 Filter::make('revoked')
@@ -116,6 +107,8 @@ class OauthAccessTokenResource extends XotBaseResource
             ->recordActions([
                 Action::make('revoke')
                     ->icon('heroicon-o-x-circle')
+                    ->iconButton()
+                    ->tooltip(static fn (): string => static::trans('actions.revoke.label'))
                     ->color('danger')
                     ->requiresConfirmation()
                     ->action(function (Model|array|null $record): void {
@@ -130,8 +123,8 @@ class OauthAccessTokenResource extends XotBaseResource
                         }
                     })
                     ->visible(fn (Model|array|null $record) => $record instanceof OauthAccessToken && ! $record->revoked),
-                DeleteAction::make(),
-            ])
+                DeleteAction::make()->iconButton(),
+            ], position: RecordActionsPosition::BeforeColumns)
             ->toolbarActions([
                 BulkAction::make('revoke_all_for_user')
                     ->icon('heroicon-o-x-circle')
@@ -217,18 +210,8 @@ class OauthAccessTokenResource extends XotBaseResource
             'expires_at' => TextColumn::make('expires_at')
                 ->dateTime()
                 ->sortable()
-                ->formatStateUsing(function (Carbon|string|null $state): string {
-                    if ($state instanceof Carbon) {
-                        $now = Carbon::now();
-                        if ($state->lt($now)) {
-                            return $state->format('Y-m-d H:i:s').' (Expired)';
-                        }
-
-                        return $state->format('Y-m-d H:i:s');
-                    }
-
-                    return 'N/A';
-                }),
+                ->placeholder('—')
+                ->color(static fn (mixed $state): ?string => $state instanceof \DateTimeInterface && $state < now() ? 'danger' : null),
         ];
     }
 
@@ -257,6 +240,8 @@ class OauthAccessTokenResource extends XotBaseResource
         return [
             'revoke' => Action::make('revoke')
                 ->icon('heroicon-o-x-circle')
+                ->iconButton()
+                ->tooltip(static fn (): string => static::trans('actions.revoke.label'))
                 ->color('danger')
                 ->requiresConfirmation()
                 ->action(function (Model|array|null $record): void {
@@ -271,7 +256,7 @@ class OauthAccessTokenResource extends XotBaseResource
                     }
                 })
                 ->visible(fn (Model|array|null $record): bool => $record instanceof OauthAccessToken && ! $record->revoked),
-            'delete' => DeleteAction::make(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
     }
 

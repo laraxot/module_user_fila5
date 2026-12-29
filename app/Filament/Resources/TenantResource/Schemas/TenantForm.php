@@ -23,10 +23,7 @@ class TenantForm extends XotBaseResourceForm
                 ->schema([
                     TextInput::make('name')
                         ->required()
-                        ->unique(
-                            table: 'tenants',
-                            ignoreRecord: true,
-                        )
+                        ->unique(ignoreRecord: true)
                         ->live(onBlur: true)
                         ->afterStateUpdated(function (callable $set, ?string $state): void {
                             if (is_string($state)) {
@@ -38,17 +35,11 @@ class TenantForm extends XotBaseResourceForm
                     TextInput::make('slug')
                         ->required()
                         ->disabled(fn (string $context) => $context !== 'create')
-                        ->unique(
-                            table: 'tenants',
-                            ignoreRecord: true,
-                        ),
+                        ->unique(ignoreRecord: true),
                     TextInput::make('domain')
                         ->required()
                         ->visible(fn (string $context) => $context === 'create')
-                        ->unique(
-                            table: 'domains',
-                            ignoreRecord: true,
-                        )
+                        ->unique(ignoreRecord: true)
                         ->prefix('https://')
                         ->suffix('.'.request()->getHost()),
                     TextInput::make('email_address')

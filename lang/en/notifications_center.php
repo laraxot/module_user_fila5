@@ -11,7 +11,7 @@ return [
             'label' => 'Notifications',
         ],
         'description' => [
-            'label' => 'Updates on your reports and on communications from the municipality.',
+            'label' => 'The notices about your account.',
         ],
     ],
     'summary' => [

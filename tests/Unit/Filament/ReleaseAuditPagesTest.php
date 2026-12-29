@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Filament\Resources\Resource;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource;
-use Modules\User\Filament\Resources\ClientResource;
 use Modules\User\Filament\Resources\ProfileResource;
 use Modules\User\Models\OauthDeviceCode;
 use Modules\User\Models\TenantUser;
@@ -45,4 +44,24 @@ it('registers the create route before the record route', function (string $resou
     WebmozartAssert::isAOf($resource, Resource::class);
     $keys = array_keys($resource::getPages());
     Assert::assertLessThan(array_search('view', $keys, true), array_search('create', $keys, true));
-})->with([ClientResource::class, OauthClientResource::class]);
+})->with([OauthClientResource::class]);
+
+it('keeps the legacy OAuth resources retired', function (): void {
+    // Nomi stringa: il contratto di ritiro si verifica senza usare le classi deprecate.
+    foreach ([
+        'Modules\\User\\Filament\\Resources\\ClientResource',
+        'Modules\\User\\Filament\\Resources\\OauthClientResource',
+        'Modules\\User\\Filament\\Resources\\OauthAccessTokenResource',
+        'Modules\\User\\Filament\\Resources\\OauthRefreshTokenResource',
+        'Modules\\User\\Filament\\Resources\\OauthAuthCodeResource',
+        'Modules\\User\\Filament\\Resources\\OauthPersonalAccessClientResource',
+        'Modules\\User\\Filament\\Resources\\PersonalAccessTokenResource',
+        'Modules\\User\\Filament\\Resources\\SocialProviderResource',
+        'Modules\\User\\Filament\\Resources\\SocialiteUserResource',
+    ] as $legacy) {
+        // @phpstan-ignore staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test)
+        Assert::assertFalse($legacy::canAccess(), $legacy);
+        // @phpstan-ignore staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test), staticMethod.deprecatedClass (ritiro legacy verificato dal test)
+        Assert::assertFalse($legacy::shouldRegisterNavigation(), $legacy);
+    }
+});

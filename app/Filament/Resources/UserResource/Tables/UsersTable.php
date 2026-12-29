@@ -10,6 +10,7 @@ use Filament\Actions\BulkAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\ExportBulkAction;
 use Illuminate\Support\Facades\Gate;
+use Modules\User\Exports\UserExporter;
 use Modules\User\Filament\Actions\ChangePasswordAction;
 use Modules\User\Filament\Resources\UserResource;
 use Modules\User\Filament\Resources\UserResource\Actions\ResetTwoFactorAction;
@@ -27,13 +28,21 @@ class UsersTable extends BaseUsersTable
      */
     public function getTableActions(): array
     {
+        // «Elimina» della base e «Disattiva» fanno la stessa cosa (soft delete, stessa policy): resta una sola icona rossa.
+        $shared = parent::getTableActions();
+        unset($shared['delete']);
+
         return [
-            ...parent::getTableActions(),
+            ...$shared,
             'change_password' => ChangePasswordAction::make()
                 ->iconButton(),
             'reset_two_factor' => ResetTwoFactorAction::make()
                 ->iconButton(),
             'deactivate' => Action::make('deactivate')
+                ->iconButton()
+                ->tooltip(static fn (): string => (string) __('user::users.actions.deactivate.tooltip'))
+                ->modalHeading(static fn (): string => (string) __('user::users.actions.deactivate.modal_heading'))
+                ->modalDescription(static fn (): string => (string) __('user::users.actions.deactivate.modal_description'))
                 ->color('danger')
                 ->icon('heroicon-o-trash')
                 ->authorize('delete')
@@ -54,7 +63,7 @@ class UsersTable extends BaseUsersTable
     {
         return [
             'delete' => DeleteBulkAction::make(),
-            'export' => ExportBulkAction::make(),
+            'export' => ExportBulkAction::make()->exporter(UserExporter::class),
         ];
     }
 }

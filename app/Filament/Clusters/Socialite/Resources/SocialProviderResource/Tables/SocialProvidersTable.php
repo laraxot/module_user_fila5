@@ -8,10 +8,13 @@ use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Models\SocialProvider;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Filament\Tables\Filters\IsActiveFilter;
+use Override;
 
 class SocialProvidersTable extends XotBaseResourceTable
 {
@@ -53,6 +56,19 @@ class SocialProvidersTable extends XotBaseResourceTable
     {
         return [
             'active' => IsActiveFilter::make('active'),
+            'socialite' => TernaryFilter::make('socialite')
+                ->label(__('user::social_providers.filters.socialite.label')),
+            'stateless' => TernaryFilter::make('stateless')
+                ->label(__('user::social_providers.filters.stateless.label')),
         ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('user::social_providers.table.empty_heading'))
+            ->emptyStateDescription(__('user::social_providers.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

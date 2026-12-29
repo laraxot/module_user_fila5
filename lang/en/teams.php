@@ -23,6 +23,7 @@ return [
             'helper_text' => 'Team owner user',
             'description' => 'The user who created and manages this team',
             'tooltip' => '',
+            'name' => ['label' => 'Owner'],
         ],
         'created_at' => [
             'label' => 'Created At',
@@ -79,5 +80,17 @@ return [
             'label' => 'Owner',
             'description' => 'User who created this team',
         ],
+    ],
+    'table' => [
+        'empty_heading' => 'No teams',
+        'empty_description' => 'There are no teams to show: create the first team or clear the active filters.',
+    ],
+    'filters' => [
+        'personal_team' => [
+            'label' => 'Personal team',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-user-group',
     ],
 ];

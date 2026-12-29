@@ -48,7 +48,7 @@ return [
         'helper_text' => '',
     ],
     'password_confirmation' => [
-        'label' => 'Conferma Password',
+        'label' => 'Conferma password',
         'placeholder' => 'Conferma la password',
         'help' => 'Ripeti la password per conferma',
         'tooltip' => 'Conferma della password',
@@ -64,7 +64,7 @@ return [
         'description' => '',
     ],
     'new_password' => [
-        'label' => 'Nuova Password',
+        'label' => 'Nuova password',
         'placeholder' => 'Inserisci la nuova password',
         'help' => 'Nuova password desiderata',
         'tooltip' => 'Nuova password',
@@ -126,21 +126,21 @@ return [
         'description' => '',
     ],
     'last_login' => [
-        'label' => 'Ultimo Accesso',
+        'label' => 'Ultimo accesso',
         'help' => 'Data e ora dell\'ultimo accesso',
         'tooltip' => 'Ultimo login',
         'helper_text' => '',
         'description' => '',
     ],
     'created_at' => [
-        'label' => 'Data Creazione',
+        'label' => 'Data creazione',
         'help' => 'Data di creazione dell\'account',
         'tooltip' => 'Quando è stato creato',
         'helper_text' => '',
         'description' => '',
     ],
     'updated_at' => [
-        'label' => 'Ultima Modifica',
+        'label' => 'Ultima modifica',
         'help' => 'Data dell\'ultimo aggiornamento',
         'tooltip' => 'Ultimo aggiornamento',
         'helper_text' => '',
@@ -199,7 +199,7 @@ return [
         'description' => '',
     ],
     'email_verified_at' => [
-        'label' => 'Email Verificata il',
+        'label' => 'Email verificata il',
         'help' => 'Data di verifica dell\'email',
         'tooltip' => 'Data verifica email',
         'helper_text' => '',
@@ -222,7 +222,7 @@ return [
         'description' => '',
     ],
     'provider_name' => [
-        'label' => 'Nome Provider',
+        'label' => 'Nome provider',
         'placeholder' => 'Inserisci il nome associato al provider',
         'help' => 'Nome dell\'utente nel provider',
         'tooltip' => 'Nome nel provider',
@@ -230,7 +230,7 @@ return [
         'description' => '',
     ],
     'provider_email' => [
-        'label' => 'Email Provider',
+        'label' => 'Email provider',
         'placeholder' => 'Inserisci l\'email del provider',
         'help' => 'Email associata al provider',
         'tooltip' => 'Email nel provider',

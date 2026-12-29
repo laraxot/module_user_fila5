@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Models\Traits;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Modules\User\Models\Permission;
 use Spatie\Permission\Exceptions\PermissionDoesNotExist;
@@ -11,7 +12,9 @@ use Spatie\Permission\Traits\HasRoles;
 
 trait HasSpatiePermission
 {
-    use HasRoles;
+    use HasRoles {
+        hasPermissionTo as private spatieHasPermissionTo;
+    }
 
     /**
      * Controlla un permesso senza mai far saltare la richiesta con un 500.
@@ -37,17 +40,27 @@ trait HasSpatiePermission
             Permission::findOrCreate($permission, $guardName);
         }
 
-        try {
-            return $this->hasPermissionTo($permission, $guardName);
-        } catch (PermissionDoesNotExist) {
-            static $segnalati = [];
+        return $this->hasPermissionTo($permission, $guardName);
+    }
 
-            $chiave = $guardName.'|'.$permission;
-            if (! isset($segnalati[$chiave])) {
-                $segnalati[$chiave] = true;
+    /**
+     * Un permesso che non e' a catalogo vale "negato": Spatie lancia un'eccezione, e le policy che chiamano questo
+     * metodo direttamente (centinaia) rispondevano 500 invece di 403, per esempio aprendo i grafici di una rilevazione
+     * da gestore (#1315). L'assenza resta visibile nel log.
+     *
+     * @param  string|int|\Spatie\Permission\Contracts\Permission|\BackedEnum  $permission
+     */
+    public function hasPermissionTo($permission, ?string $guardName = null): bool
+    {
+        try {
+            return $this->spatieHasPermissionTo($permission, $guardName);
+        } catch (PermissionDoesNotExist $exception) {
+            // Ability nude Filament (viewAny/update/...): Gate Spatie le prova tutte,
+            // non sono permessi a catalogo: negare in silenzio, niente flood log.
+            $nome = \is_string($permission) ? $permission : '';
+            if (str_contains($nome, '.') && Cache::add('permission-missing:'.hash('sha256', $nome), true, 3600)) {
                 Log::warning('Permesso non presente nel catalogo: accesso negato, il permesso non viene creato.', [
-                    'permission' => $permission,
-                    'guard' => $guardName,
+                    'motivo' => $exception->getMessage(),
                 ]);
             }
 

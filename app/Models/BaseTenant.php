@@ -53,6 +53,7 @@ abstract class BaseTenant extends BaseModel implements HasAvatar, HasMedia, Tena
         'id',
         'name',
         'slug',
+        'domain',
         'email_address',
         'phone',
         'mobile',

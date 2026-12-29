@@ -79,6 +79,7 @@ return [
             'success' => 'Profile deleted successfully!',
             'error' => 'Error deleting the profile',
         ],
+        'create' => ['label' => 'New profile'],
     ],
     'messages' => [
         'update_success' => 'Profile updated successfully!',
@@ -87,6 +88,7 @@ return [
     'privacy_policy' => [
         'title' => 'Privacy policy',
         'description' => 'How we handle your personal data.',
+        'not_configured' => 'The privacy policy has not been configured for this site yet.',
     ],
     'label' => 'Profile',
     'plural_label' => 'Profiles',
@@ -99,4 +101,5 @@ return [
     ],
     'my_profile' => 'My Profile',
     'subheading' => 'Your personal details and password',
+    'sections' => ['profile_information' => ['heading' => 'Profile information'], 'update_password' => ['heading' => 'Change password']],
 ];

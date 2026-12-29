@@ -6,8 +6,8 @@ return [
     'navigation' => [
         'label' => 'Social providers',
         'plural_label' => 'Social providers',
-        'group' => 'User management',
+        'group' => '',
         'icon' => 'heroicon-o-share',
         'sort' => 93,
-    ],
+    ], 'label' => 'Social provider', 'plural_label' => 'Social providers', 'actions' => ['create' => ['label' => 'New social provider']],
 ];

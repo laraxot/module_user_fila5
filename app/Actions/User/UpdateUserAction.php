@@ -13,9 +13,9 @@ use Psr\Log\LoggerInterface;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/update-user-action.md
+ * @see docs/contracts/user.md
  *
- * @contract docs/contracts/update-user-action.md
+ * @contract docs/contracts/user.md
  */
 class UpdateUserAction
 {

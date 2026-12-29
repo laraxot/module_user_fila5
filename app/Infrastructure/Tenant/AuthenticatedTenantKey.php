@@ -27,7 +27,7 @@ use Modules\Xot\Contracts\UserContract;
  * non dice niente sul ciclo di vita di cio' che contiene. Non e' diventata una
  * Action perche' non e' un caso d'uso ma un risolutore sincrono dentro uno
  * scope Eloquent, e il piano
- * (`Modules/Xot/docs/plans/support-to-queueable-actions.md`) lo dice:
+ * (`Modules/Xot/docs/bmad/plans/support-to-queueable-actions.md`) lo dice:
  * «A class is not made queueable merely because it was previously placed in a
  * Support folder». Il namespace di ruolo segue il precedente
  * `Modules\Geo\Infrastructure\Config` (base_quaeris_fila5#247).

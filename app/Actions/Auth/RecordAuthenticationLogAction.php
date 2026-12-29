@@ -28,9 +28,11 @@ use Modules\User\Models\AuthenticationLog;
 final class RecordAuthenticationLogAction
 {
     /**
+     * La riga scritta, o null se il registro non e' disponibile.
+     *
      * @param  array{ip_address: ?string, user_agent: ?string, login_at: mixed, login_successful: bool, location: array<string, mixed>}  $attributes
      */
-    public function execute(UserContract&HasAuthentications $user, array $attributes): void
+    public function execute(UserContract&HasAuthentications $user, array $attributes): ?AuthenticationLog
     {
         $log = new AuthenticationLog;
         $connection = $log->getConnectionName() ?? 'user';
@@ -43,7 +45,7 @@ final class RecordAuthenticationLogAction
                 'user_id' => $user->getAuthIdentifier(),
             ]);
 
-            return;
+            return null;
         }
 
         if (! Schema::connection($connection)->hasTable($table)) {
@@ -54,9 +56,9 @@ final class RecordAuthenticationLogAction
                 'user_id' => $user->getAuthIdentifier(),
             ]);
 
-            return;
+            return null;
         }
 
-        $user->authentications()->create($attributes);
+        return $user->authentications()->create($attributes);
     }
 }

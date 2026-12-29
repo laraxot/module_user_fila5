@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources\RoleResource\Pages;
 
 use Illuminate\Support\Arr;
+use Modules\User\Filament\Concerns\ConfirmsIdentityOnRolePages;
 use Modules\User\Filament\Resources\RoleResource;
 use Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord;
 
@@ -15,6 +16,8 @@ use Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord;
  */
 class CreateRole extends XotBaseCreateRecord
 {
+    use ConfirmsIdentityOnRolePages;
+
     protected static string $resource = RoleResource::class;
 
     protected function mutateFormDataBeforeCreate(array $data): array

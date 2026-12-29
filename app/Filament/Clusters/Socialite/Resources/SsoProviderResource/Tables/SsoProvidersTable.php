@@ -9,10 +9,12 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Models\SsoProvider;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Filament\Tables\Filters\IsActiveFilter;
+use Override;
 
 class SsoProvidersTable extends XotBaseResourceTable
 {
@@ -52,12 +54,21 @@ class SsoProvidersTable extends XotBaseResourceTable
     public function getTableFilters(): array
     {
         return [
-            'type' => SelectFilter::make('type')->options([
+            'type' => SelectFilter::make('type')->label(__('user::sso_providers.filters.type.label'))->options([
                 'saml' => 'SAML',
                 'oidc' => 'OIDC',
                 'oauth' => 'OAuth',
             ]),
             'is_active' => IsActiveFilter::make('is_active'),
         ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('user::sso_providers.table.empty_heading'))
+            ->emptyStateDescription(__('user::sso_providers.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

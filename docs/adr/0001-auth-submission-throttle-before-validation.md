@@ -9,7 +9,7 @@ updated: 2026-11-26
 related:
   - ../../app/Actions/Auth/ConsumeAuthSubmissionSlotAction.php
   - ../../app/Enums/AuthThrottleScope.php
-  - ../contracts/consume-auth-submission-slot-action.md
+  - ../contracts/auth.md
 qmd: "auth submission throttle before validation registrazione"
 ---
 
@@ -55,7 +55,7 @@ qmd: "auth submission throttle before validation registrazione"
 
 - Test Pest: `cd laravel && vendor/bin/pest --group=USER-AUTH-THROTTLE-INV-1` (e `-INV-2`, `-INV-3`, `-INV-4`) esegue
   `Modules/User/tests/Unit/Actions/Auth/ConsumeAuthSubmissionSlotActionTest.php` (store cache `array`, senza database); i gruppi sono gli
-  invarianti di [consume-auth-submission-slot-action](../contracts/consume-auth-submission-slot-action.md).
+  invarianti di [consume-auth-submission-slot-action](../contracts/auth.md#consume-auth-submission-slot-action-25612812a0).
 - Che la chiamata preceda `getState()` nei widget non ha una conferma automatica oggi. Stato letto nel sorgente: `RegisterWidget.php:78`
   precede `getState()` (riga 86), `ForgotPasswordWidget.php:51` precede la riga 59. Proposta: un test Pest che legga i due sorgenti e
   verifichi l'ordine, o una voce di review per ogni nuovo widget pubblico di autenticazione.

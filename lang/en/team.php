@@ -7,10 +7,10 @@ return [
         'name' => 'Team',
         'plural' => 'Teams',
         'group' => [
-            'name' => 'User management',
+            'name' => 'Teams',
             'description' => 'Manage teams and their permissions',
         ],
-        'label' => 'Team',
+        'label' => 'Teams',
         'sort' => '18',
         'icon' => 'user-team',
     ],
@@ -126,6 +126,7 @@ return [
                 'parent_name' => 'Parent area name',
             ],
         ],
+        'create' => ['label' => 'New team'],
     ],
     'plural' => [
         'model' => [
@@ -135,6 +136,6 @@ return [
     'model' => [
         'label' => 'team.model',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Team',
+    'plural_label' => 'Teams',
 ];

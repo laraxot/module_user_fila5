@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'column.name' => 'Nome',
-    'column.guard_name' => 'Nome Guard',
+    'column.guard_name' => 'Nome guard',
     'column.roles' => 'Ruoli',
     'column.permissions' => 'Permessi',
     'column.updated_at' => 'Aggiornato a',
     'field.name' => 'Nome',
-    'field.guard_name' => 'Nome Guard',
+    'field.guard_name' => 'Nome guard',
     'field.permissions' => 'Permessi',
-    'field.select_all.name' => 'Seleziona Tutto',
+    'field.select_all.name' => 'Seleziona tutto',
     'field.select_all.message' => 'Abilita tutti i Permessi attualmente <span class="text-primary font-medium">Abilitati</span> per questo ruolo',
     'nav.group' => 'Filament Shield',
     'nav.role.label' => 'Ruoli',
@@ -22,5 +22,5 @@ return [
     'resources' => 'Resources',
     'widgets' => 'Widgets',
     'pages' => 'Pages',
-    'custom' => 'Permessi Personalizzati',
+    'custom' => 'Permessi personalizzati',
 ];

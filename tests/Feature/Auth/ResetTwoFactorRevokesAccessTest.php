@@ -7,6 +7,7 @@ use Modules\User\Actions\Auth\ResetAppAuthenticationAction;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\OauthRefreshToken;
 use Modules\User\Models\OauthToken;
+use Modules\User\Tests\Support\DatabaseSessionRevocationFixture;
 use Modules\User\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -25,7 +26,7 @@ beforeEach(function (): void {
     config(['activitylog.enabled' => false]);
 });
 
-test('il reset MFA revoca token Passport, refresh e remember token', function (): void {
+test('il reset MFA revoca token Passport, refresh, remember e tutte le sessioni utente', function (): void {
     $oldRememberToken = Str::random(20);
     $user = UserFactory::new()->createOne([
         'email' => 'mfa-reset.'.uniqid().'@example.com',
@@ -63,11 +64,21 @@ test('il reset MFA revoca token Passport, refresh e remember token', function ()
         'expires_at' => now()->addDay(),
     ]);
 
-    app(ResetAppAuthenticationAction::class)->execute($user);
+    DatabaseSessionRevocationFixture::assertRemainingAfter(
+        $user,
+        $other,
+        static function () use ($user): void {
+            app(ResetAppAuthenticationAction::class)->execute($user);
+        },
+        [
+            DatabaseSessionRevocationFixture::OTHER,
+            DatabaseSessionRevocationFixture::ANONYMOUS,
+        ],
+    );
 
     Assert::assertNull($user->fresh()?->getAppAuthenticationSecret());
     Assert::assertTrue((bool) OauthToken::query()->findOrFail($tokenId)->revoked);
     Assert::assertTrue((bool) OauthRefreshToken::query()->findOrFail($refreshId)->revoked);
     Assert::assertFalse((bool) OauthToken::query()->findOrFail($otherTokenId)->revoked);
     Assert::assertNotSame($oldRememberToken, $user->fresh()?->remember_token);
-});
+})->group('USER-REVOKE-INV-5');

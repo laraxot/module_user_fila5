@@ -8,10 +8,10 @@ return [
             'label' => 'ID',
         ],
         'authenticatable_type' => [
-            'label' => 'authenticatable_type',
+            'label' => 'Tipo di utente autenticato',
         ],
         'authenticatable_id' => [
-            'label' => 'authenticatable_id',
+            'label' => 'ID dell\'utente autenticato',
         ],
         'ip_address' => [
             'label' => 'Indirizzo IP',
@@ -29,7 +29,7 @@ return [
             'label' => 'Uscita il',
         ],
         'cleared_by_user' => [
-            'label' => 'cleared_by_user',
+            'label' => 'Annullato dall\'utente',
         ],
         'location' => [
             'label' => 'Luogo',
@@ -40,5 +40,6 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'authenticatable' => ['name' => ['label' => 'Utente']],
     ],
 ];

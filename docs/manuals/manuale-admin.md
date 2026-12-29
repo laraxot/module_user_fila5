@@ -1,5 +1,6 @@
 ---
-updated: 2026-12-16
+created: 2026-11-30
+updated: 2026-12-28
 title: "Manuale admin — User"
 type: user-manual
 status: active
@@ -11,7 +12,7 @@ qmd: "manuale admin pannello user gestione utenti ruoli permessi team tenant imp
 
 Guida al **lavoro quotidiano nel pannello** `/user/admin` per
 l'amministratore di tenant. Per la descrizione completa di ogni schermata
-(campi, colonne, difetti noti) resta il riferimento
+(campi, colonne, passi) resta il riferimento
 [manuale-utente.md](./manuale-utente.md); questo manuale riassume e
 organizza per compito. La **configurazione avanzata** (client OAuth,
 provider sociali, template mail, allow-list domini, super admin) è nel
@@ -27,35 +28,50 @@ Pagina `/user/admin/login` — vedi
 
 ![Login del pannello User](assets/user-admin-login.webp)
 
+*Figura: Login del pannello User — screenshot reale del 28 dicembre 2026 (`/user/admin/login`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
+
 Campi: Email, Password (con **Mostra password**), **Ricordami**, link
 **Hai smarrito la password?**, pulsante **Accedi**.
 
 ## 2. Dashboard
 
-`/user/admin`. Barra laterale raggruppata in Gestione account,
-Impostazioni provider socialite, Authentication, Sicurezza, Aspetto, OAuth,
-Gestione Utenti, Teams, Autenticazione social, Tenants, Autenticazione,
-Configurazione — con contatori sulle voci.
+`/user/admin`. Barra laterale raggruppata in Sicurezza, Autenticazione, Team,
+Gestione accessi, Gestione utenti e Configurazione, con contatori sulle voci.
+**Aspetto** è nel codice ma negato a tutti; le credenziali dei provider social
+si vedono solo in ambiente locale.
 
 ![Dashboard del pannello User](assets/user-admin-dashboard.webp)
 
-Widget: **Nuovi utenti** (grafico per giorno) e **Accessi utenti** con
+*Figura: Dashboard del pannello User — screenshot reale del 28 dicembre 2026 (`/user/admin`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
+
+Widget: **Accessi al giorno**, **Accessi recenti** e **Accessi utenti** con
 filtro **Ultime 24 ore** (la serie viene da `GetLoginHistoryAction`,
-[contratto](../contracts/get-login-history-action.md)).
+[contratto](../contracts/registro-accessi.md#get-login-history-action-73eec656cf)).
 
 ## 3. Gestione utenti
 
 `/user/admin/users`. Quattro schede riassuntive (utenti totali, attivi,
 email verificate, accessi ultime 24h) e tabella con icone per riga.
-Creazione: `/user/admin/users/create` — campi Nome, Cognome, Display name,
+Creazione: `/user/admin/users/create` — campi Nome, Cognome, Nome visualizzato,
 email (obbligatoria e unica), password temporanea (l'utente deve
 cambiarla al primo accesso), interruttore **Attivo**.
 
 ![Elenco utenti](assets/user-admin-users.webp)
+
+*Figura: Elenco utenti — screenshot reale del 28 dicembre 2026 (`/user/admin/users`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
 ![Nuovo utente](assets/user-admin-users-create.webp)
+
+*Figura: Nuovo utente — screenshot reale del 28 dicembre 2026 (`/user/admin/users/create`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
 
 Dettaglio completo: [manuale-utente.md](./manuale-utente.md) sezione
 «Utenti» e `app/Filament/Resources/UserResource/`.
+
+### Cosa non puoi fare sugli account
+
+Con il ruolo `user::admin` gestisci gli utenti dei tuoi gestori, ma
+(`BaseUserPolicy`) non puoi: modificare o eliminare un super-admin, eliminare
+te stesso, ripristinare un account eliminato o eliminarlo definitivamente,
+azzerare la 2FA a te stesso o a un super-admin.
 
 ### Autenticazione a due fattori (2FA)
 
@@ -74,13 +90,16 @@ obbligatorio al login e non può saltarlo.
 
 ## 4. Ruoli e permessi
 
-- **Ruoli** — `/user/admin/roles`: lista (Name, Display name, Guard name,
-  Team id, Created at), filtro Guard, pulsante **Crea Ruolo**. Nel seed è
-  presente `super-admin` (guard `web`).
+- **Ruoli** — `/user/admin/roles`: lista (Nome ruolo, Nome visualizzato, Guard,
+  Team, Data creazione), filtro Guardia, pulsante **Crea ruolo**.
   ![Ruoli](assets/user-admin-roles.webp)
-- **Permessi** — `/user/admin/permissions`: Nome, Nome visualizzato, Guard,
-  Active, Creato il; filtro Guard.
+
+  *Figura: Ruoli — screenshot reale del 28 dicembre 2026 (`/user/admin/roles`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
+- **Permessi** — `/user/admin/permissions`: Nome, Creato il; filtro
+  Guardia.
   ![Permessi](assets/user-admin-permissions.webp)
+
+  *Figura: Permessi — screenshot reale del 28 dicembre 2026 (`/user/admin/permissions`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
 
 Il modello di autorizzazione è RBAC via Spatie Permission; le sezioni del
 pannello compaiono solo se l'utente ha i permessi corrispondenti
@@ -88,31 +107,37 @@ pannello compaiono solo se l'utente ha i permessi corrispondenti
 
 ## 5. Team e tenant
 
-- **Team** — `/user/admin/teams`: Nome, Users count, Codice, Team
-  Personale, Utente, Data Creazione; pulsante **Nuovo**.
+- **Team** — `/user/admin/teams`: Nome, Utenti, Codice, Team
+  personale, Proprietario, Data creazione; pulsante **Crea team**.
   ![Team](assets/user-admin-teams.webp)
-- **Tenant** — `/user/admin/tenants`: Name, Slug, Domain, Is active,
-  Trial ends at, Created at; pulsante **Crea**.
+
+  *Figura: Team — screenshot reale del 28 dicembre 2026 (`/user/admin/teams`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
+- **Tenant** — `/user/admin/tenants`: Nome, E-mail, Cellulare, Slug, Team,
+  Creato il; pulsante **Crea tenant**.
   ![Tenant](assets/user-admin-tenants.webp)
 
-Nella prova le liste sono vuote («Nessun risultato»). Risorse correlate in
-sidebar: Team Invitations, Utenti Team, Utenti Tenant, Team Permissions.
+  *Figura: Tenant — screenshot reale del 28 dicembre 2026 (`/user/admin/tenants`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
+
+Voci collegate nel menu: Inviti ai team, Utenti team, Permessi team, Utenti
+tenant.
 
 ## 6. Audit e sicurezza quotidiani
 
-- **Authentication Logs** (`AuthenticationLogResource`): registro di ogni
+- **Registro accessi** (`AuthenticationLogResource`): registro di ogni
   tentativo di accesso (successo/fallimento, IP, user agent); query
   ristrette a chi guarda da `ScopeAuthenticationLogsToViewerAction` (il
   gestore vede i propri utenti e i colleghi, il super-admin tutto), e per un
   singolo autenticabile da `AuthenticationLogQueryAction`
-  ([contratto](../contracts/authentication-log-query-action.md)).
+  ([contratto](../contracts/registro-accessi.md#authentication-log-query-action-23fb9b7331)).
 - **Dispositivi** (`DeviceResource`): browser/app registrati dagli utenti;
   `GetCurrentDeviceAction` aggiorna browser e versione a ogni richiesta.
-- **Reset Password** (`PasswordResetResource`): token di reset emessi.
+- **Reimpostazioni password** (`PasswordResetResource`): token di reset emessi.
 - **Profilo personale** — `/user/admin/my-profile-page`: nome, email e
-  cambio password con regola forte (≥12 caratteri, maiuscola, minuscola,
-  numero, simbolo, non compromessa).
+  cambio password; le regole, scritte sotto il campo, si decidono in
+  `/user/admin/password`.
   ![Il mio profilo](assets/user-admin-my-profile.webp)
+
+  *Figura: Il mio profilo — screenshot reale del 28 dicembre 2026 (`/user/admin/my-profile-page`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
 
 ## 7. Impostazioni del pannello
 
@@ -121,8 +146,13 @@ sidebar: Team Invitations, Utenti Team, Utenti Tenant, Team Permissions.
 - «Crea un team personale per ogni nuovo utente» (nella prova: spento).
 - «Abilita il password grant di Passport» (nella prova: acceso; si applica
   al prossimo avvio).
+- «Richiedi un solo gestore per il login SSO» (spento di default).
+
+La pagina è riservata al super-admin.
 
 ![Impostazioni](assets/user-admin-setting.webp)
+
+*Figura: Impostazioni — screenshot reale del 28 dicembre 2026 (`/user/admin/setting`), istanza di prova con dati sintetici; manifesto `screenshots.json`.*
 
 > Le modifiche a client OAuth, provider sociali, template mail di reset,
 > allow-list domini e configurazione super admin **non** sono compiti
@@ -134,13 +164,10 @@ sidebar: Team Invitations, Utenti Team, Utenti Tenant, Team Permissions.
 (Spatie/Impersonate o simili) è presente nel modulo: non documentare una
 funzionalità inesistente.
 
-## Note e difetti noti
+## Note
 
-Vedi «Difetti noti» in [manuale-utente.md](./manuale-utente.md): alcune
-etichette restano in inglese o mostrano chiavi grezze (sezioni del profilo,
-intestazioni Team/Tenant/Permessi, menu «Socialite Provider Settings Page»
-e «Provider SSO»), e in cima alle liste compare un doppio pulsante «Nuovo»
-(comportamento condiviso Xot, non specifico di User).
+Le etichette inglesi e le chiavi grezze segnalate il 1° dicembre 2026 sono state
+tradotte il 28 dicembre 2026.
 
 ## Fonti verificabili
 

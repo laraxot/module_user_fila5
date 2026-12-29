@@ -45,5 +45,15 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'client' => ['name' => ['label' => 'Client']],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun codice di autorizzazione OAuth',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'revoked' => [
+            'label' => 'Revocato',
+        ],
     ],
 ];

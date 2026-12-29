@@ -14,7 +14,7 @@ class CustomerInfolist extends XotBaseResourceInfolist
     /**
      * @return array<string, Component|Htmlable|string>
      *
-     * Campi basati su Model Tenant.php -> id, name, slug, email_address, phone, mobile, address, primary_color, secondary_color, domain, database, is_active, trial_ends_at, settings
+     * Campi basati sul Model Customer.php (il gestore) -> id, name, slug, email, mobile_phone
      */
     public function getInfolistSchema(): array
     {
@@ -22,17 +22,8 @@ class CustomerInfolist extends XotBaseResourceInfolist
             'id' => TextEntry::make('id'),
             'name' => TextEntry::make('name'),
             'slug' => TextEntry::make('slug'),
-            'domain' => TextEntry::make('domain'),
-            'email_address' => TextEntry::make('email_address'),
-            'phone' => TextEntry::make('phone'),
-            'mobile' => TextEntry::make('mobile'),
-            'address' => TextEntry::make('address'),
-            'primary_color' => TextEntry::make('primary_color'),
-            'secondary_color' => TextEntry::make('secondary_color'),
-            'is_active' => TextEntry::make('is_active')
-                ->badge(),
-            'trial_ends_at' => TextEntry::make('trial_ends_at')
-                ->dateTime(),
+            'email' => TextEntry::make('email'),
+            'mobile_phone' => TextEntry::make('mobile_phone'),
             'created_at' => TextEntry::make('created_at')
                 ->dateTime(),
             'updated_at' => TextEntry::make('updated_at')

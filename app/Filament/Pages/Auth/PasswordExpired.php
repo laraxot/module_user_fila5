@@ -10,11 +10,13 @@ use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Concerns\InteractsWithFormActions;
 use Filament\Schemas\Schema;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema as DatabaseSchema;
+use Modules\User\Actions\Auth\ConfirmCurrentPasswordAction;
 use Modules\User\Datas\PasswordData;
 use Modules\User\Events\NewPasswordSet;
 use Modules\User\Http\Response\PasswordResetResponse;
@@ -80,19 +82,11 @@ class PasswordExpired extends XotBasePage
             return null;
         }
 
-        // check if current password is correct
-        if ($user->password === null || ! Hash::check($currentPassword, $user->password)) {
-            Notification::make()
-                ->title(__('user::otp.notifications.wrong_password.title'))
-                ->body(__('user::otp.notifications.wrong_password.body'))
-                ->danger()
-                ->send();
-
-            return null;
-        }
+        // Tentativi contati come nel profilo: l'errore compare sul campo (#1310).
+        app(ConfirmCurrentPasswordAction::class)->execute($user, $currentPassword, 'data.current_password');
 
         // check if new password is different from the current password
-        if (Hash::check($password, $user->password)) {
+        if (hash_equals($currentPassword, $password)) {
             Notification::make()
                 ->title(__('user::otp.notifications.same_password.title'))
                 ->body(__('user::otp.notifications.same_password.body'))
@@ -139,6 +133,8 @@ class PasswordExpired extends XotBasePage
         }
 
         event(new NewPasswordSet($user));
+        // Chiude token, "ricordami" e altre sessioni, come ogni altro cambio password.
+        event(new PasswordReset($user));
 
         Notification::make()
             ->title(__('user::otp.notifications.password_reset.success'))

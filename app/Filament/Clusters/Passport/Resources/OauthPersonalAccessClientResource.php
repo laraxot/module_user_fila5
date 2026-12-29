@@ -45,15 +45,15 @@ final class OauthPersonalAccessClientResource extends XotBaseResource
                 ->label('ID')
                 ->searchable(),
             'client' => Tables\Columns\TextColumn::make('client.name')
-                ->label('Client')
+                ->label(__('user::hardcoded_ui.client'))
                 ->sortable()
                 ->searchable(),
             'created_at' => Tables\Columns\TextColumn::make('created_at')
-                ->label('Created At')
+                ->label(__('user::hardcoded_ui.created_at'))
                 ->dateTime()
                 ->sortable(),
             'updated_at' => Tables\Columns\TextColumn::make('updated_at')
-                ->label('Updated At')
+                ->label(__('user::hardcoded_ui.updated_at'))
                 ->dateTime()
                 ->sortable(),
         ];
@@ -68,7 +68,7 @@ final class OauthPersonalAccessClientResource extends XotBaseResource
     {
         return [
             'client_id' => Tables\Filters\SelectFilter::make('client_id')
-                ->label('Client')
+                ->label(__('user::hardcoded_ui.client'))
                 ->relationship('client', 'name'),
         ];
     }

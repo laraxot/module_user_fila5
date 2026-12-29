@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use Livewire\Volt\Component;
 use Modules\Xot\Datas\XotData;
 
@@ -54,7 +55,9 @@ abstract class RegisterComponent extends Component
         return [
             'name' => ['required', 'string', 'max:191'],
             'email' => ['required', 'email', 'max:191', Rule::unique(XotData::make()->getUserClass(), 'email')],
-            'password' => ['required', 'min:8', 'same:passwordConfirmation'],
+            // Policy unica (PasswordData via Password::defaults()): il solo minimo di 8
+            // accettava `12345678` e password compromesse, a differenza di reset e pannello.
+            'password' => ['required', 'string', PasswordRule::defaults(), 'same:passwordConfirmation'],
             'passwordConfirmation' => ['required'],
         ];
     }

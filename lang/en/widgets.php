@@ -73,7 +73,7 @@ return [
                 'help' => 'Repeat the new password for confirmation',
             ],
             'is_otp' => [
-                'label' => 'Two-Factor Authentication (OTP)',
+                'label' => 'Temporary password',
                 'help' => 'Enable two-factor authentication for enhanced security',
             ],
             'password_expires_at' => [
@@ -189,7 +189,7 @@ return [
         ],
     ],
     'users_chart' => [
-        'heading' => 'New users',
-        'label' => 'New users',
+        'heading' => 'Logins per day',
+        'label' => 'Logins',
     ],
 ];

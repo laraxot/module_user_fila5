@@ -26,7 +26,7 @@ declare(strict_types=1);
          x-transition:leave="transition ease-in duration-75" 
          x-transition:leave-start="transform opacity-100 scale-100" 
          x-transition:leave-end="transform opacity-0 scale-95" 
-         class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-xl bg-slate-800 border border-slate-700 shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none" 
+         class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-xl bg-slate-800 border border-slate-700 shadow-2xl ring-1 ring-black/5 focus:outline-none" 
          role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
         
         @if($user)

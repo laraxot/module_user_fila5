@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Authentication Logs',
-        'group' => 'Authentication',
+        'label' => 'Registro accessi',
+        'group' => 'Sicurezza',
         'icon' => 'heroicon-o-shield-check',
         'sort' => 5,
     ],
@@ -50,8 +50,8 @@ return [
             'icon' => 'save',
         ],
     ],
-    'label' => 'Authentication Log',
-    'plural_label' => 'Authentication Log (Plurale)',
+    'label' => 'Accesso',
+    'plural_label' => 'Registro accessi',
     'fields' => [
         'id' => [
             'label' => 'Identificativo',
@@ -60,13 +60,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',

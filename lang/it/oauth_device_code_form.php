@@ -23,7 +23,7 @@ return [
             'description' => 'client_id',
         ],
         'user_code' => [
-            'label' => 'user_code',
+            'label' => 'Codice utente',
             'placeholder' => 'user_code',
             'helper_text' => 'user_code',
             'description' => 'user_code',
@@ -47,7 +47,7 @@ return [
             'description' => 'user_approved_at',
         ],
         'last_polled_at' => [
-            'label' => 'last_polled_at',
+            'label' => 'Ultima verifica',
             'placeholder' => 'last_polled_at',
             'helper_text' => 'last_polled_at',
             'description' => 'last_polled_at',

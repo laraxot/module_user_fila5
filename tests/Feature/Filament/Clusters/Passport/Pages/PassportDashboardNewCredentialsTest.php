@@ -29,7 +29,9 @@ function makeMockUser(bool $isSuper): BaseUser
 {
     return new class($isSuper) extends BaseUser
     {
-        public function __construct(private readonly bool $isSuper) {}
+        public function __construct(private readonly bool $isSuper)
+        {
+        }
 
         /**
          * @param  array<int, string>|Collection<int, string>|string  $roles

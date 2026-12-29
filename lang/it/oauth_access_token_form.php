@@ -5,8 +5,8 @@ declare(strict_types=1);
 return [
     'sections' => [
         'OAuth Access Token Information' => [
-            'label' => 'OAuth Access Token Information',
-            'heading' => 'OAuth Access Token Information',
+            'label' => 'Token di accesso',
+            'heading' => 'Token di accesso',
         ],
         'empty' => [
             'label' => '',

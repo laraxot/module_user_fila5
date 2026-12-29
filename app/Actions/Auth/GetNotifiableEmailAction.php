@@ -15,9 +15,9 @@ use Webmozart\Assert\Assert;
  * Null se il modello non ha nessuno dei due: chi chiama decide se e come segnalarlo.
  * Un valore che non e' una stringa e' un errore di dati, e la mail non deve partire.
  *
- * @see docs/contracts/get-notifiable-email-action.md
+ * @see docs/contracts/auth.md
  *
- * @contract docs/contracts/get-notifiable-email-action.md
+ * @contract docs/contracts/auth.md
  */
 final class GetNotifiableEmailAction
 {

@@ -79,9 +79,9 @@ return [
             'tooltip' => 'Nascondi Password',
         ],
         'showPassword' => [
-            'label' => 'Mostra Password',
+            'label' => 'Mostra password',
             'icon' => 'showPassword',
-            'tooltip' => 'Mostra Password',
+            'tooltip' => 'Mostra password',
         ],
         'authenticate' => [
             'label' => 'Accedi',

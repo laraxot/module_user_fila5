@@ -23,6 +23,6 @@ name('password.reset');
     :sensitive="true"
 >
     <div class="page-content content" data-dc data-side="content">
-        @includeFirst(['pub_theme::components.pages.auth-password-token', 'user::partials.auth.password-token'], ['token' => $token, 'email' => request()->query('email')])
+        @includeFirst(['pub_theme::components.pages.auth-password-token', 'user::partials.auth.password-token'], ['token' => $token, 'email' => request()->string('email', '', true)->toString()])
     </div>
 </x-layouts.app>

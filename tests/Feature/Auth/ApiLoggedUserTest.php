@@ -8,9 +8,6 @@ use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Tests\TestCase;
 
 use function Pest\Laravel\getJson;
-use function Safe\openssl_pkey_export;
-use function Safe\openssl_pkey_get_details;
-use function Safe\openssl_pkey_new;
 
 uses(TestCase::class);
 
@@ -20,12 +17,6 @@ uses(TestCase::class);
 beforeEach(function (): void {
     TestCase::skipUnlessUserTable('oauth_clients');
 
-    $key = openssl_pkey_new(['private_key_bits' => 2048]);
-    openssl_pkey_export($key, $privateKey);
-    config([
-        'passport.private_key' => $privateKey,
-        'passport.public_key' => openssl_pkey_get_details($key)['key'],
-    ]);
     ensurePersonalAccessClient();
 });
 

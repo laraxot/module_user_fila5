@@ -60,4 +60,13 @@ return [
             'label' => 'ID',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessun profilo',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'status' => [
+            'label' => 'Stato',
+        ],
+    ],
 ];

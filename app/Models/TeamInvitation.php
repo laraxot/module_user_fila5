@@ -65,6 +65,7 @@ class TeamInvitation extends BaseModel
 
     /** @var list<string> */
     protected $fillable = [
+        'team_id',
         'email',
         'role',
         'accepted_at',

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-16
 document_type: story
 updated: 2026-12-16
 title: "Enrollment 2FA dell'amministratore: segreto generato lato server, pagina set-up abilitata"

@@ -46,7 +46,18 @@ return [
             'label' => 'ID',
         ],
         'customer_id' => [
-            'label' => 'customer_id',
+            'label' => 'Cliente',
+        ],
+        'user' => ['name' => ['label' => 'Utente']],
+        'team' => ['name' => ['label' => 'Team']],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun membro del team',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'role' => [
+            'label' => 'Ruolo',
         ],
     ],
 ];

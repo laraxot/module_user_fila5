@@ -10,10 +10,13 @@ use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class ProfilesRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'profiles';
 
     protected static ?string $recordTitleAttribute = 'name';

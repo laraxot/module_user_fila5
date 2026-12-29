@@ -20,7 +20,7 @@ declare(strict_types=1);
         <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
         <!-- Used to add dark mode right away, adding here prevents any flicker -->
-        <script>
+        <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
             if (typeof(Storage) !== "undefined") {
                 if(localStorage.getItem('dark_mode') && localStorage.getItem('dark_mode') == 'true'){
                     document.documentElement.classList.add('dark');
@@ -33,9 +33,8 @@ declare(strict_types=1);
         @vite(['resources/css/app.css', 'resources/js/app.js'],'themes/One')
 
         <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+                <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700&display=swap" rel="stylesheet">
 
         <title>{{ $title ?? '-' }}</title>
     </head>
@@ -53,6 +52,5 @@ declare(strict_types=1);
         <livewire:toast />
         @livewire('notifications')
         @filamentScripts
-        @vite(['resources/js/app.js'],'themes/One')
     </body>
 </html>

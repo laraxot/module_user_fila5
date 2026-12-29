@@ -14,10 +14,13 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class PermissionsRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'permissions';
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -66,8 +69,8 @@ class PermissionsRelationManager extends XotBaseRelationManager
     public function getTableActions(): array
     {
         return [
-            'edit' => EditAction::make(),
-            'delete' => DeleteAction::make(),
+            'edit' => EditAction::make()->iconButton(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
     }
 

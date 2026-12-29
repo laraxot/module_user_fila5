@@ -56,6 +56,8 @@ test('Zero sends guests to login and gives verified users the localized dashboar
     $this->actingAs(UserFactory::new()->createOne(['email_verified_at' => now()]));
 
     expect(app(GetPostLoginUrlAction::class)->execute())->toBe(url('/it/dashboard'));
+    // Il menu con «Esci» e' del tema pubblico: il dominio di prova non lo carica.
+    skipUnlessView('pub_theme::components.layouts.main');
     $this->get('/it/dashboard')->assertOk()
         ->assertSee(route('logout'))
         ->assertDontSee('lemonsqueezy.com')

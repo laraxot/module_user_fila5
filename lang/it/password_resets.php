@@ -34,4 +34,8 @@ return [
             'label' => 'Token',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessuna richiesta di reimpostazione password',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
 ];

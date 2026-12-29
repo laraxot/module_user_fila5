@@ -15,9 +15,9 @@ use Modules\User\Models\SocialiteUser;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/register-oauth-user-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/register-oauth-user-action.md
+ * @contract docs/contracts/socialite.md
  */
 class RegisterOauthUserAction
 {

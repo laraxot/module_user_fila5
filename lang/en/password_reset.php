@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Password Reset',
+        'label' => 'Password resets',
         'group' => 'Security',
         'icon' => 'heroicon-o-key',
         'sort' => 42,
     ],
-    'label' => 'Password Reset',
-    'plural_label' => 'Password Resets',
+    'label' => 'Password reset',
+    'plural_label' => 'Password resets',
     'fields' => [
         'id' => [
             'label' => 'ID',

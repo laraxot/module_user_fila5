@@ -4,24 +4,24 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'name' => 'Utente Tenant',
-        'plural' => 'Utenti Tenant',
-        'label' => 'Utenti Tenant',
+        'name' => 'Utente tenant',
+        'plural' => 'Utenti tenant',
+        'label' => 'Utenti tenant',
         'group' => [
-            'name' => 'Tenants',
+            'name' => 'Gestione utenti',
             'description' => 'Gestione degli utenti associati ai tenant',
         ],
         'sort' => 87,
         'icon' => 'heroicon-o-building-office',
     ],
-    'label' => 'Tenant User',
-    'plural_label' => 'Tenant User (Plurale)',
+    'label' => 'Utente tenant',
+    'plural_label' => 'Utenti tenant',
     'fields' => [
         'edit' => [
-            'label' => 'Modifica Tenant User',
+            'label' => 'Modifica tenant user',
         ],
         'delete' => [
-            'label' => 'Elimina Tenant User',
+            'label' => 'Elimina tenant user',
             'icon' => 'delete',
         ],
         'resetColumnManager' => [
@@ -51,7 +51,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea',
+            'label' => 'Crea utente tenant',
         ],
         'createAnother' => [
             'label' => 'Crea e aggiungi un altro',

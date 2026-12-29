@@ -28,6 +28,9 @@ use function Safe\parse_url;
  */
 uses(TestCase::class);
 
+beforeEach(fn () => setPublicTheme(true));
+afterEach(fn () => setPublicTheme(false));
+
 function adversarialSocialiteUser(): SocialiteUser
 {
     $user = UserFactory::new()->createOne(['email' => 'sso-adv.'.uniqid().'@acqua-spa.example']);

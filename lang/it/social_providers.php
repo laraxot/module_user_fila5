@@ -5,11 +5,11 @@ declare(strict_types=1);
 return [
     'fields' => [
         'edit' => [
-            'label' => 'Modifica Social Providers',
+            'label' => 'Modifica social providers',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Social Providers',
+            'label' => 'Elimina social providers',
             'icon' => 'delete',
         ],
         'layout' => [
@@ -22,25 +22,37 @@ return [
             'label' => 'Nome',
         ],
         'active' => [
-            'label' => 'active',
+            'label' => 'Attivo',
         ],
         'stateless' => [
-            'label' => 'stateless',
+            'label' => 'Senza sessione (stateless)',
         ],
         'socialite' => [
-            'label' => 'socialite',
+            'label' => 'Driver Socialite',
         ],
         'scopes' => [
-            'label' => 'scopes',
+            'label' => 'Ambiti (scope)',
         ],
         'parameters' => [
-            'label' => 'parameters',
+            'label' => 'Parametri',
         ],
         'created_at' => [
             'label' => 'Creato il',
         ],
         'updated_at' => [
             'label' => 'Aggiornato il',
+        ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun provider social',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'socialite' => [
+            'label' => 'Socialite',
+        ],
+        'stateless' => [
+            'label' => 'Senza stato',
         ],
     ],
 ];

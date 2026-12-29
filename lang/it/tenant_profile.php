@@ -24,7 +24,7 @@ return [
         'icon' => 'heroicon-o-collection',
     ],
     'label' => 'Tenant Profile',
-    'plural_label' => 'Tenant Profile (Plurale)',
+    'plural_label' => 'Tenant Profile',
     'fields' => [
         'id' => [
             'label' => 'Identificativo',
@@ -33,13 +33,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',

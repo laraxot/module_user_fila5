@@ -14,7 +14,7 @@ return [
     'plural_label' => 'Azione Cambia Password',
     'fields' => [
         'new_password_confirmation' => [
-            'label' => 'Conferma Nuova Password',
+            'label' => 'Conferma nuova password',
             'tooltip' => 'Ripeti la nuova password per sicurezza',
             'placeholder' => 'Reinserisci la nuova password',
             'helper_text' => 'Devi inserire la stessa password per conferma',
@@ -25,7 +25,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Azione',
+            'label' => 'Crea azione',
             'tooltip' => 'Crea una nuova azione',
             'helper_text' => 'Crea una nuova azione di cambio password',
             'description' => 'Azione per creare',

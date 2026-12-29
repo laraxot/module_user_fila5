@@ -19,6 +19,7 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'team' => ['name' => ['label' => 'Team']],
     ],
     'navigation' => [
         'label' => 'Missing Navigation Label',
@@ -29,4 +30,13 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'table' => [
+        'empty_heading' => 'No roles',
+        'empty_description' => 'There are no roles to show: create the first role or clear the active filters.',
+    ],
+    'filters' => [
+        'guard_name' => [
+            'label' => 'Guard',
+        ],
+    ],
 ];

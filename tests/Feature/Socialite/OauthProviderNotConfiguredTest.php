@@ -12,6 +12,9 @@ use function Pest\Laravel\get;
 
 uses(TestCase::class);
 
+beforeEach(fn () => setPublicTheme(true));
+afterEach(fn () => setPublicTheme(false));
+
 /*
  * Accedi con Google senza credenziali (DCP-271).
  *

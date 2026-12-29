@@ -95,5 +95,5 @@ return [
         'icon' => 'heroicon-o-key',
     ],
     'label' => 'Password Expired',
-    'plural_label' => 'Password Expired (Plurale)',
+    'plural_label' => 'Password Expired',
 ];

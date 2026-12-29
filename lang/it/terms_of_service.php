@@ -5,4 +5,5 @@ declare(strict_types=1);
 return [
     'title' => 'Termini di servizio',
     'description' => 'Leggi i termini di servizio che regolano l\'utilizzo della piattaforma.',
+    'not_configured' => 'I termini di servizio non sono ancora stati configurati per questo sito.',
 ];

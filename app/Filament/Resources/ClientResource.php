@@ -16,8 +16,30 @@ use Modules\User\Filament\Resources\ClientResource\Pages\ViewClient;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Webmozart\Assert\Assert;
 
+/**
+ * Duplicato RITIRATO (#1315 lotto A, stesso prototipo di SsoProviderResource):
+ * stesso modello client Passport (Passport::clientModel()) della OauthClientResource nel cluster Passport. La UI operativa e' `Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource`.
+ * Questa non si apre piu': canAccess() falso (pagine 403), niente voce di
+ * navigazione ne' ricerca globale. La classe resta perche' superficie
+ * condivisa (ADR Quaeris 0249): cancellazione in story a parte.
+ *
+ * @deprecated usare `Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource`
+ */
 class ClientResource extends XotBaseResource
 {
+    protected static bool $shouldRegisterNavigation = false;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
+    #[\Override]
+    public static function canAccess(): bool
+    {
+        return false;
+    }
+
     protected static string $resource = ClientResource::class;
     // use HasResourceFormComponents;
 

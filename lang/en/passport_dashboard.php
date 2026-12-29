@@ -54,6 +54,11 @@ return [
             'label' => 'Hash Secrets',
             'modal_description' => 'Apply hashing to all existing client secrets.',
         ],
+        'maintenance' => ['label' => 'Maintenance'],
+        'passport_install' => ['label' => 'Install Passport'],
+        'passport_keys' => ['label' => 'Generate keys'],
+        'passport_purge' => ['label' => 'Purge expired tokens'],
+        'passport_hash' => ['label' => 'Hash client secrets'],
     ],
     'status' => [
         'public_key' => 'Public Key',
@@ -99,4 +104,5 @@ return [
             'helper_text' => 'Use mouse wheel to scroll output.',
         ],
     ],
+    'title' => 'Passport / API',
 ];

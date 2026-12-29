@@ -190,3 +190,6 @@ pnpm-lock.yaml
 bun.lockb
 docs/graphify/
 !.env.example
+
+# Lock del modulo: build riproducibile da pulito (story 6224)
+!package-lock.json

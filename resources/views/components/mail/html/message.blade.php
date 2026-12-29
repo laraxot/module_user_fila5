@@ -11,7 +11,7 @@ declare(strict_types=1);
         <x-filament-panels::logo />
         --}}
         <div style="text-align: center; padding: 20px;">
-            <img src="{{ asset($logo) }}"  style="height: 50px;">
+            <img src="{{ asset($logo) }}" alt="{{ config('app.name') }}" style="height: 50px;">
         </div>
 
     </x-mail::header>

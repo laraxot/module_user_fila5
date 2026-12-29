@@ -12,7 +12,7 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 /*
- * Contratto: docs/contracts/consume-auth-submission-slot-action.md. Solo cache (store `array`), nessun database.
+ * Contratto: docs/contracts/auth.md. Solo cache (store `array`), nessun database.
  */
 beforeEach(function (): void {
     config(['cache.default' => 'array']);

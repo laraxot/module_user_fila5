@@ -13,9 +13,9 @@ use function Safe\preg_replace;
  * e il link nella casella della vittima punterebbe a un dominio dell'attaccante. Il percorso e' relativo (`route(..., false)`),
  * quindi non dipende dalla richiesta.
  *
- * @see docs/contracts/build-password-reset-url-action.md
+ * @see docs/contracts/auth.md
  *
- * @contract docs/contracts/build-password-reset-url-action.md
+ * @contract docs/contracts/auth.md
  */
 final class BuildPasswordResetUrlAction
 {

@@ -12,6 +12,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\PageRegistration;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -37,7 +38,8 @@ class OauthRefreshTokenResource extends XotBaseResource
                 IDColumn::make('id')
                     ->searchable()
                     ->sortable()
-                    ->copyable(),
+                    ->copyable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('access_token_id')
                     ->searchable()
@@ -57,6 +59,8 @@ class OauthRefreshTokenResource extends XotBaseResource
             ->recordActions([
                 Action::make('revoke')
                     ->icon('heroicon-o-x-circle')
+                    ->iconButton()
+                    ->tooltip(static fn (): string => static::trans('actions.revoke.label'))
                     ->color('danger')
                     ->requiresConfirmation()
                     ->action(function (Model|array|null $record): void {
@@ -68,8 +72,8 @@ class OauthRefreshTokenResource extends XotBaseResource
                         }
                     })
                     ->visible(fn (Model|array|null $record) => $record instanceof OauthRefreshToken && ! (bool) $record->getAttribute('revoked')),
-                DeleteAction::make(),
-            ])
+                DeleteAction::make()->iconButton(),
+            ], position: RecordActionsPosition::BeforeColumns)
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),

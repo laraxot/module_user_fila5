@@ -5,11 +5,11 @@ declare(strict_types=1);
 return [
     'fields' => [
         'edit' => [
-            'label' => 'Modifica Tenants',
+            'label' => 'Modifica tenant',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Tenants',
+            'label' => 'Elimina tenant',
             'icon' => 'delete',
         ],
         'layout' => [
@@ -19,26 +19,30 @@ return [
             'icon' => 'view',
         ],
         'name' => [
-            'label' => 'Nome Tenant',
+            'label' => 'Nome tenant',
         ],
         'slug' => [
             'label' => 'Slug',
         ],
         'domain' => [
-            'label' => 'domain',
+            'label' => 'Dominio',
         ],
         'is_active' => [
-            'label' => 'is_active',
+            'label' => 'Attivo',
         ],
         'trial_ends_at' => [
-            'label' => 'trial_ends_at',
+            'label' => 'Fine del periodo di prova',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Aggiornato il',
         ],
+        'email' => ['label' => 'E-mail'],
+        'mobile_phone' => ['label' => 'Cellulare'],
+        'user_id' => ['label' => 'ID utente'],
+        'team' => ['name' => ['label' => 'Team']],
     ],
     'actions' => [
         'create' => [
@@ -56,5 +60,17 @@ return [
         'delete' => [
             'label' => 'delete',
         ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun tenant',
+        'empty_description' => 'Non ci sono tenant da mostrare: crea il primo tenant o rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'is_active' => [
+            'label' => 'Attivo',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-building-office',
     ],
 ];

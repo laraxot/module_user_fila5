@@ -11,6 +11,8 @@ use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Filament\Pages\Auth\EditProfile;
 use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
+use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Enums\MultiFactorAuthenticationModeEnum;
 use PragmaRX\Google2FA\Google2FA;
 use Webmozart\Assert\Assert;
 
@@ -26,13 +28,18 @@ use Webmozart\Assert\Assert;
 
 uses(TestCase::class);
 
+// La modalita' la decide il dominio, e quello di prova ha l'MFA spenta: qui si prova la modalita' facoltativa.
+beforeEach(function (): void {
+    app(ApplyMultiFactorAuthenticationToPanelAction::class)->execute(userAdminPanel(), MultiFactorAuthenticationModeEnum::Optional);
+});
+
 const TECHPLANNER_PROFILE_PASSWORD = 'password123';
 
 /** Pannello e utente di prova, con la password che la factory assegna. */
 function techplannerProfileUser(TestCase $test): User
 {
     app()->setLocale('it');
-    $panel = Filament::getPanel('techplanner::admin');
+    $panel = userAdminPanel();
     Filament::setCurrentPanel($panel);
 
     $user = UserFactory::new()->createOne(['email' => 'profilo-tp.'.uniqid().'@example.com']);

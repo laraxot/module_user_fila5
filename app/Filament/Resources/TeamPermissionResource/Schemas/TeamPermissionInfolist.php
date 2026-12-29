@@ -14,20 +14,19 @@ class TeamPermissionInfolist extends XotBaseResourceInfolist
     /**
      * @return array<string, Component|Htmlable|string>
      *
-     * Campi basati sul Model TeamPermission.php -> id, team_id, user_id, permission, name
+     * Campi basati sul Model TeamPermission.php -> id, team_id, permission, name
      */
     public function getInfolistSchema(): array
     {
         return [
-            'id' => TextEntry::make('id'),
-            'team_id' => TextEntry::make('team_id'),
-            'user_id' => TextEntry::make('user_id'),
+            'team.name' => TextEntry::make('team.name')->placeholder('—'),
             'permission' => TextEntry::make('permission'),
             'name' => TextEntry::make('name'),
             'created_at' => TextEntry::make('created_at')
                 ->dateTime(),
             'updated_at' => TextEntry::make('updated_at')
                 ->dateTime(),
+            'id' => TextEntry::make('id')->copyable(),
         ];
     }
 }

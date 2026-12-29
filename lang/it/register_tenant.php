@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'label' => 'Registrazione Studio',
-        'group' => 'Gestione Tenant',
+        'group' => 'Gestione tenant',
         'icon' => 'heroicon-o-building-office',
         'color' => 'primary',
         'sort' => 10,
@@ -24,7 +24,7 @@ return [
     ],
     'fields' => [
         'name' => [
-            'label' => 'Nome Studio Medico',
+            'label' => 'Nome studio medico',
             'placeholder' => 'Inserisci il nome completo dello studio (es. Studio Dentistico Rossi)',
             'help' => 'Nome ufficiale dello studio medico come registrato in camera di commercio',
             'validation' => [
@@ -43,7 +43,7 @@ return [
             ],
         ],
         'email' => [
-            'label' => 'Email Studio',
+            'label' => 'Email studio',
             'help' => 'Indirizzo email ufficiale dello studio per comunicazioni istituzionali',
             'validation' => [
                 'required' => 'L\'indirizzo email è obbligatorio',
@@ -53,7 +53,7 @@ return [
             ],
         ],
         'address' => [
-            'label' => 'Indirizzo Studio',
+            'label' => 'Indirizzo studio',
             'help' => 'Indirizzo fisico completo dello studio medico comprensivo di CAP e provincia',
             'validation' => [
                 'required' => 'L\'indirizzo dello studio è obbligatorio',
@@ -65,7 +65,7 @@ return [
             'description' => '',
         ],
         'director_name' => [
-            'label' => 'Nome Direttore Sanitario',
+            'label' => 'Nome direttore sanitario',
             'placeholder' => 'Inserisci nome e cognome del direttore sanitario',
             'help' => 'Nome completo del medico responsabile e direttore sanitario dello studio',
             'validation' => [
@@ -78,7 +78,7 @@ return [
             'description' => '',
         ],
         'director_registration' => [
-            'label' => 'Numero Iscrizione Albo Medico',
+            'label' => 'Numero iscrizione albo medico',
             'placeholder' => 'Inserisci numero iscrizione all\'ordine dei medici',
             'help' => 'Numero di iscrizione del direttore sanitario all\'albo professionale',
             'validation' => [
@@ -118,7 +118,7 @@ return [
             ],
         ],
         'staff_count' => [
-            'label' => 'Numero Operatori',
+            'label' => 'Numero operatori',
             'placeholder' => 'Indica il numero totale di medici e operatori',
             'help' => 'Numero totale di medici, odontoiatri e operatori sanitari che lavorano nello studio',
             'validation' => [
@@ -156,8 +156,8 @@ return [
     ],
     'actions' => [
         'submit' => [
-            'label' => 'Invia Richiesta Accreditamento',
-            'modal_heading' => 'Conferma Invio Richiesta',
+            'label' => 'Invia richiesta accreditamento',
+            'modal_heading' => 'Conferma invio richiesta',
             'modal_description' => 'Sei sicuro di voler inviare la richiesta di accreditamento con i dati inseriti?',
             'success' => 'Richiesta di accreditamento inviata con successo',
             'error' => 'Errore durante l\'invio della richiesta di accreditamento',
@@ -165,21 +165,21 @@ return [
             'processing' => 'Invio richiesta in corso...',
         ],
         'save_draft' => [
-            'label' => 'Salva Bozza',
-            'modal_heading' => 'Salva Bozza Richiesta',
+            'label' => 'Salva bozza',
+            'modal_heading' => 'Salva bozza richiesta',
             'modal_description' => 'Salva i dati inseriti come bozza per completare successivamente',
             'success' => 'Bozza salvata con successo',
             'error' => 'Errore durante il salvataggio della bozza',
         ],
         'clear_form' => [
-            'label' => 'Cancella Tutto',
-            'modal_heading' => 'Conferma Cancellazione',
+            'label' => 'Cancella tutto',
+            'modal_heading' => 'Conferma cancellazione',
             'modal_description' => 'Sei sicuro di voler cancellare tutti i dati inseriti nel modulo?',
             'success' => 'Modulo cancellato',
             'error' => 'Errore durante la cancellazione del modulo',
         ],
         'upload_documents' => [
-            'label' => 'Carica Documenti',
+            'label' => 'Carica documenti',
             'modal_heading' => 'Caricamento Documentazione',
             'modal_description' => 'Carica i documenti richiesti per completare la richiesta di accreditamento',
             'success' => 'Documenti caricati con successo',
@@ -192,7 +192,7 @@ return [
     ],
     'steps' => [
         'basic_info' => [
-            'label' => 'Informazioni Base',
+            'label' => 'Informazioni base',
             'description' => 'Dati principali dello studio medico',
             'icon' => 'heroicon-o-building-office',
         ],
@@ -202,7 +202,7 @@ return [
             'icon' => 'heroicon-o-map-pin',
         ],
         'professional_info' => [
-            'label' => 'Informazioni Professionali',
+            'label' => 'Informazioni professionali',
             'description' => 'Dati del direttore sanitario e specializzazioni',
             'icon' => 'heroicon-o-academic-cap',
         ],
@@ -243,5 +243,5 @@ return [
         'data_protection' => 'Tutti i dati sono protetti secondo le normative europee GDPR',
     ],
     'label' => 'Register Tenant',
-    'plural_label' => 'Register Tenant (Plurale)',
+    'plural_label' => 'Register Tenant',
 ];

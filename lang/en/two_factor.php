@@ -6,6 +6,11 @@ return [
     'label' => 'Two-factor authentication (2FA)',
     'plural_label' => 'Two-factor authentication (2FA)',
     'fields' => [
+        'ticket' => [
+            'label' => 'Request reference',
+            'helper_text' => 'Number or code of the request where the identity check is recorded. No names or email addresses.',
+            'invalid' => '3 to 64 characters: letters, digits, dot, hyphen, underscore and slash. No spaces or email addresses.',
+        ],
         'status' => [
             'label' => '2FA',
             'placeholder' => '—',

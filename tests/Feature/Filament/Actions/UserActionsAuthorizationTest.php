@@ -90,7 +90,8 @@ test('attachRole limita le opzioni ruolo: senza operatore autenticato esclude il
     /** @var MockInterface&Builder<Role> $query */
     $query = Mockery::mock(Builder::class);
     $query->shouldReceive('qualifyColumn')->with('name')->andReturn('roles.name');
-    $query->shouldReceive('where')->once()->with('roles.name', '!=', Role::SUPER_ADMIN)->andReturnSelf();
+    // Anche `negate-super-admin`: chi lo riceve puo' invertirlo in super-admin.
+    $query->shouldReceive('whereNotIn')->once()->with('roles.name', [Role::SUPER_ADMIN, Role::NEGATE_SUPER_ADMIN])->andReturnSelf();
 
     expect($modify($query))->toBe($query);
 });

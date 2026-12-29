@@ -17,9 +17,9 @@ use Spatie\QueueableAction\QueueableAction;
  * ancora quel default: un testo personalizzato dall'ente non si tocca. I testi sono in `user::reset_password_email`; il motore dei
  * segnaposto resta Mustache (`{{ reset_password_url }}`), nessun Blade::render su stringhe del database.
  *
- * @see docs/contracts/ensure-reset-password-mail-template-action.md
+ * @see docs/contracts/auth.md
  *
- * @contract docs/contracts/ensure-reset-password-mail-template-action.md
+ * @contract docs/contracts/auth.md
  */
 class EnsureResetPasswordMailTemplateAction
 {

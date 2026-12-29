@@ -16,11 +16,11 @@ repository: laraxot/module_user_fila5
 
 # Registro accessi non modificabile e matrice ruolo-permesso
 
-Fase BMAD: dev-story. Owner: modulo `User`. Epic: `docs/planning-artifacts/epics/gara-viveracqua-conformita-piattaforma.md` (G.4 e G.7). Non sostituisce nessuna story: nessuna esistente copre questi due punti. La story `quaeris-admin-log-viewer-no-ssh.md` (#49) riguarda la consultazione dei log applicativi, non questa policy.
+Fase BMAD: dev-story. Owner: modulo `User`. Epic: `docs/progetto/planning-artifacts/epics/gara-viveracqua-conformita-piattaforma.md` (G.4 e G.7). Non sostituisce nessuna story: nessuna esistente copre questi due punti. La story `quaeris-admin-log-viewer-no-ssh.md` (#49) riguarda la consultazione dei log applicativi, non questa policy.
 
 ## Context and Problem Statement
 
-Il capitolato chiede la tracciabilità degli accessi (REQ-27) e autorizzazioni a minimo privilegio (REQ-18; l'issue #104 lo chiama REQ-20 con la numerazione della mappa dell'altra sessione, il riferimento stabile è quello di `docs/contracts/001-requisiti-gara.md`). In offerta non basta dire che c'è un registro e che c'è `spatie/laravel-permission`: serve un registro che nessuno possa alterare, e una matrice ruolo → permesso da allegare.
+Il capitolato chiede la tracciabilità degli accessi (REQ-27) e autorizzazioni a minimo privilegio (REQ-18; l'issue #104 lo chiama REQ-20 con la numerazione della mappa dell'altra sessione, il riferimento stabile è quello di `docs/architettura/contracts/001-requisiti-gara.md`). In offerta non basta dire che c'è un registro e che c'è `spatie/laravel-permission`: serve un registro che nessuno possa alterare, e una matrice ruolo → permesso da allegare.
 
 ### Fatti verificati sul codice (2026-12-01)
 
@@ -101,4 +101,4 @@ Scelta: **`AuthenticationLogPolicy::before()` nega le abilità che modificano il
 
 ## Esito
 
-Issue #76: spuntare i due punti fatti e correggere la lista (throttle già presente). Issue #104: spuntare il primo passo, il secondo resta aperto. Contratto `docs/contracts/001-requisiti-gara.md`: REQ-18 e REQ-27.
+Issue #76: spuntare i due punti fatti e correggere la lista (throttle già presente). Issue #104: spuntare il primo passo, il secondo resta aperto. Contratto `docs/architettura/contracts/001-requisiti-gara.md`: REQ-18 e REQ-27.

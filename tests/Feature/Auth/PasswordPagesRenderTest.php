@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Livewire\Livewire;
+use Livewire\Volt\Volt;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Filament\Widgets\Auth\ForgotPasswordWidget;
 use Modules\User\Filament\Widgets\Auth\LoginWidget;
@@ -46,4 +47,18 @@ test('the recovery form announces the same outcome for an unknown address', func
 
     $form->assertHasNoErrors();
     $form->assertSee(__('user::password_recovery.sent'));
+});
+
+test('password confirmation stops guessing after five wrong attempts', function (): void {
+    $this->actingAs(UserFactory::new()->createOne(['password' => 'Corretta-Sintetica-1!']));
+    $form = Volt::test('auth.password.confirm');
+
+    foreach (range(1, 5) as $attempt) {
+        $form->set('password', 'errata-'.$attempt)->call('confirm');
+    }
+
+    $form->set('password', 'Corretta-Sintetica-1!')->call('confirm');
+    $form->assertHasErrors('password');
+
+    expect(session()->has('auth.password_confirmed_at'))->toBeFalse();
 });

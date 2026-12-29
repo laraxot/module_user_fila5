@@ -34,4 +34,5 @@ return [
             'message' => 'Ejecutando...',
         ],
     ],
+    'actions' => ['maintenance' => ['label' => 'Mantenimiento'], 'passport_install' => ['label' => 'Instalar Passport'], 'passport_keys' => ['label' => 'Generar claves'], 'passport_purge' => ['label' => 'Eliminar tokens caducados'], 'passport_hash' => ['label' => 'Cifrar los client secret']],
 ];

@@ -32,7 +32,7 @@ declare(strict_types=1);
             {{ __('user::socialite.help.title') }}
         </h3>
         
-        <div class="prose prose-sm text-gray-600">
+        <div class="text-sm text-gray-600">
             <p>{{ __('user::socialite.help.description') }}</p>
             
             <h4 class="text-xs font-semibold uppercase tracking-wide text-gray-500 mt-4 mb-2">

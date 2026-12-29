@@ -11,7 +11,6 @@ use Illuminate\Auth\AuthManager;
 use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
-use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Hashing\Hasher;
 use Illuminate\Database\Eloquent\Model;
@@ -190,7 +189,7 @@ class UserServiceProvider extends XotBaseServiceProvider
 
     protected function registerApiLoginRateLimiter(): void
     {
-        RateLimiter::for('user-login', static fn (Request $request): Limit => app(BuildApiLoginLimitAction::class)->execute($request));
+        RateLimiter::for('user-login', static fn (Request $request): array => app(BuildApiLoginLimitAction::class)->execute($request));
     }
 
     protected function registerLivewireAuthWidgets(): void

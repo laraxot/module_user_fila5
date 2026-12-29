@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Resources\TeamResource\Schemas;
 
+use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
 use Illuminate\Contracts\Support\Htmlable;
@@ -19,20 +20,14 @@ class TeamInfolist extends XotBaseResourceInfolist
     public function getInfolistSchema(): array
     {
         return [
-            'id' => TextEntry::make('id'),
-            'uuid' => TextEntry::make('uuid'),
-            'user_id' => TextEntry::make('user_id'),
-            'owner_id' => TextEntry::make('owner_id'),
+            'owner.name' => TextEntry::make('owner.name')->placeholder('—'),
             'name' => TextEntry::make('name'),
-            'slug' => TextEntry::make('slug'),
-            'description' => TextEntry::make('description'),
-            'personal_team' => TextEntry::make('personal_team')
-                ->badge()
-                ->formatStateUsing(fn (int $state): string => $state ? 'Yes' : 'No'),
-            'code' => TextEntry::make('code'),
-            'avatar_path' => TextEntry::make('avatar_path'),
+            'slug' => TextEntry::make('slug')->placeholder('—'),
+            'description' => TextEntry::make('description')->placeholder('—'),
+            'personal_team' => IconEntry::make('personal_team')->boolean(),
             'created_at' => TextEntry::make('created_at')->dateTime(),
             'updated_at' => TextEntry::make('updated_at')->dateTime(),
+            'id' => TextEntry::make('id')->copyable(),
         ];
     }
 }

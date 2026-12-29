@@ -7,7 +7,7 @@ return [
         'name' => 'Roles',
         'plural' => 'Roles',
         'group' => [
-            'name' => 'User management',
+            'name' => 'Access management',
             'description' => 'Roles and their permissions',
         ],
         'label' => 'Roles',

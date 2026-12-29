@@ -7,6 +7,8 @@ namespace Modules\User\Actions\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use Modules\Xot\Actions\Route\HasNamedRouteAction;
+use Modules\Xot\Datas\XotData;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
@@ -15,7 +17,8 @@ use Webmozart\Assert\Assert;
  *
  * Con Folio montato la rotta named `login` esiste e l'indirizzo resta
  * `/{lang}/auth/login`. In PTVX Cms non c'è e Folio non è montato: quella
- * pagina risponde 404, mentre il login vivo è il pannello Filament.
+ * pagina risponde 404, mentre il login vivo è il pannello Filament. Vale anche dove Folio c'è ma il dominio non accende
+ * il tema pubblico (`register_pub_theme`): lì la pagina del sito non ha il suo layout e darebbe errore 500.
  */
 final class GetLoginUrlAction
 {
@@ -28,7 +31,7 @@ final class GetLoginUrlAction
             $locale = Config::string('app.locale', 'it');
         }
 
-        if (Route::has('login')) {
+        if ($this->isSiteLogin()) {
             $loginUrl = LaravelLocalization::localizeURL('/auth/login', $locale);
             Assert::string($loginUrl);
 
@@ -40,5 +43,11 @@ final class GetLoginUrlAction
         }
 
         return url('/admin/login');
+    }
+
+    /** Vero se si accede dalla pagina del sito, falso se dal pannello. */
+    public function isSiteLogin(): bool
+    {
+        return XotData::make()->register_pub_theme && app(HasNamedRouteAction::class)->execute('login');
     }
 }

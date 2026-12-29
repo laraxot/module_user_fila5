@@ -11,10 +11,11 @@ use Illuminate\Auth\Events\Logout;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Modules\User\Actions\Activity\AuthenticationLogQueryAction;
+use Modules\User\Actions\Activity\GetCurrentLoginLogAction;
 use Modules\User\Actions\GetCurrentDeviceAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\UserContract;
+use Modules\User\Models\AuthenticationLog;
 use Modules\User\Models\DeviceUser;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 
@@ -71,16 +72,9 @@ class LogoutListener
             }
 
             // Gestione delle autenticazioni
-            if ($event->user instanceof UserContract && $event->user instanceof HasAuthentications) {
+            if ($event->user instanceof Model && $event->user instanceof UserContract && $event->user instanceof HasAuthentications) {
                 try {
-                    $event
-                        ->user
-                        ->authentications()
-                        ->create([
-                            'type' => 'logout',
-                            'ip_address' => request()->ip(),
-                            'user_agent' => request()->userAgent(),
-                        ]);
+                    $this->recordLogout($event->user);
                 } catch (\Exception $e) {
                     Log::error('Errore durante la creazione del log di autenticazione', [
                         'exception' => $e::class,
@@ -104,23 +98,31 @@ class LogoutListener
     }
 
     /**
-     * Rimuove i remember tokens.
+     * Il logout chiude la riga con cui e' cominciata la sessione ({@see GetCurrentLoginLogAction}).
+     *
+     * Se l'accesso non si trova (riga gia' cancellata dalla retention) resta comunque traccia dell'uscita in una
+     * riga senza `login_at`. `login_successful` e' vero perche' esce solo chi era entrato: falso la farebbe leggere
+     * come un accesso fallito.
      */
-    public function forgetRememberTokens(Logout $event): void
+    private function recordLogout(Model&UserContract&HasAuthentications $user): void
     {
-        if ($event->user instanceof UserContract && $event->user instanceof Model) {
-            try {
-                app(AuthenticationLogQueryAction::class)->execute($event->user)
-                    ->whereNotNull('remember_token')
-                    ->update([
-                        'remember_token' => null,
-                    ]);
-            } catch (\Exception $e) {
-                Log::error('Errore durante la rimozione dei remember tokens', [
-                    'exception' => $e::class,
-                    'user_id' => $event->user->getAuthIdentifier(),
-                ]);
+        $login = app(GetCurrentLoginLogAction::class)->execute($user, $this->request);
+        session()->forget(GetCurrentLoginLogAction::SESSION_KEY);
+
+        if ($login instanceof AuthenticationLog) {
+            // Gia' chiusa da «esci dagli altri dispositivi»: vale la prima uscita.
+            if ($login->logout_at === null) {
+                $login->update(['logout_at' => now()]);
             }
+
+            return;
         }
+
+        $user->authentications()->create([
+            'ip_address' => $this->request->ip(),
+            'user_agent' => $this->request->userAgent(),
+            'login_successful' => true,
+            'logout_at' => now(),
+        ]);
     }
 }

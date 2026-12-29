@@ -8,9 +8,9 @@ use Modules\User\Exceptions\ProviderNotConfigured;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/validate-provider-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/validate-provider-action.md
+ * @contract docs/contracts/socialite.md
  */
 class ValidateProviderAction
 {

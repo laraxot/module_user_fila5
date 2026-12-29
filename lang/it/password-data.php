@@ -18,7 +18,7 @@ return [
             'description' => '',
         ],
         'password_confirmation' => [
-            'label' => 'Conferma Password',
+            'label' => 'Conferma password',
             'placeholder' => 'Conferma la password',
             'help' => 'Reinserisci la password per confermare',
             'validation' => [

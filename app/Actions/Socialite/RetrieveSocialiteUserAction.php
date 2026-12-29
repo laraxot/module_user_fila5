@@ -15,9 +15,9 @@ use Spatie\QueueableAction\QueueableAction;
 use function Safe\preg_replace;
 
 /**
- * @see docs/contracts/retrieve-socialite-user-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/retrieve-socialite-user-action.md
+ * @contract docs/contracts/socialite.md
  */
 class RetrieveSocialiteUserAction
 {

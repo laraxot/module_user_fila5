@@ -8,10 +8,12 @@ use Filament\Actions\Action as FilamentAction;
 use Filament\Actions\BulkAction;
 use Filament\Panel;
 use Filament\Schemas\Components\Component as SchemaComponent;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -109,7 +111,7 @@ function userInvoke(object $target, string $method, mixed ...$args): mixed
 function userMockWithTeams(string $id = 'owner-1'): User
 {
     $user = new User;
-    $user->forceFill(['id' => $id, 'current_team_id' => null, 'total_members' => 0]);
+    $user->forceFill(['id' => $id, 'current_team_id' => null]);
 
     return $user;
 }
@@ -188,7 +190,7 @@ function userInvokeStateClosure(object $field, mixed ...$args): mixed
 /**
  * @return list<SchemaComponent>
  */
-function userSectionChildren(Section $section): array
+function userSectionChildren(Section|Grid $section): array
 {
     $ref = new \ReflectionProperty($section, 'childComponents');
     $ref->setAccessible(true);
@@ -219,11 +221,11 @@ function userSectionChildren(Section $section): array
 function userFindNamedComponent(array $schema, string $name): ?SchemaComponent
 {
     foreach ($schema as $component) {
-        if ($component instanceof Section) {
-            foreach (userSectionChildren($component) as $child) {
-                if (method_exists($child, 'getName') && $child->getName() === $name) {
-                    return $child;
-                }
+        // Sezioni e griglie si annidano: si scende finche' non si trova il campo.
+        if ($component instanceof Section || $component instanceof Grid) {
+            $found = userFindNamedComponent(userSectionChildren($component), $name);
+            if ($found instanceof SchemaComponent) {
+                return $found;
             }
 
             continue;
@@ -511,7 +513,7 @@ describe('User execute coverage — HasTeams trait mock', function (): void {
         TestCase::mockeryExpect($members->shouldReceive('updateExistingPivot'))->twice()->andReturn(true);
         TestCase::mockeryExpect($members->shouldReceive('wherePivot'))->with('role', 'admin')->andReturnSelf();
         TestCase::mockeryExpect($members->shouldReceive('wherePivot'))->with('role', 'member')->andReturnSelf();
-        TestCase::mockeryExpect($members->shouldReceive('get'))->andReturn(collect([$memberUser]));
+        TestCase::mockeryExpect($members->shouldReceive('get'))->andReturn(new EloquentCollection([$memberUser]));
 
         $teamMock = Mockery::mock($team)->makePartial();
         TestCase::mockeryExpect($teamMock->shouldReceive('members'))->andReturn($members);
@@ -674,9 +676,9 @@ describe('User execute coverage — Socialite settings e OAuth resource', functi
 
         $future = Carbon::now()->addHour();
         $past = Carbon::now()->subHour();
-        Assert::assertStringContainsString('Expired', userFormatColumnState($expiresAt, $past));
-        Assert::assertStringContainsString((string) $future->year, userFormatColumnState($expiresAt, $future));
-        Assert::assertSame('N/A', userFormatColumnState($expiresAt, 'invalid'));
+        // Scaduto: data in rosso nel formato comune, senza la scritta inglese «(Expired)».
+        Assert::assertSame('danger', $expiresAt->getColor($past));
+        Assert::assertNull($expiresAt->getColor($future));
         Assert::assertNull($scopes->getTooltip(null));
         Assert::assertSame('["read"]', $scopes->getTooltip(['read']));
         Assert::assertSame('read', $scopes->getTooltip('read'));
@@ -728,7 +730,7 @@ describe('User execute coverage — Socialite settings e OAuth resource', functi
 describe('User execute coverage — UserResource form schemas', function (): void {
     test('resource user form deidrata password e created_at entry', function (): void {
         $schema = app(ResourceUserForm::class)->getFormSchema();
-        Assert::assertArrayHasKey('section01', $schema);
+        Assert::assertNotEmpty($schema);
 
         $password = userFindNamedComponent($schema, 'password');
         Assert::assertNotNull($password);

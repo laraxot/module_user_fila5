@@ -48,10 +48,6 @@ class OauthClientFactory extends Factory
                 ['authorization_code', 'client_credentials', 'password', 'refresh_token'],
                 $this->faker->numberBetween(1, 3),
             ),
-            'scopes' => $this->faker->randomElements(
-                ['read', 'write', 'admin', 'user'],
-                $this->faker->numberBetween(1, 3),
-            ),
         ];
     }
 

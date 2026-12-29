@@ -9,6 +9,7 @@ use Closure;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
@@ -25,7 +26,7 @@ use Livewire\Component as LivewireComponent;
 use Modules\User\Filament\Forms\Components\UserSection;
 use Modules\User\Filament\Resources\UserResource\Pages\CreateUser;
 use Modules\User\Models\Role;
-use Modules\User\Models\User;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
@@ -46,20 +47,21 @@ class UserForm extends XotBaseResourceForm
                 ->schema([
                     'worker' => UserSection::make('worker')
                         ->heading(static fn (): string => (string) __('user::user_section.heading'))
-                        ->description('Who this person is. The display name is shown across the panel.')
+                        ->description(__('user::hardcoded_ui.user_identity_description'))
                         ->icon('heroicon-o-user')
                         ->schema([
                             Grid::make(['default' => 1, 'sm' => 2])->schema([
                                 TextInput::make('first_name')->autocomplete('given-name'),
                                 TextInput::make('last_name')->autocomplete('family-name'),
                                 TextInput::make('name')
-                                    ->label('Display name')
-                                    ->helperText('Optional. If left empty on creation, the email address is used.')
+                                    ->label(__('user::hardcoded_ui.display_name'))
+                                    ->helperText(__('user::hardcoded_ui.display_name_help'))
                                     ->columnSpanFull(),
                             ]),
                         ]),
-                    'signin' => Section::make('Sign-in')
-                        ->description('Credentials used to access the panel.')
+                    'signin' => Section::make('signin')
+                        ->heading(static fn (): string => (string) __('user::user_form.sections.signin.heading'))
+                        ->description(__('user::hardcoded_ui.credentials_description'))
                         ->icon('heroicon-o-key')
                         ->columns(['default' => 1, 'sm' => 2])
                         ->schema([
@@ -68,15 +70,15 @@ class UserForm extends XotBaseResourceForm
                                 ->required()
                                 ->unique(ignoreRecord: true)
                                 ->maxLength(255)
-                                ->helperText('Must be unique. Used to sign in.')
+                                ->helperText(__('user::hardcoded_ui.email_unique_help'))
                                 ->columnSpanFull(),
                             TextInput::make('password')
                                 ->password()
                                 ->revealable()
                                 ->autocomplete('new-password')
                                 ->helperText(fn (LivewireComponent $livewire) => $livewire instanceof CreateUser
-                                    ? 'Temporary password: the user must change it at first sign-in. Use 12+ characters mixing upper and lower case, digits and symbols.'
-                                    : 'Leave empty to keep the current password.')
+                                    ? __('user::user_form.fields.password.create_help')
+                                    : __('user::user_form.fields.password.edit_help'))
                                 ->dehydrateStateUsing(function (?string $state): ?string {
                                     if (! is_string($state) || empty($state)) {
                                         return null;
@@ -90,8 +92,9 @@ class UserForm extends XotBaseResourceForm
                     // I ruoli li cambia solo chi amministra gli utenti: un admin di
                     // gestore che modifica se stesso (update su se stesso e' concesso)
                     // non deve potersi assegnare ruoli, super-admin compreso (#104).
-                    'access' => Section::make('Access')
-                        ->description('Roles decide which areas of the panel this user can open. Pick one or more.')
+                    'access' => Section::make('access')
+                        ->heading(static fn (): string => (string) __('user::user_form.sections.access.heading'))
+                        ->description(__('user::hardcoded_ui.roles_description'))
                         ->icon('heroicon-o-shield-check')
                         ->visible(static fn (): bool => Role::mayManageRoles(Auth::user()))
                         ->schema([
@@ -110,24 +113,46 @@ class UserForm extends XotBaseResourceForm
                                         ->whereKey($ids)
                                         ->count();
                                     if ($assignable !== count($ids)) {
-                                        $fail('One or more selected roles cannot be assigned by your account.');
+                                        $fail((string) __('user::user_form.fields.roles.not_assignable'));
                                     }
                                 })
                                 ->columns(['default' => 1, 'sm' => 2])
                                 ->bulkToggleable(),
+                            Select::make('tenants')
+                                ->label(__('user::hardcoded_ui.tenants'))
+                                ->helperText(__('user::hardcoded_ui.tenants_help'))
+                                ->relationship(
+                                    'tenants',
+                                    'name',
+                                    static fn (Builder $query): Builder => $query->orderBy('name'),
+                                )
+                                ->multiple()
+                                ->searchable()
+                                ->preload()
+                                ->rule(static fn (): Closure => static function (string $attribute, mixed $value, Closure $fail): void {
+                                    $ids = is_array($value) ? array_values(array_unique(array_filter($value, static fn (mixed $id): bool => is_int($id) || is_string($id)))) : [];
+                                    $tenantClass = XotData::make()->getTenantClass();
+                                    $assignable = $tenantClass::query()->whereKey($ids)->count();
+                                    if ($assignable !== count($ids)) {
+                                        $fail((string) __('user::hardcoded_ui.tenants_not_assignable'));
+                                    }
+                                })
+                                ->columnSpanFull(),
                         ]),
                 ])
                 ->columnSpan(['default' => 1, 'lg' => 8]),
             'side' => Grid::make(1)
                 ->schema([
-                    'status' => Section::make('Status')
+                    'status' => Section::make('status')
+                        ->heading(static fn (): string => (string) __('user::user_form.sections.status.heading'))
                         ->icon('heroicon-o-power')
                         ->schema([
                             Toggle::make('is_active')
                                 ->default(true)
-                                ->helperText('Inactive users cannot sign in.'),
+                                ->helperText(__('user::hardcoded_ui.inactive_users_help')),
                         ]),
-                    'record_info' => Section::make('Record')
+                    'record_info' => Section::make('record_info')
+                        ->heading(static fn (): string => (string) __('user::user_form.sections.record_info.heading'))
                         ->hiddenOn('create')
                         ->icon('heroicon-o-clock')
                         ->schema([
@@ -215,7 +240,7 @@ class UserForm extends XotBaseResourceForm
                 ->required()
                 ->email()
                 ->maxLength(255)
-                ->unique(User::class, 'email')
+                ->unique(XotData::make()->getUserClass(), 'email', ignoreRecord: true)
                 ->autocomplete('email')
                 ->extraInputAttributes(['class' => 'fo-auth-input']),
             'password' => TextInput::make('password')

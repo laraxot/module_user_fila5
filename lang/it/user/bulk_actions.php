@@ -8,15 +8,15 @@ declare(strict_types=1);
 // File: lang/it/user/bulk_actions.php
 return [
     'activate_selected' => [
-        'label' => 'Attiva Selezionati',
+        'label' => 'Attiva selezionati',
         'icon' => 'heroicon-o-check',
     ],
     'deactivate_selected' => [
-        'label' => 'Disattiva Selezionati',
+        'label' => 'Disattiva selezionati',
         'icon' => 'heroicon-o-x-circle',
     ],
     'delete_selected' => [
-        'label' => 'Elimina Selezionati',
+        'label' => 'Elimina selezionati',
         'icon' => 'heroicon-o-trash',
     ],
     'block_selected' => [

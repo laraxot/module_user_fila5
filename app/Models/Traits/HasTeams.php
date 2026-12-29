@@ -36,21 +36,6 @@ trait HasTeams
     use HasTeamsMembershipAdministration;
 
     /**
-     * Add a user to the team.
-     */
-    public function addTeamMember(Model $user, ?Model $role = null): Model
-    {
-        $teamUser = $this->teamUsers()->create([
-            'user_id' => $user->getKey(),
-            'role_id' => $role ? $role->getKey() : null,
-        ]);
-
-        $this->increment('total_members');
-
-        return $teamUser;
-    }
-
-    /**
      * Get all teams the user belongs to.
      *
      * @return Collection<int, Model>
@@ -416,16 +401,6 @@ trait HasTeams
         $result = array_values(array_unique($permissions));
 
         return $result;
-    }
-
-    /**
-     * Remove a user from the team.
-     */
-    public function removeTeamMember(Model $user): void
-    {
-        $this->teamUsers()->where('user_id', $user->getKey())->delete();
-
-        $this->decrement('total_members');
     }
 
     /**

@@ -17,6 +17,19 @@ class Otp extends Notification implements ShouldQueue
 {
     use Queueable;
 
+    /** Tentativi in coda (#1343): senza il codice l'utente non entra, un errore passeggero non deve fermarlo. */
+    public int $tries = 3;
+
+    /** Secondi per tentativo: sotto il `retry_after` (90) della connessione `database`. */
+    public int $timeout = 60;
+
+    /**
+     * Attese brevi: il codice scade dopo `otp_expiration_minutes`, deve arrivare finche' vale.
+     *
+     * @var array<int, int>
+     */
+    public array $backoff = [10, 30];
+
     /**
      * Create a new notification instance.
      *

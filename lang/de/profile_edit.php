@@ -12,10 +12,13 @@ return [
             'description' => 'Stellen Sie sicher, dass Ihr Konto ein langes, zufälliges Passwort verwendet, um sicher zu bleiben.',
         ],
         'delete_account' => [
-            'description' => 'Sobald Ihr Konto gelöscht ist, werden alle zugehörigen Ressourcen und Daten dauerhaft gelöscht. Laden Sie vor dem Löschen Ihres Kontos alle Daten oder Informationen herunter, die Sie behalten möchten.',
+            'description' => 'Wenn Sie Ihr Konto löschen, verlieren Sie sofort den Zugang und Ihre Einwilligungen werden widerrufen. Auf dieser Seite lässt sich das nicht rückgängig machen.',
         ],
     ],
     'fields' => [
+        'email_password' => [
+            'label' => 'Aktuelles Passwort (nur bei Änderung der E-Mail-Adresse)',
+        ],
         'first_name' => [
             'label' => 'Vorname',
         ],
@@ -49,5 +52,10 @@ return [
             'message' => 'Sobald Ihr Konto gelöscht ist, werden alle zugehörigen Ressourcen und Daten dauerhaft gelöscht. Bitte geben Sie Ihr Passwort ein, um zu bestätigen, dass Sie Ihr Konto dauerhaft löschen möchten.',
             'placeholder' => 'Geben Sie Ihr Passwort ein, um das Löschen zu bestätigen',
         ],
+    ],
+    'outcomes' => [
+        'profile_updated' => 'Profil aktualisiert.',
+        'email_changed' => 'Profil aktualisiert. Wir haben an Ihre neue Adresse geschrieben: Öffnen Sie den Link, um sie zu bestätigen.',
+        'password_updated' => 'Passwort aktualisiert.',
     ],
 ];

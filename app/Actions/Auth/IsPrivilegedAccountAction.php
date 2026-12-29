@@ -13,7 +13,7 @@ use Spatie\QueueableAction\QueueableAction;
  * canonica in Xot (onda ZL), cosi' login API, password grant e
  * middleware dei pannelli non divergono.
  *
- * @see docs/sicurezza/mfa-account-privilegiati-331.md
+ * @see docs/sicurezza-e-privacy/sicurezza/mfa-account-privilegiati-331.md
  */
 final class IsPrivilegedAccountAction
 {

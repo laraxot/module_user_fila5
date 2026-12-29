@@ -7,8 +7,12 @@ namespace Modules\User\Filament\Clusters\Passport\Resources\OauthDeviceCodeResou
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
 use Modules\User\Models\OauthDeviceCode;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 class OauthDeviceCodesTable extends XotBaseResourceTable
 {
@@ -31,5 +35,25 @@ class OauthDeviceCodesTable extends XotBaseResourceTable
             'last_polled_at' => TextColumn::make('last_polled_at')->dateTime()->sortable()->placeholder('—'),
             'scopes' => TextColumn::make('scopes')->badge()->toggleable(isToggledHiddenByDefault: true),
         ];
+    }
+
+    /**
+     * @return array<string, BaseFilter>
+     */
+    public function getTableFilters(): array
+    {
+        return [
+            'revoked' => TernaryFilter::make('revoked')
+                ->label(__('user::oauth_device_codes.filters.revoked.label')),
+        ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('user::oauth_device_codes.table.empty_heading'))
+            ->emptyStateDescription(__('user::oauth_device_codes.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

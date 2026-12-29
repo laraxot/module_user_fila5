@@ -17,19 +17,19 @@ return [
             'label' => 'Ambiti',
         ],
         'parameters' => [
-            'label' => 'parameters',
+            'label' => 'Parametri',
         ],
         'stateless' => [
-            'label' => 'stateless',
+            'label' => 'Senza sessione (stateless)',
         ],
         'active' => [
             'label' => 'Attivo',
         ],
         'socialite' => [
-            'label' => 'socialite',
+            'label' => 'Driver Socialite',
         ],
         'svg' => [
-            'label' => 'svg',
+            'label' => 'Icona SVG',
         ],
         'updated_at' => [
             'label' => 'Modificato il',

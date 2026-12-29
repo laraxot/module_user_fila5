@@ -11,10 +11,13 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class RoleRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'roles';
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -41,16 +44,5 @@ class RoleRelationManager extends XotBaseRelationManager
             'name' => TextColumn::make('name')->searchable(),
             'guard_name' => TextColumn::make('guard_name')->searchable(),
         ];
-    }
-
-    protected static function getModelLabel(): ?string
-    {
-        // return __('filament-spatie-roles-permissions::filament-spatie.section.role');
-        return __('filament-spatie-roles-permissions::filament-spatie.section.role');
-    }
-
-    protected static function getPluralModelLabel(): string
-    {
-        return __('filament-spatie-roles-permissions::filament-spatie.section.roles');
     }
 }

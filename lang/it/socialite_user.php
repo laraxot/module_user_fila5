@@ -19,13 +19,17 @@ return [
             'icon' => 'heroicon-o-check',
             'tooltip' => 'Salva il collegamento social',
         ],
+        'provider' => ['label' => 'Provider'],
+        'provider_id' => ['label' => 'ID presso il provider'],
+        'provider_avatar' => ['label' => 'Foto'],
+        'created_at' => ['label' => 'Creato il'],
 
     ],
     'navigation' => [
         'name' => 'Utente social',
         'plural' => 'Utenti social',
         'label' => 'Utenti social',
-        'group' => 'Autenticazione social',
+        'group' => '',
         'icon' => 'heroicon-o-link',
         'sort' => 73,
     ],

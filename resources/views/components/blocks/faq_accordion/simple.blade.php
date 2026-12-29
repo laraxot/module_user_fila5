@@ -51,6 +51,4 @@ declare(strict_types=1);
     </div>
 </section>
 
-@push('scripts')
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-@endpush
+{{-- Alpine arriva gia' con Livewire (@livewireScripts nel layout Zero): niente secondo Alpine da CDN non pinnato (audit FO 2026-12-26, peso guest e doppia inizializzazione). --}}

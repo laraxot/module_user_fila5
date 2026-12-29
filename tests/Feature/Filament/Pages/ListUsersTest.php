@@ -6,6 +6,7 @@ use Filament\Actions\Action;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\ExportBulkAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Modules\User\Enums\UserType;
 use Modules\User\Filament\Actions\ChangePasswordAction;
 use Modules\User\Filament\Resources\UserResource;
@@ -43,10 +44,46 @@ test('list users page has correct table columns', function (): void {
     }
 });
 
-test('list users page has correct table filters', function (): void {
-    // Nessun filtro definito: UsersTable usa il default di HasXotTable.
-    expect(usersTable()->getTableFilters())->toBe([]);
+test('list users page exposes the native MFA status filter', function (): void {
+    $filters = usersTable()->getTableFilters();
+
+    expect($filters)->toHaveKey('two_factor');
+
+    $filter = $filters['two_factor'];
+    Assert::assertInstanceOf(TernaryFilter::class, $filter);
+
+    expect($filter->getName())->toBe('app_authentication_secret')
+        ->and($filter->getLabel())->toBe(trans('user::two_factor.label'))
+        ->and($filter->getTrueLabel())->toBe(trans('user::two_factor.filters.enabled'))
+        ->and($filter->getFalseLabel())->toBe(trans('user::two_factor.filters.disabled'));
 });
+
+test('native MFA filter narrows the existing query without dropping its constraints', function (?string $value, ?bool $enabled): void {
+    $filter = usersTable()->getTableFilters()['two_factor'];
+    Assert::assertInstanceOf(TernaryFilter::class, $filter);
+
+    // La risorsa risolve il modello del progetto via XotData. Compiliamo solo la query:
+    // nessun utente, segreto, codice di recupero o risultato letto/scritto.
+    $modelClass = UserResource::getModel();
+    $query = (new $modelClass)->newQueryWithoutScopes()->where('id', 'synthetic-filter-scope');
+    $expected = clone $query;
+
+    if ($enabled === true) {
+        $expected->whereNotNull('app_authentication_secret');
+    } elseif ($enabled === false) {
+        $expected->whereNull('app_authentication_secret');
+    }
+
+    $actual = $filter->apply($query, ['value' => $value]);
+
+    expect($actual->getQuery()->toSql())->toBe($expected->getQuery()->toSql())
+        ->and($actual->getQuery()->getBindings())->toBe($expected->getQuery()->getBindings());
+})->with([
+    'enabled' => ['1', true],
+    'disabled' => ['0', false],
+    'unset' => [null, null],
+    'empty' => ['', null],
+]);
 
 test('list users page has correct table actions', function (): void {
     $actions = usersTable()->getTableActions();

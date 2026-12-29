@@ -21,10 +21,11 @@ uses(TestCase::class);
  * password grant di Passport. Ora un account privilegiato (super-admin, admin,
  * <modulo>::admin) non riceve mai un token con la sola password quando la MFA del
  * dominio e' attiva. Con `disabled` non c'e' dove arruolarsi: la regola non si applica
- * (docs/sicurezza/mfa-account-privilegiati-331.md). Dati sintetici.
+ * (docs/sicurezza-e-privacy/sicurezza/mfa-account-privilegiati-331.md). Dati sintetici.
  */
 
 beforeEach(function (): void {
+    ensurePersonalAccessClient();
     config(['activitylog.enabled' => false]);
 });
 

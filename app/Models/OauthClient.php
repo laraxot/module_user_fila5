@@ -7,6 +7,7 @@ namespace Modules\User\Models;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Carbon;
 use Laravel\Passport\Client as PassportClient;
+use Modules\User\Models\Traits\Mutators\OauthClientMutators;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 
 /**
@@ -27,7 +28,7 @@ use Modules\Xot\Actions\Cast\SafeStringCastAction;
  * @property string|null $owner_type
  * @property string|null $owner_id
  * @property array<int, string> $redirect_uris
- * @property array<string, bool> $grant_types
+ * @property list<string> $grant_types
  * @property EloquentCollection<int, OauthAuthCode> $authCodes
  * @property int|null $auth_codes_count
  * @property \Illuminate\Foundation\Auth\User|null $owner
@@ -62,6 +63,8 @@ use Modules\Xot\Actions\Cast\SafeStringCastAction;
  */
 class OauthClient extends PassportClient
 {
+    use OauthClientMutators;
+
     protected $connection = 'user';
 
     /**
@@ -73,11 +76,21 @@ class OauthClient extends PassportClient
     protected static function booted(): void
     {
         static::saving(static function (self $client): void {
-            if ($client->user_id === null) {
+            // Cambiando utente dalla scheda il proprietario segue, se era lo stesso utente.
+            $movedByUser = $client->exists
+                && $client->isDirty('user_id')
+                && ! $client->isDirty(['owner_id', 'owner_type'])
+                && SafeStringCastAction::cast($client->owner_id) === SafeStringCastAction::cast($client->getOriginal('user_id'));
+
+            if (! $movedByUser && $client->owner_id !== null && $client->owner_type !== null) {
                 return;
             }
 
-            if ($client->owner_id !== null && $client->owner_type !== null) {
+            if ($client->user_id === null) {
+                if ($movedByUser) {
+                    $client->owner()->dissociate();
+                }
+
                 return;
             }
 

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'fields' => [
+        'email_password' => [
+            'label' => 'Password attuale (solo se cambi l\'indirizzo email)',
+        ],
         'current_password' => [
             'label' => 'Password attuale',
         ],
@@ -29,7 +32,7 @@ return [
             'description' => 'Assicurati che il tuo account usi una password lunga e casuale per restare al sicuro.',
         ],
         'delete_account' => [
-            'description' => 'Una volta eliminato l\'account, tutte le sue risorse e i suoi dati verranno eliminati definitivamente. Prima di eliminare l\'account, scarica i dati o le informazioni che desideri conservare.',
+            'description' => 'Eliminando l\'account perdi subito l\'accesso e i consensi che hai dato vengono revocati. Da questa pagina non si può annullare.',
         ],
     ],
     'actions' => [
@@ -49,5 +52,10 @@ return [
             'message' => 'Una volta eliminato l\'account, tutte le sue risorse e i suoi dati verranno eliminati definitivamente. Inserisci la tua password per confermare di voler eliminare definitivamente il tuo account.',
             'placeholder' => 'Inserisci la tua password per confermare l\'eliminazione',
         ],
+    ],
+    'outcomes' => [
+        'profile_updated' => 'Profilo aggiornato.',
+        'email_changed' => 'Profilo aggiornato. Ti abbiamo scritto al nuovo indirizzo: apri il link per confermarlo.',
+        'password_updated' => 'Password aggiornata.',
     ],
 ];

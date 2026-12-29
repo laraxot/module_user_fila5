@@ -18,9 +18,9 @@ use Spatie\QueueableAction\QueueableAction;
  * Each tenant can choose its own landing page with `auth.post_login_path` (config del tenant, es. `config/local/<tenant>/auth.php`) (e.g. LaravelPizza uses `/events/my`,
  * because it has no `area-personale` page); without it the default stays `/area-personale`.
  *
- * @see docs/contracts/get-post-login-url-action.md
+ * @see docs/contracts/auth.md
  *
- * @contract docs/contracts/get-post-login-url-action.md
+ * @contract docs/contracts/auth.md
  */
 final class GetPostLoginUrlAction
 {

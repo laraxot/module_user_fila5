@@ -45,7 +45,11 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'scopes' => ['label' => 'Scopes'],
+        'revoked' => ['label' => 'Revoked'],
+        'created_at' => ['label' => 'Created at'],
+        'expires_at' => ['label' => 'Expires at'],
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Token',
+    'plural_label' => 'Tokens',
 ];

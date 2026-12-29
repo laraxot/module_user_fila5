@@ -15,7 +15,9 @@ use Illuminate\Notifications\Notification;
  */
 class SsoAccountLinkedNotification extends Notification
 {
-    public function __construct(private readonly string $provider) {}
+    public function __construct(private readonly string $provider)
+    {
+    }
 
     /** @return list<string> */
     public function via(object $notifiable): array

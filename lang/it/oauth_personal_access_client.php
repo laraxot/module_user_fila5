@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Personal Access Client',
+        'label' => 'Client di accesso personale',
         'plural_label' => 'Personal Access Client',
         'group' => 'OAuth',
         'icon' => 'heroicon-o-key',
         'sort' => 6,
     ],
-    'label' => 'Personal Access Client',
-    'plural_label' => 'Personal Access Client',
+    'label' => 'Client di accesso personale',
+    'plural_label' => 'Client di accesso personale',
     'fields' => [
         'client_id' => [
             'label' => 'Client OAuth',
@@ -27,13 +27,13 @@ return [
             'description' => 'ID del personal access client',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => 'Data di creazione',
             'helper_text' => 'Data e ora di creazione del personal access client',
             'description' => 'Timestamp di creazione',
         ],
         'updated_at' => [
-            'label' => 'Data Aggiornamento',
+            'label' => 'Data aggiornamento',
             'tooltip' => 'Data di ultimo aggiornamento',
             'helper_text' => 'Data e ora dell\'ultimo aggiornamento',
             'description' => 'Timestamp di aggiornamento',
@@ -41,7 +41,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Personal Access Client',
+            'label' => 'Crea client di accesso personale',
             'tooltip' => 'Crea un nuovo personal access client',
             'helper_text' => 'Crea un nuovo personal access client',
             'description' => 'Azione per creare',
@@ -49,7 +49,7 @@ return [
             'error' => 'Errore durante la creazione del Personal Access Client',
         ],
         'edit' => [
-            'label' => 'Modifica Personal Access Client',
+            'label' => 'Modifica personal access client',
             'tooltip' => 'Modifica il personal access client',
             'helper_text' => 'Modifica il personal access client',
             'description' => 'Azione per modificare',
@@ -57,7 +57,7 @@ return [
             'error' => 'Errore durante l\'aggiornamento del Personal Access Client',
         ],
         'delete' => [
-            'label' => 'Elimina Personal Access Client',
+            'label' => 'Elimina personal access client',
             'tooltip' => 'Elimina il personal access client',
             'helper_text' => 'Elimina il personal access client',
             'description' => 'Azione per eliminare',

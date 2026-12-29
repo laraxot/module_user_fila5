@@ -15,7 +15,7 @@ return [
         'sort' => 5,
     ],
     'label' => 'Appearance',
-    'plural_label' => 'Appearance (Plurale)',
+    'plural_label' => 'Appearance',
     'fields' => [
         'id' => [
             'label' => 'Identificativo',
@@ -24,13 +24,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -38,13 +38,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Appearance',
+            'label' => 'Crea appearance',
         ],
         'edit' => [
-            'label' => 'Modifica Appearance',
+            'label' => 'Modifica appearance',
         ],
         'delete' => [
-            'label' => 'Elimina Appearance',
+            'label' => 'Elimina appearance',
         ],
     ],
 ];

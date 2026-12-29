@@ -4,17 +4,14 @@ declare(strict_types=1);
 
 return [
     'fields' => [
+        'name' => [
+            'label' => 'Nome',
+        ],
         'team_id' => [
             'label' => 'Team',
             'placeholder' => 'team_id',
             'helper_text' => 'team_id',
             'description' => 'team_id',
-        ],
-        'user_id' => [
-            'label' => 'Utente',
-            'placeholder' => 'user_id',
-            'helper_text' => 'user_id',
-            'description' => 'user_id',
         ],
         'permission' => [
             'label' => 'Permesso',

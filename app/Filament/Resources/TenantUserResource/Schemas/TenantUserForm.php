@@ -20,26 +20,15 @@ class TenantUserForm extends XotBaseResourceForm
             'tenant_user' => Section::make('Tenant User Information')
                 ->schema([
                     'tenant_id' => Select::make('tenant_id')
-                        ->label('Tenant')
+                        ->label(__('user::hardcoded_ui.tenant'))
                         ->relationship('tenant', 'name')
                         ->required()
                         ->searchable(),
                     'user_id' => Select::make('user_id')
-                        ->label('User')
+                        ->label(__('user::hardcoded_ui.user'))
                         ->relationship('user', 'name')
                         ->required()
                         ->searchable(),
-                    'role' => Select::make('role')
-                        ->label('Role')
-                        ->options([
-                            'admin' => 'Admin',
-                            'manager' => 'Manager',
-                            'user' => 'User',
-                            'viewer' => 'Viewer',
-                        ])
-                        ->required()
-                        ->searchable()
-                        ->helperText('Role of the user in the tenant'),
                 ])
                 ->columns(2),
         ];

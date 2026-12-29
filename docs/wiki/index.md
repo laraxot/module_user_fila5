@@ -9,7 +9,7 @@ qmd: "user module wiki index auth socialite permissions filament forms"
 issues:
 discussions:
 related:
-  - "./agents.md"
+  - "reference/raccolta-strumenti.md"
   - "./architecture.md"
   - "./auth-patterns.md"
   - "reference/raccolta-storie-e-requisiti.md#bmad-method-58f06866a8"
@@ -20,6 +20,8 @@ related:
 ---
 
 # User Module LLM Wiki
+
+**Da leggere per prima: [User in breve](sintesi.md)**, con decisioni, regole e contratti in una pagina.
 
 Indice operativo del wiki User.
 
@@ -39,16 +41,16 @@ Indice operativo del wiki User.
 - [sources/](./sources/): Dati di ricerca e link esterni.
 - [comparisons/](./comparisons/): Implementazioni alternative.
 - [decisions/](./decisions/): ADL (Architectural Decision Log).
-- [troubleshooting/](./troubleshooting/): Problemi noti e soluzioni.
+- [troubleshooting/](argomenti/qualita-del-codice.md): Problemi noti e soluzioni.
   - [git-push-lfs-missing-objects](reference/raccolta-strumenti.md#git-push-lfs-missing-objects-0ef55ad319) — push rifiutato per LFS corrotto (squash)
-  - [git-merge-conflict-inventory](./troubleshooting/git-merge-conflict-inventory.md) — marker merge / rebase
+  - [git-merge-conflict-inventory](reference/raccolta-strumenti.md#git-merge-conflict-inventory-537ef5e8b0) — marker merge / rebase
 - [_archive/](./_archive/): Documentazione legacy.
 - [_templates/](./_templates/): Template standard.
 
 ## Regole collegate
 
 - [forbidden-folders-rule](../../../../../docs/wiki/concepts/forbidden-folders.md): Vincoli strutturali strict.
-- [llm-wiki-standard](../../../../../docs/project/karpathy-llm-wiki-adoption.md): Mapping repository e ciclo di vita conoscenza.
+- [llm-wiki-standard](../../../../../docs/progetto/project/karpathy-llm-wiki-adoption.md): Mapping repository e ciclo di vita conoscenza.
 - [hackernoon-ai-coding-tips-fixcity-map](../../../../../docs/wiki/concepts/hackernoon-ai-coding-tips-fixcity-map.md): Mappa tips 001-022.
 - [laravel-socialite](../../../../docs/wiki/concepts/laravel-socialite.md): OAuth social authentication.
 - [laravel-permission](../../../../docs/wiki/concepts/laravel-permission.md): RBAC Spatie Laravel Permission.
@@ -128,3 +130,39 @@ Gestione utenti, profili, ruoli, permessi e autenticazione social (Socialite).
 | [phpstan-module-analysis-memory](./troubleshooting/phpstan-module-analysis-memory.md) | Troubleshooting | PHPStan User OOM/cache vs errori reali |
 
 Aggiornato: 2026-07-27
+
+<!-- pagine:inizio -->
+
+## Pagine per argomento
+
+- [Altri argomenti](argomenti/altri-argomenti.md): 6 documenti
+- [Architettura e principi](argomenti/architettura.md): 7 documenti
+- [Autenticazione, registrazione e profilo](argomenti/autenticazione.md): 20 documenti
+- [Dati, modelli e migrazioni](argomenti/dati.md): 2 documenti
+- [Documentazione, wiki e strumenti per agenti](argomenti/documentazione-e-agenti.md): 10 documenti
+- [Errori risolti](argomenti/errori-risolti.md): 3 documenti
+- [Filament](argomenti/filament.md): 2 documenti
+- [Git, sincronizzazione e conflitti](argomenti/git-e-conflitti.md): 2 documenti
+- [Interfaccia, componenti e temi](argomenti/interfaccia.md): 1 documenti
+- [Livewire, Volt e Folio](argomenti/livewire-volt-folio.md): 2 documenti
+- [Prodotto e roadmap](argomenti/prodotto-e-roadmap.md): 2 documenti
+- [Qualità del codice](argomenti/qualita-del-codice.md): 37 documenti
+- [Sicurezza e privacy](argomenti/sicurezza-e-privacy.md): 1 documenti
+- [Story aperte 0001-0275](argomenti/storie-aperte-0001-0275.md): 68 documenti
+- [Story aperte, parte 2](argomenti/storie-aperte-2.md): 71 documenti
+- [Story aperte, parte 3](argomenti/storie-aperte-3.md): 1 documenti
+- [Story concluse 0173-0331](argomenti/storie-concluse-0173-0331.md): 52 documenti
+- [Story concluse, parte 2](argomenti/storie-concluse-2.md): 21 documenti
+- [Team, ruoli e permessi](argomenti/team-ruoli-permessi.md): 7 documenti
+- [Traduzioni e lingue](argomenti/traduzioni.md): 8 documenti
+
+## Raccolte dei documenti storici
+
+- [Conoscenza](reference/raccolta-conoscenza.md): 159 documenti
+- [Funzionalita](reference/raccolta-funzionalita.md): 578 documenti
+- [Interfaccia](reference/raccolta-interfaccia.md): 288 documenti
+- [Storie e requisiti](reference/raccolta-storie-e-requisiti.md): 395 documenti
+- [Strumenti](reference/raccolta-strumenti.md): 444 documenti
+- [Verifiche](reference/raccolta-verifiche.md): 177 documenti
+
+<!-- pagine:fine -->

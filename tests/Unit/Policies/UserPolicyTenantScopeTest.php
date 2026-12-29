@@ -49,7 +49,9 @@ function tenantScopePolicy(array $tenantsByUser): UserPolicy
     return new class($tenantsByUser) extends UserPolicy
     {
         /** @param array<int, list<int>> $tenantsByUser */
-        public function __construct(private array $tenantsByUser) {}
+        public function __construct(private array $tenantsByUser)
+        {
+        }
 
         protected function tenantKeys(UserContract $user): array
         {

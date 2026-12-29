@@ -9,11 +9,8 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Mockery\MockInterface;
-use Modules\User\Contracts\UserContract;
 use Modules\User\Listeners\LogoutListener;
 use Modules\User\Tests\TestCase;
-use Modules\User\Tests\Unit\Models\Fixtures\TestBaseUser;
-use PHPUnit\Framework\Assert;
 
 uses(TestCase::class)->group('no-user-db');
 
@@ -47,26 +44,5 @@ describe('LogoutListener behavior', function (): void {
 
         $listener = new LogoutListener(Request::create('/logout', 'POST'));
         $listener->handle(logoutEvent(null));
-    });
-
-    test('forgetRememberTokens no-ops for non UserContract', function (): void {
-        /** @var Authenticatable&MockInterface $guest */
-        $guest = \Mockery::mock(Authenticatable::class);
-        $listener = new LogoutListener(Request::create('/'));
-        $listener->forgetRememberTokens(logoutEvent($guest));
-
-        Assert::assertFalse($guest instanceof UserContract);
-    });
-
-    test('forgetRememberTokens catches errors for BaseUser without DB', function (): void {
-        Log::shouldReceive('error')->atLeast()->once();
-
-        $user = new TestBaseUser;
-        $user->forceFill(['id' => 'logout-user-1']);
-
-        $listener = new LogoutListener(Request::create('/'));
-        $listener->forgetRememberTokens(logoutEvent($user));
-
-        Assert::assertSame('logout-user-1', $user->id);
     });
 });

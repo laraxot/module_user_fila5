@@ -17,13 +17,23 @@ test('the register page does not exist when registration is closed', function ()
     $this->get('/it/auth/register')->assertNotFound();
 });
 
-test('the register page stays open when the switch is on or missing', function (?bool $enabled): void {
-    config(['auth.registration_enabled' => $enabled]);
+test('the register page opens only when the switch is on', function (): void {
+    config(['auth.registration_enabled' => true]);
 
     $this->get('/it/auth/register')->assertOk();
+});
+
+test('a missing or malformed switch keeps registration closed', function (mixed $value): void {
+    config(['auth.registration_enabled' => $value]);
+
+    $this->get('/it/auth/register')->assertNotFound();
 })->with([
-    'enabled' => [true],
     'missing' => [null],
+    'string false' => ['false'],
+    'string true' => ['true'],
+    'zero' => [0],
+    'one' => [1],
+    'empty array' => [[]],
 ]);
 
 test('Quaeris keeps public registration closed by default', function (): void {
@@ -39,7 +49,7 @@ test('the public home only links to registration when the switch allows it', fun
     $response->assertSee('href="'.url('/it/auth/login').'"', false);
     $registerLink = 'href="'.url('/it/auth/register').'"';
 
-    if ($enabled === false) {
+    if ($enabled !== true) {
         $response->assertDontSee($registerLink, false);
     } else {
         $response->assertSee($registerLink, false);

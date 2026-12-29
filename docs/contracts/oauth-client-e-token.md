@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Client OAuth e token Passport — contratti"
 type: contract-group
 module: User
@@ -12,7 +13,25 @@ qmd: "oauth client token passport crea rigenera revoca contratto"
 
 Contratti di comportamento delle Action di questo dominio, uno per sezione, a testo integrale.
 
+<a id="create-client-action-2a05e5a4e1"></a>
+
 ## CreateClientAction
+
+Fonte `contracts/create-client-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "CreateClientAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Passport\\CreateClientAction"
+qmd: "CreateClientAction crea client OAuth2 Passport uuid secret provider users revoked redirect"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\CreateClientAction`
 
@@ -52,7 +71,25 @@ Ordine: costruzione del modello, assegnazioni, `save()` (un INSERT). Nessuna tra
 - Il `secret` è salvato così com'è (la classe non lo cifra né lo sottopone a hashing): da verificare se il modello `OauthClient` applica un cast.
 - Duplica il corpo di `CreateGenericClientAction` (vedi il relativo contract): nessun codice condiviso.
 
+<a id="create-generic-client-action-652f98dbf0"></a>
+
 ## CreateGenericClientAction
+
+Fonte `contracts/create-generic-client-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "CreateGenericClientAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Passport\\CreateGenericClientAction"
+qmd: "CreateGenericClientAction client OAuth2 generico personalAccess password provider uuid secret"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\CreateGenericClientAction`
 
@@ -88,7 +125,25 @@ Un `save()` (INSERT) su `oauth_clients`. Nessuna transazione, evento, coda o ser
 - Non impedisce la combinazione `personalAccess = true` e `password = true`.
 - Non valida `redirect`.
 
+<a id="create-password-client-action-99d91e655d"></a>
+
 ## CreatePasswordClientAction
+
+Fonte `contracts/create-password-client-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "CreatePasswordClientAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Passport\\CreatePasswordClientAction"
+qmd: "CreatePasswordClientAction client OAuth2 password grant delega CreateGenericClientAction"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\CreatePasswordClientAction`
 
@@ -121,7 +176,25 @@ Quelli di `CreateGenericClientAction`: un INSERT su `oauth_clients`. Nessuna tra
 
 - Non risolve l'istanza tramite iniezione nel costruttore: usa `app(...)` a ogni chiamata.
 
+<a id="create-personal-access-client-action-b3b10e7b04"></a>
+
 ## CreatePersonalAccessClientAction
+
+Fonte `contracts/create-personal-access-client-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "CreatePersonalAccessClientAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Passport\\CreatePersonalAccessClientAction"
+qmd: "CreatePersonalAccessClientAction client OAuth2 personal access delega CreateGenericClientAction"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\CreatePersonalAccessClientAction`
 
@@ -153,7 +226,25 @@ Quelli di `CreateGenericClientAction`: un INSERT su `oauth_clients`.
 
 - Il docblock della classe cita ancora `CreateClientAction` e `app(CreateClientAction::class)`: è un residuo di copia; il codice invoca `CreateGenericClientAction`.
 
+<a id="regenerate-client-secret-action-74945f076d"></a>
+
 ## RegenerateClientSecretAction
+
+Fonte `contracts/regenerate-client-secret-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "RegenerateClientSecretAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Passport\\RegenerateClientSecretAction"
+qmd: "RegenerateClientSecretAction rigenera secret client OAuth2 Passport 40 caratteri salvataggio"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\RegenerateClientSecretAction`
 
@@ -187,7 +278,25 @@ Un `save()` sul client. Nessuna revoca di token esistenti, nessun evento, nessun
 - Non revoca i token già emessi con il vecchio secret.
 - Non cifra né hasha il secret: viene salvato in chiaro, come in `CreateClientAction`.
 
+<a id="revoke-client-action-4da1a3c705"></a>
+
 ## RevokeClientAction
+
+Fonte `contracts/revoke-client-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "RevokeClientAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Passport\\RevokeClientAction"
+qmd: "RevokeClientAction revoca client OAuth2 Passport opzionale token associati revokeTokens"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\RevokeClientAction`
 
@@ -223,7 +332,25 @@ Ordine: (opzionale) UPDATE in blocco su `oauth_tokens` filtrata per `client_id`;
 - Non revoca i refresh token dei token del client.
 - Le istanze `app(OauthClient::class)` e `app(OauthToken::class)` sono risolte nel corpo del metodo, non iniettate.
 
+<a id="revoke-token-action-05430e0edc"></a>
+
 ## RevokeTokenAction
+
+Fonte `contracts/revoke-token-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "RevokeTokenAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Passport\\RevokeTokenAction"
+qmd: "RevokeTokenAction revoca access token OAuth2 Passport e refresh token associato revoke"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\RevokeTokenAction`
 
@@ -258,7 +385,25 @@ Ordine: `revoke()` sull'access token, poi `revoke()` sul refresh token se presen
 - Non revoca altri token dell'utente o del client.
 - Il comportamento interno di `OauthToken::revoke()` e `OauthRefreshToken::revoke()` non è stato riletto in questo contract: da verificare nei modelli.
 
+<a id="revoke-refresh-token-action-c7278c03a9"></a>
+
 ## RevokeRefreshTokenAction
+
+Fonte `contracts/revoke-refresh-token-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "RevokeRefreshTokenAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Passport\\RevokeRefreshTokenAction"
+qmd: "RevokeRefreshTokenAction revoca refresh token OAuth2 Passport revoked save"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\RevokeRefreshTokenAction`
 
@@ -292,11 +437,28 @@ Un `save()` su `oauth_refresh_tokens`. Nessuna transazione, evento o coda.
 - Non tocca l'access token collegato.
 - Su un token già revocato esegue comunque un `save()` e ritorna `true`.
 
+<a id="revoke-all-user-tokens-action-a72b3d5bd5"></a>
+
 ## RevokeAllUserTokensAction
+
+Fonte `contracts/revoke-all-user-tokens-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "Contratto — RevokeAllUserTokensAction"
+action: "Modules\\User\\Actions\\Passport\\RevokeAllUserTokensAction"
+module: User
+status: accepted
+updated: 2026-11-26
+qmd: "RevokeAllUserTokensAction revoca tutti access token Passport utente revoked update logout forzato"
+~~~
+
+</details>
 
 `Modules\User\Actions\Passport\RevokeAllUserTokensAction`
 
-Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`. Sorgente: `app/Actions/Passport/RevokeAllUserTokensAction.php`.
+Regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`. Sorgente: `app/Actions/Passport/RevokeAllUserTokensAction.php`.
 Revoca in blocco gli access token Passport ancora attivi di un utente. Chiamanti: l'azione di massa `revoke_all_for_user` della risorsa Filament
 `Filament/Clusters/Passport/Resources/OauthAccessTokenResource.php` (righe 144 e 292), per ogni `user_id` dei token selezionati. È un'operazione di amministrazione:
 chiude accessi API già concessi. Non è quella usata dalla cancellazione dell'account (quella è [RevokeUserAccessAction](oauth-client-e-token.md)).
@@ -340,60 +502,3 @@ con database di test (connessione `user`, tabelle `oauth_access_tokens` e `oauth
 - Limite noto: con un `user_id` letto dalla selezione di record in `OauthAccessTokenResource`, il chiamante converte in stringa (righe 144, 292); l'Action non valida il valore (una stringa vuota non corrisponde a nessun token e ritorna `0`).
 - Limite noto: l'accesso API di chi ha un refresh token non si chiude con questa Action sola.
 
-## RevokeUserAccessAction
-
-`Modules\User\Actions\Auth\RevokeUserAccessAction`
-
-Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`. Perché esiste: [ADR 0004](../adr/0004-deleted-accounts-are-filtered-by-auth-provider.md).
-Sorgente: `app/Actions/Auth/RevokeUserAccessAction.php`. Unico chiamante nel repo: `Modules/Gdpr/app/Actions/Account/DeleteAccountAction.php:85`, dentro la
-transazione di cancellazione dell'account. Chiude gli accessi già concessi: token Passport, refresh token, cookie «ricordami».
-
-### Input
-
-- `Modules\User\Models\BaseUser $user`: l'utente (già salvato) di cui chiudere gli accessi.
-
-### Output
-
-- `int`: numero di **access token** revocati ora (i refresh token non sono contati).
-
-### Invarianti
-
-| ID | Regola | Group Pest |
-|---|---|---|
-| USER-REVOKE-INV-1 | Tutti gli access token non revocati dell'utente passano a `revoked = true`, i suoi refresh token pure, e i token di altri utenti restano intatti; il ritorno è il numero di access token revocati (righe 34-51). | `USER-REVOKE-INV-1` |
-| USER-REVOKE-INV-2 | Se l'utente ha un remember token, questo è **ruotato** (nuova stringa casuale di 60 caratteri, scritta solo su quella colonna senza `save()`: un save annidato nell'evento `updated` della disattivazione rilanciava la revoca all'infinito), non azzerato: il vecchio cookie «ricordami» non vale più. | `USER-REVOKE-INV-2` |
-| USER-REVOKE-INV-3 | Un utente senza remember token (stringa vuota) non viene salvato né modificato (riga 55). | `USER-REVOKE-INV-3` |
-| USER-REVOKE-INV-4 | I refresh token sono revocati per **tutti** i token dell'utente, anche per quelli già revocati: un refresh token valido rigenererebbe l'accesso (righe 42-45, sottoquery su `oauth_access_tokens`). | — (non dimostrato) |
-
-I test (`tests/Feature/Auth/DeletedAccountAccessTest.php`) creano righe in `oauth_access_tokens` e `oauth_refresh_tokens` e richiedono un database di test migrato.
-
-### Effetti collaterali
-
-In quest'ordine:
-
-1. `SELECT id FROM oauth_access_tokens WHERE user_id = ? AND revoked = 0` (elenco in memoria).
-2. `UPDATE oauth_refresh_tokens SET revoked = 1` per tutti i refresh token non revocati dei token dell'utente (una sola query con sottoquery).
-3. `UPDATE oauth_access_tokens SET revoked = 1` per gli id letti al punto 1 (solo se l'elenco non è vuoto).
-4. `users.remember_token` ruotato con `save()` sul modello passato (solo se non vuoto): scattano gli eventi Eloquent del modello utente.
-
-Nessuna transazione propria (la apre il chiamante), nessuna coda, nessuna email, nessuna chiamata esterna.
-
-### Errori
-
-- Nessuna eccezione propria. Errori del database (connessione `user`, tabelle Passport assenti) risalgono al chiamante e, in `DeleteAccountAction`, annullano la transazione.
-
-### Non fa
-
-- Non cancella l'utente né imposta `deleted_at`: lo fa il chiamante (`DeleteAccountAction`, modulo Gdpr).
-- Non chiude le sessioni web su altri dispositivi: cadono alla richiesta successiva perché [BuildActiveUserProviderAction](build-active-user-provider-action.md) non trova più l'utente.
-- Non revoca i client OAuth dell'utente né altri token (Sanctum, personal access token fuori da `oauth_access_tokens`).
-- Non controlla i permessi di chi la invoca.
-
-### Limiti noti
-
-- Limite noto: il tipo del parametro è la classe interna `BaseUser`, non `UserContract`. Un modello utente di progetto che non estende `BaseUser` non può usarla.
-- Esiste [RevokeAllUserTokensAction](oauth-client-e-token.md) (solo access token, senza refresh né remember token): non è un sostituto di questa.
-
-### Riconciliazione documentale (2026-11-27)
-
-Questo file aveva un conflitto Git irrisolto. La base è la variante più recente del contratto, con il riferimento a `app/Actions/Auth/RevokeUserAccessAction.php` **esistente su `dev`**; la sua semantica, i group Pest citati e gli eventuali effetti non sono stati rieseguiti in questa sessione. Il confronto con il codice e i test resta il gate ECC della story owner. [Tracciamento root #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).

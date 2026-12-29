@@ -61,5 +61,7 @@ return [
         'deleted_by' => [
             'label' => 'Eliminato da',
         ],
+        'user' => ['name' => ['label' => 'Utente']],
+        'client' => ['name' => ['label' => 'Client']],
     ],
 ];

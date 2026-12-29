@@ -12,6 +12,7 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Modules\User\Actions\Auth\EnsureRecentIdentityConfirmationAction;
 use Modules\User\Datas\PasswordData;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Actions\XotBaseAction;
@@ -21,6 +22,11 @@ final class ChangePasswordAction extends XotBaseAction
     protected function setUp(): void
     {
         parent::setUp();
+        // Chi cambiasse qui la propria password potrebbe poi usarla come conferma (discussione 605).
+        $confirmIdentity = static function (): void {
+            app(EnsureRecentIdentityConfirmationAction::class)->execute();
+        };
+        $this->beforeFormFilled($confirmIdentity)->before($confirmIdentity);
         // Etichetta esplicita: translateLabel() ricavava "Change password" dal nome tecnico, anche in italiano.
         $this->label(static fn (): string => (string) __('user::user.actions.change_password'))
             ->tooltip(static fn (): string => (string) __('user::user.actions.change_password'))

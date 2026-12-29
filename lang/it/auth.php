@@ -149,7 +149,7 @@ return [
                 'validation_attribute' => 'password',
             ],
             'password_confirmation' => [
-                'label' => 'Conferma Password',
+                'label' => 'Conferma password',
             ],
         ],
         'form' => [
@@ -159,19 +159,19 @@ return [
                 'help' => 'Inserisci la tua password attuale per confermare la tua identità',
             ],
             'password' => [
-                'label' => 'Nuova Password',
+                'label' => 'Nuova password',
                 'placeholder' => 'Inserisci la nuova password',
                 'help' => 'La password deve contenere almeno 8 caratteri',
             ],
             'password_confirmation' => [
-                'label' => 'Conferma Nuova Password',
+                'label' => 'Conferma nuova password',
                 'placeholder' => 'Conferma la nuova password',
                 'help' => 'Reinserisci la nuova password per confermarla',
             ],
         ],
         'actions' => [
             'update' => [
-                'label' => 'Aggiorna Password',
+                'label' => 'Aggiorna password',
                 'success' => 'Password aggiornata con successo',
                 'error' => 'Errore durante l\'aggiornamento della password',
             ],
@@ -179,7 +179,7 @@ return [
     ],
     'email' => 'Email',
     'name' => 'Nome',
-    'confirm_password' => 'Conferma Password',
+    'confirm_password' => 'Conferma password',
     'logout_success' => [
         'key' => 'user::auth.logout-success',
         'text' => 'Logout effettuato con successo.',
@@ -675,7 +675,7 @@ return [
             'placeholder' => 'Inserisci la password',
         ],
         'password_confirmation_structured' => [
-            'label' => 'Conferma Password',
+            'label' => 'Conferma password',
             'placeholder' => 'Conferma la password',
         ],
     ],
@@ -849,11 +849,11 @@ return [
             'placeholder' => 'Inserisci la tua email',
         ],
         'password_structured' => [
-            'label' => 'Nuova Password',
+            'label' => 'Nuova password',
             'placeholder' => 'Inserisci la nuova password',
         ],
         'password_confirmation_structured' => [
-            'label' => 'Conferma Password',
+            'label' => 'Conferma password',
             'placeholder' => 'Conferma la nuova password',
         ],
     ],
@@ -1140,13 +1140,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -1154,13 +1154,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Auth',
+            'label' => 'Crea auth',
         ],
         'edit' => [
-            'label' => 'Modifica Auth',
+            'label' => 'Modifica auth',
         ],
         'delete' => [
-            'label' => 'Elimina Auth',
+            'label' => 'Elimina auth',
         ],
         'login' => [
             'success' => 'Accesso effettuato con successo.',

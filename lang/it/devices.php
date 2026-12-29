@@ -5,11 +5,11 @@ declare(strict_types=1);
 return [
     'fields' => [
         'edit' => [
-            'label' => 'Modifica Devices',
+            'label' => 'Modifica devices',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Devices',
+            'label' => 'Elimina devices',
             'icon' => 'delete',
         ],
         'layout' => [
@@ -19,7 +19,7 @@ return [
             'icon' => 'view',
         ],
         'device' => [
-            'label' => 'Nome Dispositivo',
+            'label' => 'Nome dispositivo',
         ],
         'platform' => [
             'label' => 'Piattaforma',
@@ -28,19 +28,19 @@ return [
             'label' => 'Browser',
         ],
         'is_desktop' => [
-            'label' => 'È Desktop',
+            'label' => 'Desktop',
         ],
         'is_mobile' => [
-            'label' => 'È Mobile',
+            'label' => 'Mobile',
         ],
         'is_phone' => [
-            'label' => 'È Telefono',
+            'label' => 'Telefono',
         ],
         'is_tablet' => [
-            'label' => 'È Tablet',
+            'label' => 'Tablet',
         ],
         'is_robot' => [
-            'label' => 'È Robot',
+            'label' => 'Robot',
         ],
         'uuid' => [
             'label' => 'UUID',
@@ -49,7 +49,19 @@ return [
             'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Aggiornato il',
+        ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun dispositivo',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'platform' => [
+            'label' => 'Piattaforma',
+        ],
+        'is_robot' => [
+            'label' => 'Robot',
         ],
     ],
 ];

@@ -6,7 +6,7 @@ return [
     'navigation' => [
         'label' => 'Tenant',
         'plural_label' => 'Tenant',
-        'group' => 'Gestione Utenti',
+        'group' => 'Gestione utenti',
         'icon' => 'heroicon-o-building-office',
         'sort' => 30,
     ],
@@ -36,7 +36,7 @@ return [
             'description' => 'Cognome di famiglia del tenant',
         ],
         'secondary_color' => [
-            'label' => 'Colore Secondario',
+            'label' => 'Colore secondario',
             'tooltip' => 'Colore secondario del tema',
             'placeholder' => 'Seleziona colore secondario',
             'helper_text' => 'Colore utilizzato come tono secondario nell\'interfaccia',
@@ -50,7 +50,7 @@ return [
             'description' => 'Slug del tenant',
         ],
         'name' => [
-            'label' => 'Nome Tenant',
+            'label' => 'Nome tenant',
             'tooltip' => 'Nome identificativo del tenant',
             'placeholder' => 'Inserisci nome del tenant',
             'helper_text' => 'Nome completo o ragione sociale del tenant',
@@ -92,7 +92,7 @@ return [
             'description' => 'ID del record',
         ],
         'primary_color' => [
-            'label' => 'Colore Primario',
+            'label' => 'Colore primario',
             'tooltip' => 'Colore principale del tema',
             'placeholder' => 'Seleziona colore primario',
             'helper_text' => 'Colore principale utilizzato nell\'interfaccia',
@@ -107,7 +107,7 @@ return [
             'description' => 'Azione per importare',
             'fields' => [
                 'import_file' => [
-                    'label' => 'File Import',
+                    'label' => 'File import',
                     'tooltip' => 'Seleziona un file',
                     'placeholder' => 'Seleziona un file XLS o CSV da caricare',
                     'helper_text' => 'Seleziona un file XLS o CSV da caricare',
@@ -129,13 +129,13 @@ return [
             ],
             'columns' => [
                 'name' => [
-                    'label' => 'Nome Colonna',
+                    'label' => 'Nome colonna',
                     'tooltip' => 'Nome della colonna',
                     'helper_text' => 'Nome della colonna',
                     'description' => 'Nome della colonna',
                 ],
                 'parent_name' => [
-                    'label' => 'Nome Padre',
+                    'label' => 'Nome padre',
                     'tooltip' => 'Nome del livello superiore',
                     'helper_text' => 'Nome del parent',
                     'description' => 'Nome del parent',
@@ -149,7 +149,7 @@ return [
             'description' => 'Azione per cambiare password',
         ],
         'create' => [
-            'label' => 'Crea',
+            'label' => 'Crea tenant',
             'tooltip' => 'Crea nuovo elemento',
             'helper_text' => 'Crea un nuovo tenant',
             'description' => 'Azione per creare',

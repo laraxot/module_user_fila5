@@ -39,4 +39,13 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'table' => [
+        'empty_heading' => 'No social users',
+        'empty_description' => 'There is nothing to show: clear the active filters.',
+    ],
+    'filters' => [
+        'provider' => [
+            'label' => 'Provider',
+        ],
+    ],
 ];

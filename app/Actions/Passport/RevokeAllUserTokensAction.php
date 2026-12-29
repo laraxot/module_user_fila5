@@ -14,9 +14,9 @@ use Spatie\QueueableAction\QueueableAction;
  * Questa action revoca tutti i token OAuth2 di un utente specifico,
  * utile per logout forzato o revoca di accesso.
  *
- * @see docs/contracts/revoke-all-user-tokens-action.md
+ * @see docs/contracts/oauth-client-e-token.md
  *
- * @contract docs/contracts/revoke-all-user-tokens-action.md
+ * @contract docs/contracts/oauth-client-e-token.md
  */
 class RevokeAllUserTokensAction
 {

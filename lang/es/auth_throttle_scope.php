@@ -14,5 +14,10 @@ return [
             'color' => 'warning',
             'icon' => 'heroicon-o-key',
         ],
+        'verify-email' => [
+            'label' => 'Verificación del correo',
+            'color' => 'info',
+            'icon' => 'heroicon-o-envelope',
+        ],
     ],
 ];

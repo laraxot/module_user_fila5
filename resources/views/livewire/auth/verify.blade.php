@@ -17,12 +17,11 @@ declare(strict_types=1);
 
         <p class="mt-2 text-sm text-center text-gray-600 leading-5 max-w">
             {{ __('user::auth_pages.common.or.label') }}
-            <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="font-medium text-indigo-600 hover:text-indigo-500 focus:outline-none focus:underline transition ease-in-out duration-150">
-                {{ __('user::auth_pages.verify.sign_out.label') }}
-            </a>
-
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+            <form action="{{ route('logout') }}" method="POST" class="inline">
                 @csrf
+                <button type="submit" class="font-medium text-indigo-600 hover:text-indigo-500 focus:outline-none focus:underline transition ease-in-out duration-150">
+                    {{ __('user::auth_pages.verify.sign_out.label') }}
+                </button>
             </form>
         </p>
     </div>

@@ -41,7 +41,8 @@ describe('Auth Components Tests', function (): void {
     });
 
     test('register page loads correctly', function (): void {
-        // Test that register page loads correctly
+        // La registrazione pubblica e' chiusa per impostazione: qui si prova la pagina quando un dominio la apre.
+        config(['auth.registration_enabled' => true]);
         $response = get('/it/auth/register');
         $response->assertStatus(200);
     });

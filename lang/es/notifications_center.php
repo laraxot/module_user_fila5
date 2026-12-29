@@ -11,7 +11,7 @@ return [
             'label' => 'Notificaciones',
         ],
         'description' => [
-            'label' => 'Novedades sobre tus incidencias y sobre las comunicaciones del Ayuntamiento.',
+            'label' => 'Los avisos sobre tu cuenta.',
         ],
     ],
     'summary' => [

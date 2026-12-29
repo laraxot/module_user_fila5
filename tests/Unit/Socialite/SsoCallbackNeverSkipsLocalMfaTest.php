@@ -10,7 +10,7 @@ use function Safe\glob;
  * e basta: non segna mai la sessione come gia' verificata (`markSessionAsVerified`, che solo `XotBaseLogin` chiama dopo il codice),
  * e il middleware che chiede il codice sta fra gli `authMiddleware` del pannello, quindi vale da qualunque login si arrivi
  * (ADR Xot 0049). Se un domani il callback "salta" il secondo fattore perche' l'IdP lo ha gia' chiesto, e' un bypass: la regola
- * giusta sta nel middleware (claim `amr`), mai nel callback (`docs/sso/decision-84-sso.md`, punto 5). Il test legge i file.
+ * giusta sta nel middleware (claim `amr`), mai nel callback (`docs/dominio/sso/decision-84-sso.md`, punto 5). Il test legge i file.
  */
 
 /**

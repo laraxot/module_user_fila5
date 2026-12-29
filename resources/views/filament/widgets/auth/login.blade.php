@@ -16,6 +16,22 @@ declare(strict_types=1);
 @endpush
 
 <div class="filament-widget-login space-y-6">
+    {{-- Gli errori di campo (`data.*`) li mostra Filament accanto al campo. Gli altri, come l'accesso con Google rifiutato,
+         arrivano dalla sessione e senza questo riquadro la pagina si ricaricava senza dire niente. --}}
+    @php
+        $generalErrors = collect($errors->getMessages())
+            ->reject(static fn (array $messages, string $field): bool => str_starts_with($field, 'data.'))
+            ->flatten();
+    @endphp
+    @if ($generalErrors->isNotEmpty())
+        {{-- Il fuoco sul riquadro: un `role="alert"` gia' presente al caricamento spesso non viene letto. --}}
+        <div role="alert" tabindex="-1" x-data x-init="$nextTick(() => $el.focus())" class="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+            @foreach ($generalErrors as $message)
+                <p>{{ $message }}</p>
+            @endforeach
+        </div>
+    @endif
+
     <!-- Login Form -->
     <form wire:submit.prevent="save" class="space-y-5">
         <div class="filament-form-container">

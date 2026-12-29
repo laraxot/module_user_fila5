@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 return [
+    'trigger' => [
+        'label' => 'Switch team',
+    ],
     'switched' => [
         'title' => 'Team switched',
         'helper_text' => 'Notification after the current team is switched',

@@ -61,7 +61,7 @@ return [
             'description' => '',
         ],
         'is_robot' => [
-            'label' => 'Is Robot',
+            'label' => 'Robot',
             'placeholder' => 'Select if it is a robot',
             'help' => 'Indicates if the device is a robot',
             'tooltip' => '',
@@ -69,7 +69,7 @@ return [
             'description' => '',
         ],
         'robot' => [
-            'label' => 'Robot',
+            'label' => 'Robot name',
             'placeholder' => 'Enter robot type',
             'help' => 'Robot type if applicable',
             'tooltip' => '',
@@ -77,7 +77,7 @@ return [
             'description' => '',
         ],
         'is_desktop' => [
-            'label' => 'Is Desktop',
+            'label' => 'Desktop',
             'placeholder' => 'Select if it is desktop',
             'help' => 'Indicates if it is a desktop device',
             'tooltip' => '',
@@ -85,7 +85,7 @@ return [
             'description' => '',
         ],
         'is_mobile' => [
-            'label' => 'Is Mobile',
+            'label' => 'Mobile',
             'placeholder' => 'Select if it is mobile',
             'help' => 'Indicates if it is a mobile device',
             'tooltip' => '',
@@ -93,7 +93,7 @@ return [
             'description' => '',
         ],
         'is_tablet' => [
-            'label' => 'Is Tablet',
+            'label' => 'Tablet',
             'placeholder' => 'Select if it is tablet',
             'help' => 'Indicates if it is a tablet',
             'tooltip' => '',
@@ -101,13 +101,15 @@ return [
             'description' => '',
         ],
         'is_phone' => [
-            'label' => 'Is Phone',
+            'label' => 'Phone',
             'placeholder' => 'Select if it is phone',
             'help' => 'Indicates if it is a phone',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
+        'login_at' => ['label' => 'Login at'],
+        'logout_at' => ['label' => 'Logout at'],
     ],
     'navigation' => [
         'label' => 'Devices',
@@ -118,4 +120,5 @@ return [
     ],
     'label' => 'Device',
     'plural_label' => 'Devices',
+    'actions' => ['create' => ['label' => 'New device']],
 ];

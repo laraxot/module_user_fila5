@@ -5,8 +5,8 @@ declare(strict_types=1);
 return [
     'sections' => [
         'Team User Information' => [
-            'label' => 'Team User Information',
-            'heading' => 'Team User Information',
+            'label' => 'Utente del team',
+            'heading' => 'Utente del team',
         ],
     ],
     'fields' => [

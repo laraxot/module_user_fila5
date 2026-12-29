@@ -7,6 +7,7 @@ namespace Modules\User\Filament\Resources\RoleResource\Pages;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
 use Illuminate\Support\Arr;
+use Modules\User\Filament\Concerns\ConfirmsIdentityOnRolePages;
 use Modules\User\Filament\Resources\RoleResource;
 use Modules\User\Filament\Resources\RoleResource\Schemas\RoleForm;
 use Modules\Xot\Filament\Resources\Pages\XotBaseEditRecord;
@@ -24,6 +25,8 @@ use Modules\Xot\Filament\Resources\Pages\XotBaseEditRecord;
  */
 class EditRole extends XotBaseEditRecord
 {
+    use ConfirmsIdentityOnRolePages;
+
     protected static string $resource = RoleResource::class;
 
     protected function getHeaderActions(): array

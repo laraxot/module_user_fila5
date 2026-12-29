@@ -12,14 +12,18 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DetachAction;
 use Filament\Actions\DetachBulkAction;
-use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class UsersRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'users';
 
     protected static ?string $inverseRelationship = 'teams';
@@ -57,10 +61,9 @@ class UsersRelationManager extends XotBaseRelationManager
     public function getTableActions(): array
     {
         return [
-            'view' => ViewAction::make(),
-            'edit' => EditAction::make(),
-            'detach' => DetachAction::make(),
-            'delete' => DeleteAction::make(),
+            'view' => ViewAction::make()->iconButton(),
+            'detach' => DetachAction::make()->iconButton(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
     }
 
@@ -73,6 +76,20 @@ class UsersRelationManager extends XotBaseRelationManager
         return [
             'detach' => DetachBulkAction::make(),
             'delete' => DeleteBulkAction::make(),
+        ];
+    }
+
+    /**
+     * Solo per «Vedi»: l'utente si modifica dalla sua pagina. Prima si apriva il modulo della squadra (#1315).
+     *
+     * @return array<string, Component>
+     */
+    #[\Override]
+    public function getFormSchema(): array
+    {
+        return [
+            'name' => TextInput::make('name'),
+            'email' => TextInput::make('email'),
         ];
     }
 }

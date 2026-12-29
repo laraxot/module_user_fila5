@@ -5,11 +5,11 @@ declare(strict_types=1);
 return [
     'fields' => [
         'edit' => [
-            'label' => 'Modifica Features',
+            'label' => 'Modifica features',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Features',
+            'label' => 'Elimina features',
             'icon' => 'delete',
         ],
         'layout' => [
@@ -19,22 +19,31 @@ return [
             'icon' => 'view',
         ],
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
         'scope' => [
-            'label' => 'scope',
+            'label' => 'Ambito',
         ],
         'value' => [
-            'label' => 'value',
+            'label' => 'Valore',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Aggiornato il',
         ],
         'deleted_at' => [
-            'label' => 'deleted_at',
+            'label' => 'Eliminato il',
+        ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessuna funzionalità',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'scope' => [
+            'label' => 'Ambito',
         ],
     ],
 ];

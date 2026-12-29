@@ -12,9 +12,9 @@ use Modules\User\Models\SsoProvider;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/get-domain-allow-list-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/get-domain-allow-list-action.md
+ * @contract docs/contracts/socialite.md
  */
 class GetDomainAllowListAction
 {
@@ -22,7 +22,8 @@ class GetDomainAllowListAction
 
     public function __construct(
         private readonly Arr $arrHelper,
-    ) {}
+    ) {
+    }
 
     /**
      * Domini ammessi: config `socialite.domain_allowlist` **più** la whitelist

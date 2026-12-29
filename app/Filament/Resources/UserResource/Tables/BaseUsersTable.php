@@ -10,14 +10,20 @@ use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Actions\Auth\GetTwoFactorStatusAction;
 use Modules\User\Enums\TwoFactorStatus;
 use Modules\User\Filament\Resources\UserResource\Actions\VerifyEmailAction;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Modules\User\Models\User;
+use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 abstract class BaseUsersTable extends XotBaseResourceTable
 {
@@ -29,7 +35,7 @@ abstract class BaseUsersTable extends XotBaseResourceTable
     /**
      * @return array<int|string, Action|ActionGroup>
      */
-    #[\Override]
+    #[Override]
     public function getTableActions(): array
     {
         return [
@@ -54,7 +60,8 @@ abstract class BaseUsersTable extends XotBaseResourceTable
             'two_factor' => IconColumn::make('two_factor')
                 ->label(trans('user::two_factor.fields.status.label'))
                 ->boolean()
-                ->state(static fn (User $record): bool => app(GetTwoFactorStatusAction::class)->execute($record) === TwoFactorStatus::Enabled),
+                ->state(static fn (UserContract $record): bool => $record instanceof HasAppAuthentication
+                    && app(GetTwoFactorStatusAction::class)->execute($record) === TwoFactorStatus::Enabled),
             'lang' => TextColumn::make('lang')->toggleable(isToggledHiddenByDefault: true),
             'current_team_id' => TextColumn::make('current_team_id')->toggleable(isToggledHiddenByDefault: true),
             'type' => TextColumn::make('type')->toggleable(isToggledHiddenByDefault: true),
@@ -82,6 +89,27 @@ abstract class BaseUsersTable extends XotBaseResourceTable
                     true: static fn (Builder $query): Builder => $query->whereNotNull('app_authentication_secret'),
                     false: static fn (Builder $query): Builder => $query->whereNull('app_authentication_secret'),
                 ),
+            'is_active' => TernaryFilter::make('is_active')
+                ->label(__('user::users.filters.is_active.label')),
+            'lang' => SelectFilter::make('lang')
+                ->label(__('user::users.filters.lang.label'))
+                ->options(static fn (): array => XotData::make()->getUserClass()::query()->distinct()->whereNotNull('lang')->orderBy('lang')->pluck('lang', 'lang')->toArray())
+                ->multiple(),
+            'email_verified_at' => TernaryFilter::make('email_verified_at')
+                ->label(__('user::users.filters.email_verified_at.label'))
+                ->queries(
+                    true: static fn (Builder $query): Builder => $query->whereNotNull('email_verified_at'),
+                    false: static fn (Builder $query): Builder => $query->whereNull('email_verified_at'),
+                ),
         ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('user::users.table.empty_heading'))
+            ->emptyStateDescription(__('user::users.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Refresh Token OAuth',
+        'label' => 'Refresh token',
         'plural_label' => 'Refresh Token OAuth',
         'group' => 'OAuth',
         'icon' => 'heroicon-o-arrow-path',
         'sort' => 27,
     ],
-    'label' => 'Refresh Token OAuth',
+    'label' => 'Refresh token',
     'plural_label' => 'Refresh Token OAuth',
     'fields' => [
         'id' => [

@@ -12,9 +12,9 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Carbon;
 use Modules\User\Actions\Passport\RevokeTokenAction;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthAccessTokenResource;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\User\Models\OauthToken;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
@@ -25,6 +25,8 @@ use function Safe\json_encode;
  */
 class TokensRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'tokens';
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -64,18 +66,8 @@ class TokensRelationManager extends XotBaseRelationManager
             'expires_at' => TextColumn::make('expires_at')
                 ->dateTime()
                 ->sortable()
-                ->formatStateUsing(function (Carbon|string|null $state): string {
-                    if ($state instanceof Carbon) {
-                        $now = Carbon::now();
-                        if ($state->lt($now)) {
-                            return $state->format('Y-m-d H:i').' (Scaduto)';
-                        }
-
-                        return $state->format('Y-m-d H:i');
-                    }
-
-                    return 'N/A';
-                }),
+                ->placeholder('—')
+                ->color(static fn (mixed $state): ?string => $state instanceof \DateTimeInterface && $state < now() ? 'danger' : null),
         ];
     }
 
@@ -87,13 +79,13 @@ class TokensRelationManager extends XotBaseRelationManager
     {
         return [
             'revoked' => Filter::make('revoked')
-                ->label('Revoked')
+                ->label(__('user::hardcoded_ui.revoked'))
                 ->query(fn (Builder $query) => $query->where('revoked', true)),
             'expired' => Filter::make('expired')
-                ->label('Expired')
+                ->label(__('user::hardcoded_ui.expired'))
                 ->query(fn (Builder $query) => $query->where('expires_at', '<', now())),
             'valid' => Filter::make('valid')
-                ->label('Valid')
+                ->label(__('user::hardcoded_ui.valid'))
                 ->query(fn (Builder $query) => $query->where('revoked', false)->where('expires_at', '>', now())),
         ];
     }
@@ -106,24 +98,28 @@ class TokensRelationManager extends XotBaseRelationManager
     {
         return [
             'view' => Action::make('view')
-                ->label('View')
+                ->label(__('user::hardcoded_ui.view'))
                 ->icon('heroicon-o-eye')
+                ->iconButton()
+                ->tooltip(__('user::hardcoded_ui.view'))
                 ->url(fn (OauthToken $record): string => OauthAccessTokenResource::getUrl('view', ['record' => $record])),
             'revoke' => Action::make('revoke')
-                ->label('Revoke')
+                ->label(__('user::hardcoded_ui.revoke'))
                 ->icon('heroicon-o-x-circle')
+                ->iconButton()
+                ->tooltip(__('user::hardcoded_ui.revoke'))
                 ->color('danger')
                 ->requiresConfirmation()
                 ->action(function (OauthToken $record): void {
                     if (app(RevokeTokenAction::class)->execute($record)) {
                         Notification::make()
-                            ->title('Token revoked')
+                            ->title(__('user::hardcoded_ui.token_revoked'))
                             ->success()
                             ->send();
                     }
                 })
                 ->visible(fn (OauthToken $record): bool => ! $record->revoked),
-            'delete' => DeleteAction::make(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
     }
 

@@ -15,7 +15,7 @@ name('errors.password-expired');
     <link rel="stylesheet" href="{{ asset('css/filament/filament/app.css') }}">
 @endpush
 
-<x-layouts.app :title="__('user::auth.password_expired.title')">
+<x-layouts.app :title="__('user::password_expired.title')">
     <section class="mx-auto w-full max-w-md px-4 py-12">
         {{-- Il titolo di primo livello e' del widget. --}}
         <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-8">

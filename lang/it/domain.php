@@ -9,7 +9,7 @@ return [
             'placeholder' => 'Dominio',
             'helper_text' => 'Dominio',
             'description' => 'Dominio',
-        ],
+        ], 'full-domain' => ['label' => 'Dominio completo'],
     ],
     'actions' => [
         'edit' => [
@@ -22,4 +22,6 @@ return [
             'icon' => 'create',
         ],
     ],
+    'label' => 'Dominio',
+    'plural_label' => 'Domini',
 ];

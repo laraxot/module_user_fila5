@@ -8,9 +8,9 @@ use Illuminate\Contracts\Hashing\Hasher;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/otp-hash-needs-rehash-action.md
+ * @see docs/contracts/otp.md
  *
- * @contract docs/contracts/otp-hash-needs-rehash-action.md
+ * @contract docs/contracts/otp.md
  */
 final class OtpHashNeedsRehashAction
 {

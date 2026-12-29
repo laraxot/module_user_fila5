@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 return [
     'edit_user' => [
-        'title' => 'Modifica Profilo Utente',
+        'title' => 'Modifica profilo utente',
         'description' => 'Aggiorna le informazioni del profilo utente',
         'sections' => [
             'personal_info' => [
-                'title' => 'Informazioni Personali',
+                'title' => 'Informazioni personali',
                 'description' => 'Dati anagrafici e contatti',
             ],
             'preferences' => [
@@ -20,7 +20,7 @@ return [
                 'description' => 'Password e impostazioni di sicurezza',
             ],
             'admin_settings' => [
-                'title' => 'Impostazioni Amministratore',
+                'title' => 'Impostazioni amministratore',
                 'description' => 'Configurazioni riservate agli amministratori',
             ],
         ],
@@ -41,7 +41,7 @@ return [
                 'help' => 'Il tuo cognome',
             ],
             'name' => [
-                'label' => 'Nome Completo',
+                'label' => 'Nome completo',
                 'placeholder' => 'Inserisci il nome completo',
                 'help' => 'Nome e cognome come devono apparire nel sistema',
             ],
@@ -63,17 +63,17 @@ return [
                 ],
             ],
             'password' => [
-                'label' => 'Nuova Password',
+                'label' => 'Nuova password',
                 'placeholder' => 'Inserisci una nuova password',
                 'help' => 'Lascia vuoto per mantenere la password attuale',
             ],
             'password_confirmation' => [
-                'label' => 'Conferma Password',
+                'label' => 'Conferma password',
                 'placeholder' => 'Conferma la nuova password',
                 'help' => 'Ripeti la nuova password per conferma',
             ],
             'is_otp' => [
-                'label' => 'Autenticazione a Due Fattori (OTP]',
+                'label' => 'Password temporanea',
                 'help' => 'Abilita l\'autenticazione a due fattori per maggiore sicurezza',
             ],
             'password_expires_at' => [
@@ -88,7 +88,7 @@ return [
         ],
         'actions' => [
             'save' => [
-                'label' => 'Salva Modifiche',
+                'label' => 'Salva modifiche',
                 'tooltip' => 'Salva le modifiche apportate al profilo',
             ],
             'cancel' => [
@@ -113,7 +113,7 @@ return [
         'description' => 'Crea un nuovo account utente',
         'fields' => [
             'type' => [
-                'label' => 'Tipo Utente',
+                'label' => 'Tipo utente',
                 'placeholder' => 'Seleziona il tipo di utente',
                 'help' => 'Il tipo di account che stai creando',
             ],
@@ -180,7 +180,8 @@ return [
         ],
     ],
     'users_chart' => [
-        'heading' => 'Nuovi utenti',
+        'heading' => 'Accessi al giorno',
+        'label' => 'Accessi',
     ],
     'recent_logins' => [
         'columns' => [
@@ -188,6 +189,6 @@ return [
             'login_at' => 'Accesso',
             'ip_address' => 'Indirizzo IP',
             'user_agent' => 'Browser',
-        ],
+        ], 'heading' => 'Accessi recenti',
     ],
 ];

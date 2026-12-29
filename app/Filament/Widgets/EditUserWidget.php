@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Locked;
 use Livewire\Features\SupportRedirects\Redirector;
 use Modules\User\Actions\Filament\NormalizeFormSchemaAction;
 use Modules\Xot\Datas\XotData;
@@ -35,11 +36,15 @@ class EditUserWidget extends XotBaseSchemaWidget
     public string $type = '';
 
     /** @var class-string */
+    #[Locked]
     public string $resource;
 
     /** @var class-string<Model> */
+    #[Locked]
     public string $model = Model::class;
 
+    // Classe eseguita al salvataggio: il browser non la sceglie.
+    #[Locked]
     public string $action = '';
 
     public Model $record;

@@ -39,7 +39,7 @@ return [
             'label' => 'Guard',
         ],
         'active' => [
-            'label' => 'active',
+            'label' => 'Attivo',
         ],
         'description' => [
             'label' => 'Descrizione',
@@ -54,7 +54,19 @@ return [
             'label' => 'ID',
         ],
         'role' => [
-            'label' => 'role',
+            'label' => 'Ruolo',
         ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun permesso',
+        'empty_description' => 'Non ci sono permessi da mostrare: crea il primo permesso o rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'guard_name' => [
+            'label' => 'Guardia',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-key',
     ],
 ];

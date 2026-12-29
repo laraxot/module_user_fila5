@@ -22,7 +22,7 @@ return [
     ],
     'fields' => [
         'authenticatable_id' => [
-            'label' => 'authenticatable_id',
+            'label' => 'ID utente',
         ],
         'ip_address' => [
             'label' => 'Indirizzo IP',
@@ -37,7 +37,7 @@ return [
             'label' => 'Uscita il',
         ],
         'cleared_by_user' => [
-            'label' => 'cleared_by_user',
+            'label' => 'Annullato dall\'utente',
         ],
         'user_agent' => [
             'label' => 'Browser (user agent)',
@@ -62,6 +62,16 @@ return [
         ],
         'created_by' => [
             'label' => 'Creato da',
+        ],
+        'authenticatable' => ['name' => ['label' => 'Utente']],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun registro di autenticazione',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'login_successful' => [
+            'label' => 'Accesso riuscito',
         ],
     ],
 ];

@@ -235,7 +235,7 @@ trait IsProfileTrait
             $user->roles()->detach($role_remove);
         } catch (\Exception $e) {
             Notification::make()
-                ->title('Exception !')
+                ->title(__('user::hardcoded_ui.exception'))
                 ->danger()
                 ->persistent()
                 ->body($e->getMessage())

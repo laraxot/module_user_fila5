@@ -15,6 +15,8 @@ return [
             'placeholder' => 'Enter a strong password',
             'helper_text' => 'At least 12 characters, with an uppercase letter, a number and a symbol.',
             'description' => 'Account password',
+            'create_help' => 'Temporary password: the user must change it at first sign-in. Use at least 12 characters, mixing upper and lower case, digits and symbols.',
+            'edit_help' => 'Leave empty to keep the current password.',
         ],
         'remember' => [
             'label' => 'Remember me',
@@ -25,13 +27,13 @@ return [
         'first_name' => [
             'label' => 'First name',
             'placeholder' => 'John',
-            'helper_text' => 'Your given name',
+            'helper_text' => 'Given name',
             'description' => 'First name',
         ],
         'last_name' => [
             'label' => 'Last name',
             'placeholder' => 'Smith',
-            'helper_text' => 'Your family name',
+            'helper_text' => 'Family name',
             'description' => 'Last name',
         ],
         'password_confirmation' => [
@@ -47,6 +49,7 @@ return [
         'created_at' => [
             'label' => 'Created on',
         ],
+        'roles' => ['not_assignable' => 'Roles you cannot assign: :roles'],
     ],
     'actions' => [
         'showPassword' => [
@@ -60,4 +63,5 @@ return [
             'tooltip' => 'Hide password',
         ],
     ],
+    'sections' => ['signin' => ['heading' => 'Sign-in'], 'access' => ['heading' => 'Roles and access'], 'status' => ['heading' => 'Status'], 'record_info' => ['heading' => 'Record information']],
 ];

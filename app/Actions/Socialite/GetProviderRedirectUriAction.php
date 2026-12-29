@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\User\Actions\Socialite;
 
-use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use Modules\Xot\Actions\Route\HasNamedRouteAction;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -27,7 +27,7 @@ class GetProviderRedirectUriAction
         app()->setLocale((string) LaravelLocalization::getDefaultLocale());
 
         try {
-            if (Route::has('oauth.callback')) {
+            if (app(HasNamedRouteAction::class)->execute('oauth.callback')) {
                 return route('oauth.callback', ['provider' => $provider]);
             }
 

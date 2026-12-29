@@ -38,7 +38,7 @@ return [
                 'last_name' => 'Cognome',
                 'email' => 'Email',
                 'password' => 'Password',
-                'password_confirmation' => 'Conferma Password',
+                'password_confirmation' => 'Conferma password',
             ],
             'help' => [
                 'email' => 'Inserisci un indirizzo email valido',
@@ -57,7 +57,7 @@ return [
         'password_reset' => [
             'title' => 'Reset Password',
             'subtitle' => 'Reimposta la tua password',
-            'button' => 'Invia Link Reset',
+            'button' => 'Invia link reset',
             'confirm_button' => 'Reimposta Password',
             'email_sent' => [
                 'title' => 'Email inviata',
@@ -84,7 +84,7 @@ return [
         'password_current_incorrect' => 'La password attuale non è corretta',
         'logout_success' => 'Logout effettuato con successo',
         'logout_error' => 'Errore durante il logout',
-        'logout_title' => 'Conferma Logout',
+        'logout_title' => 'Conferma logout',
         'logout_confirmation' => 'Sei sicuro di voler uscire?',
     ],
 ];

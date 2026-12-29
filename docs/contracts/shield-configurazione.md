@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Configurazione Shield e permessi — contratti"
 type: contract-group
 module: User
@@ -12,7 +13,25 @@ qmd: "shield configurazione permessi super admin esclusioni contratto"
 
 Contratti di comportamento delle Action di questo dominio, uno per sezione, a testo integrale.
 
+<a id="get-exclusions-configuration-action-2072d56eb2"></a>
+
 ## GetExclusionsConfigurationAction
+
+Fonte `contracts/get-exclusions-configuration-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetExclusionsConfigurationAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Shield\\GetExclusionsConfigurationAction"
+qmd: "GetExclusionsConfigurationAction filament-shield exclude risorse pagine widget esclusioni config"
+~~~
+
+</details>
 
 `Modules\User\Actions\Shield\GetExclusionsConfigurationAction`
 
@@ -49,7 +68,25 @@ Legge da `config/filament-shield.php` la configurazione delle esclusioni (genera
 - Non persiste le modifiche su disco.
 - Nessun chiamante in produzione trovato nel perimetro cercato (Modules, app, Themes, routes, config).
 
+<a id="get-filament-user-configuration-action-13b4aa7714"></a>
+
 ## GetFilamentUserConfigurationAction
+
+Fonte `contracts/get-filament-user-configuration-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetFilamentUserConfigurationAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Shield\\GetFilamentUserConfigurationAction"
+qmd: "GetFilamentUserConfigurationAction filament_user ruolo utente Filament Shield FilamentShieldData"
+~~~
+
+</details>
 
 `Modules\User\Actions\Shield\GetFilamentUserConfigurationAction`
 
@@ -86,7 +123,25 @@ Nessuno: sola lettura del Data.
 - Non è stato riletto `FilamentShieldData` (sorgente dei valori): fuori da questo contract.
 - Nessun chiamante in produzione trovato nel perimetro cercato.
 
+<a id="get-permissions-configuration-action-31d1d03443"></a>
+
 ## GetPermissionsConfigurationAction
+
+Fonte `contracts/get-permissions-configuration-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetPermissionsConfigurationAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Shield\\GetPermissionsConfigurationAction"
+qmd: "GetPermissionsConfigurationAction prefissi permessi entità resource page widget custom_permissions HasShieldPermissions"
+~~~
+
+</details>
 
 `Modules\User\Actions\Shield\GetPermissionsConfigurationAction`
 
@@ -126,7 +181,25 @@ Nessuno: letture di configurazione e un controllo di esistenza file (`role_resou
 - `doesResourceHaveCustomPermissions()` duplica la logica di `ShieldUtilsAction`.
 - Nessun chiamante in produzione trovato nel perimetro cercato.
 
+<a id="get-shield-authentication-configuration-action-77f71e3070"></a>
+
 ## GetShieldAuthenticationConfigurationAction
+
+Fonte `contracts/get-shield-authentication-configuration-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetShieldAuthenticationConfigurationAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Shield\\GetShieldAuthenticationConfigurationAction"
+qmd: "GetShieldAuthenticationConfigurationAction guard auth provider HasRoles Filament Shield class_uses"
+~~~
+
+</details>
 
 `Modules\User\Actions\Shield\GetShieldAuthenticationConfigurationAction`
 
@@ -164,7 +237,25 @@ Nessuno.
 - `class_uses()` non vede i trait ereditati dal parent: un modello che eredita `HasRoles` da una classe base risulta "non configurato".
 - Nessun chiamante in produzione trovato nel perimetro cercato.
 
+<a id="get-shield-resource-configuration-action-6d798e31bc"></a>
+
 ## GetShieldResourceConfigurationAction
+
+Fonte `contracts/get-shield-resource-configuration-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetShieldResourceConfigurationAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Shield\\GetShieldResourceConfigurationAction"
+qmd: "GetShieldResourceConfigurationAction shield_resource slug navigazione sort badge gruppo ricerca globale"
+~~~
+
+</details>
 
 `Modules\User\Actions\Shield\GetShieldResourceConfigurationAction`
 
@@ -202,7 +293,25 @@ Nessuno: letture e controllo di esistenza file.
 - `isResourcePublished()` è duplicato in `ShieldUtilsAction`.
 - Nessun chiamante in produzione trovato nel perimetro cercato.
 
+<a id="get-super-admin-configuration-action-372d2f001a"></a>
+
 ## GetSuperAdminConfigurationAction
+
+Fonte `contracts/get-super-admin-configuration-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetSuperAdminConfigurationAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Shield\\GetSuperAdminConfigurationAction"
+qmd: "GetSuperAdminConfigurationAction super admin Filament Shield gate intercept_gate define_via_gate"
+~~~
+
+</details>
 
 `Modules\User\Actions\Shield\GetSuperAdminConfigurationAction`
 
@@ -238,7 +347,25 @@ Nessuno.
 - I metodi `toBoolean()` e `toString()` sono identità con tipo.
 - Nessun chiamante in produzione trovato nel perimetro cercato.
 
-## GetPermissionModelAction
+<a id="shield-get-permission-model-action-58dfbb2030"></a>
+
+## GetPermissionModelAction (Shield)
+
+Fonte `contracts/shield-get-permission-model-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetPermissionModelAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Shield\\GetPermissionModelAction"
+qmd: "GetPermissionModelAction modello permission Filament Shield config permission.models.permission Spatie"
+~~~
+
+</details>
 
 `Modules\User\Actions\Shield\GetPermissionModelAction`
 
@@ -272,7 +399,25 @@ Nessuno: sola lettura di configurazione.
 - Non verifica che la classe esista.
 - Chiamante in produzione: `app/Filament/Resources/RoleResource/Pages/EditRole.php:34`.
 
+<a id="shield-utils-action-88eccac248"></a>
+
 ## ShieldUtilsAction
+
+Fonte `contracts/shield-utils-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "ShieldUtilsAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Shield\\ShieldUtilsAction"
+qmd: "ShieldUtilsAction utility legacy Filament Shield metodi statici config permessi exclude super admin"
+~~~
+
+</details>
 
 `Modules\User\Actions\Shield\ShieldUtilsAction`
 
@@ -310,7 +455,25 @@ Contenitore legacy di una cinquantina di metodi statici che leggono la configura
 - `isResourcePublished()` e `roleResourceExists()` duplicano logica delle `Resolve*`.
 - Nessun chiamante in produzione trovato nel perimetro cercato.
 
+<a id="get-permission-model-action-7d0759f30d"></a>
+
 ## GetPermissionModelAction
+
+Fonte `contracts/get-permission-model-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetPermissionModelAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\GetPermissionModelAction"
+qmd: "GetPermissionModelAction modello permessi spatie permission config classe esistente"
+~~~
+
+</details>
 
 `Modules\User\Actions\GetPermissionModelAction`
 

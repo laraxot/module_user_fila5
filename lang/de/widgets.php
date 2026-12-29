@@ -73,7 +73,7 @@ return [
                 'help' => 'Ripeti la nuova password per conferma',
             ],
             'is_otp' => [
-                'label' => 'Autenticazione a Due Fattori (OTP)',
+                'label' => 'Temporäres Passwort',
                 'help' => 'Abilita l\'autenticazione a due fattori per maggiore sicurezza',
             ],
             'password_expires_at' => [
@@ -179,4 +179,6 @@ return [
             'label' => 'Enddatum:',
         ],
     ],
+    'users_chart' => ['heading' => 'Anmeldungen pro Tag', 'label' => 'Anmeldungen'],
+    'recent_logins' => ['heading' => 'Letzte Anmeldungen'],
 ];

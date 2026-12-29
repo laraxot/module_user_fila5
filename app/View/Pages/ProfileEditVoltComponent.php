@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
@@ -57,7 +58,6 @@ final class ProfileEditVoltComponent extends Component
     /**
      * New password for password updates.
      */
-    #[Validate('required|min:8|confirmed')]
     public string $password = '';
 
     /**
@@ -168,17 +168,11 @@ final class ProfileEditVoltComponent extends Component
                 $user->email_verified_at = null;
             }
 
-            // Log before saving to capture original values
+            // Nei log l'id dell'utente, mai nomi, email o IP: i file restano su disco 14 giorni
+            // (GDPR art. 5.1.c, #1344). Vale per tutti i log di questo componente.
             Log::debug('Updating user profile', [
                 'user_id' => $user->id,
-                'old_first_name' => $user->first_name,
-                'new_first_name' => $validated['first_name'],
-                'old_last_name' => $user->last_name,
-                'new_last_name' => $validated['last_name'],
-                'old_email' => $user->email,
-                'new_email' => $validated['email'],
                 'email_changed' => $emailChanged,
-                'ip_address' => request()->ip(),
                 'user_agent' => request()->userAgent(),
             ]);
 
@@ -191,8 +185,7 @@ final class ProfileEditVoltComponent extends Component
 
             Log::debug('Profile updated', [
                 'user_id' => $user->id,
-                'changes' => $changes,
-                'ip_address' => request()->ip(),
+                'changed_fields' => array_keys($changes),
                 'user_agent' => request()->userAgent(),
             ]);
 
@@ -215,16 +208,12 @@ final class ProfileEditVoltComponent extends Component
             Log::warning('Profile update validation failed', [
                 'errors' => $e->errors(),
                 'user_id' => $this->user_id,
-                'email' => $this->email,
             ]);
             throw $e;
         } catch (InvalidArgumentException $e) {
             Log::error('Profile update assertion failed', [
                 'error' => $e->getMessage(),
                 'user_id' => $this->user_id,
-                'first_name' => $this->first_name,
-                'last_name' => $this->last_name,
-                'email' => $this->email,
                 'trace' => $e->getTraceAsString(),
             ]);
 
@@ -250,7 +239,8 @@ final class ProfileEditVoltComponent extends Component
         try {
             $this->validate([
                 'current_password' => ['required', 'current_password'],
-                'password' => ['required', 'min:8', 'confirmed'],
+                // Policy unica (PasswordData via Password::defaults()), non il solo minimo di 8.
+                'password' => ['required', 'string', PasswordRule::defaults(), 'confirmed'],
                 'password_confirmation' => ['required'],
             ]);
 
@@ -296,10 +286,7 @@ final class ProfileEditVoltComponent extends Component
             // Log successful password update for audit trail
             Log::debug('User password updated successfully', [
                 'user_id' => $user->id,
-                'email' => $user->email,
-                'ip_address' => request()->ip(),
                 'user_agent' => request()->userAgent(),
-                'password_length' => strlen($this->password),
             ]);
 
             // Clear password fields for security
@@ -372,19 +359,12 @@ final class ProfileEditVoltComponent extends Component
                 'Password is incorrect for account deletion',
             );
 
-            // Store user data for logging before deletion
-            $userData = [
-                'id' => $user->id,
-                'email' => $user->email,
-                'name' => $user->name,
-                'created_at' => $user->created_at?->toDateTimeString(),
-                'ip_address' => request()->ip(),
-                'user_agent' => request()->userAgent(),
-                'deletion_timestamp' => now()->toDateTimeString(),
-            ];
+            // Solo l'id, letto prima della cancellazione: email, nome e IP di un account
+            // cancellato non devono sopravvivergli nei log (GDPR art. 5.1.c e 17, #1344).
+            $userId = $user->id;
 
             // Log account deletion for audit trail (before deletion)
-            Log::debug('User account deletion initiated', $userData);
+            Log::debug('User account deletion initiated', ['user_id' => $userId]);
 
             // Logout user before deletion
             Auth::logout();
@@ -398,7 +378,7 @@ final class ProfileEditVoltComponent extends Component
             Assert::true($deleted, 'Failed to delete user account');
 
             // Log successful deletion
-            Log::debug('User account deleted successfully', $userData);
+            Log::debug('User account deleted successfully', ['user_id' => $userId]);
 
             // Redirect to home with success message
             return Redirect::to('/')->with('status', 'Your account has been deleted successfully.');

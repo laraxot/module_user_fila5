@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Locked;
 use Livewire\Features\SupportRedirects\Redirector;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Modules\User\Actions\Filament\NormalizeFormSchemaAction;
@@ -22,11 +23,15 @@ class RegistrationWidget extends XotBaseSchemaWidget
     public string $type = '';
 
     /** @var class-string */
+    #[Locked]
     public string $resource;
 
     /** @var class-string<Model> */
+    #[Locked]
     public string $model = Model::class;
 
+    // Classe eseguita al salvataggio: il browser non la sceglie.
+    #[Locked]
     public string $action = '';
 
     public Model $record;
@@ -76,15 +81,7 @@ class RegistrationWidget extends XotBaseSchemaWidget
         }
 
         $rememberToken = $user->getAttribute('remember_token');
-        if (is_string($token) && $token !== '') {
-            $user->setAttribute('remember_token', $token);
-            $user->save();
-            $this->record = $user;
-
-            return $user;
-        }
-
-        if (is_string($rememberToken) && $rememberToken === $token) {
+        if (is_string($rememberToken) && $rememberToken !== '' && is_string($token) && hash_equals($rememberToken, $token)) {
             $this->record = $user;
 
             return $user;

@@ -10,7 +10,7 @@ declare(strict_types=1);
     <div class="container mx-auto px-4">
         <div class="max-w-3xl mx-auto">
             <div class="prose lg:prose-xl">
-                {!! $content !!}
+                {!! str($content)->sanitizeHtml() !!}
             </div>
         </div>
     </div>

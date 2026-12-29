@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 return [
     'fields' => [
+        'mobile_phone' => [
+            'label' => 'Cellulare',
+        ],
+        'email' => [
+            'label' => 'Email',
+        ],
         'id' => [
             'label' => 'ID',
         ],
@@ -12,33 +18,6 @@ return [
         ],
         'slug' => [
             'label' => 'Codice',
-        ],
-        'domain' => [
-            'label' => 'Dominio',
-        ],
-        'email_address' => [
-            'label' => 'E-mail',
-        ],
-        'phone' => [
-            'label' => 'Telefono',
-        ],
-        'mobile' => [
-            'label' => 'Cellulare',
-        ],
-        'address' => [
-            'label' => 'Indirizzo',
-        ],
-        'primary_color' => [
-            'label' => 'Colore principale',
-        ],
-        'secondary_color' => [
-            'label' => 'Colore secondario',
-        ],
-        'is_active' => [
-            'label' => 'Attivo',
-        ],
-        'trial_ends_at' => [
-            'label' => 'Fine prova',
         ],
         'created_at' => [
             'label' => 'Creato il',

@@ -2,4 +2,14 @@
 
 declare(strict_types=1);
 
-return [];
+return [
+    'table' => [
+        'empty_heading' => 'No features',
+        'empty_description' => 'There is nothing to show: clear the active filters.',
+    ],
+    'filters' => [
+        'scope' => [
+            'label' => 'Scope',
+        ],
+    ],
+];

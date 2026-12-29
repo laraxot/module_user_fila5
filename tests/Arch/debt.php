@@ -17,7 +17,11 @@ return [
     ],
     // md5/sha1/uniqid/rand/extract nel codice di produzione: quasi sempre usi non crittografici (chiavi di cache, id), da rivedere uno per uno; factory e seeder sono esclusi a parte
     'security' => [
+        // `sha1()` lo impone Laravel: e' l'hash che mette nel link firmato di verifica dell'email.
         'Modules\User\Actions\Auth\VerifyEmailFromSignedLinkAction',
+        // Doppioni dell'action qui sopra, senza rotte che li usino: da cancellare.
+        'Modules\User\Http\Controllers\Auth\EmailVerificationController',
+        'Modules\User\Http\Controllers\Auth\VerifyEmailController',
     ],
     // classi che estendono Filament direttamente invece della base Xot (e una seconda XotBaseRelationManager duplicata)
     'xotbase' => [

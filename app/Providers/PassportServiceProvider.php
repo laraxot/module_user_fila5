@@ -43,6 +43,10 @@ class PassportServiceProvider extends ServiceProvider
             __DIR__.'/../../config/passport.php',
             'user.passport'
         );
+
+        // Il flusso "device" (codice digitato su un altro schermo) non ha una pagina in questo progetto: `/oauth/device`
+        // rispondeva 500 a chiunque. Va spento in `register`, prima che Passport carichi le sue rotte (#1315).
+        Passport::$deviceCodeGrantEnabled = false;
     }
 
     /**

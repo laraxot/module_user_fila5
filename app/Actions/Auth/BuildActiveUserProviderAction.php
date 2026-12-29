@@ -25,9 +25,9 @@ use Spatie\QueueableAction\QueueableAction;
  * Il filtro si applica solo ai modelli utente del progetto (`UserContract`, implementato da `BaseUser` che ha `deleted_at`):
  * un altro modello autenticabile potrebbe non avere la colonna. Il confine e' il contratto, non la classe base.
  *
- * @see docs/contracts/build-active-user-provider-action.md
+ * @see docs/contracts/auth.md
  *
- * @contract docs/contracts/build-active-user-provider-action.md
+ * @contract docs/contracts/auth.md
  */
 final class BuildActiveUserProviderAction
 {

@@ -89,6 +89,7 @@ return [
     'privacy_policy' => [
         'title' => 'Datenschutzerklärung',
         'description' => 'Wie wir mit Ihren personenbezogenen Daten umgehen.',
+        'not_configured' => 'Die Datenschutzerklärung wurde für diese Website noch nicht eingerichtet.',
     ],
     'delete_account' => [
         'title' => 'Konto löschen',
@@ -97,4 +98,5 @@ return [
         'delete' => 'Konto löschen',
         'button' => 'Konto löschen',
     ],
+    'sections' => ['profile_information' => ['heading' => 'Profilinformationen'], 'update_password' => ['heading' => 'Passwort ändern']],
 ];

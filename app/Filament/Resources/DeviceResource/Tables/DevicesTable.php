@@ -7,9 +7,14 @@ namespace Modules\User\Filament\Resources\DeviceResource\Tables;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Models\Device;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 class DevicesTable extends XotBaseResourceTable
 {
@@ -37,5 +42,29 @@ class DevicesTable extends XotBaseResourceTable
             'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->placeholder('—'),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
         ];
+    }
+
+    /**
+     * @return array<string, BaseFilter>
+     */
+    public function getTableFilters(): array
+    {
+        return [
+            'platform' => SelectFilter::make('platform')
+                ->label(__('user::devices.filters.platform.label'))
+                ->options(static fn (): array => Device::query()->whereNotNull('platform')->where('platform', '!=', '')->distinct()->orderBy('platform')->pluck('platform', 'platform')->all())
+                ->multiple(),
+            'is_robot' => TernaryFilter::make('is_robot')
+                ->label(__('user::devices.filters.is_robot.label')),
+        ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('user::devices.table.empty_heading'))
+            ->emptyStateDescription(__('user::devices.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

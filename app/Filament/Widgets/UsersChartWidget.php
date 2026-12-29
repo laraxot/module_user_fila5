@@ -6,12 +6,22 @@ namespace Modules\User\Filament\Widgets;
 
 use Flowframe\Trend\Trend;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
 use Modules\Xot\Filament\Widgets\XotBaseChartWidget;
 use Webmozart\Assert\Assert;
 
+/**
+ * Righe del registro accessi, per giorno, nell'ultimo mese, ristretto a chi guarda (non i nuovi iscritti, malgrado il nome).
+ */
 final class UsersChartWidget extends XotBaseChartWidget
 {
+    /** Registro accessi gia ristretto allo scope del viewer (propri/colleghi gestore): mai ospite (#1315). */
+    public static function canView(): bool
+    {
+        return Auth::check();
+    }
+
     /**
      * @var array<string, mixed>|null
      */
@@ -20,6 +30,10 @@ final class UsersChartWidget extends XotBaseChartWidget
     public string $chart_id = '';
 
     protected ?string $pollingInterval = null;
+
+    protected int|string|array $columnSpan = 'full';
+
+    protected ?string $maxHeight = '250px';
 
     protected static ?int $sort = 2;
 

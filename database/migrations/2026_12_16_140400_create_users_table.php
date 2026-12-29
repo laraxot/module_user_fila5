@@ -13,6 +13,8 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * (tableCreate no-op, tableUpdate idempotente). Ha assorbito 2026_12_01_000001_add_filament_app_authentication_to_users_table,
  * 2026_12_02_000001_add_otp_expires_at_to_users_table e 2026_12_03_200000_add_app_authentication_columns_to_users_table
  * (le colonne app_authentication_* c'erano gia'; nuova qui solo otp_expires_at).
+ * 2026-12-26 (story 6221, #1311): tolte le 7 create_users duplicate tornate con la sync moduli;
+ * assorbita qui anche la colonna uuid di 2026_02_13_172136 (unica non presente in questa owner).
  */
 return new class extends XotBaseMigration
 {
@@ -181,6 +183,10 @@ return new class extends XotBaseMigration
             if ($this->getColumnType('id') === 'uuid') {
                 $table->string('id', 36)->change();
             }
+            if (! $this->hasColumn('uuid')) {
+                $table->uuid('uuid')->nullable()->unique()->after('id');
+            }
+
             // $this->updateUser($table);
             $this->updateTimestamps(table: $table, hasSoftDeletes: true);
         });

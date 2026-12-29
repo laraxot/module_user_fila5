@@ -15,9 +15,9 @@ use Modules\Xot\Contracts\UserContract;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/create-socialite-user-action.md
+ * @see docs/contracts/socialite.md
  *
- * @contract docs/contracts/create-socialite-user-action.md
+ * @contract docs/contracts/socialite.md
  */
 class CreateSocialiteUserAction
 {
@@ -25,7 +25,8 @@ class CreateSocialiteUserAction
 
     public function __construct(
         private readonly SocialiteUser $socialiteUserModel,
-    ) {}
+    ) {
+    }
 
     /**
      * Execute the action.

@@ -29,7 +29,7 @@ return [
             'label' => 'Scade il',
         ],
         'last_polled_at' => [
-            'label' => 'last_polled_at',
+            'label' => 'Ultima verifica',
         ],
         'scopes' => [
             'label' => 'Ambiti',
@@ -50,6 +50,15 @@ return [
         ],
         'layout' => [
             'icon' => 'layout',
+        ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun codice dispositivo OAuth',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'revoked' => [
+            'label' => 'Revocato',
         ],
     ],
 ];

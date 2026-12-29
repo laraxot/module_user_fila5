@@ -15,6 +15,9 @@ uses(TestCase::class);
  * chiamate all'azione tradotte e che nessuna chiave grezza arrivi all'utente.
  */
 it('renders the english login calls to action without raw translation keys', function (): void {
+    // Il link di registrazione c'e' solo dove la registrazione pubblica e' aperta.
+    config(['auth.registration_enabled' => true]);
+
     get('/en/auth/login')
         ->assertOk()
         // la frase del link di registrazione è del catalogo del progetto ("Create an account", "Sign up"...): conta il link
@@ -22,6 +25,12 @@ it('renders the english login calls to action without raw translation keys', fun
         ->assertSee('/en/auth/register')
         ->assertDontSee('user::login.')
         ->assertDontSee('user::auth.login.')
-        ->assertDontSee('fixcity::auth.login.')
-        ->assertDontSee('pub_theme::auth.');
+        ->assertDontSee('fixcity::auth.login.');
+});
+
+it('renders the theme texts of the login page without raw translation keys', function (): void {
+    // Dove il tema pubblico non e' caricato (dominio di prova) i suoi testi non si possono risolvere.
+    skipUnlessView('pub_theme::components.layouts.main');
+
+    get('/en/auth/login')->assertOk()->assertDontSee('pub_theme::auth.');
 });

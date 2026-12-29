@@ -27,7 +27,6 @@ use Spatie\Permission\Contracts\Role;
  * @property EloquentCollection<int, Team> $ownedTeams
  * @property EloquentCollection<int, TeamUser> $teamUsers
  * @property XotUserContract|null $owner
- * @property int $total_members
  */
 class MockUserWithTeams extends Model
 {
@@ -41,7 +40,7 @@ class MockUserWithTeams extends Model
     protected $table = 'users';
 
     /** @var list<string> */
-    protected $fillable = ['id', 'name', 'email', 'current_team_id', 'total_members'];
+    protected $fillable = ['id', 'name', 'email', 'current_team_id'];
 
     public function getKey(): string
     {

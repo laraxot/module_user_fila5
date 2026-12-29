@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Resources\TenantResource\Schemas;
 
-use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component as SchemaComponent;
 use Filament\Schemas\Components\Section;
 use Illuminate\Support\Str;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
+/**
+ * Tenant = gestore (`customers`): solo le colonne che la tabella ha. Dominio, indirizzo e colori sono di `tenants`
+ * (vedi TenantForm): qui venivano chiesti e poi persi, e `unique` cercava nel database sbagliato (#1315).
+ */
 class CustomerForm extends XotBaseResourceForm
 {
     /**
@@ -21,56 +24,28 @@ class CustomerForm extends XotBaseResourceForm
         return [
             'main' => Section::make()
                 ->schema([
-                    TextInput::make('name')
+                    'name' => TextInput::make('name')
                         ->required()
-                        ->unique(
-                            table: 'tenants',
-                            ignoreRecord: true,
-                        )
+                        ->maxLength(191)
+                        ->unique(ignoreRecord: true)
                         ->live(onBlur: true)
-                        ->afterStateUpdated(function (callable $set, ?string $state): void {
-                            if (is_string($state)) {
+                        ->afterStateUpdated(static function (callable $set, ?string $state, string $context): void {
+                            if (is_string($state) && $context === 'create') {
                                 $set('slug', Str::slug($state));
-                                $set('domain', Str::slug($state));
                             }
                         })
-                        ->columnSpanFull()
-                        ->placeholder('Tenant name')
-                        ->helperText('Enter the tenant name'),
-                    TextInput::make('slug')
+                        ->columnSpanFull(),
+                    'slug' => TextInput::make('slug')
                         ->required()
-                        ->disabled(fn (string $context) => $context !== 'create')
-                        ->unique(
-                            table: 'tenants',
-                            ignoreRecord: true,
-                        )
-                        ->helperText('The slug is generated automatically from the name'),
-                    TextInput::make('domain')
-                        ->required()
-                        ->visible(fn (string $context) => $context === 'create')
-                        ->unique(
-                            table: 'domains',
-                            ignoreRecord: true,
-                        )
-                        ->prefix('https://')
-                        ->suffix('.'.request()->getHost())
-                        ->placeholder('Domain')
-                        ->helperText('The tenant domain'),
-                    TextInput::make('email_address')
+                        ->maxLength(191)
+                        ->disabled(static fn (string $context): bool => $context !== 'create')
+                        ->unique(ignoreRecord: true),
+                    'email' => TextInput::make('email')
                         ->email()
-                        ->placeholder('email@example.com')
-                        ->helperText('The tenant email address'),
-                    TextInput::make('phone')
+                        ->maxLength(191),
+                    'mobile_phone' => TextInput::make('mobile_phone')
                         ->tel()
-                        ->placeholder('Phone')
-                        ->helperText('The tenant phone number'),
-                    TextInput::make('mobile')
-                        ->tel()
-                        ->placeholder('Mobile')
-                        ->helperText('The tenant mobile number'),
-                    TextInput::make('address')->placeholder('Address')->helperText('The tenant address'),
-                    ColorPicker::make('primary_color')->helperText('The tenant primary color'),
-                    ColorPicker::make('secondary_color')->helperText('The tenant secondary color'),
+                        ->maxLength(191),
                 ])
                 ->columns(2),
         ];

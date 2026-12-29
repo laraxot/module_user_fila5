@@ -21,7 +21,7 @@ return [
             'tooltip' => 'Filtra per ruolo',
         ],
         'verified' => [
-            'label' => 'Email Verificata',
+            'label' => 'Email verificata',
             'tooltip' => 'Mostra solo utenti con email verificata',
         ],
     ],

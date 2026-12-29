@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Resources\RoleResource\RelationManagers;
 
+use Filament\Actions\Action;
+use Filament\Actions\BulkAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables;
@@ -12,6 +14,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\Filter;
 use Illuminate\Database\Eloquent\Builder;
+use Modules\User\Filament\Concerns\ConfirmsIdentityForRoleActions;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 /**
@@ -22,6 +26,9 @@ use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
  */
 final class UsersRelationManager extends XotBaseRelationManager
 {
+    use ConfirmsIdentityForRoleActions;
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'users';
 
     protected static ?string $inverseRelationship = 'roles';
@@ -96,5 +103,26 @@ final class UsersRelationManager extends XotBaseRelationManager
                 })
                 ->columns(2),
         ];
+    }
+
+    /** @return array<string, Action> */
+    #[\Override]
+    public function getTableActions(): array
+    {
+        return $this->confirmingIdentity(parent::getTableActions());
+    }
+
+    /** @return array<string, Action> */
+    #[\Override]
+    public function getTableHeaderActions(): array
+    {
+        return $this->confirmingIdentity(parent::getTableHeaderActions());
+    }
+
+    /** @return array<string, BulkAction> */
+    #[\Override]
+    public function getTableBulkActions(): array
+    {
+        return $this->confirmingIdentity(parent::getTableBulkActions());
     }
 }

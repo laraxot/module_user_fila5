@@ -50,11 +50,10 @@ class Logout extends Component
             // Emetti evento post-logout
             Event::dispatch('auth.logout.successful');
 
-            // Log per audit
+            // Log per audit: basta l'id, l'email non serve a correlare (GDPR art. 5.1.c, #1344).
             if ($user) {
                 Log::info('User logged out successfully', [
                     'user_id' => $user->id,
-                    'email' => $user->email,
                 ]);
             }
 

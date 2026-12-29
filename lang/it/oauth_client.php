@@ -27,6 +27,17 @@ return [
             'helper_text' => 'URI dove sarà reindirizzato dopo l\'autenticazione',
             'description' => 'URI di redirect per OAuth',
         ],
+        'user_id' => [
+            'label' => 'Utente proprietario',
+        ],
+        'provider' => [
+            'label' => 'Provider degli utenti',
+        ],
+        'redirect_uris' => [
+            'label' => 'Indirizzi di ritorno',
+            'placeholder' => 'https://esempio.it/callback',
+            'helper_text' => 'Solo per le applicazioni che fanno accedere gli utenti: premere Invio dopo ogni indirizzo. Vuoto per le credenziali delle API.',
+        ],
         'secret' => [
             'label' => 'Secret',
             'tooltip' => 'Secret del client',
@@ -50,19 +61,19 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Client',
+            'label' => 'Crea client',
             'tooltip' => 'Crea un nuovo client',
             'helper_text' => 'Crea un nuovo client OAuth',
             'description' => 'Azione per creare',
         ],
         'edit' => [
-            'label' => 'Modifica Client',
+            'label' => 'Modifica client',
             'tooltip' => 'Modifica il client',
             'helper_text' => 'Modifica il client esistente',
             'description' => 'Azione per modificare',
         ],
         'delete' => [
-            'label' => 'Elimina Client',
+            'label' => 'Elimina client',
             'tooltip' => 'Elimina il client',
             'helper_text' => 'Elimina il client',
             'description' => 'Azione per eliminare',
@@ -76,6 +87,7 @@ return [
         ],
         'create_personal' => [
             'label' => 'Nuovo client di accesso personale',
+            'success' => 'Client di accesso personale creato',
         ],
         'create_password' => [
             'label' => 'Nuovo client password grant',
@@ -88,5 +100,9 @@ return [
         'created' => 'Client creato con successo',
         'updated' => 'Client aggiornato con successo',
         'deleted' => 'Client eliminato con successo',
+        'credentials' => [
+            'title' => 'Credenziali create con successo',
+            'once' => 'Copiare il segreto adesso: non si potrà più rileggere.',
+        ],
     ],
 ];

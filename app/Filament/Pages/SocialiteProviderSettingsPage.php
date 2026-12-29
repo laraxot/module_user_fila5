@@ -33,7 +33,6 @@ use function Safe\chmod;
  * This file is loaded by SocialiteServiceProvider at boot time.
  *
  * @see https://developers.google.com/identity/protocols/oauth2/web-server
- * @see laravel/Modules/User/docs/wiki/concepts/socialite-admin-configuration.md
  */
 class SocialiteProviderSettingsPage extends XotBasePage
 {
@@ -99,7 +98,7 @@ class SocialiteProviderSettingsPage extends XotBasePage
         return $schema
             ->schema([
                 Section::make('Google OAuth')
-                    ->description('Configura il login con Google. Crea credenziali su Google Cloud Console.')
+                    ->description(__('user::hardcoded_ui.socialite_google_description'))
                     ->icon('ui-google')
                     ->collapsible()
                     ->schema([
@@ -130,7 +129,7 @@ class SocialiteProviderSettingsPage extends XotBasePage
                     ]),
 
                 Section::make('GitHub OAuth')
-                    ->description('Configura il login con GitHub. Crea OAuth App su GitHub Settings.')
+                    ->description(__('user::hardcoded_ui.socialite_github_description'))
                     ->icon('fab-github')
                     ->collapsible()
                     ->schema([
@@ -160,7 +159,7 @@ class SocialiteProviderSettingsPage extends XotBasePage
                     ]),
 
                 Section::make('Microsoft OAuth')
-                    ->description('Configura il login con Microsoft/Azure AD.')
+                    ->description(__('user::hardcoded_ui.socialite_microsoft_description'))
                     ->icon('ui-brands.microsoft')
                     ->collapsible()
                     ->schema([

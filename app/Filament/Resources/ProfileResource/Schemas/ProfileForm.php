@@ -19,7 +19,7 @@ class ProfileForm extends XotBaseResourceForm
         return [
             // Forms\Components\TextInput::make('user_id'),
             // Forms\Components\TextInput::make('user_id')->readonly(),
-            'user_name' => TextInput::make('user.name'),
+            'user_name' => TextInput::make('user.name')->disabled(), // il nome utente si cambia dalla scheda dell'utente
             // Stesse regole di `TeamInvitationForm` e `PasswordResetForm`: senza
             // `->email()` il campo accetta qualsiasi testo e il salvataggio fallisce
             // solo sul server, dove l'utente non vede piu' cosa correggere.
@@ -30,8 +30,8 @@ class ProfileForm extends XotBaseResourceForm
             'first_name' => TextInput::make('first_name'),
             'last_name' => TextInput::make('last_name'),
             'photo_profile' => SpatieMediaLibraryFileUpload::make('photo_profile')
-                // ->image()
-                // ->maxSize(5000)
+                ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/gif', 'image/webp'])
+                ->maxSize(5120)
                 // ->multiple()
                 // ->enableReordering()
                 ->openable()

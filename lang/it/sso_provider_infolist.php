@@ -20,7 +20,7 @@ return [
             'label' => 'Tipo',
         ],
         'entity_id' => [
-            'label' => 'entity_id',
+            'label' => 'ID dell\'entità',
         ],
         'client_id' => [
             'label' => 'Client ID',
@@ -29,7 +29,7 @@ return [
             'label' => 'URL di ritorno',
         ],
         'metadata_url' => [
-            'label' => 'metadata_url',
+            'label' => 'Indirizzo dei metadati',
         ],
         'scopes' => [
             'label' => 'Ambiti',

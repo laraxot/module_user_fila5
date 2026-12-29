@@ -20,17 +20,17 @@ class TeamUserForm extends XotBaseResourceForm
             'team_user' => Section::make('Team User Information')
                 ->schema([
                     'team_id' => Select::make('team_id')
-                        ->label('Team')
+                        ->label(__('user::hardcoded_ui.team'))
                         ->relationship('team', 'name')
                         ->required()
                         ->searchable(),
                     'user_id' => Select::make('user_id')
-                        ->label('User')
+                        ->label(__('user::hardcoded_ui.user'))
                         ->relationship('user', 'name')
                         ->required()
                         ->searchable(),
                     'role' => Select::make('role')
-                        ->label('Role')
+                        ->label(__('user::hardcoded_ui.role'))
                         ->options([
                             'admin' => 'Admin',
                             'member' => 'Member',
@@ -38,7 +38,7 @@ class TeamUserForm extends XotBaseResourceForm
                         ])
                         ->required()
                         ->searchable()
-                        ->helperText('Role of the user in the team'),
+                        ->helperText(__('user::hardcoded_ui.team_role_help')),
                 ])
                 ->columns(2),
         ];

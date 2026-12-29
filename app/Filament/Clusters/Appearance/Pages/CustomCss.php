@@ -20,6 +20,24 @@ class CustomCss extends XotBasePage
 {
     protected static ?string $cluster = Appearance::class;
 
+    /**
+     * RITIRATA (#1315 lotto B): il salvataggio non e' implementato e l'audit del
+     * back office lo ha visto come errore interno al click su Salva. Finche' non
+     * esiste una persistenza vera la pagina non si apre (403) e non compare nel
+     * menu. L'identita' del gestore per i rispondenti sta in
+     * `quaeris.config.respondent` (#1301). Cancellazione in story a parte, come
+     * i duplicati ritirati del lotto A.
+     */
+    public static function canAccess(): bool
+    {
+        return false;
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     protected static ?int $navigationSort = 6;
 
     public function mount(): void

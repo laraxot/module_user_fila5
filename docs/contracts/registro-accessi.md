@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Registro accessi e dispositivi — contratti"
 type: contract-group
 module: User
@@ -12,7 +13,25 @@ qmd: "authentication log registro accessi storico login dispositivo contratto"
 
 Contratti di comportamento delle Action di questo dominio, uno per sezione, a testo integrale.
 
+<a id="get-login-history-action-73eec656cf"></a>
+
 ## GetLoginHistoryAction
+
+Fonte `contracts/get-login-history-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetLoginHistoryAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Login\\GetLoginHistoryAction"
+qmd: "GetLoginHistoryAction storico accessi bucket giorno mese authentication_logs Pulse granularity max bucket"
+~~~
+
+</details>
 
 `Modules\User\Actions\Login\GetLoginHistoryAction`
 
@@ -50,7 +69,25 @@ Sola lettura: un `min()` (se `since` manca) e un `pluck()` sul timestamp. Nessun
 - Non filtra per esito del login.
 - Non usa il fuso di `user.login-monitoring.timezone`: i bucket sono sul timestamp UTC della colonna.
 
+<a id="get-login-stats-action-c6cfe70845"></a>
+
 ## GetLoginStatsAction
+
+Fonte `contracts/get-login-stats-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetLoginStatsAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Login\\GetLoginStatsAction"
+qmd: "GetLoginStatsAction statistiche accessi oggi ieri 7 giorni 30 giorni variazione percentuale trend fuso orario"
+~~~
+
+</details>
 
 `Modules\User\Actions\Login\GetLoginStatsAction`
 
@@ -85,11 +122,30 @@ Sola lettura: 13 query di conteggio (7 per il trend, più last 7, previous 7, to
 
 - Non conta gli utenti distinti: il docblock (righe 17-19) dice "each user is counted once", ma il codice conta le righe di `authentication_logs`. Il contratto descrive il codice; la discrepanza va risolta nel docblock o nel codice.
 
+<a id="authentication-log-query-action-23fb9b7331"></a>
+
 ## AuthenticationLogQueryAction
+
+Fonte `contracts/authentication-log-query-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "AuthenticationLogQueryAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-12-16
+
+action: "Modules\\User\\Actions\\Activity\\AuthenticationLogQueryAction"
+qmd: "AuthenticationLogQueryAction query builder authentication_logs authenticatable morph class key attività"
+~~~
+
+</details>
 
 `Modules\User\Actions\Activity\AuthenticationLogQueryAction`
 
-Costruisce la query dei log di autenticazione di un modello autenticabile. Codice: `app/Actions/Activity/AuthenticationLogQueryAction.php:24-29`. È l'unica query per-autenticabile sul registro: le due copie con lo stesso corpo sono state tolte perché una restrizione nuova non deve restare indietro su una di esse ([#178](../../../../../docs/stories/issue-178-query-registro-accessi.story.md)).
+Costruisce la query dei log di autenticazione di un modello autenticabile. Codice: `app/Actions/Activity/AuthenticationLogQueryAction.php:24-29`. È l'unica query per-autenticabile sul registro: le due copie con lo stesso corpo sono state tolte perché una restrizione nuova non deve restare indietro su una di esse ([#178](../../../../../docs/progetto/stories/issue-178-query-registro-accessi.story.md)).
 
 
 ### Input
@@ -119,7 +175,7 @@ Nessuno. Nessuna lettura né scrittura: l'Action restituisce solo il builder.
 
 - Non applica ordinamento, paginazione o `whereNotNull` sul timestamp: li aggiunge il chiamante.
 - Non decide chi può vedere il registro: quello resta `ScopeAuthenticationLogsToViewerAction`.
-- Non ha copie. `GetAuthenticationLogQueryAction` e `GetAuthenticationLogQueryForAuthenticatableAction` facevano la stessa query e sono state tolte ([#178](../../../../../docs/stories/issue-178-query-registro-accessi.story.md)).
+- Non ha copie. `GetAuthenticationLogQueryAction` e `GetAuthenticationLogQueryForAuthenticatableAction` facevano la stessa query e sono state tolte ([#178](../../../../../docs/progetto/stories/issue-178-query-registro-accessi.story.md)).
 - La guardia che impedisce di riscriverle e' in
   `tests/Unit/Filament/AuthenticationLogReadersAreScopedTest.php`: pretende che la query grezza
   sul registro si costruisca in un posto solo, cosi' la prossima restrizione non ne tocca una
@@ -157,9 +213,30 @@ La guardia `Issue178AuthenticationLogQueryGuardTest` (in
 cancellate resta in `Modules/*/app` o nell'`app/` ospite: eseguirla dopo
 ogni sync.
 
+<a id="get-authentication-log-query-action-0551c8b444"></a>
+
 ## GetAuthenticationLogQueryAction
 
+Fonte `contracts/get-authentication-log-query-action.md` · stato superseded
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetAuthenticationLogQueryAction — contratto"
+module: User
+owner: User
+status: superseded
+superseded_by: "Modules\User\Actions\Activity\AuthenticationLogQueryAction"
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Auth\\GetAuthenticationLogQueryAction"
+qmd: "GetAuthenticationLogQueryAction query builder log autenticazione authenticatable morph"
+~~~
+
+</details>
+
 `Modules\User\Actions\Auth\GetAuthenticationLogQueryAction`
+
+Contratto ritirato: la classe è stata tolta, la query sta in `AuthenticationLogQueryAction` (#178).
 
 Restituisce il query builder dei log di autenticazione di un modello autenticabile. Codice: `app/Actions/Auth/GetAuthenticationLogQueryAction.php:15-27`.
 
@@ -189,9 +266,30 @@ Nessuno: solo costruzione del builder.
 
 - Stesso corpo di [authentication-log-query-action](registro-accessi.md) e di [get-authentication-log-query-for-authenticatable-action](registro-accessi.md): duplicazione da rimuovere in un intervento dedicato (non fatto qui).
 
+<a id="get-authentication-log-query-for-authenticatable-action-a083cfdf4e"></a>
+
 ## GetAuthenticationLogQueryForAuthenticatableAction
 
+Fonte `contracts/get-authentication-log-query-for-authenticatable-action.md` · stato superseded
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetAuthenticationLogQueryForAuthenticatableAction — contratto"
+module: User
+owner: User
+status: superseded
+superseded_by: "Modules\User\Actions\Activity\AuthenticationLogQueryAction"
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Authentication\\GetAuthenticationLogQueryForAuthenticatableAction"
+qmd: "GetAuthenticationLogQueryForAuthenticatableAction query log autenticazione authenticatable namespace Authentication"
+~~~
+
+</details>
+
 `Modules\User\Actions\Authentication\GetAuthenticationLogQueryForAuthenticatableAction`
+
+Contratto ritirato: la classe è stata tolta, la query sta in `AuthenticationLogQueryAction` (#178).
 
 Restituisce il query builder dei log di autenticazione di un modello autenticabile. Codice: `app/Actions/Authentication/GetAuthenticationLogQueryForAuthenticatableAction.php:12-25`.
 
@@ -221,7 +319,25 @@ Nessuno.
 
 - Corpo identico a [authentication-log-query-action](registro-accessi.md) e a [get-authentication-log-query-action](registro-accessi.md): tre copie, da consolidare in un intervento dedicato (non fatto qui).
 
+<a id="get-current-device-action-bab42262ca"></a>
+
 ## GetCurrentDeviceAction
+
+Fonte `contracts/get-current-device-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "GetCurrentDeviceAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\GetCurrentDeviceAction"
+qmd: "GetCurrentDeviceAction dispositivo corrente user agent mobile_id Jenssegers Agent device platform browser firstOrCreate"
+~~~
+
+</details>
 
 `Modules\User\Actions\GetCurrentDeviceAction`
 
@@ -258,11 +374,29 @@ Due scritture per chiamata: `firstOrCreate` (eventuale INSERT) e `update` (UPDAT
 - Non associa il dispositivo all'utente.
 - Il ramo senza `mobileId` cerca per tutti i campi: un cambio di versione del browser crea una nuova riga invece di aggiornare la vecchia (conseguenza del criterio di ricerca, da verificare in base ai dati reali).
 
+<a id="record-authentication-log-action-9a73526bcf"></a>
+
 ## RecordAuthenticationLogAction
+
+Fonte `contracts/record-authentication-log-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "Contratto — RecordAuthenticationLogAction"
+action: "Modules\User\Actions\Auth\RecordAuthenticationLogAction"
+module: User
+status: accepted
+created: 2026-11-24
+updated: 2026-11-26
+tags: [contract, action, audit, login, log-accessi, dati-personali]
+~~~
+
+</details>
 
 `Modules\User\Actions\Auth\RecordAuthenticationLogAction`
 
-Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`. Perché è fatta così: [ADR 0002](../adr/0002-authentication-log-never-breaks-login.md).
+Regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`. Perché è fatta così: [ADR 0002](../adr/0002-authentication-log-never-breaks-login.md).
 Sorgente: `app/Actions/Auth/RecordAuthenticationLogAction.php`. Chiamanti: `app/Listeners/LoginListener.php:75` (accesso riuscito) e
 `app/Listeners/FailedLoginListener.php:38` (accesso fallito). Scrive dati personali: IP, user agent, orario dell'accesso.
 
@@ -315,7 +449,25 @@ Test: `tests/Unit/Actions/Auth/RecordAuthenticationLogActionTest.php`.
 
 Questo file aveva un conflitto Git irrisolto. La base è la variante più recente del contratto, con il riferimento a `app/Actions/Auth/RecordAuthenticationLogAction.php` **esistente su `dev`**; la sua semantica, i group Pest citati e gli eventuali effetti non sono stati rieseguiti in questa sessione. Il confronto con il codice e i test resta il gate ECC della story owner. [Tracciamento root #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
 
+<a id="record-login-pulse-action-6f7bf7f5f4"></a>
+
 ## RecordLoginPulseAction
+
+Fonte `contracts/record-login-pulse-action.md` · stato accepted
+
+<details><summary>Metadati della fonte</summary>
+
+~~~yaml
+title: "RecordLoginPulseAction — contratto"
+module: User
+owner: User
+status: accepted
+updated: 2026-11-24
+action: "Modules\\User\\Actions\\Login\\RecordLoginPulseAction"
+qmd: "RecordLoginPulseAction Laravel Pulse user_login bucket conteggio accesso onlyBuckets"
+~~~
+
+</details>
 
 `Modules\User\Actions\Login\RecordLoginPulseAction`
 

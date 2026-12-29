@@ -6,11 +6,10 @@ namespace Modules\User\Filament\Resources\UserResource\RelationManagers;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
-use Filament\Actions\EditAction;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
-use Illuminate\Support\Carbon;
+use Modules\User\Filament\Concerns\HasTranslatedRelationLabels;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 use function Safe\json_encode;
@@ -20,6 +19,8 @@ use function Safe\json_encode;
  */
 class OauthTokensRelationManager extends XotBaseRelationManager
 {
+    use HasTranslatedRelationLabels;
+
     protected static string $relationship = 'tokens';
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -59,16 +60,8 @@ class OauthTokensRelationManager extends XotBaseRelationManager
             'expires_at' => TextColumn::make('expires_at')
                 ->dateTime()
                 ->sortable()
-                ->formatStateUsing(function (mixed $state) {
-                    if ($state instanceof Carbon) {
-                        $now = Carbon::now();
-                        if ($state->lt($now)) {
-                            return $state->format('Y-m-d H:i:s').' (Expired)';
-                        }
-                    }
-
-                    return $state instanceof Carbon ? $state->format('Y-m-d H:i:s') : 'N/A';
-                }),
+                ->placeholder('—')
+                ->color(static fn (mixed $state): ?string => $state instanceof \DateTimeInterface && $state < now() ? 'danger' : null),
         ];
     }
 
@@ -79,8 +72,18 @@ class OauthTokensRelationManager extends XotBaseRelationManager
     public function getTableActions(): array
     {
         return [
-            'edit' => EditAction::make(),
-            'delete' => DeleteAction::make(),
+            'delete' => DeleteAction::make()->iconButton(),
         ];
+    }
+
+    /**
+     * I token li emette l'accesso OAuth: «Nuovo» apriva il modulo dell'utente (#1315).
+     *
+     * @return array<string, Action>
+     */
+    #[\Override]
+    public function getTableHeaderActions(): array
+    {
+        return [];
     }
 }

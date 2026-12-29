@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Modules\User\Actions\Auth\GetPostLoginUrlAction;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\Policies\UserPolicy;
@@ -39,6 +40,9 @@ test('the owner of the configured user class opens the account delete url withou
 });
 
 test('a signed-in user is sent from the auth page to the personal area', function (string $lang, string $page): void {
+    if (! in_array($lang, LaravelLocalization::getSupportedLanguagesKeys(), true)) {
+        $this->markTestSkipped('Lingua non attiva in questo dominio: '.$lang);
+    }
     config(['auth.registration_enabled' => true]);
     app()->setLocale($lang);
     $this->actingAs(UserFactory::new()->createOne(['email_verified_at' => now()]));

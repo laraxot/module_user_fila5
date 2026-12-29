@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'OAuth Passport',
-        'group' => 'Authentication',
+        'label' => 'Passport / API',
+        'group' => 'Security',
         'icon' => 'heroicon-o-key',
         'sort' => 17,
     ],

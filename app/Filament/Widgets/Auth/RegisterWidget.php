@@ -7,12 +7,12 @@ namespace Modules\User\Filament\Widgets\Auth;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Route;
 use Modules\Activity\Actions\Schema\IsActivityLogSchemaWritableAction;
 use Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction;
 use Modules\User\Actions\Auth\IsPublicRegistrationEnabledAction;
 use Modules\User\Enums\AuthThrottleScope;
 use Modules\User\Filament\Resources\UserResource\Schemas\UserForm;
+use Modules\Xot\Actions\Route\HasNamedRouteAction;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
@@ -130,7 +130,7 @@ class RegisterWidget extends XotBaseSchemaWidget
             ->success()
             ->send();
 
-        $redirectUrl = Route::has('dashboard')
+        $redirectUrl = app(HasNamedRouteAction::class)->execute('dashboard')
             ? route('dashboard')
             : url('/'.app()->getLocale());
 

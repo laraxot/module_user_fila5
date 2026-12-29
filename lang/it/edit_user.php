@@ -49,5 +49,5 @@ return [
         'icon' => 'heroicon-o-collection',
     ],
     'label' => 'Edit User',
-    'plural_label' => 'Edit User (Plurale)',
+    'plural_label' => 'Edit User',
 ];

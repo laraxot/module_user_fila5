@@ -8,6 +8,7 @@ declare(strict_types=1);
         {{ $this->form }}
 
         <x-filament::actions
+            class="mt-6"
             :actions="$this->getUpdateFormActions()"
         />
 

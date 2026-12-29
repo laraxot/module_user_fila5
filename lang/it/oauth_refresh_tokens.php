@@ -40,4 +40,13 @@ return [
             'label' => 'Modificato il',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessun token di aggiornamento OAuth',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'revoked' => [
+            'label' => 'Revocato',
+        ],
+    ],
 ];

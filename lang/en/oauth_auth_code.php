@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'OAuth Auth Code',
+        'label' => 'Authorization codes',
         'group' => '',
         'icon' => 'heroicon-o-key',
         'sort' => 32,
     ],
-    'label' => 'OAuth Auth Code',
+    'label' => 'Authorization code',
     'plural_label' => 'OAuth Auth Codes',
     'fields' => [
         'id' => [

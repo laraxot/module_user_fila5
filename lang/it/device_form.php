@@ -11,13 +11,13 @@ return [
             'description' => 'uuid',
         ],
         'mobile_id' => [
-            'label' => 'mobile_id',
+            'label' => 'ID del dispositivo mobile',
             'placeholder' => 'mobile_id',
             'helper_text' => 'mobile_id',
             'description' => 'mobile_id',
         ],
         'languages' => [
-            'label' => 'languages',
+            'label' => 'Lingue',
             'placeholder' => 'languages',
             'helper_text' => 'languages',
             'description' => 'languages',
@@ -53,7 +53,7 @@ return [
             'description' => 'is_robot',
         ],
         'robot' => [
-            'label' => 'robot',
+            'label' => 'Nome del robot',
             'placeholder' => 'robot',
             'helper_text' => 'robot',
             'description' => 'robot',

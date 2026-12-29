@@ -7,9 +7,14 @@ namespace Modules\User\Filament\Resources\ProfileResource\Tables;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Models\Profile;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Filament\Tables\Filters\IsActiveFilter;
+use Override;
 
 class ProfilesTable extends XotBaseResourceTable
 {
@@ -36,5 +41,28 @@ class ProfilesTable extends XotBaseResourceTable
             'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->placeholder('—'),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
         ];
+    }
+
+    /**
+     * @return array<string, BaseFilter>
+     */
+    public function getTableFilters(): array
+    {
+        return [
+            'is_active' => IsActiveFilter::make('is_active'),
+            'status' => SelectFilter::make('status')
+                ->label(__('user::profiles.filters.status.label'))
+                ->options(static fn (): array => Profile::query()->whereNotNull('status')->where('status', '!=', '')->distinct()->orderBy('status')->pluck('status', 'status')->all())
+                ->multiple(),
+        ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('user::profiles.table.empty_heading'))
+            ->emptyStateDescription(__('user::profiles.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

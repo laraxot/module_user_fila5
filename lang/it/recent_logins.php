@@ -6,7 +6,7 @@ return [
     'heading' => 'Accessi Recenti',
     'columns' => [
         'user' => 'Utente',
-        'login_at' => 'Ora Accesso',
+        'login_at' => 'Ora accesso',
         'ip_address' => 'Indirizzo IP',
         'user_agent' => 'User Agent',
     ],
@@ -117,12 +117,12 @@ return [
         'plural' => 'Accessi Recenti',
         'group' => [
             'name' => 'Generale',
-            'description' => 'Impostazioni Generali',
+            'description' => 'Impostazioni generali',
         ],
         'label' => 'Accessi Recenti',
         'sort' => 1,
         'icon' => 'heroicon-o-collection',
     ],
     'label' => 'Accessi Recenti',
-    'plural_label' => 'Accessi Recenti (Plurale)',
+    'plural_label' => 'Accessi Recenti',
 ];

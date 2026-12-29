@@ -112,6 +112,13 @@ describe('Appearance Cluster', function (): void {
         }
     });
 
+    test('cluster e pagine ritirati finche\' il salvataggio non esiste: niente menu, niente accesso (#1315 lotto B)', function (): void {
+        foreach ([Appearance::class, Alignment::class, Background::class, Colors::class, CustomCss::class, Favicon::class, Logo::class] as $class) {
+            Assert::assertFalse($class::canAccess(), $class);
+            Assert::assertFalse($class::shouldRegisterNavigation(), $class);
+        }
+    });
+
     test('unimplemented save handlers fail loudly instead of dumping debug output', function (): void {
         $handlers = [
             'Alignment' => static fn () => (new Alignment)->updateData(),

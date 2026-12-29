@@ -5,13 +5,11 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Widgets\Auth;
 
 use Filament\Schemas\Schema;
-use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Str;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use Modules\User\Actions\Auth\ChangeOwnPasswordAction;
 use Modules\User\Filament\Resources\UserResource\Schemas\UserForm;
 use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
 
@@ -31,7 +29,7 @@ class ResetPasswordWidget extends XotBaseSchemaWidget
     {
         $this->form->fill([
             'token' => $token ?? (string) request()->route('token'),
-            'email' => $email ?? (string) request()->query('email', ''),
+            'email' => $email ?? request()->string('email', '', true)->toString(),
         ]);
     }
 
@@ -55,13 +53,8 @@ class ResetPasswordWidget extends XotBaseSchemaWidget
                 return;
             }
 
-            // Lo schema non hasha (niente `dehydrateStateUsing`): qui si hasha una sola volta.
-            $user->forceFill([
-                'password' => Hash::make($password),
-                'remember_token' => Str::random(60),
-            ])->save();
-
-            event(new PasswordReset($user));
+            // Lo schema non hasha (niente `dehydrateStateUsing`): si hasha una sola volta, nell'Action.
+            app(ChangeOwnPasswordAction::class)->execute($user, $password);
         });
 
         if ($status !== Password::PASSWORD_RESET) {

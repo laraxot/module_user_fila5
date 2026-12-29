@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'fields' => [
         'env_guide' => [
-            'label' => 'env_guide',
+            'label' => 'Guida alle variabili d\'ambiente',
         ],
         'name' => [
             'label' => 'Nome',
@@ -26,7 +26,7 @@ return [
             'description' => 'client_id',
         ],
         'client_secret' => [
-            'label' => 'client_secret',
+            'label' => 'Segreto del client',
             'placeholder' => 'client_secret',
             'helper_text' => 'client_secret',
             'description' => 'client_secret',
@@ -38,19 +38,19 @@ return [
             'description' => 'redirect',
         ],
         'parameters' => [
-            'label' => 'parameters',
+            'label' => 'Parametri',
             'placeholder' => 'parameters',
             'helper_text' => 'parameters',
             'description' => 'parameters',
         ],
         'additional_params' => [
-            'label' => 'additional_params',
+            'label' => 'Parametri aggiuntivi',
             'placeholder' => 'additional_params',
             'helper_text' => 'additional_params',
             'description' => 'additional_params',
         ],
         'stateless' => [
-            'label' => 'stateless',
+            'label' => 'Senza sessione (stateless)',
             'placeholder' => 'stateless',
             'helper_text' => 'stateless',
             'description' => 'stateless',
@@ -62,7 +62,7 @@ return [
             'description' => 'active',
         ],
         'socialite' => [
-            'label' => 'socialite',
+            'label' => 'Driver Socialite',
             'placeholder' => 'socialite',
             'helper_text' => 'socialite',
             'description' => 'socialite',
@@ -74,7 +74,7 @@ return [
             'description' => 'enabled',
         ],
         'svg' => [
-            'label' => 'svg',
+            'label' => 'Icona SVG',
             'placeholder' => 'svg',
             'helper_text' => 'svg',
             'description' => 'svg',

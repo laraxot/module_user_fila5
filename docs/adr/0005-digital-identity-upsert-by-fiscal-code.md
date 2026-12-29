@@ -9,7 +9,7 @@ updated: 2026-11-26
 related:
   - ../../app/Actions/Auth/UpsertUserFromDigitalIdentityAction.php
   - ../../app/Actions/Auth/HasVerifiedIdentityAction.php
-  - ../contracts/upsert-user-from-digital-identity-action.md
+  - ../contracts/auth.md
 qmd: "digital identity upsert by fiscal code"
 ---
 
@@ -55,7 +55,7 @@ qmd: "digital identity upsert by fiscal code"
 ## Conferma
 
 - Test Pest: `cd laravel && vendor/bin/pest Modules/User/tests/Feature/Auth/DigitalIdentityUserUpsertTest.php` (6 test); per invariante
-  `--group=USER-SPID-UPSERT-INV-1` … `-INV-5` ([contratto](../contracts/upsert-user-from-digital-identity-action.md)).
+  `--group=USER-SPID-UPSERT-INV-1` … `-INV-5` ([contratto](../contracts/auth.md#upsert-user-from-digital-identity-action-05057fb608)).
 - INV-1 e INV-2 non scrivono sul database; INV-3, INV-4 e INV-5 scrivono su `users` e richiedono un database di test migrato con le colonne
   `fiscal_code`, `auth_method`, `identity_provider`.
 - Non dimostrato oggi: che un'email non verificata non colleghi mai un account (INV-6) e il caso del codice fiscale già diverso (vedi Stato attuale).

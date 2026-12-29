@@ -13,11 +13,11 @@ return [
             'validation_attribute' => 'password_attuale',
         ],
         'password' => [
-            'label' => 'Nuova Password',
+            'label' => 'Nuova password',
             'validation_attribute' => 'password',
         ],
         'password_confirmation' => [
-            'label' => 'Conferma Password',
+            'label' => 'Conferma password',
         ],
     ],
     'fields' => [
@@ -29,7 +29,7 @@ return [
             'description' => '',
         ],
         'password' => [
-            'label' => 'Nuova Password',
+            'label' => 'Nuova password',
             'validation_attribute' => 'password',
         ],
     ],
@@ -47,10 +47,10 @@ return [
         'time_left' => 'secondi rimasti',
         'resend_code' => 'Invia nuovamente il codice',
         'verify' => 'Verifica',
-        'go_back' => 'Torna Indietro',
+        'go_back' => 'Torna indietro',
     ],
     'notifications' => [
-        'title' => 'Codice OTP Inviato',
+        'title' => 'Codice OTP inviato',
         'body' => 'Il codice di verifica è stato inviato al tuo indirizzo email. Sarà valido per :seconds secondi.',
         'wrong_password' => [
             'title' => 'Password Errata',
@@ -80,7 +80,7 @@ return [
         'expired_code' => 'Il codice inserito è scaduto.',
     ],
     'actions' => [
-        'send_otp' => 'Invia Codice OTP',
+        'send_otp' => 'Invia codice OTP',
         'yes_send_otp' => 'Si, Invia Codice OTP',
         'confirm_otp' => 'Sei sicuro di voler inviare una password temporanea a questo utente? Sarà richiesto di cambiarla al primo accesso.',
         'send_otp_success' => 'Password temporanea inviata con successo.',
@@ -89,7 +89,7 @@ return [
         'name' => 'OTP',
         'plural' => 'OTPs',
         'group' => [
-            'name' => 'Gestione Utenti',
+            'name' => 'Gestione utenti',
             'description' => 'Gestione delle password usa e getta',
         ],
         'label' => 'OTP',
@@ -97,5 +97,5 @@ return [
         'icon' => 'user-user-otp',
     ],
     'label' => 'Otp',
-    'plural_label' => 'Otp (Plurale)',
+    'plural_label' => 'Otp',
 ];

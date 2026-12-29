@@ -32,7 +32,7 @@ class SsoProviderForm extends XotBaseResourceForm
                 // Il flusso di accesso aggancia il provider per questo nome (#121): deve
                 // essere la chiave del provider Socialite (es. google, microsoft), non
                 // un'etichetta libera, altrimenti whitelist e role_mapping non si applicano.
-                ->helperText('Chiave del provider Socialite (es. google, microsoft): whitelist e mappa ruoli si applicano solo se coincide.'),
+                ->helperText(__('user::hardcoded_ui.sso_provider_key_help')),
             'display_name' => TextInput::make('display_name')
                 ->required()
                 ->maxLength(255),
@@ -50,7 +50,10 @@ class SsoProviderForm extends XotBaseResourceForm
                 // Il modello cifra (cast encrypted): il valore salvato e' molto
                 // piu' lungo del segreto in chiaro, 255 lo tagliava/rifiutava.
                 // Colonna text dalla migrazione di armonizzazione #121.
-                ->maxLength(4096),
+                ->maxLength(4096)
+                // Il modello non manda il segreto al browser (`$hidden`), quindi in modifica il campo si apre vuoto: vuoto vuol
+                // dire «lascia quello salvato». Prima salvare qualsiasi altra modifica lo cancellava e l'accesso SSO si rompeva.
+                ->dehydrated(static fn (?string $state): bool => filled($state)),
             'redirect_url' => TextInput::make('redirect_url')
                 ->url()
                 ->maxLength(255),

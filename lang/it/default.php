@@ -210,7 +210,7 @@ return [
             'description' => '',
         ],
         '2fa_recovery_code' => [
-            'label' => 'Codice di Ripristino',
+            'label' => 'Codice di ripristino',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -242,16 +242,16 @@ return [
         'icon' => 'heroicon-o-collection',
     ],
     'label' => 'Default',
-    'plural_label' => 'Default (Plurale)',
+    'plural_label' => 'Default',
     'actions' => [
         'create' => [
-            'label' => 'Crea Default',
+            'label' => 'Crea default',
         ],
         'edit' => [
-            'label' => 'Modifica Default',
+            'label' => 'Modifica default',
         ],
         'delete' => [
-            'label' => 'Elimina Default',
+            'label' => 'Elimina default',
         ],
     ],
 ];

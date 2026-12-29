@@ -57,5 +57,16 @@ return [
         'deleted_by' => [
             'label' => 'Eliminato da',
         ],
+        'team' => ['name' => ['label' => 'Team']],
+        'user' => ['name' => ['label' => 'Utente']],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun permesso di team',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'permission' => [
+            'label' => 'Permesso',
+        ],
     ],
 ];

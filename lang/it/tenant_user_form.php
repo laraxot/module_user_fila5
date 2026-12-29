@@ -25,8 +25,8 @@ return [
     ],
     'sections' => [
         'Tenant User Information' => [
-            'label' => 'Tenant User Information',
-            'heading' => 'Tenant User Information',
+            'label' => 'Utente del tenant',
+            'heading' => 'Utente del tenant',
         ],
     ],
 ];

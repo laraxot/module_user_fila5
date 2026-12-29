@@ -41,3 +41,16 @@ it('sends one verification notification to an unverified user without announcing
     Notification::assertSentToTimes($user, VerifyEmail::class, 1);
     Event::assertNotDispatched(Verified::class);
 });
+
+it('opens the page as often as needed but stops the fourth email in a row', function (): void {
+    Notification::fake();
+    $user = UserFactory::new()->createOne(['email_verified_at' => null]);
+
+    $page = Volt::actingAs($user)->test('auth.verify');
+    $page->call('resend')->call('resend')->call('resend')->assertHasNoErrors();
+    $page->call('resend')->assertHasErrors('resend');
+
+    Notification::assertSentToTimes($user, VerifyEmail::class, 3);
+    $source = Safe\file_get_contents(module_path('User', 'resources/views/pages/auth/verify.blade.php'));
+    expect($source)->not->toContain("'throttle:");
+});

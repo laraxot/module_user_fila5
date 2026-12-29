@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Modules\User\Listeners;
 
 use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Eloquent\Model;
 use Modules\User\Actions\Auth\RevokeUserAccessAction;
-use Modules\User\Models\BaseUser;
+use Modules\User\Datas\PasswordData;
+use Modules\User\Enums\DatabaseSessionRevocation;
+use Modules\Xot\Contracts\UserContract;
 
 /**
  * Il reset della password chiude gli accessi gia' concessi
@@ -32,34 +33,29 @@ class PasswordResetListener
     public function handle(PasswordReset $event): void
     {
         $user = $event->user;
-        if (! $user instanceof BaseUser) {
+        if (! $user instanceof UserContract || ! $user instanceof Model) {
             return;
         }
 
-        app(RevokeUserAccessAction::class)->execute($user);
-        $this->deleteOtherDatabaseSessions($user);
+        $this->endTemporaryPassword($user);
+        app(RevokeUserAccessAction::class)->execute($user, DatabaseSessionRevocation::ExceptCurrent);
     }
 
-    private function deleteOtherDatabaseSessions(BaseUser $user): void
+    /**
+     * Chi sceglie una password sua non ha piu' un codice temporaneo da sostituire (#1310). Senza, `PasswordExpiryMiddleware`
+     * lo rimandava a «password scaduta», che chiede il codice ricevuto per email, ormai scaduto: nessuna via d'uscita.
+     * La scadenza parte da qui, perche' con `is_otp` attivo `HasPasswordExpiry` non l'ha calcolata.
+     */
+    private function endTemporaryPassword(UserContract&Model $user): void
     {
-        if (config('session.driver') !== 'database') {
+        if (! (bool) $user->getAttribute('is_otp')) {
             return;
         }
 
-        $table = config('session.table', 'sessions');
-        if (! is_string($table) || $table === '' || ! Schema::hasTable($table) || ! Schema::hasColumn($table, 'user_id')) {
-            return;
-        }
-
-        $connection = config('session.connection');
-        $query = DB::connection(is_string($connection) ? $connection : null)->table($table)
-            ->where('user_id', $user->getKey());
-
-        $currentSessionId = session()->getId();
-        if ($currentSessionId !== '') {
-            $query->where('id', '!=', $currentSessionId);
-        }
-
-        $query->delete();
+        $user->forceFill([
+            'is_otp' => false,
+            'otp_expires_at' => null,
+            'password_expires_at' => now()->addDays(PasswordData::make()->expires_in),
+        ])->save();
     }
 }

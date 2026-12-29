@@ -12,10 +12,13 @@ return [
             'description' => 'Asegúrate de que tu cuenta use una contraseña larga y aleatoria para mantenerla segura.',
         ],
         'delete_account' => [
-            'description' => 'Una vez eliminada tu cuenta, todos sus recursos y datos se eliminarán de forma permanente. Antes de eliminar tu cuenta, descarga los datos o la información que desees conservar.',
+            'description' => 'Si eliminas la cuenta, pierdes el acceso de inmediato y se revocan los consentimientos que diste. Desde esta página no se puede deshacer.',
         ],
     ],
     'fields' => [
+        'email_password' => [
+            'label' => 'Contraseña actual (solo si cambias el correo electrónico)',
+        ],
         'first_name' => [
             'label' => 'Nombre',
         ],
@@ -49,5 +52,10 @@ return [
             'message' => 'Una vez eliminada tu cuenta, todos sus recursos y datos se eliminarán de forma permanente. Introduce tu contraseña para confirmar que deseas eliminar tu cuenta de forma permanente.',
             'placeholder' => 'Introduce tu contraseña para confirmar la eliminación',
         ],
+    ],
+    'outcomes' => [
+        'profile_updated' => 'Perfil actualizado.',
+        'email_changed' => 'Perfil actualizado. Hemos escrito a tu nueva dirección: abre el enlace para confirmarla.',
+        'password_updated' => 'Contraseña actualizada.',
     ],
 ];

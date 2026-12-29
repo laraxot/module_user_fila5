@@ -64,8 +64,8 @@ class TeamPermission extends BaseModel
      */
     protected $fillable = [
         'team_id',
-        'user_id',
         'permission',
+        'name',
     ];
 
     use TeamPermissionRelationsTrait;

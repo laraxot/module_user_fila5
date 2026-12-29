@@ -19,9 +19,7 @@ class TeamInvitationInfolist extends XotBaseResourceInfolist
     public function getInfolistSchema(): array
     {
         return [
-            'id' => TextEntry::make('id'),
-            'uuid' => TextEntry::make('uuid'),
-            'team_id' => TextEntry::make('team_id'),
+            'team.name' => TextEntry::make('team.name')->placeholder('—'),
             'email' => TextEntry::make('email'),
             'role' => TextEntry::make('role'),
             'user_id' => TextEntry::make('user_id'),
@@ -33,6 +31,7 @@ class TeamInvitationInfolist extends XotBaseResourceInfolist
                 ->dateTime(),
             'updated_at' => TextEntry::make('updated_at')
                 ->dateTime(),
+            'id' => TextEntry::make('id')->copyable(),
         ];
     }
 }

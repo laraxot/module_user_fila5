@@ -6,7 +6,6 @@ namespace Modules\User\Models\Traits;
 
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 use Modules\User\Contracts\TeamContract;
 use Modules\Xot\Contracts\UserContract as XotUserContract;
 

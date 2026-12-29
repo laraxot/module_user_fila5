@@ -8,6 +8,6 @@ declare(strict_types=1);
 // File: lang/it/user/tenancy.php
 return [
     'navigation' => [
-        'edit' => 'Modifica Profilo Team',
+        'edit' => 'Modifica profilo team',
     ],
 ];

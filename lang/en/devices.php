@@ -14,6 +14,11 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'is_desktop' => ['label' => 'Desktop'],
+        'is_mobile' => ['label' => 'Mobile'],
+        'is_phone' => ['label' => 'Phone'],
+        'is_tablet' => ['label' => 'Tablet'],
+        'is_robot' => ['label' => 'Robot'],
     ],
     'navigation' => [
         'label' => 'Missing Navigation Label',
@@ -24,4 +29,16 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'table' => [
+        'empty_heading' => 'No devices',
+        'empty_description' => 'There is nothing to show: clear the active filters.',
+    ],
+    'filters' => [
+        'platform' => [
+            'label' => 'Platform',
+        ],
+        'is_robot' => [
+            'label' => 'Robot',
+        ],
+    ],
 ];

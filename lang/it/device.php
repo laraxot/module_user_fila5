@@ -45,7 +45,7 @@ return [
             'description' => '',
         ],
         'device' => [
-            'label' => 'Nome Dispositivo',
+            'label' => 'Nome dispositivo',
             'placeholder' => 'Inserisci il nome del dispositivo',
             'tooltip' => 'Nome identificativo del dispositivo',
             'helper_text' => 'Nome descrittivo o modello del dispositivo utilizzato dall\'utente',
@@ -77,7 +77,7 @@ return [
             'description' => '',
         ],
         'is_robot' => [
-            'label' => 'È Robot',
+            'label' => 'Robot',
             'placeholder' => 'Seleziona se è un robot',
             'tooltip' => 'Indica se è un bot automatizzato',
             'helper_text' => 'Specifica se il dispositivo è utilizzato da un robot o sistema automatizzato',
@@ -85,7 +85,7 @@ return [
             'description' => '',
         ],
         'robot' => [
-            'label' => 'Robot',
+            'label' => 'Nome del robot',
             'placeholder' => 'Inserisci il tipo di robot',
             'tooltip' => 'Tipo specifico di robot',
             'helper_text' => 'Nome o tipo del robot/crawler se il dispositivo è automatizzato',
@@ -93,7 +93,7 @@ return [
             'description' => '',
         ],
         'is_desktop' => [
-            'label' => 'È Desktop',
+            'label' => 'Desktop',
             'placeholder' => 'Seleziona se è desktop',
             'tooltip' => 'Dispositivo desktop o computer fisso',
             'helper_text' => 'Indica se si tratta di un computer desktop o workstation fissa',
@@ -101,7 +101,7 @@ return [
             'description' => '',
         ],
         'is_mobile' => [
-            'label' => 'È Mobile',
+            'label' => 'Mobile',
             'placeholder' => 'Seleziona se è mobile',
             'tooltip' => 'Dispositivo mobile portatile',
             'helper_text' => 'Specifica se il dispositivo è mobile (smartphone, tablet o dispositivo portatile]',
@@ -109,7 +109,7 @@ return [
             'description' => '',
         ],
         'is_tablet' => [
-            'label' => 'È Tablet',
+            'label' => 'Tablet',
             'placeholder' => 'Seleziona se è tablet',
             'tooltip' => 'Dispositivo tablet con schermo touch',
             'helper_text' => 'Indica se si tratta di un tablet o dispositivo con schermo di medie dimensioni',
@@ -117,7 +117,7 @@ return [
             'description' => '',
         ],
         'is_phone' => [
-            'label' => 'È Telefono',
+            'label' => 'Telefono',
             'placeholder' => 'Seleziona se è telefono',
             'tooltip' => 'Smartphone o telefono cellulare',
             'helper_text' => 'Specifica se il dispositivo è uno smartphone o telefono cellulare',
@@ -127,15 +127,17 @@ return [
         'created_at' => [
             'label' => 'Creato il',
         ],
+        'login_at' => ['label' => 'Accesso il'],
+        'logout_at' => ['label' => 'Uscita il'],
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Dispositivo',
+            'label' => 'Crea dispositivo',
             'icon' => 'heroicon-o-plus',
             'color' => 'primary',
             'tooltip' => 'Aggiungi un nuovo dispositivo al sistema',
             'modal' => [
-                'heading' => 'Crea Nuovo Dispositivo',
+                'heading' => 'Crea nuovo dispositivo',
                 'description' => 'Inserisci i dettagli del nuovo dispositivo da aggiungere',
                 'confirm' => 'Crea',
                 'cancel' => 'Annulla',
@@ -146,12 +148,12 @@ return [
             ],
         ],
         'edit' => [
-            'label' => 'Modifica Dispositivo',
+            'label' => 'Modifica dispositivo',
             'icon' => 'heroicon-o-pencil',
             'color' => 'warning',
             'tooltip' => 'Modifica i dettagli del dispositivo selezionato',
             'modal' => [
-                'heading' => 'Modifica Dispositivo',
+                'heading' => 'Modifica dispositivo',
                 'description' => 'Aggiorna le informazioni del dispositivo',
                 'confirm' => 'Salva modifiche',
                 'cancel' => 'Annulla',
@@ -162,12 +164,12 @@ return [
             ],
         ],
         'delete' => [
-            'label' => 'Elimina Dispositivo',
+            'label' => 'Elimina dispositivo',
             'icon' => 'heroicon-o-trash',
             'color' => 'danger',
             'tooltip' => 'Elimina definitivamente il dispositivo dal sistema',
             'modal' => [
-                'heading' => 'Elimina Dispositivo',
+                'heading' => 'Elimina dispositivo',
                 'description' => 'Sei sicuro di voler eliminare questo dispositivo? Questa azione è irreversibile.',
                 'confirm' => 'Elimina',
                 'cancel' => 'Annulla',
@@ -178,18 +180,18 @@ return [
             ],
         ],
         'view' => [
-            'label' => 'Visualizza Dispositivo',
+            'label' => 'Visualizza dispositivo',
             'icon' => 'heroicon-o-eye',
             'color' => 'secondary',
             'tooltip' => 'Visualizza i dettagli del dispositivo',
         ],
         'bulk_delete' => [
-            'label' => 'Elimina Selezionati',
+            'label' => 'Elimina selezionati',
             'icon' => 'heroicon-o-trash',
             'color' => 'danger',
             'tooltip' => 'Elimina tutti i dispositivi selezionati',
             'modal' => [
-                'heading' => 'Elimina Dispositivi Selezionati',
+                'heading' => 'Elimina dispositivi selezionati',
                 'description' => 'Sei sicuro di voler eliminare tutti i dispositivi selezionati? Questa azione è irreversibile.',
                 'confirm' => 'Elimina tutti',
                 'cancel' => 'Annulla',
@@ -202,15 +204,15 @@ return [
     ],
     'sections' => [
         'device_info' => [
-            'label' => 'Informazioni Dispositivo',
+            'label' => 'Informazioni dispositivo',
             'description' => 'Dettagli tecnici del dispositivo',
         ],
         'device_type' => [
-            'label' => 'Tipo Dispositivo',
+            'label' => 'Tipo dispositivo',
             'description' => 'Categoria e classificazione del dispositivo',
         ],
         'browser_info' => [
-            'label' => 'Informazioni Browser',
+            'label' => 'Informazioni browser',
             'description' => 'Dettagli del browser utilizzato',
         ],
     ],
@@ -226,7 +228,7 @@ return [
             ],
         ],
         'device_type' => [
-            'label' => 'Tipo Dispositivo',
+            'label' => 'Tipo dispositivo',
             'options' => [
                 'desktop' => 'Desktop',
                 'mobile' => 'Mobile',
@@ -274,6 +276,6 @@ return [
         ],
         'total_devices' => 'Totale dispositivi: :count',
     ],
-    'label' => 'Device',
-    'plural_label' => 'Device (Plurale)',
+    'label' => 'Dispositivo',
+    'plural_label' => 'Dispositivi',
 ];

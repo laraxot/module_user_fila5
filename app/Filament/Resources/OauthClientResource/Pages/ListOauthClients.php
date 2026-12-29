@@ -4,27 +4,17 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Resources\OauthClientResource\Pages;
 
-use Filament\Actions\Action;
-use Filament\Actions\CreateAction;
 use Modules\User\Filament\Resources\OauthClientResource;
-/**
- * Class ListOauthClients.
- */
 use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
 
+/**
+ * Classe della Resource legacy ritirata (story 6242, prototipo SsoProviderResource):
+ * punta alla Resource legacy, quindi l'accesso resta quello ritirato (403, niente navigazione).
+ * Il riferimento sta nel corpo di una classe deprecata, quindi non conta come uso di classe deprecata.
+ *
+ * @deprecated usare le classi sotto `Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource`
+ */
 class ListOauthClients extends XotBaseListRecords
 {
     protected static string $resource = OauthClientResource::class;
-
-    /**
-     * Get the header actions.
-     *
-     * @return array<string, Action>
-     */
-    protected function getHeaderActions(): array
-    {
-        return [
-            'create' => CreateAction::make(),
-        ];
-    }
 }

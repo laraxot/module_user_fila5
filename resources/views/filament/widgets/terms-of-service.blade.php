@@ -12,8 +12,15 @@ declare(strict_types=1);
             {{ __('user::terms_of_service.description') }}
         </x-slot>
 
-        <div class="prose dark:prose-invert max-w-none">
-            {{ $terms }}
-        </div>
+        @if (filled($terms ?? null))
+            <div class="fi-prose max-w-none">
+                {{ $terms }}
+            </div>
+        @else
+            {{-- Come la privacy policy: senza testo configurato lo si dice, invece di un riquadro vuoto. --}}
+            <p role="status" class="text-sm text-gray-600 dark:text-gray-400">
+                {{ __('user::terms_of_service.not_configured') }}
+            </p>
+        @endif
     </x-filament::section>
 </div>

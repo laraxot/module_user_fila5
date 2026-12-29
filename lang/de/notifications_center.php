@@ -11,7 +11,7 @@ return [
             'label' => 'Benachrichtigungen',
         ],
         'description' => [
-            'label' => 'Neuigkeiten zu Ihren Meldungen und zu den Mitteilungen der Gemeinde.',
+            'label' => 'Die Hinweise zu Ihrem Konto.',
         ],
     ],
     'summary' => [

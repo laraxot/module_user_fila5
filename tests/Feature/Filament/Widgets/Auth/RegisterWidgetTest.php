@@ -76,7 +76,8 @@ describe('RegisterWidget FO', function (): void {
 
         config(['auth.registration_enabled' => false]);
 
-        $component->call('save')->assertStatus(404);
+        // Filament ricontrolla canView() a ogni richiesta del widget e risponde 403, prima del 404 di submit().
+        $component->call('save')->assertForbidden();
 
         expect(Auth::check())->toBeFalse()
             ->and(User::query()->where('email', $email)->exists())->toBeFalse();

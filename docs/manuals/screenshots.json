@@ -1,143 +1,297 @@
 {
+  "module": "User",
+  "note": "Ogni voce e' una schermata reale: 'captured' lo scrive `node bin/capture-manuals.cjs User`, non si compila a mano.",
   "shots": [
     {
       "name": "user-admin-login",
       "path": "/user/admin/login",
+      "caption": "Pagina di accesso",
       "auth": false,
+      "viewport": "1440x900",
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:00.165Z",
+        "at": "2026-12-28T10:42:01.709Z",
         "status": 200,
-        "url": "http://trade.local/user/admin/login",
-        "bytes": 9306,
-        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 32632,
+        "sha256": "9b4215a7dc038e6fe47f39f3b6a9367f2222098d755699cefe4767ed6ec1ecc9"
       }
     },
     {
       "name": "user-admin-dashboard",
       "path": "/user/admin",
+      "caption": "Dashboard con accessi al giorno e accessi recenti",
       "auth": true,
-      "fullPage": false,
+      "viewport": "1440x900",
+      "fullPage": true,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:08.292Z",
+        "at": "2026-12-28T10:42:07.956Z",
         "status": 200,
-        "url": "http://trade.local/user/admin",
-        "bytes": 40774,
-        "sha256": "39d391ffdb103627388776cac9ed2c58698341db700086bf7b63b37ac2a1ab09"
-      }
-    },
-    {
-      "name": "user-admin-my-profile",
-      "path": "/user/admin/my-profile-page",
-      "auth": true,
-      "fullPage": false,
-      "settleMs": 1500,
-      "captured": {
-        "at": "2026-12-01T11:28:12.998Z",
-        "status": 200,
-        "url": "http://trade.local/user/admin/my-profile-page",
-        "bytes": 45964,
-        "sha256": "b414de79bd32df717b96e5fb52c9969229e5b155b15fc82198bb88c127104805"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 271920,
+        "sha256": "49379bc6bb1921bddb41b98bdf70625121807b6a944dc6a10c17c070070660be"
       }
     },
     {
       "name": "user-admin-users",
       "path": "/user/admin/users",
+      "caption": "Elenco degli utenti",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:18.343Z",
+        "at": "2026-12-28T10:42:11.798Z",
         "status": 200,
-        "url": "http://trade.local/user/admin/users",
-        "bytes": 40436,
-        "sha256": "d8524f6e42afdac06a31a560a83c49f8c9b70b55de4bfb4c5a87de60cfef54a4"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 161798,
+        "sha256": "4b5921b9ce6124b1bb0ee1ba331827276ef86e9af94ea4d8ff73098c9428b430"
+      }
+    },
+    {
+      "name": "user-admin-users-deactivate",
+      "path": "/user/admin/users",
+      "caption": "Conferma prima di disattivare un utente",
+      "click": [
+        ".fi-ta-row button.fi-color-danger"
+      ],
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-28T10:42:16.488Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 131226,
+        "sha256": "91c8863de5985452c411a0676450c89e84267710cb7cfe62f40474063ea63d95"
       }
     },
     {
       "name": "user-admin-users-create",
       "path": "/user/admin/users/create",
+      "caption": "Creazione di un utente",
       "auth": true,
-      "fullPage": false,
+      "viewport": "1440x900",
+      "fullPage": true,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:23.113Z",
+        "at": "2026-12-28T10:42:20.304Z",
         "status": 200,
-        "url": "http://trade.local/user/admin/users/create",
-        "bytes": 42202,
-        "sha256": "7578b27cbeb2ac119b2352f4d9208b3d95c3c875f41b187255676fcdce9778a0"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 169596,
+        "sha256": "5fdd13b5e8a8d2c147c928c7913eec6cd0e94edb63d832f4ff54eac063678377"
+      }
+    },
+    {
+      "name": "user-admin-users-edit",
+      "path": "/user/admin/users/{first}/edit",
+      "caption": "Modifica di un utente",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-28T10:42:26.071Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 180292,
+        "sha256": "8aecd360b04b8726b42ff84b9ba3a4fcacc28846b7dc65a509c794bec0378caa"
       }
     },
     {
       "name": "user-admin-roles",
       "path": "/user/admin/roles",
+      "caption": "Elenco dei ruoli",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:27.856Z",
+        "at": "2026-12-28T10:42:29.648Z",
         "status": 200,
-        "url": "http://trade.local/user/admin/roles",
-        "bytes": 30766,
-        "sha256": "4abae6dbfd1bccf28f448ebd29634ccd1f0f4169984b9e42b663c4f073afecaa"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 115846,
+        "sha256": "064e7dd55c08fde7d96942c47f49f0956a665ab7854575c8fa879050920c4a87"
       }
     },
     {
       "name": "user-admin-permissions",
       "path": "/user/admin/permissions",
+      "caption": "Elenco dei permessi",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:32.527Z",
+        "at": "2026-12-28T10:42:33.056Z",
         "status": 200,
-        "url": "http://trade.local/user/admin/permissions",
-        "bytes": 25276,
-        "sha256": "32ccd3ed4973df492e23ba93fcc302bc30a3db0fd3770e2ee2f9fb80ce1f1b00"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 116064,
+        "sha256": "507df2a0e860d3b683a41b17860f0635262a7c87437de5515e0f29675ecbce87"
       }
     },
     {
       "name": "user-admin-teams",
       "path": "/user/admin/teams",
+      "caption": "Elenco dei team",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:37.712Z",
+        "at": "2026-12-28T10:42:36.303Z",
         "status": 200,
-        "url": "http://trade.local/user/admin/teams",
-        "bytes": 24276,
-        "sha256": "7e53d3ddd3a019da75eb835abf5b90f1af0534811c05a5c1bb7220797d1245e0"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 99042,
+        "sha256": "258c3c5c63a3225dfe7296ad9d94fc84ca4b378546a88f6656857cb47b1b2d68"
+      }
+    },
+    {
+      "name": "user-admin-team-invitations",
+      "path": "/user/admin/team-invitations",
+      "caption": "Elenco degli inviti ai team",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-28T10:42:39.593Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 76964,
+        "sha256": "281a2f334790d51daa0aef94ddb5234d608ac9a970e4b0cef380871078e055d8"
       }
     },
     {
       "name": "user-admin-tenants",
       "path": "/user/admin/tenants",
+      "caption": "Elenco dei tenant",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:42.281Z",
+        "at": "2026-12-28T10:42:42.792Z",
         "status": 200,
-        "url": "http://trade.local/user/admin/tenants",
-        "bytes": 24694,
-        "sha256": "3a0aec8bb16d8c20bb418cf3e97b47932e7d49994d3ec87da41a6fdb9d69befa"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 72782,
+        "sha256": "6d0bbe7a58c721ca98cf20faa7bcd24d0112796f4f25b03fd99a71b3f06ecb1b"
+      }
+    },
+    {
+      "name": "user-admin-tenant-users",
+      "path": "/user/admin/tenants/{first}/users",
+      "caption": "Utenti collegati a un tenant",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-28T10:42:47.210Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 92778,
+        "sha256": "6ecfec0436e2c92fdb8ff8f664f961f8a5ef68c8b1771df57dd575d7a3a49931"
+      }
+    },
+    {
+      "name": "user-admin-authentication-logs",
+      "path": "/user/admin/authentication-logs",
+      "caption": "Registro accessi",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-28T10:42:50.479Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 145278,
+        "sha256": "de03f5be94d0a2627d567c9c713278b05d699ac8a9497b58c2957baed4423c36"
+      }
+    },
+    {
+      "name": "user-admin-passport",
+      "path": "/user/admin/passport/passport-dashboard",
+      "caption": "Passport / API",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-28T10:42:53.691Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 92712,
+        "sha256": "2a7e8d299ece8d54fb0cb6e3449957039f3a7099065702de8bb6a928705afa2a"
+      }
+    },
+    {
+      "name": "user-admin-my-profile",
+      "path": "/user/admin/my-profile-page",
+      "caption": "Il mio profilo",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": true,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-28T10:42:56.893Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 110126,
+        "sha256": "c3666da3effdbf56e764e5a38db494f4e3bdc1116f312d6b913776a50e1558d3"
+      }
+    },
+    {
+      "name": "user-admin-password",
+      "path": "/user/admin/password",
+      "caption": "Regole delle password",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-28T10:43:00.069Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 129076,
+        "sha256": "4cfce28ba1925981ebcb934d666c8d72d823fb4694275dfafd1ad7296dde7856"
       }
     },
     {
       "name": "user-admin-setting",
       "path": "/user/admin/setting",
+      "caption": "Impostazioni del modulo",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
       "settleMs": 1500,
       "captured": {
-        "at": "2026-12-01T11:28:47.032Z",
+        "at": "2026-12-28T10:43:03.159Z",
         "status": 200,
-        "url": "http://trade.local/user/admin/setting",
-        "bytes": 29788,
-        "sha256": "b757d90cb40853fedbcf5ce527cd3e9456d00f11904343cb92f512d19cb67a12"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 96550,
+        "sha256": "12c0b10940d9b9ebe272022f1332c9c3fa6e25e4f1bdbcb49981141985c90d7d"
       }
     }
   ]

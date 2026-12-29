@@ -10,10 +10,10 @@ return [
         'name' => 'Feature',
         'plural' => 'Features',
         'group' => [
-            'name' => 'User management',
+            'name' => 'Configuration',
             'description' => 'Manage features',
         ],
-        'label' => 'Feature',
+        'label' => 'Features',
         'sort' => '75',
         'icon' => 'user-user-feature',
     ],
@@ -106,10 +106,11 @@ return [
                 'parent_name' => 'Parent area name',
             ],
         ],
+        'create' => ['label' => 'New feature'],
     ],
     'model' => [
         'label' => 'feature.model',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Feature',
+    'plural_label' => 'Features',
 ];

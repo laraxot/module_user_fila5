@@ -9,7 +9,6 @@ use Illuminate\Auth\Events\Verified;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -49,8 +48,8 @@ class VerifyEmailFromSignedLinkAction
             event(new Verified($user));
         }
 
-        // Chi conferma l'email di solito vuole segnalare: senza una pagina "intended" ancora valida si va al modulo,
-        // non alla home (l'URL intended della registrazione e' gia' stato consumato).
-        return redirect()->intended(LaravelLocalization::localizeURL('/tickets/create'));
+        // Senza una pagina "intended" ancora valida si va dove porta il login, che ogni sito configura: `/tickets/create`
+        // esiste solo dove c'e' il modulo delle segnalazioni, altrove era un 404 dopo la conferma (#1310).
+        return redirect()->intended(app(GetPostLoginUrlAction::class)->execute());
     }
 }

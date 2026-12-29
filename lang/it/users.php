@@ -7,7 +7,7 @@ declare(strict_types=1);
 return [
     'fields' => [
         'name' => [
-            'label' => 'Nome',
+            'label' => 'Nome visualizzato',
         ],
         'email' => [
             'label' => 'E-mail',
@@ -69,8 +69,10 @@ return [
         ],
         'deactivate' => [
             'label' => 'Disattiva',
-            'tooltip' => 'deactivate',
+            'tooltip' => "Disattiva l'utente",
             'icon' => 'deactivate',
+            'modal_heading' => 'Disattivare questo utente?',
+            'modal_description' => "L'utente non potrà più accedere e sparirà dall'elenco. I suoi dati restano nel database.",
         ],
         'edit' => [
             'label' => 'edit',
@@ -98,9 +100,27 @@ return [
             'tooltip' => 'layout',
         ],
         'changePassword' => [
-            'label' => 'changePassword',
+            'label' => 'Cambia password',
             'icon' => 'changePassword',
             'tooltip' => 'changePassword',
         ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun utente',
+        'empty_description' => 'Non ci sono utenti da mostrare: crea il primo utente o rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'is_active' => [
+            'label' => 'Attivo',
+        ],
+        'lang' => [
+            'label' => 'Lingua',
+        ],
+        'email_verified_at' => [
+            'label' => 'Email verificata',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-users',
     ],
 ];
