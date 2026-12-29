@@ -18,7 +18,7 @@ use Spatie\QueueableAction\QueueableAction;
  * Regola: vince il nome anagrafico; `name` vince solo se ne contiene ogni parola (es. `name`
  * «Giulia Rossi» con il solo `first_name` «Giulia»). Senza nomi: l'email, poi «User».
  */
-class ResolveUserDisplayNameAction
+class GetDisplayNameByUserNamesAction
 {
     use QueueableAction;
 

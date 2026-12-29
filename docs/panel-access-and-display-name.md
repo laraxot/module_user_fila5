@@ -37,7 +37,7 @@ I tre campi non sono tre pezzi dello stesso nome:
 | `name` | nome completo, oppure identificativo generato dall'email (`giulia-1`), oppure il solo nome di battesimo | registrazione e SPID/CIE (nome completo), accessor `getNameAttribute` (identificativo), Socialite (nome) |
 
 Prima i tre campi si concatenavano e un utente con tutti e tre valorizzati appariva come «Giulia Rossi Giulia Rossi».
-La regola, in `Actions/User/ResolveUserDisplayNameAction`:
+La regola, in `Actions/User/GetDisplayNameByUserNamesAction`:
 
 1. vince il nome anagrafico (`first_name` + `last_name`);
 2. `name` vince solo se contiene ogni parola del nome anagrafico (es. `name` «Giulia Rossi» con il solo

@@ -33,7 +33,7 @@ use Modules\User\Actions\Auth\IsPrivilegedAccountAction;
 use Modules\User\Actions\Auth\LogAppAuthenticationActivationAction;
 use Modules\User\Actions\Auth\LogAppAuthenticationLifecycleAction;
 use Modules\User\Actions\Auth\RevokeUserAccessAction;
-use Modules\User\Actions\User\ResolveUserDisplayNameAction;
+use Modules\User\Actions\User\GetDisplayNameByUserNamesAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\HasTeamsContract;
 use Modules\User\Contracts\UserNotificationsContract;
@@ -223,14 +223,14 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
     }
 
     /**
-     * Nome mostrato da Filament (menu utente, avatar, notifiche): regola in ResolveUserDisplayNameAction.
+     * Nome mostrato da Filament (menu utente, avatar, notifiche): regola in GetDisplayNameByUserNamesAction.
      * `name` si legge grezzo: il suo accessor, se vuoto, genera e salva un identificativo.
      */
     public function getFilamentName(): string
     {
         $name = $this->getAttributeFromArray('name');
 
-        return app(ResolveUserDisplayNameAction::class)->execute(
+        return app(GetDisplayNameByUserNamesAction::class)->execute(
             \is_string($name) ? $name : null,
             $this->first_name,
             $this->last_name,
